@@ -1,0 +1,701 @@
+{
+  "titre": "Le carnet secret de Mamie Rose",
+  "accroche": "Sous la serre de Mamie, quelqu'un siffle sa chanson…",
+  "planches": [
+    {
+      "page": 1,
+      "gabarit": "ouverture",
+      "cases": [
+        {
+          "id": "c1",
+          "scene": "Le grenier de Mamie Rose, sous un toit en pente avec une petite fenêtre ronde où coule la pluie. Des malles, des cartes roulées, un globe, une vieille lampe. Au centre, Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, grimpe sur une échelle en bois appuyée contre une haute étagère, un bras tendu vers une malle en cuir posée tout en haut, bouche ouverte, un pied en avant. En bas de l'échelle, à droite, Malo, tout petit, cheveux roux en brosse, salopette verte, tient l'échelle d'une main et serre son doudou lapin bleu de l'autre, l'air inquiet.",
+          "cadrage": "plan_large",
+          "personnages": [
+            "Nina",
+            "Malo"
+          ],
+          "illustration_id": "ill-c1",
+          "cartouche": "Il pleut depuis le matin chez Mamie Rose. Nina s'ennuie à mourir. Alors elle monte au grenier, là où Mamie range ses souvenirs de voyage. Pour Nina, un grenier, ce n'est pas un grenier. C'est une expédition.",
+          "bulles": [
+            {
+              "personnage": "Nina",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "cri",
+              "texte": "Malo, tiens bien l'échelle, je vois une malle tout en haut !"
+            },
+            {
+              "personnage": "Malo",
+              "voix": "enfant",
+              "lecteur": "Malo",
+              "type": "parole",
+              "texte": "Tiens bien !"
+            }
+          ],
+          "onomatopee": "CRIIIC"
+        },
+        {
+          "id": "c2",
+          "scene": "Gros plan sur une malle en cuir ouverte, posée sur le plancher du grenier. Dedans, au milieu de vieux foulards, un carnet épais à couverture de cuir vert, fermé par une ficelle, avec une rose dessinée sur la couverture. Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, penchée au-dessus de la malle, yeux écarquillés, tient le carnet à deux mains. Derrière son épaule, Malo, cheveux roux en brosse, salopette verte, doudou lapin bleu contre la joue, regarde aussi.",
+          "cadrage": "gros_plan",
+          "personnages": [
+            "Nina",
+            "Malo"
+          ],
+          "illustration_id": "ill-c2",
+          "cartouche": "La malle s'ouvre dans un nuage de poussière. Sous les foulards, un carnet de cuir vert, avec une rose dessinée dessus. Nina le reconnaît tout de suite.",
+          "bulles": [
+            {
+              "personnage": "Nina",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "parole",
+              "texte": "Le carnet secret de Mamie ! Celui qu'elle ne montre jamais à personne !"
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c3",
+          "scene": "Dans le grenier, Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, assise en tailleur sur le plancher, le carnet de cuir vert ouvert sur les genoux, montre du doigt une grande feuille pliée que Malo vient d'attraper au vol. Malo, cheveux roux en brosse, salopette verte, doudou lapin bleu coincé sous le bras, tient la feuille dépliée : une carte dessinée à la main, sans aucune écriture, qui montre une maison, un jardin, une serre en verre et une grosse croix rouge sur la serre.",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Nina",
+            "Malo"
+          ],
+          "illustration_id": "ill-c3",
+          "cartouche": "Une feuille glisse du carnet. Malo l'attrape au vol. C'est une carte, dessinée à la main. On y voit une maison, un jardin, une serre… et une grosse croix rouge.",
+          "bulles": [
+            {
+              "personnage": "Malo",
+              "voix": "enfant",
+              "lecteur": "Malo",
+              "type": "parole",
+              "texte": "Une carte !"
+            },
+            {
+              "personnage": "Nina",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "parole",
+              "texte": "Une vraie carte au trésor ! Et regarde, Malo : c'est le jardin de Mamie !"
+            }
+          ],
+          "onomatopee": "FFFT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "gabarit": "4-cases",
+      "cases": [
+        {
+          "id": "c4",
+          "scene": "Le grenier. Dans l'ouverture de l'escalier, à gauche, apparaît Mamie Rose : grand-mère ronde, cheveux blancs en chignon avec une fleur rose, gilet rose, grandes lunettes rondes vertes, bâton de marche à la main, un sourcil levé et un petit sourire. À droite, Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, cache le carnet de cuir vert derrière son dos avec un sourire trop grand. À côté d'elle, Malo, cheveux roux en brosse, salopette verte, cache la carte derrière son doudou lapin bleu.",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Nina",
+            "Malo",
+            "Mamie Rose"
+          ],
+          "illustration_id": "ill-c4",
+          "cartouche": "Toc, toc, toc. Le bâton de marche de Mamie Rose monte l'escalier. Vite, Nina cache le carnet dans son dos. Malo cache la carte derrière son lapin.",
+          "bulles": [
+            {
+              "personnage": "Mamie Rose",
+              "voix": "parent",
+              "lecteur": null,
+              "type": "parole",
+              "texte": "Tiens, tiens… Mes petits explorateurs ont trouvé quelque chose ?"
+            },
+            {
+              "personnage": "Nina",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "parole",
+              "texte": "Nous ? Rien du tout, Mamie ! On range le grenier, c'est tout !"
+            },
+            {
+              "personnage": "Malo",
+              "voix": "enfant",
+              "lecteur": "Malo",
+              "type": "parole",
+              "texte": "On range !"
+            }
+          ],
+          "onomatopee": "TOC TOC"
+        },
+        {
+          "id": "c5",
+          "scene": "Le grenier. Mamie Rose, grand-mère ronde, cheveux blancs en chignon avec une fleur rose, gilet rose, grandes lunettes rondes vertes, fait un clin d'œil et pointe son bâton de marche vers la petite fenêtre ronde ; par la fenêtre, on voit sous la pluie une serre en verre au fond du jardin. Au premier plan, Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, de trois quarts, bouche bée, regarde la fenêtre.",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Nina",
+            "Mamie Rose"
+          ],
+          "illustration_id": "ill-c5",
+          "cartouche": "Mamie Rose ne gronde pas. Elle ne pose aucune question. Elle fait juste un clin d'œil, puis elle redescend en chantonnant une drôle de chanson, toujours la même.",
+          "bulles": [
+            {
+              "personnage": "Mamie Rose",
+              "voix": "parent",
+              "lecteur": null,
+              "type": "parole",
+              "texte": "Une exploratrice ne demande pas la route. Mais le grand cactus a très bonne mémoire…"
+            },
+            {
+              "personnage": "Nina",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "parole",
+              "texte": "Tu as entendu, Malo ? Le grand cactus ! Elle nous aide sans le dire !"
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c6",
+          "scene": "Le jardin de Mamie Rose sous la pluie, herbe mouillée, flaques. Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, court vers une serre en verre au fond du jardin, un bras levé vers l'avant, brodequins rouges qui éclaboussent une flaque. Derrière elle, Malo, cheveux roux en brosse, salopette verte, court aussi en tenant son doudou lapin bleu au-dessus de sa tête comme un parapluie.",
+          "cadrage": "plan_large",
+          "personnages": [
+            "Nina",
+            "Malo"
+          ],
+          "illustration_id": "ill-c6",
+          "cartouche": "Nina enfile ses brodequins rouges. Elle accroche sa loupe à son cou. Elle n'oublie pas son énorme sac à dos. Une exploratrice part toujours équipée, même pour traverser le jardin.",
+          "bulles": [
+            {
+              "personnage": "Nina",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "cri",
+              "texte": "En avant pour la serre ! Expédition numéro un !"
+            },
+            {
+              "personnage": "Malo",
+              "voix": "enfant",
+              "lecteur": "Malo",
+              "type": "cri",
+              "texte": "Numéro un !"
+            }
+          ],
+          "onomatopee": "PLIC PLOC"
+        },
+        {
+          "id": "c7",
+          "scene": "L'intérieur de la serre de Mamie Rose : plantes vertes, fougères, pots de fleurs, gouttes de pluie sur les vitres. Au centre, un grand cactus dans un gros pot en terre. Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, à genoux devant le pot, regarde à travers sa loupe un petit caillou bleu brillant à moitié enfoncé dans la terre du pot. Derrière elle, Malo, cheveux roux en brosse, salopette verte, doudou lapin bleu dans les bras, se tient loin des piquants du cactus.",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Nina",
+            "Malo"
+          ],
+          "illustration_id": "ill-c7",
+          "cartouche": "Dans la serre, ça sent la terre mouillée. Sur la carte, la croix rouge tombe pile sur le pot du grand cactus. Et dans la terre du pot, quelque chose brille.",
+          "bulles": [
+            {
+              "personnage": "Nina",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "parole",
+              "texte": "Un caillou bleu qui brille… Il manquait juste celui-là à ma collection !"
+            },
+            {
+              "personnage": "Malo",
+              "voix": "enfant",
+              "lecteur": "Malo",
+              "type": "parole",
+              "texte": "Ça pique ?"
+            },
+            {
+              "personnage": "Nina",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "parole",
+              "texte": "Non, Malo, les cailloux ne piquent pas. Les cactus, oui !"
+            }
+          ],
+          "onomatopee": ""
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "gabarit": "choc",
+      "cases": [
+        {
+          "id": "c8",
+          "scene": "Gros plan sur les mains de Nina au-dessus du pot du cactus : dans une main, le petit caillou bleu brillant ; dans la terre, à l'endroit où était le caillou, une petite clé en cuivre. Au-dessus, le visage de Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, yeux grands ouverts, bouche ouverte de surprise.",
+          "cadrage": "gros_plan",
+          "personnages": [
+            "Nina"
+          ],
+          "illustration_id": "ill-c8",
+          "cartouche": "Nina soulève le caillou. Dessous, enfoncée dans la terre, il y a une petite clé en cuivre.",
+          "bulles": [
+            {
+              "personnage": "Nina",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "cri",
+              "texte": "Une clé ! Malo, sous le caillou, il y avait une clé en cuivre !"
+            },
+            {
+              "personnage": "Malo",
+              "voix": "enfant",
+              "lecteur": "Malo",
+              "type": "cri",
+              "texte": "Une clé !"
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c9",
+          "scene": "Dans la serre, vue à hauteur d'enfant. Au premier plan, à gauche, Malo, cheveux roux en brosse, salopette verte, accroupi, montre du doigt le dessous d'une table en bois couverte de pots ; il serre son doudou lapin bleu. Sous la table, à moitié cachée par des fougères, une trappe en bois carrée dans le sol, avec un petit trou de serrure. À droite, Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, la clé en cuivre à la main, se penche, émerveillée.",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Nina",
+            "Malo"
+          ],
+          "illustration_id": "ill-c9",
+          "cartouche": "Malo pose toujours des questions toutes bêtes. Et parfois, les questions toutes bêtes trouvent les portes cachées.",
+          "bulles": [
+            {
+              "personnage": "Malo",
+              "voix": "enfant",
+              "lecteur": "Malo",
+              "type": "parole",
+              "texte": "Et ça, c'est quoi ?"
+            },
+            {
+              "personnage": "Nina",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "parole",
+              "texte": "Une trappe avec une serrure ! Malo, tu es un vrai génie !"
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c10",
+          "scene": "Sous la table de la serre. Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, à genoux, a ouvert la trappe en bois : elle la tient levée d'une main, la petite clé en cuivre encore dans la serrure. Dessous, un escalier de pierre descend dans le noir ; une rose est gravée sur la première marche. À côté, Malo, cheveux roux en brosse, salopette verte, serre très fort son doudou lapin bleu contre lui, les yeux ronds.",
+          "cadrage": "plongee",
+          "personnages": [
+            "Nina",
+            "Malo"
+          ],
+          "illustration_id": "ill-c10",
+          "cartouche": "Clic ! La clé tourne. Nina soulève la trappe. Un air froid lui caresse le visage. Un escalier de pierre plonge sous la serre. Sur la première marche, quelqu'un a gravé une rose.",
+          "bulles": [
+            {
+              "personnage": "Nina",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "parole",
+              "texte": "Un escalier secret sous la serre ! Mamie ne nous l'a jamais dit !"
+            },
+            {
+              "personnage": "Malo",
+              "voix": "enfant",
+              "lecteur": "Malo",
+              "type": "chuchote",
+              "texte": "Lapin a peur."
+            },
+            {
+              "personnage": "Nina",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "parole",
+              "texte": "Ne t'en fais pas, Lapin. Je passe devant, comme toujours."
+            }
+          ],
+          "onomatopee": "CLIC"
+        },
+        {
+          "id": "c11",
+          "scene": "Vue depuis le haut de l'escalier secret. Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, penchée au bord de la trappe ouverte, allume une lampe frontale sur son bandana ; le faisceau descend les marches de pierre. Tout en bas, dans le noir, des dizaines de petits cailloux bleus brillent par terre comme un chemin qui s'éloigne. Malo, cheveux roux en brosse, salopette verte, doudou lapin bleu, se cache derrière l'énorme sac à dos de Nina, seul son visage dépasse.",
+          "cadrage": "plongee",
+          "personnages": [
+            "Nina",
+            "Malo"
+          ],
+          "illustration_id": "ill-c11",
+          "cartouche": "Nina allume sa lampe frontale. En bas des marches, des dizaines de cailloux bleus brillent dans le noir. Ils forment un chemin. Un chemin qui part très loin sous le jardin.",
+          "bulles": [],
+          "onomatopee": ""
+        },
+        {
+          "id": "c12",
+          "scene": "Contre-plongée depuis le fond de l'escalier. En haut, dans le carré de lumière de la trappe ouverte, Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête et Malo sont figés, penchés au bord, yeux écarquillés, bouche ouverte ; Nina tient le caillou bleu, sa lampe frontale éclaire les marches. Malo, cheveux roux en brosse, salopette verte, serre son doudou lapin bleu. Du noir, au premier plan, montent de petites notes de musique dessinées comme des formes simples. Mystérieux, pas effrayant.",
+          "cadrage": "contre_plongee",
+          "personnages": [
+            "Nina",
+            "Malo"
+          ],
+          "illustration_id": "ill-c12",
+          "cartouche": "Soudain, tout en bas, quelqu'un se met à siffler. Une petite musique douce. Nina la connaît par cœur : c'est la drôle de chanson de Mamie Rose. Pourtant, Mamie est restée dans la maison…",
+          "bulles": [
+            {
+              "personnage": "Nina",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "chuchote",
+              "texte": "Il y a quelqu'un en bas… et il connaît la chanson de Mamie !"
+            },
+            {
+              "personnage": "Malo",
+              "voix": "enfant",
+              "lecteur": "Malo",
+              "type": "chuchote",
+              "texte": "C'est Mamie ?"
+            }
+          ],
+          "onomatopee": "FIOU FIOUU"
+        }
+      ]
+    }
+  ],
+  "options_suite": [
+    "Descendre l'escalier avec Malo et la lampe",
+    "Courir chercher Mamie Rose dans la maison"
+  ],
+  "enigme": {
+    "type": "code_secret",
+    "consigne": "Sur la première page du carnet, Mamie Rose a écrit un mot en chiffres. Remplace chaque chiffre par sa lettre (A = 1, B = 2, C = 3…) pour découvrir où mène l'escalier.",
+    "contenu": "A=1  B=2  C=3  D=4  E=5  F=6  G=7  H=8  I=9  J=10  K=11  L=12  M=13\nN=14  O=15  P=16  Q=17  R=18  S=19  T=20  U=21  V=22  W=23  X=24  Y=25  Z=26\n\n7 - 18 - 15 - 20 - 20 - 5",
+    "solution": "GROTTE : l'escalier sous la serre mène à une grotte. Et Mamie Rose le sait depuis longtemps !"
+  },
+  "memoire": {
+    "resume": "Chapitre 1. Un jour de pluie chez Mamie Rose, Nina et son petit frère Malo trouvent au grenier le carnet secret de Mamie. Une carte en tombe : une croix rouge sur la serre du jardin. Mamie les surprend, ne gronde pas et donne un indice sur le grand cactus. Dans le pot du cactus, Nina trouve un caillou bleu et une clé en cuivre qui ouvre une trappe cachée sous une table de la serre. Un escalier descend vers un chemin de cailloux bleus, et tout en bas quelqu'un siffle la chanson de Mamie Rose.",
+    "faits_etablis": [
+      "Nina et Malo passent un jour de pluie chez Mamie Rose",
+      "Mamie Rose a un carnet secret de cuir vert, avec une rose dessinée sur la couverture, rangé dans une malle du grenier",
+      "Une carte dessinée à la main est tombée du carnet : une croix rouge sur la serre du jardin",
+      "Mamie Rose a vu les enfants avec le carnet ; elle n'a pas grondé et a parlé du grand cactus qui « a bonne mémoire »",
+      "Mamie Rose chantonne toujours la même drôle de chanson",
+      "Dans le pot du grand cactus de la serre, Nina a trouvé un caillou bleu brillant et, dessous, une petite clé en cuivre",
+      "La clé ouvre une trappe en bois cachée sous une table de la serre, derrière des fougères",
+      "Sous la trappe, un escalier de pierre descend ; une rose est gravée sur la première marche",
+      "En bas de l'escalier, des dizaines de cailloux bleus brillants forment un chemin sous le jardin",
+      "Quelqu'un, tout en bas, siffle la chanson de Mamie Rose alors que Mamie est restée dans la maison",
+      "Nina a une lampe frontale, une loupe au cou et son énorme sac à dos"
+    ],
+    "personnages": [
+      {
+        "nom": "Nina",
+        "caractere": "exploratrice téméraire et bavarde, collectionne les cailloux",
+        "etat": "à genoux au bord de la trappe, lampe frontale allumée, le caillou bleu à la main"
+      },
+      {
+        "nom": "Malo",
+        "caractere": "petit frère de 5 ans, peureux et collant, répète tout en plus fort, pose les questions bêtes qui débloquent tout, son doudou lapin a peur à sa place",
+        "etat": "collé à Nina au bord de la trappe, serre son doudou lapin"
+      },
+      {
+        "nom": "Mamie Rose",
+        "caractere": "grand-mère malicieuse, ancienne exploratrice, donne un indice et un clin d'œil, jamais la réponse",
+        "etat": "dans la maison, ne sait pas que les enfants ont ouvert la trappe"
+      }
+    ],
+    "objets": [
+      "le carnet secret de Mamie Rose (cuir vert, rose sur la couverture)",
+      "la carte dessinée à la main avec la croix rouge sur la serre",
+      "le caillou bleu brillant (dans la main de Nina)",
+      "la petite clé en cuivre (dans la serrure de la trappe)",
+      "la lampe frontale et la loupe de Nina",
+      "le doudou lapin bleu de Malo"
+    ],
+    "lieux": [
+      "la maison de Mamie Rose",
+      "le grenier aux souvenirs de voyage",
+      "le jardin et la serre de Mamie Rose",
+      "la trappe sous la table de la serre (ouverte)",
+      "l'escalier de pierre et le chemin de cailloux bleus sous le jardin"
+    ],
+    "fils_ouverts": [
+      "Qui siffle la chanson de Mamie Rose en bas de l'escalier ?",
+      "Où mène le chemin de cailloux bleus ?",
+      "Que contient le reste du carnet secret de Mamie Rose ?",
+      "Pourquoi Mamie Rose a-t-elle caché la clé dans le pot du cactus ?"
+    ],
+    "niveau_courant": {
+      "niveau": "CM1",
+      "ajustement": 0
+    }
+  },
+  "blocs": [
+    {
+      "voix": "parent",
+      "texte": "Il pleut depuis le matin chez Mamie Rose. Nina s'ennuie à mourir. Alors elle monte au grenier, là où Mamie range ses souvenirs de voyage. Pour Nina, un grenier, ce n'est pas un grenier. C'est une expédition."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Nina",
+      "texte": "Malo, tiens bien l'échelle, je vois une malle tout en haut !"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Malo",
+      "lecteur": "Malo",
+      "texte": "Tiens bien !"
+    },
+    {
+      "voix": "parent",
+      "texte": "La malle s'ouvre dans un nuage de poussière. Sous les foulards, un carnet de cuir vert, avec une rose dessinée dessus. Nina le reconnaît tout de suite."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Nina",
+      "texte": "Le carnet secret de Mamie ! Celui qu'elle ne montre jamais à personne !"
+    },
+    {
+      "voix": "parent",
+      "texte": "Une feuille glisse du carnet. Malo l'attrape au vol. C'est une carte, dessinée à la main. On y voit une maison, un jardin, une serre… et une grosse croix rouge."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Malo",
+      "lecteur": "Malo",
+      "texte": "Une carte !"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Nina",
+      "texte": "Une vraie carte au trésor ! Et regarde, Malo : c'est le jardin de Mamie !"
+    },
+    {
+      "voix": "parent",
+      "texte": "Toc, toc, toc. Le bâton de marche de Mamie Rose monte l'escalier. Vite, Nina cache le carnet dans son dos. Malo cache la carte derrière son lapin."
+    },
+    {
+      "voix": "parent",
+      "personnage": "Mamie Rose",
+      "texte": "Tiens, tiens… Mes petits explorateurs ont trouvé quelque chose ?"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Nina",
+      "texte": "Nous ? Rien du tout, Mamie ! On range le grenier, c'est tout !"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Malo",
+      "lecteur": "Malo",
+      "texte": "On range !"
+    },
+    {
+      "voix": "parent",
+      "texte": "Mamie Rose ne gronde pas. Elle ne pose aucune question. Elle fait juste un clin d'œil, puis elle redescend en chantonnant une drôle de chanson, toujours la même."
+    },
+    {
+      "voix": "parent",
+      "personnage": "Mamie Rose",
+      "texte": "Une exploratrice ne demande pas la route. Mais le grand cactus a très bonne mémoire…"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Nina",
+      "texte": "Tu as entendu, Malo ? Le grand cactus ! Elle nous aide sans le dire !"
+    },
+    {
+      "voix": "parent",
+      "texte": "Nina enfile ses brodequins rouges. Elle accroche sa loupe à son cou. Elle n'oublie pas son énorme sac à dos. Une exploratrice part toujours équipée, même pour traverser le jardin."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Nina",
+      "texte": "En avant pour la serre ! Expédition numéro un !"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Malo",
+      "lecteur": "Malo",
+      "texte": "Numéro un !"
+    },
+    {
+      "voix": "parent",
+      "texte": "Dans la serre, ça sent la terre mouillée. Sur la carte, la croix rouge tombe pile sur le pot du grand cactus. Et dans la terre du pot, quelque chose brille."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Nina",
+      "texte": "Un caillou bleu qui brille… Il manquait juste celui-là à ma collection !"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Malo",
+      "lecteur": "Malo",
+      "texte": "Ça pique ?"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Nina",
+      "texte": "Non, Malo, les cailloux ne piquent pas. Les cactus, oui !"
+    },
+    {
+      "voix": "parent",
+      "texte": "Nina soulève le caillou. Dessous, enfoncée dans la terre, il y a une petite clé en cuivre."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Nina",
+      "texte": "Une clé ! Malo, sous le caillou, il y avait une clé en cuivre !"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Malo",
+      "lecteur": "Malo",
+      "texte": "Une clé !"
+    },
+    {
+      "voix": "parent",
+      "texte": "Malo pose toujours des questions toutes bêtes. Et parfois, les questions toutes bêtes trouvent les portes cachées."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Malo",
+      "lecteur": "Malo",
+      "texte": "Et ça, c'est quoi ?"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Nina",
+      "texte": "Une trappe avec une serrure ! Malo, tu es un vrai génie !"
+    },
+    {
+      "voix": "parent",
+      "texte": "Clic ! La clé tourne. Nina soulève la trappe. Un air froid lui caresse le visage. Un escalier de pierre plonge sous la serre. Sur la première marche, quelqu'un a gravé une rose."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Nina",
+      "texte": "Un escalier secret sous la serre ! Mamie ne nous l'a jamais dit !"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Malo",
+      "lecteur": "Malo",
+      "texte": "Lapin a peur."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Nina",
+      "texte": "Ne t'en fais pas, Lapin. Je passe devant, comme toujours."
+    },
+    {
+      "voix": "parent",
+      "texte": "Nina allume sa lampe frontale. En bas des marches, des dizaines de cailloux bleus brillent dans le noir. Ils forment un chemin. Un chemin qui part très loin sous le jardin."
+    },
+    {
+      "voix": "parent",
+      "texte": "Soudain, tout en bas, quelqu'un se met à siffler. Une petite musique douce. Nina la connaît par cœur : c'est la drôle de chanson de Mamie Rose. Pourtant, Mamie est restée dans la maison…"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Nina",
+      "texte": "Il y a quelqu'un en bas… et il connaît la chanson de Mamie !"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Malo",
+      "lecteur": "Malo",
+      "texte": "C'est Mamie ?"
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "ill-c1",
+      "scene": "Le grenier de Mamie Rose, sous un toit en pente avec une petite fenêtre ronde où coule la pluie. Des malles, des cartes roulées, un globe, une vieille lampe. Au centre, Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, grimpe sur une échelle en bois appuyée contre une haute étagère, un bras tendu vers une malle en cuir posée tout en haut, bouche ouverte, un pied en avant. En bas de l'échelle, à droite, Malo, tout petit, cheveux roux en brosse, salopette verte, tient l'échelle d'une main et serre son doudou lapin bleu de l'autre, l'air inquiet.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Nina, 9 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c1):\nLe grenier de Mamie Rose, sous un toit en pente avec une petite fenêtre ronde où coule la pluie. Des malles, des cartes roulées, un globe, une vieille lampe. Au centre, Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, grimpe sur une échelle en bois appuyée contre une haute étagère, un bras tendu vers une malle en cuir posée tout en haut, bouche ouverte, un pied en avant. En bas de l'échelle, à droite, Malo, tout petit, cheveux roux en brosse, salopette verte, tient l'échelle d'une main et serre son doudou lapin bleu de l'autre, l'air inquiet.\nCharacters visible in this panel: Nina, Malo. No other named character.\nUniverse: aventure. The setting must clearly belong to this universe.\n\nCAMERA: WIDE SHOT: the whole place is visible, characters seen full body and small in the frame (about one third of the image height), the setting tells where we are.\nFORMAT: wide landscape (16:9). Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 45% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Nina (shouting), Malo. Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — NINA (fixed for the whole season, never alter):\nA 9-year-old girl, about 6 heads tall, long legs, very fair skin (#F9D9C2) without freckles, big green eyes (#4E8A3E), upturned nose, mouth often open because she talks a lot.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Shoulder-length, slightly wavy COPPER-RED hair (#D2541B) with one rebellious lock on the left.\n2. A BLUE BANDANA (#1F6FD1, small white dots) tied as a headband on her forehead, knot at the back with two tips sticking out.\n3. An OVERSIZED BACKPACK, mustard yellow (#D9A21B) with a brown flap: it rises above her head and hangs below her bottom, straps too long, a little pebble pouch sewn on the side.\nOUTFIT (adventure universe): sand-beige explorer shirt with rolled-up sleeves and flap pockets, khaki shorts, white knee socks, red lace-up boots (#C8302B), a magnifying glass hanging from a cord around her neck.\nPERSONALITY IN POSE: daring and chatty, standing firm with one foot forward, pointing or climbing, often holding a pebble to examine it.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Malo: 5 ans, cheveux roux en brosse, salopette verte, doudou lapin bleu toujours à la main, très petit à côté de Nina.\n- Mamie Rose: grand-mère ronde, cheveux blancs en chignon avec une fleur rose, gilet rose, grandes lunettes rondes vertes, bâton de marche.\nOnly these characters and Nina appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Nina: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Nina has: cheveux roux mi-longs, clearly visible.\n- Nina has: bandana bleu à pois blancs, clearly visible.\n- Nina has: sac à dos moutarde trop grand, clearly visible.\n- Nina's face is visible (front or three-quarter view) and looks 9 years old.\n- Aspect ratio 16:9; the TOP 45% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c2",
+      "scene": "Gros plan sur une malle en cuir ouverte, posée sur le plancher du grenier. Dedans, au milieu de vieux foulards, un carnet épais à couverture de cuir vert, fermé par une ficelle, avec une rose dessinée sur la couverture. Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, penchée au-dessus de la malle, yeux écarquillés, tient le carnet à deux mains. Derrière son épaule, Malo, cheveux roux en brosse, salopette verte, doudou lapin bleu contre la joue, regarde aussi.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Nina, 9 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c2):\nGros plan sur une malle en cuir ouverte, posée sur le plancher du grenier. Dedans, au milieu de vieux foulards, un carnet épais à couverture de cuir vert, fermé par une ficelle, avec une rose dessinée sur la couverture. Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, penchée au-dessus de la malle, yeux écarquillés, tient le carnet à deux mains. Derrière son épaule, Malo, cheveux roux en brosse, salopette verte, doudou lapin bleu contre la joue, regarde aussi.\nCharacters visible in this panel: Nina, Malo. No other named character.\nUniverse: aventure. The setting must clearly belong to this universe.\n\nCAMERA: CLOSE-UP: one face or one object fills most of the panel; strong emotion or a key detail, simple background.\nFORMAT: landscape (4:3). Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 43% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Nina. Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — NINA (fixed for the whole season, never alter):\nA 9-year-old girl, about 6 heads tall, long legs, very fair skin (#F9D9C2) without freckles, big green eyes (#4E8A3E), upturned nose, mouth often open because she talks a lot.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Shoulder-length, slightly wavy COPPER-RED hair (#D2541B) with one rebellious lock on the left.\n2. A BLUE BANDANA (#1F6FD1, small white dots) tied as a headband on her forehead, knot at the back with two tips sticking out.\n3. An OVERSIZED BACKPACK, mustard yellow (#D9A21B) with a brown flap: it rises above her head and hangs below her bottom, straps too long, a little pebble pouch sewn on the side.\nOUTFIT (adventure universe): sand-beige explorer shirt with rolled-up sleeves and flap pockets, khaki shorts, white knee socks, red lace-up boots (#C8302B), a magnifying glass hanging from a cord around her neck.\nPERSONALITY IN POSE: daring and chatty, standing firm with one foot forward, pointing or climbing, often holding a pebble to examine it.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Malo: 5 ans, cheveux roux en brosse, salopette verte, doudou lapin bleu toujours à la main, très petit à côté de Nina.\nOnly these characters and Nina appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Nina: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Nina has: cheveux roux mi-longs, clearly visible.\n- Nina has: bandana bleu à pois blancs, clearly visible.\n- Nina has: sac à dos moutarde trop grand, clearly visible.\n- Nina's face is visible (front or three-quarter view) and looks 9 years old.\n- Aspect ratio 4:3; the TOP 43% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c3",
+      "scene": "Dans le grenier, Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, assise en tailleur sur le plancher, le carnet de cuir vert ouvert sur les genoux, montre du doigt une grande feuille pliée que Malo vient d'attraper au vol. Malo, cheveux roux en brosse, salopette verte, doudou lapin bleu coincé sous le bras, tient la feuille dépliée : une carte dessinée à la main, sans aucune écriture, qui montre une maison, un jardin, une serre en verre et une grosse croix rouge sur la serre.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Nina, 9 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c3):\nDans le grenier, Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, assise en tailleur sur le plancher, le carnet de cuir vert ouvert sur les genoux, montre du doigt une grande feuille pliée que Malo vient d'attraper au vol. Malo, cheveux roux en brosse, salopette verte, doudou lapin bleu coincé sous le bras, tient la feuille dépliée : une carte dessinée à la main, sans aucune écriture, qui montre une maison, un jardin, une serre en verre et une grosse croix rouge sur la serre.\nCharacters visible in this panel: Nina, Malo. No other named character.\nUniverse: aventure. The setting must clearly belong to this universe.\n\nCAMERA: MEDIUM SHOT: characters seen from the knees or the waist up, their gestures and faces clearly readable.\nFORMAT: landscape (4:3). Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 45% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Malo, Nina. Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — NINA (fixed for the whole season, never alter):\nA 9-year-old girl, about 6 heads tall, long legs, very fair skin (#F9D9C2) without freckles, big green eyes (#4E8A3E), upturned nose, mouth often open because she talks a lot.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Shoulder-length, slightly wavy COPPER-RED hair (#D2541B) with one rebellious lock on the left.\n2. A BLUE BANDANA (#1F6FD1, small white dots) tied as a headband on her forehead, knot at the back with two tips sticking out.\n3. An OVERSIZED BACKPACK, mustard yellow (#D9A21B) with a brown flap: it rises above her head and hangs below her bottom, straps too long, a little pebble pouch sewn on the side.\nOUTFIT (adventure universe): sand-beige explorer shirt with rolled-up sleeves and flap pockets, khaki shorts, white knee socks, red lace-up boots (#C8302B), a magnifying glass hanging from a cord around her neck.\nPERSONALITY IN POSE: daring and chatty, standing firm with one foot forward, pointing or climbing, often holding a pebble to examine it.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Malo: 5 ans, cheveux roux en brosse, salopette verte, doudou lapin bleu toujours à la main, très petit à côté de Nina.\nOnly these characters and Nina appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Nina: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Nina has: cheveux roux mi-longs, clearly visible.\n- Nina has: bandana bleu à pois blancs, clearly visible.\n- Nina has: sac à dos moutarde trop grand, clearly visible.\n- Nina's face is visible (front or three-quarter view) and looks 9 years old.\n- Aspect ratio 4:3; the TOP 45% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c4",
+      "scene": "Le grenier. Dans l'ouverture de l'escalier, à gauche, apparaît Mamie Rose : grand-mère ronde, cheveux blancs en chignon avec une fleur rose, gilet rose, grandes lunettes rondes vertes, bâton de marche à la main, un sourcil levé et un petit sourire. À droite, Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, cache le carnet de cuir vert derrière son dos avec un sourire trop grand. À côté d'elle, Malo, cheveux roux en brosse, salopette verte, cache la carte derrière son doudou lapin bleu.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Nina, 9 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c4):\nLe grenier. Dans l'ouverture de l'escalier, à gauche, apparaît Mamie Rose : grand-mère ronde, cheveux blancs en chignon avec une fleur rose, gilet rose, grandes lunettes rondes vertes, bâton de marche à la main, un sourcil levé et un petit sourire. À droite, Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, cache le carnet de cuir vert derrière son dos avec un sourire trop grand. À côté d'elle, Malo, cheveux roux en brosse, salopette verte, cache la carte derrière son doudou lapin bleu.\nCharacters visible in this panel: Nina, Malo, Mamie Rose. No other named character.\nUniverse: aventure. The setting must clearly belong to this universe.\n\nCAMERA: MEDIUM SHOT: characters seen from the knees or the waist up, their gestures and faces clearly readable.\nFORMAT: very wide panoramic strip (21:9): spread the action horizontally. Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 45% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Mamie Rose, Nina, Malo. Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — NINA (fixed for the whole season, never alter):\nA 9-year-old girl, about 6 heads tall, long legs, very fair skin (#F9D9C2) without freckles, big green eyes (#4E8A3E), upturned nose, mouth often open because she talks a lot.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Shoulder-length, slightly wavy COPPER-RED hair (#D2541B) with one rebellious lock on the left.\n2. A BLUE BANDANA (#1F6FD1, small white dots) tied as a headband on her forehead, knot at the back with two tips sticking out.\n3. An OVERSIZED BACKPACK, mustard yellow (#D9A21B) with a brown flap: it rises above her head and hangs below her bottom, straps too long, a little pebble pouch sewn on the side.\nOUTFIT (adventure universe): sand-beige explorer shirt with rolled-up sleeves and flap pockets, khaki shorts, white knee socks, red lace-up boots (#C8302B), a magnifying glass hanging from a cord around her neck.\nPERSONALITY IN POSE: daring and chatty, standing firm with one foot forward, pointing or climbing, often holding a pebble to examine it.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Malo: 5 ans, cheveux roux en brosse, salopette verte, doudou lapin bleu toujours à la main, très petit à côté de Nina.\n- Mamie Rose: grand-mère ronde, cheveux blancs en chignon avec une fleur rose, gilet rose, grandes lunettes rondes vertes, bâton de marche.\nOnly these characters and Nina appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Nina: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Nina has: cheveux roux mi-longs, clearly visible.\n- Nina has: bandana bleu à pois blancs, clearly visible.\n- Nina has: sac à dos moutarde trop grand, clearly visible.\n- Nina's face is visible (front or three-quarter view) and looks 9 years old.\n- Aspect ratio 21:9; the TOP 45% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c5",
+      "scene": "Le grenier. Mamie Rose, grand-mère ronde, cheveux blancs en chignon avec une fleur rose, gilet rose, grandes lunettes rondes vertes, fait un clin d'œil et pointe son bâton de marche vers la petite fenêtre ronde ; par la fenêtre, on voit sous la pluie une serre en verre au fond du jardin. Au premier plan, Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, de trois quarts, bouche bée, regarde la fenêtre.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Nina, 9 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c5):\nLe grenier. Mamie Rose, grand-mère ronde, cheveux blancs en chignon avec une fleur rose, gilet rose, grandes lunettes rondes vertes, fait un clin d'œil et pointe son bâton de marche vers la petite fenêtre ronde ; par la fenêtre, on voit sous la pluie une serre en verre au fond du jardin. Au premier plan, Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, de trois quarts, bouche bée, regarde la fenêtre.\nCharacters visible in this panel: Nina, Mamie Rose. No other named character.\nUniverse: aventure. The setting must clearly belong to this universe.\n\nCAMERA: MEDIUM SHOT: characters seen from the knees or the waist up, their gestures and faces clearly readable.\nFORMAT: square (1:1): keep the composition centered and compact. Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 45% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Mamie Rose, Nina. Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — NINA (fixed for the whole season, never alter):\nA 9-year-old girl, about 6 heads tall, long legs, very fair skin (#F9D9C2) without freckles, big green eyes (#4E8A3E), upturned nose, mouth often open because she talks a lot.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Shoulder-length, slightly wavy COPPER-RED hair (#D2541B) with one rebellious lock on the left.\n2. A BLUE BANDANA (#1F6FD1, small white dots) tied as a headband on her forehead, knot at the back with two tips sticking out.\n3. An OVERSIZED BACKPACK, mustard yellow (#D9A21B) with a brown flap: it rises above her head and hangs below her bottom, straps too long, a little pebble pouch sewn on the side.\nOUTFIT (adventure universe): sand-beige explorer shirt with rolled-up sleeves and flap pockets, khaki shorts, white knee socks, red lace-up boots (#C8302B), a magnifying glass hanging from a cord around her neck.\nPERSONALITY IN POSE: daring and chatty, standing firm with one foot forward, pointing or climbing, often holding a pebble to examine it.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Mamie Rose: grand-mère ronde, cheveux blancs en chignon avec une fleur rose, gilet rose, grandes lunettes rondes vertes, bâton de marche.\nOnly these characters and Nina appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Nina: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Nina has: cheveux roux mi-longs, clearly visible.\n- Nina has: bandana bleu à pois blancs, clearly visible.\n- Nina has: sac à dos moutarde trop grand, clearly visible.\n- Nina's face is visible (front or three-quarter view) and looks 9 years old.\n- Aspect ratio 1:1; the TOP 45% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c6",
+      "scene": "Le jardin de Mamie Rose sous la pluie, herbe mouillée, flaques. Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, court vers une serre en verre au fond du jardin, un bras levé vers l'avant, brodequins rouges qui éclaboussent une flaque. Derrière elle, Malo, cheveux roux en brosse, salopette verte, court aussi en tenant son doudou lapin bleu au-dessus de sa tête comme un parapluie.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Nina, 9 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c6):\nLe jardin de Mamie Rose sous la pluie, herbe mouillée, flaques. Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, court vers une serre en verre au fond du jardin, un bras levé vers l'avant, brodequins rouges qui éclaboussent une flaque. Derrière elle, Malo, cheveux roux en brosse, salopette verte, court aussi en tenant son doudou lapin bleu au-dessus de sa tête comme un parapluie.\nCharacters visible in this panel: Nina, Malo. No other named character.\nUniverse: aventure. The setting must clearly belong to this universe.\n\nCAMERA: WIDE SHOT: the whole place is visible, characters seen full body and small in the frame (about one third of the image height), the setting tells where we are.\nFORMAT: square (1:1): keep the composition centered and compact. Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 45% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Nina (shouting), Malo (shouting). Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — NINA (fixed for the whole season, never alter):\nA 9-year-old girl, about 6 heads tall, long legs, very fair skin (#F9D9C2) without freckles, big green eyes (#4E8A3E), upturned nose, mouth often open because she talks a lot.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Shoulder-length, slightly wavy COPPER-RED hair (#D2541B) with one rebellious lock on the left.\n2. A BLUE BANDANA (#1F6FD1, small white dots) tied as a headband on her forehead, knot at the back with two tips sticking out.\n3. An OVERSIZED BACKPACK, mustard yellow (#D9A21B) with a brown flap: it rises above her head and hangs below her bottom, straps too long, a little pebble pouch sewn on the side.\nOUTFIT (adventure universe): sand-beige explorer shirt with rolled-up sleeves and flap pockets, khaki shorts, white knee socks, red lace-up boots (#C8302B), a magnifying glass hanging from a cord around her neck.\nPERSONALITY IN POSE: daring and chatty, standing firm with one foot forward, pointing or climbing, often holding a pebble to examine it.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Malo: 5 ans, cheveux roux en brosse, salopette verte, doudou lapin bleu toujours à la main, très petit à côté de Nina.\n- Mamie Rose: grand-mère ronde, cheveux blancs en chignon avec une fleur rose, gilet rose, grandes lunettes rondes vertes, bâton de marche.\nOnly these characters and Nina appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Nina: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Nina has: cheveux roux mi-longs, clearly visible.\n- Nina has: bandana bleu à pois blancs, clearly visible.\n- Nina has: sac à dos moutarde trop grand, clearly visible.\n- Nina's face is visible (front or three-quarter view) and looks 9 years old.\n- Aspect ratio 1:1; the TOP 45% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c7",
+      "scene": "L'intérieur de la serre de Mamie Rose : plantes vertes, fougères, pots de fleurs, gouttes de pluie sur les vitres. Au centre, un grand cactus dans un gros pot en terre. Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, à genoux devant le pot, regarde à travers sa loupe un petit caillou bleu brillant à moitié enfoncé dans la terre du pot. Derrière elle, Malo, cheveux roux en brosse, salopette verte, doudou lapin bleu dans les bras, se tient loin des piquants du cactus.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Nina, 9 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c7):\nL'intérieur de la serre de Mamie Rose : plantes vertes, fougères, pots de fleurs, gouttes de pluie sur les vitres. Au centre, un grand cactus dans un gros pot en terre. Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, à genoux devant le pot, regarde à travers sa loupe un petit caillou bleu brillant à moitié enfoncé dans la terre du pot. Derrière elle, Malo, cheveux roux en brosse, salopette verte, doudou lapin bleu dans les bras, se tient loin des piquants du cactus.\nCharacters visible in this panel: Nina, Malo. No other named character.\nUniverse: aventure. The setting must clearly belong to this universe.\n\nCAMERA: MEDIUM SHOT: characters seen from the knees or the waist up, their gestures and faces clearly readable.\nFORMAT: very wide panoramic strip (21:9): spread the action horizontally. Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 45% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Nina, Malo, Nina. Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — NINA (fixed for the whole season, never alter):\nA 9-year-old girl, about 6 heads tall, long legs, very fair skin (#F9D9C2) without freckles, big green eyes (#4E8A3E), upturned nose, mouth often open because she talks a lot.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Shoulder-length, slightly wavy COPPER-RED hair (#D2541B) with one rebellious lock on the left.\n2. A BLUE BANDANA (#1F6FD1, small white dots) tied as a headband on her forehead, knot at the back with two tips sticking out.\n3. An OVERSIZED BACKPACK, mustard yellow (#D9A21B) with a brown flap: it rises above her head and hangs below her bottom, straps too long, a little pebble pouch sewn on the side.\nOUTFIT (adventure universe): sand-beige explorer shirt with rolled-up sleeves and flap pockets, khaki shorts, white knee socks, red lace-up boots (#C8302B), a magnifying glass hanging from a cord around her neck.\nPERSONALITY IN POSE: daring and chatty, standing firm with one foot forward, pointing or climbing, often holding a pebble to examine it.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Malo: 5 ans, cheveux roux en brosse, salopette verte, doudou lapin bleu toujours à la main, très petit à côté de Nina.\n- Mamie Rose: grand-mère ronde, cheveux blancs en chignon avec une fleur rose, gilet rose, grandes lunettes rondes vertes, bâton de marche.\nOnly these characters and Nina appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Nina: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Nina has: cheveux roux mi-longs, clearly visible.\n- Nina has: bandana bleu à pois blancs, clearly visible.\n- Nina has: sac à dos moutarde trop grand, clearly visible.\n- Nina's face is visible (front or three-quarter view) and looks 9 years old.\n- Aspect ratio 21:9; the TOP 45% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c8",
+      "scene": "Gros plan sur les mains de Nina au-dessus du pot du cactus : dans une main, le petit caillou bleu brillant ; dans la terre, à l'endroit où était le caillou, une petite clé en cuivre. Au-dessus, le visage de Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, yeux grands ouverts, bouche ouverte de surprise.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Nina, 9 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c8):\nGros plan sur les mains de Nina au-dessus du pot du cactus : dans une main, le petit caillou bleu brillant ; dans la terre, à l'endroit où était le caillou, une petite clé en cuivre. Au-dessus, le visage de Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, yeux grands ouverts, bouche ouverte de surprise.\nCharacters visible in this panel: Nina. No other named character.\nUniverse: aventure. The setting must clearly belong to this universe.\n\nCAMERA: CLOSE-UP: one face or one object fills most of the panel; strong emotion or a key detail, simple background.\nFORMAT: landscape (4:3). Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 45% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Nina (shouting), Malo (shouting). Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — NINA (fixed for the whole season, never alter):\nA 9-year-old girl, about 6 heads tall, long legs, very fair skin (#F9D9C2) without freckles, big green eyes (#4E8A3E), upturned nose, mouth often open because she talks a lot.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Shoulder-length, slightly wavy COPPER-RED hair (#D2541B) with one rebellious lock on the left.\n2. A BLUE BANDANA (#1F6FD1, small white dots) tied as a headband on her forehead, knot at the back with two tips sticking out.\n3. An OVERSIZED BACKPACK, mustard yellow (#D9A21B) with a brown flap: it rises above her head and hangs below her bottom, straps too long, a little pebble pouch sewn on the side.\nOUTFIT (adventure universe): sand-beige explorer shirt with rolled-up sleeves and flap pockets, khaki shorts, white knee socks, red lace-up boots (#C8302B), a magnifying glass hanging from a cord around her neck.\nPERSONALITY IN POSE: daring and chatty, standing firm with one foot forward, pointing or climbing, often holding a pebble to examine it.\n\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Nina: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Nina has: cheveux roux mi-longs, clearly visible.\n- Nina has: bandana bleu à pois blancs, clearly visible.\n- Nina has: sac à dos moutarde trop grand, clearly visible.\n- Nina's face is visible (front or three-quarter view) and looks 9 years old.\n- Aspect ratio 4:3; the TOP 45% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c9",
+      "scene": "Dans la serre, vue à hauteur d'enfant. Au premier plan, à gauche, Malo, cheveux roux en brosse, salopette verte, accroupi, montre du doigt le dessous d'une table en bois couverte de pots ; il serre son doudou lapin bleu. Sous la table, à moitié cachée par des fougères, une trappe en bois carrée dans le sol, avec un petit trou de serrure. À droite, Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, la clé en cuivre à la main, se penche, émerveillée.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Nina, 9 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c9):\nDans la serre, vue à hauteur d'enfant. Au premier plan, à gauche, Malo, cheveux roux en brosse, salopette verte, accroupi, montre du doigt le dessous d'une table en bois couverte de pots ; il serre son doudou lapin bleu. Sous la table, à moitié cachée par des fougères, une trappe en bois carrée dans le sol, avec un petit trou de serrure. À droite, Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, la clé en cuivre à la main, se penche, émerveillée.\nCharacters visible in this panel: Nina, Malo. No other named character.\nUniverse: aventure. The setting must clearly belong to this universe.\n\nCAMERA: MEDIUM SHOT: characters seen from the knees or the waist up, their gestures and faces clearly readable.\nFORMAT: landscape (4:3). Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 45% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Malo, Nina. Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — NINA (fixed for the whole season, never alter):\nA 9-year-old girl, about 6 heads tall, long legs, very fair skin (#F9D9C2) without freckles, big green eyes (#4E8A3E), upturned nose, mouth often open because she talks a lot.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Shoulder-length, slightly wavy COPPER-RED hair (#D2541B) with one rebellious lock on the left.\n2. A BLUE BANDANA (#1F6FD1, small white dots) tied as a headband on her forehead, knot at the back with two tips sticking out.\n3. An OVERSIZED BACKPACK, mustard yellow (#D9A21B) with a brown flap: it rises above her head and hangs below her bottom, straps too long, a little pebble pouch sewn on the side.\nOUTFIT (adventure universe): sand-beige explorer shirt with rolled-up sleeves and flap pockets, khaki shorts, white knee socks, red lace-up boots (#C8302B), a magnifying glass hanging from a cord around her neck.\nPERSONALITY IN POSE: daring and chatty, standing firm with one foot forward, pointing or climbing, often holding a pebble to examine it.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Malo: 5 ans, cheveux roux en brosse, salopette verte, doudou lapin bleu toujours à la main, très petit à côté de Nina.\nOnly these characters and Nina appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Nina: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Nina has: cheveux roux mi-longs, clearly visible.\n- Nina has: bandana bleu à pois blancs, clearly visible.\n- Nina has: sac à dos moutarde trop grand, clearly visible.\n- Nina's face is visible (front or three-quarter view) and looks 9 years old.\n- Aspect ratio 4:3; the TOP 45% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c10",
+      "scene": "Sous la table de la serre. Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, à genoux, a ouvert la trappe en bois : elle la tient levée d'une main, la petite clé en cuivre encore dans la serrure. Dessous, un escalier de pierre descend dans le noir ; une rose est gravée sur la première marche. À côté, Malo, cheveux roux en brosse, salopette verte, serre très fort son doudou lapin bleu contre lui, les yeux ronds.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Nina, 9 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c10):\nSous la table de la serre. Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, à genoux, a ouvert la trappe en bois : elle la tient levée d'une main, la petite clé en cuivre encore dans la serrure. Dessous, un escalier de pierre descend dans le noir ; une rose est gravée sur la première marche. À côté, Malo, cheveux roux en brosse, salopette verte, serre très fort son doudou lapin bleu contre lui, les yeux ronds.\nCharacters visible in this panel: Nina, Malo. No other named character.\nUniverse: aventure. The setting must clearly belong to this universe.\n\nCAMERA: HIGH-ANGLE SHOT: the camera looks down on the scene from above, characters look small, the floor or ground is visible.\nFORMAT: landscape (4:3). Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 45% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Nina, Malo (whispering), Nina. Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — NINA (fixed for the whole season, never alter):\nA 9-year-old girl, about 6 heads tall, long legs, very fair skin (#F9D9C2) without freckles, big green eyes (#4E8A3E), upturned nose, mouth often open because she talks a lot.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Shoulder-length, slightly wavy COPPER-RED hair (#D2541B) with one rebellious lock on the left.\n2. A BLUE BANDANA (#1F6FD1, small white dots) tied as a headband on her forehead, knot at the back with two tips sticking out.\n3. An OVERSIZED BACKPACK, mustard yellow (#D9A21B) with a brown flap: it rises above her head and hangs below her bottom, straps too long, a little pebble pouch sewn on the side.\nOUTFIT (adventure universe): sand-beige explorer shirt with rolled-up sleeves and flap pockets, khaki shorts, white knee socks, red lace-up boots (#C8302B), a magnifying glass hanging from a cord around her neck.\nPERSONALITY IN POSE: daring and chatty, standing firm with one foot forward, pointing or climbing, often holding a pebble to examine it.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Malo: 5 ans, cheveux roux en brosse, salopette verte, doudou lapin bleu toujours à la main, très petit à côté de Nina.\nOnly these characters and Nina appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Nina: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Nina has: cheveux roux mi-longs, clearly visible.\n- Nina has: bandana bleu à pois blancs, clearly visible.\n- Nina has: sac à dos moutarde trop grand, clearly visible.\n- Nina's face is visible (front or three-quarter view) and looks 9 years old.\n- Aspect ratio 4:3; the TOP 45% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c11",
+      "scene": "Vue depuis le haut de l'escalier secret. Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, penchée au bord de la trappe ouverte, allume une lampe frontale sur son bandana ; le faisceau descend les marches de pierre. Tout en bas, dans le noir, des dizaines de petits cailloux bleus brillent par terre comme un chemin qui s'éloigne. Malo, cheveux roux en brosse, salopette verte, doudou lapin bleu, se cache derrière l'énorme sac à dos de Nina, seul son visage dépasse.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Nina, 9 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c11):\nVue depuis le haut de l'escalier secret. Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, penchée au bord de la trappe ouverte, allume une lampe frontale sur son bandana ; le faisceau descend les marches de pierre. Tout en bas, dans le noir, des dizaines de petits cailloux bleus brillent par terre comme un chemin qui s'éloigne. Malo, cheveux roux en brosse, salopette verte, doudou lapin bleu, se cache derrière l'énorme sac à dos de Nina, seul son visage dépasse.\nCharacters visible in this panel: Nina, Malo. No other named character.\nUniverse: aventure. The setting must clearly belong to this universe.\n\nCAMERA: HIGH-ANGLE SHOT: the camera looks down on the scene from above, characters look small, the floor or ground is visible.\nFORMAT: landscape (4:3). Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 35% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\n\nHERO REFERENCE — NINA (fixed for the whole season, never alter):\nA 9-year-old girl, about 6 heads tall, long legs, very fair skin (#F9D9C2) without freckles, big green eyes (#4E8A3E), upturned nose, mouth often open because she talks a lot.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Shoulder-length, slightly wavy COPPER-RED hair (#D2541B) with one rebellious lock on the left.\n2. A BLUE BANDANA (#1F6FD1, small white dots) tied as a headband on her forehead, knot at the back with two tips sticking out.\n3. An OVERSIZED BACKPACK, mustard yellow (#D9A21B) with a brown flap: it rises above her head and hangs below her bottom, straps too long, a little pebble pouch sewn on the side.\nOUTFIT (adventure universe): sand-beige explorer shirt with rolled-up sleeves and flap pockets, khaki shorts, white knee socks, red lace-up boots (#C8302B), a magnifying glass hanging from a cord around her neck.\nPERSONALITY IN POSE: daring and chatty, standing firm with one foot forward, pointing or climbing, often holding a pebble to examine it.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Malo: 5 ans, cheveux roux en brosse, salopette verte, doudou lapin bleu toujours à la main, très petit à côté de Nina.\nOnly these characters and Nina appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Nina: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Nina has: cheveux roux mi-longs, clearly visible.\n- Nina has: bandana bleu à pois blancs, clearly visible.\n- Nina has: sac à dos moutarde trop grand, clearly visible.\n- Nina's face is visible (front or three-quarter view) and looks 9 years old.\n- Aspect ratio 4:3; the TOP 35% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c12",
+      "scene": "Contre-plongée depuis le fond de l'escalier. En haut, dans le carré de lumière de la trappe ouverte, Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête et Malo sont figés, penchés au bord, yeux écarquillés, bouche ouverte ; Nina tient le caillou bleu, sa lampe frontale éclaire les marches. Malo, cheveux roux en brosse, salopette verte, serre son doudou lapin bleu. Du noir, au premier plan, montent de petites notes de musique dessinées comme des formes simples. Mystérieux, pas effrayant.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Nina, 9 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c12):\nContre-plongée depuis le fond de l'escalier. En haut, dans le carré de lumière de la trappe ouverte, Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête et Malo sont figés, penchés au bord, yeux écarquillés, bouche ouverte ; Nina tient le caillou bleu, sa lampe frontale éclaire les marches. Malo, cheveux roux en brosse, salopette verte, serre son doudou lapin bleu. Du noir, au premier plan, montent de petites notes de musique dessinées comme des formes simples. Mystérieux, pas effrayant.\nCharacters visible in this panel: Nina, Malo. No other named character.\nUniverse: aventure. The setting must clearly belong to this universe.\n\nCAMERA: LOW-ANGLE SHOT: the camera looks up from below, the main subject looks tall and impressive, sky or ceiling behind.\nFORMAT: wide landscape (16:9). Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 45% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Nina (whispering), Malo (whispering). Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — NINA (fixed for the whole season, never alter):\nA 9-year-old girl, about 6 heads tall, long legs, very fair skin (#F9D9C2) without freckles, big green eyes (#4E8A3E), upturned nose, mouth often open because she talks a lot.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Shoulder-length, slightly wavy COPPER-RED hair (#D2541B) with one rebellious lock on the left.\n2. A BLUE BANDANA (#1F6FD1, small white dots) tied as a headband on her forehead, knot at the back with two tips sticking out.\n3. An OVERSIZED BACKPACK, mustard yellow (#D9A21B) with a brown flap: it rises above her head and hangs below her bottom, straps too long, a little pebble pouch sewn on the side.\nOUTFIT (adventure universe): sand-beige explorer shirt with rolled-up sleeves and flap pockets, khaki shorts, white knee socks, red lace-up boots (#C8302B), a magnifying glass hanging from a cord around her neck.\nPERSONALITY IN POSE: daring and chatty, standing firm with one foot forward, pointing or climbing, often holding a pebble to examine it.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Malo: 5 ans, cheveux roux en brosse, salopette verte, doudou lapin bleu toujours à la main, très petit à côté de Nina.\nOnly these characters and Nina appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Nina: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Nina has: cheveux roux mi-longs, clearly visible.\n- Nina has: bandana bleu à pois blancs, clearly visible.\n- Nina has: sac à dos moutarde trop grand, clearly visible.\n- Nina's face is visible (front or three-quarter view) and looks 9 years old.\n- Aspect ratio 16:9; the TOP 45% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    }
+  ],
+  "evaluation": {
+    "score": 0,
+    "criteres": {},
+    "eliminatoire": false,
+    "remarques": [
+      {
+        "critere": "envie_de_lire",
+        "agent_cible": "redacteur",
+        "probleme": "Chapitre de démo écrit à la main par head-of-story, non noté par le Relecteur.",
+        "correction": ""
+      }
+    ]
+  },
+  "generation": {
+    "iterations": [],
+    "iteration_retenue": 1,
+    "statut": "pret_a_relire",
+    "cout_eur": 0.0,
+    "duree_s": 0,
+    "appels_ia": 0
+  }
+}
