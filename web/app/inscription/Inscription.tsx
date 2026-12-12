@@ -4,10 +4,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import goutsJson from "@/data/gouts.json";
 import {
   AGES, CARACTERES, CHEVEUX_COULEURS, CHEVEUX_FORMES, CLASSE_PAR_AGE, CLASSES, COMPAGNONS,
-  EMOJI_COMPAGNON, EMOJI_GOUTS, EMOJI_TON, EMOJI_UNIVERS, INTENSITES, MISSIONS, NIVEAUX, NIVEAU_SUGGERE,
+  INTENSITES, MISSIONS, NIVEAUX, NIVEAU_SUGGERE,
   PASSIONS, PEAUX, PLACES, SIGNES, SUJETS_A_EVITER, TYPES_PROCHES, type Option,
 } from "@/lib/catalogue";
-import { construireFiche, ETAT_VIDE, EXEMPLE_TIMEO, type EtatFormulaire, type ProcheSaisi } from "@/lib/fiche";
+import { aDesReponses, construireFiche, ETAT_VIDE, EXEMPLE_TIMEO, intensiteApresQ6, type EtatFormulaire, type ProcheSaisi } from "@/lib/fiche";
 import {
   LIBELLE_STYLE, LIBELLE_TON, LIBELLE_UNIVERS, STYLES, TONS, UNIVERS,
   type GoutsData, type ReponsesGouts, type Style, type Ton, type Univers,
@@ -43,6 +43,24 @@ const ETAPES: Etape[] = [
   { id: "fin", partie: "ensemble" },
 ];
 const NB_QUESTIONS = ETAPES.length - 2; // ni l'accueil ni la fin
+const INDEX_FIN = ETAPES.length - 1;
+const idx = (id: string) => ETAPES.findIndex((e) => e.id === id);
+/** Étape du bolide (1 à 6) : provisoire, en attendant etapeDepuisProgression de form-kit. */
+const etapeBolide = (i: number) => (i > NB_QUESTIONS ? 6 : Math.max(1, Math.min(6, 1 + Math.floor(((i - 1) * 6) / NB_QUESTIONS))));
+
+/**
+ * EMPLACEMENT form-kit : remplacer par <Illu id={id} /> (images BD de creative-director, manifest.json).
+ * En attendant, rien n'est affiché (pas d'emoji ni de faux visuel) ; l'id reste dans l'appel.
+ */
+function IlluSlot({ id, className }: { id: string; className?: string }) {
+  // Rien tant que les images n'existent pas : mieux vaut une carte de texte nette qu'un faux visuel.
+  void id; void className;
+  return null;
+}
+/** Identifiant d'illustration d'un choix (ids de lib/catalogue.ts et data/gouts.json, non renommés). */
+const ILLU_Q1: Record<string, string> = { dragons: "univers-medieval", fusees: "univers-espace", aucun: "univers-vie_quotidienne" };
+const PREFIXE_ILLU: Record<string, string> = { q2: "cachette", q4: "accessoire", q5: "compagnon", q6: "monstre" };
+const illuChoix = (q: string, id: string) => (q === "q1" ? ILLU_Q1[id] ?? `univers-${id}` : `${PREFIXE_ILLU[q]}-${id}`);
 
 const BADGE: Record<Partie, string> = {
   parent: "Le parent répond",
@@ -75,6 +93,10 @@ export default function Inscription() {
   const titreRef = useRef<HTMLHeadingElement>(null);
   const minuteur = useRef<number | null>(null);
   const premierRendu = useRef(true);
+  // Vrai quand le parent est venu corriger une réponse depuis la carte : on l'y ramène ensuite.
+  const [depuisCarte, setDepuisCarte] = useState(false);
+  const depuisCarteRef = useRef(false);
+  useEffect(() => { depuisCarteRef.current = depuisCarte; }, [depuisCarte]);
 
   // Reprise : on lit la sauvegarde après le montage (rien n'est rendu côté serveur avec des données).
   useEffect(() => {
@@ -82,7 +104,7 @@ export default function Inscription() {
       const brut = localStorage.getItem(CLE);
       if (brut) {
         const s = JSON.parse(brut) as { i: number; etat: EtatFormulaire };
-        if (s.i > 1) setSauvegarde({ i: s.i, prenom: s.etat.prenom });
+        if (s.i >= 1 && s.etat.prenom?.trim()) setSauvegarde({ i: s.i, prenom: s.etat.prenom.trim() });
         setEtat({ ...ETAT_VIDE, ...s.etat });
       }
     } catch { /* sauvegarde illisible : on repart de zéro */ }
@@ -105,11 +127,17 @@ export default function Inscription() {
     if (minuteur.current) window.clearTimeout(minuteur.current);
     setI(Math.max(0, Math.min(ETAPES.length - 1, n)));
   }, []);
-  const suivant = useCallback(() => aller(i + 1), [aller, i]);
+  const suivant = useCallback(() => {
+    if (depuisCarte) { setDepuisCarte(false); aller(INDEX_FIN); } else aller(i + 1);
+  }, [aller, i, depuisCarte]);
+  const corrigerDepuisCarte = useCallback((id: string) => { setDepuisCarte(true); aller(idx(id)); }, [aller]);
   const precedent = useCallback(() => { setCree(false); aller(i - 1); }, [aller, i]);
   const avancerBientot = useCallback(() => {
     if (minuteur.current) window.clearTimeout(minuteur.current);
-    minuteur.current = window.setTimeout(() => setI((x) => Math.min(ETAPES.length - 1, x + 1)), DELAI_AVANCE);
+    minuteur.current = window.setTimeout(() => {
+      if (depuisCarteRef.current) { setDepuisCarte(false); setI(INDEX_FIN); }
+      else setI((x) => Math.min(INDEX_FIN, x + 1));
+    }, DELAI_AVANCE);
   }, []);
 
   const maj = useCallback((p: Partial<EtatFormulaire>) => setEtat((e) => ({ ...e, ...p })), []);
@@ -119,13 +147,19 @@ export default function Inscription() {
   const etape = ETAPES[i];
   const prenom = etat.prenom.trim() || "ton héros";
 
-  const remplirTimeo = () => { setEtat(EXEMPLE_TIMEO); setCree(false); aller(ETAPES.length - 1); };
-  const recommencer = () => {
+  /** Rien n'est effacé sans l'accord du parent. */
+  const confirmerEffacement = () => !aDesReponses(etat)
+    || window.confirm(`Effacer les réponses${etat.prenom.trim() ? ` de ${etat.prenom.trim()}` : ""} ? Elles ne pourront pas être récupérées.`);
+  const effacer = () => {
     try { localStorage.removeItem(CLE); } catch { /* rien */ }
-    setEtat(ETAT_VIDE); setSauvegarde(null); setCree(false); aller(1);
+    setEtat(ETAT_VIDE); setSauvegarde(null); setCree(false); setDepuisCarte(false);
   };
+  const remplirTimeo = () => { if (!confirmerEffacement()) return; setEtat(EXEMPLE_TIMEO); setCree(false); aller(INDEX_FIN); };
+  const recommencer = () => { if (!confirmerEffacement()) return; effacer(); aller(1); };
+  const effacerReponses = () => { if (!confirmerEffacement()) return; effacer(); };
 
-  const theme = etape.partie === "enfant" ? "fond-orange" : etape.partie === "parent-seul" ? "fond-turquoise" : "fond-creme";
+  // Qui répond, par la couleur : parent en bleu, enfant en orange, ensemble en crème.
+  const theme = etape.partie === "enfant" ? "fond-orange" : etape.partie === "ensemble" ? "fond-creme" : "fond-bleu";
 
   return (
     <div className={`ins ${theme}`} data-etape={etape.id}>
@@ -141,6 +175,8 @@ export default function Inscription() {
             </span>
           </div>
           <Progression i={i} />
+          {/* EMPLACEMENT form-kit : <Bolide etape={etapeDepuisProgression(i, NB_QUESTIONS)} /> (bolide-1 à bolide-6). */}
+          <span className="ins-slot-bolide" data-slot="bolide" data-etape-bolide={etapeBolide(i)} aria-hidden="true" />
         </header>
       )}
 
@@ -150,7 +186,8 @@ export default function Inscription() {
         )}
 
         {etape.id === "accueil" && (
-          <Accueil sauvegarde={sauvegarde} onReprendre={() => sauvegarde && aller(sauvegarde.i)} onCommencer={recommencer} onTimeo={remplirTimeo} titreRef={titreRef} />
+          <Accueil sauvegarde={sauvegarde} onReprendre={() => sauvegarde && aller(sauvegarde.i)} onCommencer={sauvegarde ? recommencer : () => aller(1)}
+            onTimeo={remplirTimeo} onEffacer={aDesReponses(etat) ? effacerReponses : undefined} titreRef={titreRef} />
         )}
 
         {etape.id === "prenom" && (
@@ -180,6 +217,7 @@ export default function Inscription() {
               ))}
             </div>
             <p className="ins-aide">La classe est proposée à l&apos;écran suivant, vous pourrez la corriger.</p>
+            <Garder visible={etat.age != null} onClick={suivant} />
           </div>
         )}
 
@@ -188,10 +226,11 @@ export default function Inscription() {
             <h1 className="ins-q" ref={titreRef} tabIndex={-1}>Quand {prenom} lit sans aide, ça donne quoi ?</h1>
             <Puces legende="Classe" options={CLASSES.map((c) => ({ id: c, libelle: c }))} valeur={etat.classe}
               onChoix={(v) => maj({ classe: v as EtatFormulaire["classe"] })} />
+            <p className="ins-aide">Vous hésitez entre deux ? Prenez le plus simple : la première lettre doit être une réussite.</p>
             <Cartes
               options={NIVEAUX.map((n) => ({ ...n, aide: etat.classe && NIVEAU_SUGGERE[etat.classe] === n.id ? `Le plus courant en ${etat.classe}` : undefined }))}
               valeur={etat.niveau_code} onChoix={(v) => { maj({ niveau_code: v as EtatFormulaire["niveau_code"] }); avancerBientot(); }} liste />
-            <p className="ins-aide">Vous hésitez entre deux ? Prenez le plus simple : la première lettre doit être une réussite.</p>
+            <Garder visible={!!etat.niveau_code} onClick={suivant} />
           </div>
         )}
 
@@ -200,6 +239,9 @@ export default function Inscription() {
             <h1 className="ins-q" ref={titreRef} tabIndex={-1}>Comment sont ses cheveux ?</h1>
             <p className="ins-aide">Le héros ressemble à {prenom}, sans photo : une description suffit.</p>
             <div className="ins-apercu"><Avatar forme={etat.cheveux_forme} couleur={etat.cheveux_couleur} peau={etat.peau} signes={etat.signes} className="ins-apercu__svg" /></div>
+            {/* EMPLACEMENT form-kit : <PhotoReference label="Ajouter une photo (facultatif)" onChange={...} />
+                aperçu local seulement, jamais envoyé ; mention « La photo sert seulement à dessiner le héros, elle n'est jamais publiée. » */}
+            <div className="ins-slot-photo" data-slot="photo-heros" />
             <Puces legende="Forme" options={CHEVEUX_FORMES} valeur={etat.cheveux_forme} onChoix={(v) => maj({ cheveux_forme: v })} />
             <Pastilles legende="Couleur" options={CHEVEUX_COULEURS} valeur={etat.cheveux_couleur} onChoix={(v) => maj({ cheveux_couleur: v })} />
             <Pastilles legende="Peau (facultatif)" options={PEAUX} valeur={etat.peau} onChoix={(v) => maj({ peau: etat.peau === v ? null : v })} />
@@ -233,10 +275,11 @@ export default function Inscription() {
         )}
 
         {["q1", "q2", "q4", "q5", "q6"].includes(etape.id) && (
-          <QuestionEnfant id={etape.id} titreRef={titreRef} valeur={etat.gouts[etape.id as "q1"]}
+          <QuestionEnfant id={etape.id} titreRef={titreRef} valeur={etat.gouts[etape.id as "q1"]} onGarder={suivant}
             onChoix={(v) => {
               majGouts({ [etape.id]: v });
-              if (etape.id === "q6") maj({ intensite: v === "non_merci" ? "douce" : v === "frisson" ? "frissons" : "aventure" });
+              // Préremplit l'intensité seulement si le parent ne l'a jamais choisie lui-même.
+              if (etape.id === "q6") maj({ intensite: intensiteApresQ6(etat, v) });
               avancerBientot();
             }} />
         )}
@@ -254,13 +297,15 @@ export default function Inscription() {
                 </button>
               ))}
             </div>
+            <Garder visible={!!etat.gouts.q7} onClick={suivant} jaune />
           </div>
         )}
 
         {etape.id === "caractere" && (
           <div className="ins-pile">
             <h1 className="ins-q ins-q--enfant" ref={titreRef} tabIndex={-1}>Ton héros est… (choisis 2)</h1>
-            <Cartes options={CARACTERES} multiple max={2} valeurs={etat.gouts.caractere ?? []} petites enfant
+            <p className="ins-aide" aria-live="polite">{(etat.gouts.caractere ?? []).length} / 2 choisis</p>
+            <Cartes options={CARACTERES.map((c) => ({ ...c, illu: `caractere-${c.id}` }))} multiple max={2} valeurs={etat.gouts.caractere ?? []} petites enfant
               onBascule={(v) => {
                 const avant = etat.gouts.caractere ?? [];
                 const deja = avant.includes(v);
@@ -276,6 +321,7 @@ export default function Inscription() {
           <div className="ins-pile">
             <h1 className="ins-q ins-q--enfant" ref={titreRef} tabIndex={-1}>Le grand rêve de ton héros ?</h1>
             <Cartes options={MISSIONS} valeur={etat.gouts.mission} enfant petites onChoix={(v) => { majGouts({ mission: v }); avancerBientot(); }} />
+            <Garder visible={!!etat.gouts.mission} onClick={suivant} jaune />
           </div>
         )}
 
@@ -300,8 +346,12 @@ export default function Inscription() {
         {etape.id === "eviter" && (
           <div className="ins-pile">
             <h1 className="ins-q" ref={titreRef} tabIndex={-1}>Ce que l&apos;histoire doit éviter</h1>
-            <p className="ins-aide">Cette question est pour vous seul. Cochez ce qui pourrait toucher {prenom} en ce moment.</p>
-            <div className="ins-puces" role="group" aria-label="Sujets à éviter">
+            <p className="ins-aide">Cette question est pour vous seul. Rien ici n&apos;est montré à {prenom}.</p>
+            <p className="ins-label" id="intensite-titre">Intensité des aventures{etat.intensite_choisie ? "" : " (proposée d'après le monstre, à vous de confirmer)"}</p>
+            <Cartes options={INTENSITES} valeur={etat.intensite} liste aria-labelledby="intensite-titre"
+              onChoix={(v) => maj({ intensite: v as EtatFormulaire["intensite"], intensite_choisie: true })} />
+            <p className="ins-label" id="eviter-titre">Sujets à éviter : cochez ce qui pourrait toucher {prenom} en ce moment</p>
+            <div className="ins-puces ins-puces--eviter" role="group" aria-labelledby="eviter-titre">
               {SUJETS_A_EVITER.map((s) => (
                 <button key={s.id} type="button" aria-pressed={etat.a_eviter.includes(s.id)} className="ins-puce"
                   onClick={() => maj({ a_eviter: etat.a_eviter.includes(s.id) ? etat.a_eviter.filter((x) => x !== s.id) : [...etat.a_eviter, s.id] })}>
@@ -309,14 +359,12 @@ export default function Inscription() {
                 </button>
               ))}
             </div>
-            <p className="ins-label">Intensité des aventures</p>
-            <Cartes options={INTENSITES} valeur={etat.intensite} liste onChoix={(v) => maj({ intensite: v as EtatFormulaire["intensite"] })} />
-            <BarreAction><button type="button" className="btn btn--large" onClick={suivant}>Voir sa carte de héros</button></BarreAction>
+            <BarreAction><button type="button" className="btn btn--large" onClick={() => { maj({ intensite_choisie: true }); suivant(); }}>{depuisCarte ? "Revenir à la carte" : "Voir sa carte de héros"}</button></BarreAction>
           </div>
         )}
 
         {etape.id === "fin" && (
-          <Fin etat={etat} maj={maj} fiche={fiche} titreRef={titreRef} cree={cree} setCree={setCree} recommencer={recommencer} aller={aller} />
+          <Fin etat={etat} maj={maj} fiche={fiche} titreRef={titreRef} cree={cree} setCree={setCree} recommencer={recommencer} corriger={corrigerDepuisCarte} />
         )}
       </main>
     </div>
@@ -325,8 +373,9 @@ export default function Inscription() {
 
 /* ---------------------------------------------------------------- écrans */
 
-function Accueil({ sauvegarde, onReprendre, onCommencer, onTimeo, titreRef }: {
+function Accueil({ sauvegarde, onReprendre, onCommencer, onTimeo, onEffacer, titreRef }: {
   sauvegarde: { i: number; prenom: string } | null; onReprendre: () => void; onCommencer: () => void; onTimeo: () => void;
+  onEffacer?: () => void;
   titreRef: React.RefObject<HTMLHeadingElement | null>;
 }) {
   return (
@@ -334,13 +383,14 @@ function Accueil({ sauvegarde, onReprendre, onCommencer, onTimeo, titreRef }: {
       <div className="damier" aria-hidden="true" />
       <div className="ins-accueil__corps">
         <p className="ins-marque">Fabulettre</p>
+        <IlluSlot id="accueil-hero" className="ins-accueil__illu" />
         <h1 className="titre titre--contour ins-accueil__titre" ref={titreRef} tabIndex={-1}>Un héros va naître… et c&apos;est votre enfant</h1>
         <p className="ins-accueil__texte">
           Chaque semaine, une lettre illustrée arrive à son nom. Pour l&apos;écrire, il nous faut son héros&nbsp;: 5 minutes, à faire à deux, lui à côté de vous.
         </p>
         <ul className="ins-accueil__points">
           <li><span className="etoile" aria-hidden="true">5′</span>Une question par écran, presque toutes à toucher.</li>
-          <li><span className="etoile" aria-hidden="true">0</span>Ni compte, ni e-mail, ni photo. Les réponses restent sur ce téléphone.</li>
+          <li><span className="etoile" aria-hidden="true">0</span>Ni compte ni e-mail. Photo facultative, jamais publiée. Les réponses restent sur cet appareil.</li>
           <li><span className="etoile" aria-hidden="true">↺</span>Vous pouvez vous arrêter : on reprend là où vous en étiez.</li>
         </ul>
         <div className="ins-accueil__actions">
@@ -357,23 +407,34 @@ function Accueil({ sauvegarde, onReprendre, onCommencer, onTimeo, titreRef }: {
             <button type="button" className="btn btn--large" onClick={onCommencer}>Créer le héros</button>
           )}
         </div>
-        <button type="button" className="lien ins-timeo" onClick={onTimeo}>Remplir avec Timéo (exemple)</button>
+        <section className="ins-donnees" aria-labelledby="donnees-titre">
+          <h2 id="donnees-titre" className="ins-donnees__titre">Vos données</h2>
+          <ul>
+            <li><strong>Ce qu&apos;on demande :</strong> un prénom (ou un surnom), l&apos;âge, une description, une photo si vous le souhaitez, ses goûts, les prénoms de quelques proches et les sujets à éviter.</li>
+            <li><strong>Pourquoi :</strong> uniquement pour écrire et dessiner ses lettres. Jamais de nom de famille, d&apos;adresse ni d&apos;école. La photo sert seulement à dessiner le héros, elle n&apos;est jamais publiée.</li>
+            <li><strong>Qui les lit :</strong> dans le service, des modèles d&apos;IA écrivent et dessinent la lettre, puis une personne de l&apos;équipe la relit. Les sujets à éviter sont transmis sans explication.</li>
+            <li><strong>Où elles sont :</strong> dans cette version de démonstration, rien n&apos;est envoyé. Tout reste dans ce navigateur jusqu&apos;à ce que vous l&apos;effaciez.</li>
+          </ul>
+          {onEffacer && <button type="button" className="btn btn--petit btn--clair" onClick={onEffacer}>Effacer mes réponses</button>}
+        </section>
+        <button type="button" className="lien ins-timeo" onClick={onTimeo}>Remplir avec Timéo (exemple pour la démo)</button>
       </div>
       <div className="damier" aria-hidden="true" />
     </div>
   );
 }
 
-function QuestionEnfant({ id, valeur, onChoix, titreRef }: {
-  id: string; valeur?: string; onChoix: (v: string) => void; titreRef: React.RefObject<HTMLHeadingElement | null>;
+function QuestionEnfant({ id, valeur, onChoix, onGarder, titreRef }: {
+  id: string; valeur?: string; onChoix: (v: string) => void; onGarder: () => void; titreRef: React.RefObject<HTMLHeadingElement | null>;
 }) {
   const q = questionGouts(id);
-  const options: Option[] = (q?.choix ?? []).map((c) => ({ id: c.id, libelle: c.libelle, emoji: EMOJI_GOUTS[`${id}:${c.id}`] }));
-  if (id === "q5") options.push({ id: "personne", libelle: "Personne : je pars en solo", emoji: "🦸" });
+  const options: OptionIllu[] = (q?.choix ?? []).map((c) => ({ id: c.id, libelle: c.libelle, illu: illuChoix(id, c.id) }));
+  if (id === "q5") options.push({ id: "personne", libelle: "Personne : je pars en solo", illu: "compagnon-personne" });
   return (
     <div className="ins-pile">
       <h1 className="ins-q ins-q--enfant" ref={titreRef} tabIndex={-1}>{fr(TITRES_ENFANT[id] ?? q?.question ?? "")}</h1>
       <Cartes options={options} valeur={valeur} onChoix={onChoix} enfant duo={options.length <= 3} />
+      <Garder visible={!!valeur} onClick={onGarder} jaune />
     </div>
   );
 }
@@ -383,11 +444,14 @@ function Proches({ etat, maj, prenom, titreRef, suivant }: {
   titreRef: React.RefObject<HTMLHeadingElement | null>; suivant: () => void;
 }) {
   const plein = etat.proches.length >= 3;
+  // Un même proche nommé (Mamie, Papa…) ne s'ajoute qu'une fois ; frère, sœur, copain ou maître peuvent être plusieurs.
+  const generiques = ["copain", "soeur", "frere", "maitre"];
+  const dejaAjoute = (type: string) => !generiques.includes(type) && etat.proches.some((p) => p.type === type);
   const ajouter = (type: string) => {
-    if (plein) return;
+    if (plein || dejaAjoute(type)) return;
     const t = TYPES_PROCHES.find((x) => x.id === type)!;
     const places: ProcheSaisi["place"][] = ["aide", "rigolo", "surprise"];
-    const nom = ["copain", "soeur", "frere", "maitre"].includes(type) ? "" : t.libelle;
+    const nom = generiques.includes(type) ? "" : t.libelle;
     maj({ proches: [...etat.proches, { type, nom, place: places[etat.proches.length % 3], lit_aussi: false }] });
   };
   const changer = (k: number, p: Partial<ProcheSaisi>) => maj({ proches: etat.proches.map((x, j) => (j === k ? { ...x, ...p } : x)) });
@@ -397,8 +461,9 @@ function Proches({ etat, maj, prenom, titreRef, suivant }: {
       <p className="ins-aide">Jusqu&apos;à 3 proches. « Mamie » suffit, pas besoin de nom complet.</p>
       <div className="ins-puces" role="group" aria-label="Ajouter un proche">
         {TYPES_PROCHES.map((t) => (
-          <button key={t.id} type="button" className="ins-puce ins-puce--ajout" disabled={plein} onClick={() => ajouter(t.id)}>
-            <span aria-hidden="true">{t.emoji}</span> {t.libelle}
+          <button key={t.id} type="button" className="ins-puce ins-puce--ajout" disabled={plein || dejaAjoute(t.id)} onClick={() => ajouter(t.id)}
+            aria-label={dejaAjoute(t.id) ? `${t.libelle} (déjà ajouté)` : undefined}>
+            {dejaAjoute(t.id) && <span aria-hidden="true">✓ </span>}{t.libelle}
           </button>
         ))}
       </div>
@@ -408,7 +473,6 @@ function Proches({ etat, maj, prenom, titreRef, suivant }: {
             const t = TYPES_PROCHES.find((x) => x.id === p.type)!;
             return (
               <li key={k} className="ins-proche">
-                <span className="ins-disque" aria-hidden="true">{t.emoji}</span>
                 <div className="ins-proche__corps">
                   <label className="sr-only" htmlFor={`proche-${k}`}>Nom ou surnom ({t.libelle})</label>
                   <input id={`proche-${k}`} className="ins-champ ins-champ--ligne" value={p.nom} maxLength={24} placeholder={`Nom ou surnom (${t.role})`}
@@ -419,6 +483,8 @@ function Proches({ etat, maj, prenom, titreRef, suivant }: {
                         onClick={() => changer(k, { place: pl.id as ProcheSaisi["place"] })}>{pl.libelle}</button>
                     ))}
                   </div>
+                  {/* EMPLACEMENT form-kit : <PhotoReference label="Ajouter une photo (facultatif)" onChange={...} /> */}
+                  <div className="ins-slot-photo" data-slot={`photo-proche-${k}`} />
                   {t.enfant && (
                     <label className="ins-case">
                       <input type="checkbox" checked={p.lit_aussi} onChange={(ev) => changer(k, { lit_aussi: ev.target.checked })} />
@@ -438,12 +504,14 @@ function Proches({ etat, maj, prenom, titreRef, suivant }: {
   );
 }
 
-function Fin({ etat, maj, fiche, titreRef, cree, setCree, recommencer, aller }: {
+function Fin({ etat, maj, fiche, titreRef, cree, setCree, recommencer, corriger }: {
   etat: EtatFormulaire; maj: (p: Partial<EtatFormulaire>) => void; fiche: ReturnType<typeof construireFiche>;
   titreRef: React.RefObject<HTMLHeadingElement | null>; cree: boolean; setCree: (b: boolean) => void;
-  recommencer: () => void; aller: (n: number) => void;
+  recommencer: () => void; corriger: (id: string) => void;
 }) {
   const [ouvert, setOuvert] = useState<"univers" | "style" | "ton" | null>(null);
+  const [accord, setAccord] = useState(false);
+  const [rejeu, setRejeu] = useState(false);
   const [copie, setCopie] = useState<string | null>(null);
   const resultatRef = useRef<HTMLHeadingElement>(null);
   const prenom = etat.prenom.trim() || "Le héros";
@@ -452,7 +520,8 @@ function Fin({ etat, maj, fiche, titreRef, cree, setCree, recommencer, aller }: 
   const compagnon = etat.gouts.q5 ? COMPAGNONS[etat.gouts.q5] : undefined;
   const niveau = NIVEAUX.find((n) => n.id === etat.niveau_code);
   const json = JSON.stringify(fiche.requete, null, 2);
-  const commande = `python -m fabulettre generate --situation ${fiche.situation_id} --mock`;
+  const commande = `python -m fabulettre generate --situation ${fiche.situation_id}`;
+  const commandeMock = `${commande} --mock`;
   const pourquoi = (r: string[], corrige?: boolean) =>
     corrige ? "Choisi par vous." : r.length ? `Parce que ${prenom} ${r.join(" et ")}.` : "Proposé par défaut : changez-le si besoin.";
 
@@ -475,81 +544,127 @@ function Fin({ etat, maj, fiche, titreRef, cree, setCree, recommencer, aller }: 
         <div className="carte-id__tete">
           <p className="carte-id__surtitre">Carte d&apos;identité du héros</p>
           <h1 id="carte-titre" className="titre titre--contour carte-id__nom" ref={titreRef} tabIndex={-1}>{prenom}</h1>
-          <p className="carte-id__sous">{etat.age ?? 8} ans · {etat.classe ?? "CE2"}{niveau ? ` · ${niveau.libelle.toLowerCase()}` : ""}</p>
+          <p className="carte-id__sous">{etat.age ?? 8} ans · {etat.classe ?? "CE2"}{niveau ? ` · ${niveau.libelle.toLowerCase()}` : ""}
+            <Modifier onClick={() => corriger("age")} quoi="l'âge et le niveau" /></p>
         </div>
         <div className="carte-id__portrait">
-          <Avatar forme={etat.cheveux_forme} couleur={etat.cheveux_couleur} peau={etat.peau} signes={etat.signes} className="carte-id__avatar" />
+          {/* EMPLACEMENT form-kit : <Illu id={`heros-${fiche.hero_id}`} /> (portrait illustré, ex. heros-timeo), repli : ce portrait SVG. */}
+          <span className="carte-id__portrait-slot" data-illu={`heros-${fiche.hero_id}`}>
+            <Avatar forme={etat.cheveux_forme} couleur={etat.cheveux_couleur} peau={etat.peau} signes={etat.signes} className="carte-id__avatar" />
+          </span>
           <div className="carte-id__traits">
             {(etat.gouts.caractere ?? []).map((c) => <span key={c} className="pastille pastille--jaune">{CARACTERES.find((x) => x.id === c)?.libelle}</span>)}
             {etat.signes.map((s) => <span key={s} className="pastille">{SIGNES.find((x) => x.id === s)?.libelle}</span>)}
           </div>
+          <span className="carte-id__liens">
+            <Modifier onClick={() => corriger("cheveux")} quoi="l'apparence" libelle="Modifier l'apparence" />
+            <Modifier onClick={() => corriger("signes")} quoi="les signes distinctifs" libelle="Les signes" />
+            <Modifier onClick={() => corriger("caractere")} quoi="le caractère" libelle="Le caractère" />
+          </span>
         </div>
 
         <dl className="carte-id__deduits">
-          <Deduit nom="Univers" emoji={EMOJI_UNIVERS[fiche.univers]} valeur={LIBELLE_UNIVERS[fiche.univers]}
+          <Deduit nom="Univers" visuel={<IlluSlot id={`univers-${fiche.univers}`} className="carte-id__illu" />} valeur={LIBELLE_UNIVERS[fiche.univers]}
             pourquoi={pourquoi(g.raisons.univers, !!etat.corrections.univers)} ouvert={ouvert === "univers"} onOuvrir={() => setOuvert(ouvert === "univers" ? null : "univers")}
-            choix={UNIVERS.map((u) => ({ id: u, libelle: LIBELLE_UNIVERS[u], emoji: EMOJI_UNIVERS[u] }))} actuel={fiche.univers}
-            onChoix={(v) => corrige({ univers: v as Univers })} />
+            choix={UNIVERS.map((u) => ({ id: u, libelle: LIBELLE_UNIVERS[u] }))} actuel={fiche.univers}
+            onChoix={(v) => corrige({ univers: v as Univers })} onQuestion={() => corriger("q1")} />
           <Deduit nom="Dessin" visuel={<VignetteStyle style={fiche.style_graphique} className="carte-id__vignette" />} valeur={LIBELLE_STYLE[fiche.style_graphique]}
             pourquoi={pourquoi(g.raisons.style, !!etat.corrections.style_graphique)} ouvert={ouvert === "style"} onOuvrir={() => setOuvert(ouvert === "style" ? null : "style")}
             choix={STYLES.map((s) => ({ id: s, libelle: LIBELLE_STYLE[s] }))} actuel={fiche.style_graphique}
-            onChoix={(v) => corrige({ style_graphique: v as Style })} />
-          <Deduit nom="Ton" emoji={EMOJI_TON[fiche.ton]} valeur={`${LIBELLE_TON[fiche.ton]}${!etat.corrections.ton ? `, un peu de ${LIBELLE_TON[g.ton.secondaire].toLowerCase()}` : ""}`}
+            onChoix={(v) => corrige({ style_graphique: v as Style })} onQuestion={() => corriger("q7")} />
+          <Deduit nom="Ton" valeur={`${LIBELLE_TON[fiche.ton]}${!etat.corrections.ton ? `, un peu de ${LIBELLE_TON[g.ton.secondaire].toLowerCase()}` : ""}`}
             pourquoi={pourquoi(g.raisons.ton, !!etat.corrections.ton)} ouvert={ouvert === "ton"} onOuvrir={() => setOuvert(ouvert === "ton" ? null : "ton")}
-            choix={TONS.map((t) => ({ id: t, libelle: LIBELLE_TON[t], emoji: EMOJI_TON[t] }))} actuel={fiche.ton}
-            onChoix={(v) => corrige({ ton: v as Ton })} />
+            choix={TONS.map((t) => ({ id: t, libelle: LIBELLE_TON[t] }))} actuel={fiche.ton}
+            onChoix={(v) => corrige({ ton: v as Ton })} onQuestion={() => corriger("q6")} />
         </dl>
 
         <div className="carte-id__equipe">
           {compagnon && (
             <div className="carte-id__compagnon">
-              <span className="ins-disque" aria-hidden="true">{EMOJI_COMPAGNON[etat.gouts.q5!]}</span>
-              <label htmlFor="compagnon" className="carte-id__petit">Compagnon : {compagnon.espece}</label>
+              <IlluSlot id={`compagnon-${etat.gouts.q5}`} className="carte-id__illu" />
+              <span className="carte-id__petit"><label htmlFor="compagnon">Compagnon : {compagnon.espece}</label> <Modifier onClick={() => corriger("q5")} quoi="le compagnon" /></span>
               <input id="compagnon" className="ins-champ ins-champ--ligne" value={etat.compagnon_nom} placeholder={compagnon.nom} maxLength={20}
                 onChange={(ev) => maj({ compagnon_nom: ev.target.value.replace(/[0-9@<>]/g, "") })} />
             </div>
           )}
-          {etat.proches.length > 0 && (
-            <p className="carte-id__petit">Avec {etat.proches.map((p) => p.nom || TYPES_PROCHES.find((t) => t.id === p.type)?.libelle).join(", ")}.</p>
-          )}
-          {etat.gouts.mission && <p className="carte-id__petit">Son grand rêve : {MISSIONS.find((m) => m.id === etat.gouts.mission)?.texte}.</p>}
-          {etat.a_eviter.length > 0 && <p className="carte-id__petit">À éviter : {etat.a_eviter.join(", ")}.</p>}
-          {fiche.alerte_niveau && <p className="carte-id__alerte">Le niveau de lecture et la classe ne collent pas : la première lettre suivra le niveau le plus simple, et le gestionnaire le vérifiera.</p>}
+          <p className="carte-id__petit">{etat.proches.length > 0
+            ? `Avec ${etat.proches.map((p) => p.nom || TYPES_PROCHES.find((t) => t.id === p.type)?.libelle).join(", ")}.`
+            : "Aucun proche dans l'histoire."} <Modifier onClick={() => corriger("proches")} quoi="les proches" /></p>
+          <p className="carte-id__petit">Son grand rêve : {etat.gouts.mission ? `${MISSIONS.find((m) => m.id === etat.gouts.mission)?.texte}.` : "non choisi."} <Modifier onClick={() => corriger("mission")} quoi="le grand rêve" /></p>
+          <p className="carte-id__petit">À éviter : {etat.a_eviter.length ? etat.a_eviter.join(", ") : "rien de coché"} · intensité {INTENSITES.find((x) => x.id === etat.intensite)?.libelle.toLowerCase()}. <Modifier onClick={() => corriger("eviter")} quoi="les sujets à éviter et l'intensité" /></p>
+          <p className="carte-id__note">Le ton, le grand rêve et les sujets à éviter sont relus par une personne de l&apos;équipe avant chaque envoi.</p>
+          {fiche.alerte_niveau && <p className="carte-id__alerte">Le niveau de lecture et la classe ne collent pas : la première lettre suivra le niveau le plus simple, et la personne qui la relit le vérifiera.</p>}
         </div>
         <div className="damier" aria-hidden="true" />
       </article>
 
       {!cree ? (
-        <div className="ins-fin__actions">
-          <button type="button" className="btn btn--large" onClick={() => setCree(true)}>Créer la première lettre</button>
-          <button type="button" className="lien" onClick={() => aller(1)}>Modifier une réponse</button>
+        <div className="ins-fin__envoi">
+          <label className="ins-case ins-case--accord">
+            <input type="checkbox" checked={accord} onChange={(ev) => setAccord(ev.target.checked)} />
+            <span>Je suis le parent de {prenom} (ou j&apos;exerce l&apos;autorité parentale) et j&apos;accepte que ces réponses, et la photo si j&apos;en ai ajouté une, servent seulement à écrire et dessiner ses lettres.</span>
+          </label>
+          <div className="ins-fin__actions">
+            <button type="button" className="btn btn--large" disabled={!accord} onClick={() => setCree(true)}>Terminer la fiche du héros</button>
+            <button type="button" className="lien" onClick={() => corriger("prenom")}>Modifier le prénom</button>
+          </div>
         </div>
       ) : (
         <section className="ins-resultat" aria-labelledby="resultat-titre">
-          <h2 id="resultat-titre" className="titre ins-resultat__titre" ref={resultatRef} tabIndex={-1}>La fiche de {prenom} est prête</h2>
-          <p>Elle contient le héros et la demande du chapitre 1, au format du pipeline. Rien n&apos;a quitté ce téléphone.</p>
-          <div className="ins-resultat__boutons">
-            <button type="button" className="btn" onClick={() => telecharger(`${fiche.situation_id}.json`, json)}>Télécharger la fiche</button>
-            <button type="button" className="btn btn--clair" onClick={() => copier("json", json)}>{copie === "json" ? "Copiée" : "Copier le JSON"}</button>
-          </div>
-          <ol className="ins-resultat__etapes">
-            <li>Enregistrez le fichier dans <code>data/situations/{fiche.situation_id}.json</code>.</li>
-            <li>Lancez la génération (sans <code>--mock</code> avec les clés d&apos;API) :
-              <div className="ins-commande">
-                <code>{commande}</code>
-                <button type="button" className="btn btn--petit btn--clair" onClick={() => copier("cmd", commande)}>{copie === "cmd" ? "Copiée" : "Copier"}</button>
+          <IlluSlot id="fin-hero" className="ins-resultat__illu" />
+          <h2 id="resultat-titre" className="titre ins-resultat__titre" ref={resultatRef} tabIndex={-1}>Votre héros est prêt&nbsp;!</h2>
+          <p className="ins-resultat__promesse">Pour recevoir la première lettre de {prenom}, contactez-nous.</p>
+          <p>Nous vous répondons pour l&apos;envoi. Chaque lettre est relue par une personne de l&apos;équipe avant de partir.</p>
+          <a className="btn btn--large" href={`mailto:bonjour@fabulettre.example?subject=${encodeURIComponent(`Première lettre de ${prenom}`)}`}>Nous contacter</a>
+
+          <section className="ins-rejeu" aria-labelledby="rejeu-titre">
+            <p id="rejeu-titre" className="ins-rejeu__titre">Démo</p>
+            {!rejeu ? (
+              <button type="button" className="btn btn--large btn--jaune" onClick={() => setRejeu(true)}>Voir la première lettre s&apos;écrire</button>
+            ) : (
+              /* EMPLACEMENT generation-live : <GenerationLive id="timeo-ch1" onFini={...} />
+                 (rejoue public/generations/timeo-ch1/iterations.json, aboutit à la lettre). */
+              <div className="ins-slot-generation" data-slot="generation-live" data-generation="timeo-ch1">
+                <p>La génération de la lettre de Timéo (exemple) se rejoue ici.</p>
+                <a className="btn btn--petit btn--clair" href="/backoffice/generation/timeo-ch1">Ouvrir le suivi de génération</a>
               </div>
-            </li>
-            <li>Suivez-la dans le <a href="/backoffice">backoffice</a>.</li>
-          </ol>
-          <details className="ins-json">
-            <summary>Voir le JSON ({fiche.situation_id})</summary>
-            <pre>{json}</pre>
-          </details>
+            )}
+          </section>
+
           <div className="ins-fin__actions">
-            <button type="button" className="btn btn--clair btn--petit" onClick={() => telecharger(`${fiche.hero_id}.json`, JSON.stringify(fiche.hero, null, 2))}>Télécharger le héros seul</button>
             <button type="button" className="lien" onClick={recommencer}>Inscrire un autre enfant</button>
           </div>
+
+          <details className="ins-demo">
+            <summary>Pour la démo</summary>
+            <div className="ins-demo__corps">
+              <p>La fiche contient le héros et la demande du chapitre 1, au format du pipeline. Rien n&apos;a quitté ce navigateur.</p>
+              <div className="ins-resultat__boutons">
+                <button type="button" className="btn btn--petit" onClick={() => telecharger(`${fiche.situation_id}.json`, json)}>Télécharger la fiche</button>
+                <button type="button" className="btn btn--petit btn--clair" onClick={() => copier("json", json)}>{copie === "json" ? "Copiée" : "Copier le JSON"}</button>
+                <button type="button" className="btn btn--petit btn--clair" onClick={() => telecharger(`${fiche.hero_id}.json`, JSON.stringify(fiche.hero, null, 2))}>Télécharger le héros seul</button>
+              </div>
+              <ol className="ins-resultat__etapes">
+                <li>Enregistrez le fichier dans <code>data/situations/{fiche.situation_id}.json</code>.</li>
+                <li>Lancez la génération. Sans clés d&apos;API, ajoutez <code>--mock</code> (textes et images de démonstration)&nbsp;:
+                  <div className="ins-commande">
+                    <code>{commandeMock}</code>
+                    <button type="button" className="btn btn--petit btn--clair" onClick={() => copier("cmd", commandeMock)}>{copie === "cmd" ? "Copiée" : "Copier"}</button>
+                  </div>
+                  Avec les clés d&apos;API dans <code>.env</code>, la même commande sans <code>--mock</code>&nbsp;:
+                  <div className="ins-commande">
+                    <code>{commande}</code>
+                    <button type="button" className="btn btn--petit btn--clair" onClick={() => copier("reel", commande)}>{copie === "reel" ? "Copiée" : "Copier"}</button>
+                  </div>
+                </li>
+                <li>Suivez-la et relisez-la dans le backoffice&nbsp;: <a className="btn btn--petit btn--clair" href="/backoffice">Ouvrir le backoffice</a></li>
+              </ol>
+              <details className="ins-json">
+                <summary>Voir le JSON ({fiche.situation_id})</summary>
+                <pre>{json}</pre>
+              </details>
+            </div>
+          </details>
           <p className="ins-copie" role="status">{copie === "erreur" ? "La copie a échoué : sélectionnez le texte à la main." : ""}</p>
         </section>
       )}
@@ -557,9 +672,9 @@ function Fin({ etat, maj, fiche, titreRef, cree, setCree, recommencer, aller }: 
   );
 }
 
-function Deduit({ nom, emoji, visuel, valeur, pourquoi, ouvert, onOuvrir, choix, actuel, onChoix }: {
-  nom: string; emoji?: string; visuel?: React.ReactNode; valeur: string; pourquoi: string; ouvert: boolean; onOuvrir: () => void;
-  choix: Option[]; actuel: string; onChoix: (v: string) => void;
+function Deduit({ nom, visuel, valeur, pourquoi, ouvert, onOuvrir, choix, actuel, onChoix, onQuestion }: {
+  nom: string; visuel?: React.ReactNode; valeur: string; pourquoi: string; ouvert: boolean; onOuvrir: () => void;
+  choix: Option[]; actuel: string; onChoix: (v: string) => void; onQuestion: () => void;
 }) {
   return (
     <div className={`deduit${ouvert ? " deduit--ouvert" : ""}`}>
@@ -568,7 +683,7 @@ function Deduit({ nom, emoji, visuel, valeur, pourquoi, ouvert, onOuvrir, choix,
         <button type="button" className="deduit__changer" aria-expanded={ouvert} onClick={onOuvrir}>{ouvert ? "Fermer" : "Changer"}</button>
       </dt>
       <dd className="deduit__corps">
-        <span className="deduit__visuel" aria-hidden="true">{visuel ?? <span className="ins-disque">{emoji}</span>}</span>
+        {visuel && <span className="deduit__visuel" aria-hidden="true">{visuel}</span>}
         <span className="deduit__texte">
           <strong className="deduit__valeur">{valeur}</strong>
           <span className="deduit__pourquoi">{pourquoi}</span>
@@ -577,9 +692,10 @@ function Deduit({ nom, emoji, visuel, valeur, pourquoi, ouvert, onOuvrir, choix,
           <span className="deduit__choix" role="radiogroup" aria-label={`Choisir : ${nom}`}>
             {choix.map((c) => (
               <button key={c.id} type="button" role="radio" aria-checked={c.id === actuel} className="ins-puce" onClick={() => onChoix(c.id)}>
-                {c.emoji && <span aria-hidden="true">{c.emoji} </span>}{c.libelle}
+                {c.libelle}
               </button>
             ))}
+            <button type="button" className="lien" onClick={onQuestion}>Revoir la question posée à l&apos;enfant</button>
           </span>
         )}
       </dd>
@@ -590,7 +706,6 @@ function Deduit({ nom, emoji, visuel, valeur, pourquoi, ouvert, onOuvrir, choix,
 /* ---------------------------------------------------------------- briques */
 
 function Progression({ i }: { i: number }) {
-  const total = ETAPES.length - 1;
   return (
     <div className="prog" role="progressbar" aria-label="Progression" aria-valuemin={0} aria-valuemax={NB_QUESTIONS} aria-valuenow={Math.min(i, NB_QUESTIONS)}>
       <div className="prog__piste">
@@ -599,7 +714,7 @@ function Progression({ i }: { i: number }) {
         ))}
       </div>
       <Drapeau className="prog__drapeau" />
-      <span className="sr-only">{`Étape ${i} sur ${total}`}</span>
+      <span className="sr-only">{i > NB_QUESTIONS ? "Terminé" : `Étape ${i} sur ${NB_QUESTIONS}`}</span>
     </div>
   );
 }
@@ -608,13 +723,44 @@ function BarreAction({ children }: { children: React.ReactNode }) {
   return <div className="ins-barre">{children}</div>;
 }
 
+/** Sur les écrans qui avancent seuls : continuer sans retoucher la réponse déjà donnée. */
+function Garder({ visible, onClick, jaune }: { visible: boolean; onClick: () => void; jaune?: boolean }) {
+  if (!visible) return null;
+  return <BarreAction><button type="button" className={`btn btn--large${jaune ? " btn--jaune" : ""}`} onClick={onClick}>Garder ce choix</button></BarreAction>;
+}
+
+/** Petit lien de la carte du héros qui ramène à l'écran de la question. */
+function Modifier({ onClick, quoi, libelle = "Modifier" }: { onClick: () => void; quoi: string; libelle?: string }) {
+  return <button type="button" className="carte-id__modifier" onClick={onClick} aria-label={`Modifier ${quoi}`}>{libelle}</button>;
+}
+
+/** Petit retour tactile sur mobile, coupé si l'utilisateur limite les animations. */
+function vibrer() {
+  try {
+    if (typeof navigator !== "undefined" && "vibrate" in navigator && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) navigator.vibrate(8);
+  } catch { /* non pris en charge */ }
+}
+
+/** Groupe radio au clavier : une seule tabulation, les flèches changent le choix. */
+function flechesRadio(ev: React.KeyboardEvent<HTMLElement>, ids: string[], valeur: string | null | undefined, onChoix: (v: string) => void) {
+  const pas = ev.key === "ArrowRight" || ev.key === "ArrowDown" ? 1 : ev.key === "ArrowLeft" || ev.key === "ArrowUp" ? -1 : 0;
+  if (!pas) return;
+  ev.preventDefault();
+  const k = Math.max(0, ids.indexOf(valeur ?? ""));
+  const n = valeur ? (k + pas + ids.length) % ids.length : 0;
+  onChoix(ids[n]);
+  const boutons = ev.currentTarget.querySelectorAll<HTMLElement>('[role="radio"]');
+  boutons[n]?.focus();
+}
+
 function Puces({ legende, options, valeur, onChoix }: { legende: string; options: Option[]; valeur: string | null | undefined; onChoix: (v: string) => void }) {
   return (
     <fieldset className="ins-groupe">
       <legend className="ins-label">{legende}</legend>
-      <div className="ins-puces" role="radiogroup" aria-label={legende}>
-        {options.map((o) => (
-          <button key={o.id} type="button" role="radio" aria-checked={valeur === o.id} className="ins-puce" onClick={() => onChoix(o.id)}>{o.libelle}</button>
+      <div className="ins-puces" role="radiogroup" aria-label={legende} onKeyDown={(ev) => flechesRadio(ev, options.map((o) => o.id), valeur, onChoix)}>
+        {options.map((o, k) => (
+          <button key={o.id} type="button" role="radio" aria-checked={valeur === o.id} className="ins-puce" onClick={() => onChoix(o.id)}
+            tabIndex={valeur ? (valeur === o.id ? 0 : -1) : k === 0 ? 0 : -1}>{o.libelle}</button>
         ))}
       </div>
     </fieldset>
@@ -625,9 +771,10 @@ function Pastilles({ legende, options, valeur, onChoix }: { legende: string; opt
   return (
     <fieldset className="ins-groupe">
       <legend className="ins-label">{legende}</legend>
-      <div className="ins-pastilles" role="radiogroup" aria-label={legende}>
-        {options.map((o) => (
-          <button key={o.id} type="button" role="radio" aria-checked={valeur === o.id} className="ins-pastille" onClick={() => onChoix(o.id)}>
+      <div className="ins-pastilles" role="radiogroup" aria-label={legende} onKeyDown={(ev) => flechesRadio(ev, options.map((o) => o.id), valeur, onChoix)}>
+        {options.map((o, k) => (
+          <button key={o.id} type="button" role="radio" aria-checked={valeur === o.id} className="ins-pastille" onClick={() => onChoix(o.id)}
+            tabIndex={valeur ? (valeur === o.id ? 0 : -1) : k === 0 ? 0 : -1}>
             <span className="ins-pastille__rond" style={{ background: o.hex }} />
             <span className="ins-pastille__nom">{o.libelle}</span>
           </button>
@@ -638,17 +785,20 @@ function Pastilles({ legende, options, valeur, onChoix }: { legende: string; opt
 }
 
 /** Grandes cartes à toucher. Raccourcis clavier : 1 à 9. */
+type OptionIllu = Option & { illu?: string };
+
 function Cartes(props: {
-  options: Option[]; valeur?: string | null; onChoix?: (v: string) => void;
+  options: OptionIllu[]; valeur?: string | null; onChoix?: (v: string) => void;
   multiple?: boolean; max?: number; valeurs?: string[]; onBascule?: (v: string) => void;
-  enfant?: boolean; petites?: boolean; liste?: boolean; duo?: boolean; compactes?: boolean;
+  enfant?: boolean; petites?: boolean; liste?: boolean; duo?: boolean; compactes?: boolean; "aria-labelledby"?: string;
 }) {
   const { options, valeur, onChoix, multiple, valeurs = [], onBascule, enfant, petites, liste, duo, compactes } = props;
-  const choisir = useCallback((id: string) => (multiple ? onBascule?.(id) : onChoix?.(id)), [multiple, onBascule, onChoix]);
+  const choisir = useCallback((id: string) => { vibrer(); return multiple ? onBascule?.(id) : onChoix?.(id); }, [multiple, onBascule, onChoix]);
   useEffect(() => {
     const touche = (ev: KeyboardEvent) => {
       const cible = ev.target as HTMLElement;
       if (cible.tagName === "INPUT" || cible.tagName === "TEXTAREA" || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+      if (cible.closest?.(".ins-puces")) return; // le focus est sur une autre liste (ex. sujets à éviter)
       const n = Number(ev.key);
       if (n >= 1 && n <= options.length) choisir(options[n - 1].id);
     };
@@ -657,13 +807,13 @@ function Cartes(props: {
   }, [options, choisir]);
   const classes = ["ins-cartes", enfant && "ins-cartes--enfant", petites && "ins-cartes--petites", liste && "ins-cartes--liste", duo && "ins-cartes--duo", compactes && "ins-cartes--compactes"].filter(Boolean).join(" ");
   return (
-    <div className={classes} role={multiple ? "group" : "radiogroup"}>
+    <div className={classes} role={multiple ? "group" : "radiogroup"} aria-labelledby={props["aria-labelledby"]}>
       {options.map((o, k) => {
         const actif = multiple ? valeurs.includes(o.id) : valeur === o.id;
         return (
           <button key={o.id} type="button" className="ins-carte" onClick={() => choisir(o.id)}
             {...(multiple ? { "aria-pressed": actif } : { role: "radio", "aria-checked": actif })}>
-            {o.emoji && <span className="ins-disque" aria-hidden="true">{o.emoji}</span>}
+            {o.illu && <IlluSlot id={o.illu} className="ins-carte__illu" />}
             <span className="ins-carte__texte">
               <span className="ins-carte__libelle">{fr(o.libelle)}</span>
               {o.aide && <span className="ins-carte__aide">{o.aide}</span>}

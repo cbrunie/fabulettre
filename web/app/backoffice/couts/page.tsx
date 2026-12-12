@@ -11,6 +11,9 @@ export default function Page() {
   const total = gens.reduce((a, g) => a + g.cout_eur, 0);
   const moyenne = gens.length ? total / gens.length : 0;
   const parId = new Map(ls.flatMap((l) => l.generations.map((g) => [g.id, l] as const)));
+  const nbMock = gens.filter((g) => g.mock).length;
+  // Tant que des générations sont des mocks, les chiffres de tête ne sont pas des coûts constatés.
+  const tagMock = nbMock > 0 ? <span className="bo-tag bo-tag--mock">{nbMock === gens.length ? "simulé (mock)" : `dont ${nbMock} simulé${nbMock > 1 ? "s" : ""} (mock)`}</span> : null;
   const sansGeneration = ls.filter((l) => !l.generations.length);
 
   return (
@@ -24,17 +27,17 @@ export default function Page() {
 
       <section className="bo-grille-3" aria-label="Synthèse">
         <div className="bo-tuile bo-tuile--jaune">
-          <p className="bo-tuile__l">Coût moyen d&apos;un chapitre</p>
+          <p className="bo-tuile__l">Coût moyen d&apos;un chapitre {tagMock}</p>
           <p className="bo-tuile__v">{euros(moyenne)}</p>
           <p className="bo-meta">boucles comprises, sur {gens.length} génération{gens.length > 1 ? "s" : ""}</p>
         </div>
         <div className="bo-tuile">
-          <p className="bo-tuile__l">Projection d&apos;une saison</p>
+          <p className="bo-tuile__l">Projection d&apos;une saison {tagMock}</p>
           <p className="bo-tuile__v">{euros(moyenne * 12)}</p>
-          <p className="bo-meta">12 chapitres au coût moyen constaté</p>
+          <p className="bo-meta">12 chapitres au coût moyen{nbMock ? " (simulé, pas encore constaté)" : " constaté"}</p>
         </div>
         <div className="bo-tuile">
-          <p className="bo-tuile__l">Total dépensé</p>
+          <p className="bo-tuile__l">Total dépensé {tagMock}</p>
           <p className="bo-tuile__v">{euros(total)}</p>
           <p className="bo-meta">{euros(gens.reduce((a, g) => a + g.economie_cache_eur, 0))} évités par le cache d&apos;images</p>
         </div>

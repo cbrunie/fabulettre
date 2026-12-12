@@ -14,16 +14,16 @@
       "statut": "pret_a_relire",
       "score": 88,
       "iterations": 3,
-      "cout_eur": 0.7611,
-      "cout_texte_eur": 0.4327,
-      "cout_images_eur": 0.3283,
+      "cout_eur": 0.7678,
+      "cout_texte_eur": 0.4389,
+      "cout_images_eur": 0.3289,
       "economie_cache_eur": 0.468,
       "images_reutilisees": 13,
-      "duree_s": 3.04,
+      "duree_s": 0.59,
       "appels_ia": 26,
       "mock": true,
       "planche_heros": "_heros/leo-reference.png",
-      "exporte_le": "2026-12-12T13:10:05+00:00"
+      "exporte_le": "2026-12-12T13:46:16+00:00"
     },
     {
       "id": "leo-ch4-option2",
@@ -89,16 +89,16 @@
       "statut": "pret_a_relire",
       "score": 87,
       "iterations": 3,
-      "cout_eur": 0.7704,
-      "cout_texte_eur": 0.4058,
-      "cout_images_eur": 0.3646,
+      "cout_eur": 0.737,
+      "cout_texte_eur": 0.4087,
+      "cout_images_eur": 0.3283,
       "economie_cache_eur": 0.468,
       "images_reutilisees": 13,
-      "duree_s": 3.22,
-      "appels_ia": 27,
+      "duree_s": 0.54,
+      "appels_ia": 26,
       "mock": true,
       "planche_heros": "_heros/timeo-reference.png",
-      "exporte_le": "2026-12-12T13:33:50+00:00"
+      "exporte_le": "2026-12-12T13:46:17+00:00"
     }
   ]
 }

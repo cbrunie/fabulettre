@@ -1,0 +1,652 @@
+{
+  "titre": "Le voleur à la queue touffue",
+  "accroche": "Un voleur qui laisse des messages… et une queue touffue.",
+  "planches": [
+    {
+      "page": 1,
+      "gabarit": "ouverture",
+      "cases": [
+        {
+          "id": "c1",
+          "scene": "La nuit, sous une grande pleine lune, les toits de tuiles d'un village inspiré du Japon de légende, avec des lanternes de papier rondes et allumées dans les ruelles en contrebas. Sur l'arête d'un toit, Timéo, de face, accroupi en posture de ninja, pouce levé, un sourcil levé, grand sourire en coin : cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange, shuriken en bois à la ceinture. À côté de lui, Pistache, assis, queue dressée.",
+          "cadrage": "plan_large",
+          "personnages": [
+            "Timéo",
+            "Pistache"
+          ],
+          "illustration_id": "ill-c1",
+          "cartouche": "Au village des Mille Lanternes, Timéo passe les vacances chez Mamie Lise, qui tient le dojo. Il veut devenir le plus grand ninja de tous les temps. Ce soir : entraînement secret sur les toits.",
+          "bulles": [
+            {
+              "personnage": "Timéo",
+              "voix": "enfant",
+              "lecteur": "Timéo",
+              "type": "chuchote",
+              "texte": "Règle numéro un, Pistache : un ninja ne fait jamais de bruit."
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c2",
+          "scene": "Une petite cour de maison japonaise au clair de lune. Timéo est tombé tête la première dans un grand panier de linge en osier : il en ressort, de face, assis dans le panier, hilare, une culotte blanche à pois rouges posée sur ses cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange. Une tuile cassée par terre à côté. En haut, au bord du toit, Pistache le regarde d'un air blasé.",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Timéo",
+            "Pistache"
+          ],
+          "illustration_id": "ill-c2",
+          "cartouche": "Une tuile glisse. Timéo aussi. Il dégringole du toit et atterrit tête la première dans le panier de linge de Mamie Lise.",
+          "bulles": [
+            {
+              "personnage": "Timéo",
+              "voix": "enfant",
+              "lecteur": "Timéo",
+              "type": "parole",
+              "texte": "Règle numéro deux : toujours atterrir dans du linge propre !"
+            }
+          ],
+          "onomatopee": "PATACLOC"
+        },
+        {
+          "id": "c3",
+          "scene": "Une chambre simple au sol de tatamis, éclairée par une lampe de papier. Timéo, de face, à genoux devant un album de cartes à collectionner grand ouvert, yeux immenses et bouche grande ouverte de surprise (réaction chibi), cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange. Dans l'album, toutes les pochettes sont pleines de cartes colorées sauf une, vide ; à sa place, un petit papier plié avec une empreinte de patte à l'encre noire. Pistache renifle le papier.",
+          "cadrage": "gros_plan",
+          "personnages": [
+            "Timéo",
+            "Pistache"
+          ],
+          "illustration_id": "ill-c3",
+          "cartouche": "Dans sa chambre, Timéo ouvre son trésor : son album de cartes de ninjas légendaires. La plus belle, c'est le Renard doré, la seule du village. Mais ce soir, sa place est vide. À la place : un papier, avec une empreinte de patte.",
+          "bulles": [
+            {
+              "personnage": "Timéo",
+              "voix": "enfant",
+              "lecteur": "Timéo",
+              "type": "cri",
+              "texte": "Quoi ? Quelqu'un a volé mon Renard doré !"
+            }
+          ],
+          "onomatopee": ""
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "gabarit": "4-cases",
+      "cases": [
+        {
+          "id": "c4",
+          "scene": "Sur les tatamis de la chambre. À droite, Romane, assise en tailleur, les joues gonflées par une boulette de riz, une ceinture de tissu noire nouée autour de la tête comme un bandeau, grands yeux innocents. À gauche, Timéo, de trois-quarts, pointe vers elle un doigt accusateur, une main au menton, un sourcil levé, pose de détective : cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange. Pistache entre eux, assis.",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Timéo",
+            "Romane",
+            "Pistache"
+          ],
+          "illustration_id": "ill-c4",
+          "cartouche": "Premier suspect : Romane, sa petite sœur de cinq ans. Elle emprunte tout sans demander. Elle porte même la ceinture de ninja de Timéo sur la tête.",
+          "bulles": [
+            {
+              "personnage": "Timéo",
+              "voix": "enfant",
+              "lecteur": "Timéo",
+              "type": "parole",
+              "texte": "Romane, avoue tout de suite. C'est toi qui as pris ma carte ?"
+            },
+            {
+              "personnage": "Romane",
+              "voix": "enfant",
+              "lecteur": "Romane",
+              "type": "parole",
+              "texte": "Non ! J'ai juste mangé tes boulettes."
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c5",
+          "scene": "Gros plan au bord d'une fenêtre ouverte sur la nuit et la lune. Pistache, le nez collé au rebord, renifle une ligne de petites empreintes de pattes à l'encre noire qui sortent par la fenêtre vers le toit. Juste derrière lui, Timéo, de trois-quarts, penché, yeux plissés de détective, sourire malin : cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange.",
+          "cadrage": "gros_plan",
+          "personnages": [
+            "Timéo",
+            "Pistache"
+          ],
+          "illustration_id": "ill-c5",
+          "cartouche": "Pistache renifle le papier, puis la fenêtre. Sur le rebord, de petites empreintes d'encre filent vers le toit. Pistache a le meilleur nez du village… quand il ne dort pas.",
+          "bulles": [
+            {
+              "personnage": "Timéo",
+              "voix": "enfant",
+              "lecteur": "Timéo",
+              "type": "parole",
+              "texte": "Bravo, Pistache ! Notre voleur est sorti par la fenêtre."
+            }
+          ],
+          "onomatopee": "SNIF SNIF"
+        },
+        {
+          "id": "c6",
+          "scene": "Mamie Lise, assise sur un coussin, lit le petit papier à l'empreinte de patte, sourire malicieux, un œil fermé dans un clin d'œil. Penchés sur ses épaules : à gauche, Timéo, de face, sourcils levés, impatient, cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange ; à droite, Romane, la ceinture noire toujours nouée sur la tête, bouche ouverte d'admiration.",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Timéo",
+            "Mamie Lise",
+            "Romane"
+          ],
+          "illustration_id": "ill-c6",
+          "cartouche": "Mamie Lise lit le papier : « Le Renard doré est libre ! Attrape-moi si tu peux, petit ninja. » Elle sourit : « Un voleur qui écrit des messages… Je n'en avais pas vu depuis mes huit ans. » Puis elle fait un clin d'œil, et c'est tout.",
+          "bulles": [
+            {
+              "personnage": "Timéo",
+              "voix": "enfant",
+              "lecteur": "Timéo",
+              "type": "parole",
+              "texte": "Mamie, tu sais qui c'est ? Dis-le-moi, s'il te plaît !"
+            },
+            {
+              "personnage": "Romane",
+              "voix": "enfant",
+              "lecteur": "Romane",
+              "type": "parole",
+              "texte": "Un voleur qui écrit ? Trop fort !"
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c7",
+          "scene": "Un couloir de maison japonaise dans la pénombre. À gauche, Timéo, de face, figé sur la pointe des pieds, les yeux fermés et les bras tendus devant lui comme un somnambule, petit sourire coupable : cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange. À droite, Papa surgit d'une porte coulissante, une brosse à dents dans la bouche et de la mousse sur la barbe, sourcils froncés, surpris. Pistache se cache derrière les jambes de Timéo.",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Timéo",
+            "Papa",
+            "Pistache"
+          ],
+          "illustration_id": "ill-c7",
+          "cartouche": "Timéo file vers la porte, sur la pointe des pieds. Soudain, Papa surgit du noir, la brosse à dents dans la bouche : « Timéo ? Tu ne dors pas ? »",
+          "bulles": [
+            {
+              "personnage": "Timéo",
+              "voix": "enfant",
+              "lecteur": "Timéo",
+              "type": "parole",
+              "texte": "Euh… si, si ! Je suis somnambule, Papa !"
+            }
+          ],
+          "onomatopee": ""
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "gabarit": "choc",
+      "cases": [
+        {
+          "id": "c8",
+          "scene": "Sur les toits de tuiles au clair de lune. Pistache, en tête, s'est arrêté net, une patte avant levée, oreilles en arrière. Juste devant lui, un fil fin tendu au ras des tuiles, couvert de petits grelots dorés. Derrière, Timéo, de face, freine en catastrophe, bras écartés, yeux ronds : cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange.",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Timéo",
+            "Pistache"
+          ],
+          "illustration_id": "ill-c8",
+          "cartouche": "Papa repart en bâillant. Timéo et Pistache filent sur les toits. Tout à coup, Pistache s'arrête net, la patte en l'air. Un fil plein de grelots barre le chemin. Un piège !",
+          "bulles": [
+            {
+              "personnage": "Timéo",
+              "voix": "enfant",
+              "lecteur": "Timéo",
+              "type": "chuchote",
+              "texte": "Bien vu, Pistache ! Un pas de plus, et ding !"
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c9",
+          "scene": "Timéo en plein saut au-dessus du fil à grelots, de trois-quarts, jambes repliées, capuche orange qui vole, pouce levé, grand sourire fier : cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange, ceinture noire. Pistache saute juste à côté de lui, pattes tendues. Lignes de vitesse, lune derrière.",
+          "cadrage": "contre_plongee",
+          "personnages": [
+            "Timéo",
+            "Pistache"
+          ],
+          "illustration_id": "ill-c9",
+          "cartouche": "Timéo prend son élan et saute par-dessus le fil, comme un vrai ninja. Pas un seul grelot ne sonne.",
+          "bulles": [
+            {
+              "personnage": "Timéo",
+              "voix": "enfant",
+              "lecteur": "Timéo",
+              "type": "parole",
+              "texte": "Même pas un petit ding ! Je suis trop fort."
+            }
+          ],
+          "onomatopee": "HOP"
+        },
+        {
+          "id": "c10",
+          "scene": "Sur le toit. Au fond, Romane passe la tête et les mains par-dessus le bord du toit, la ceinture noire nouée sur la tête, et crie à pleins poumons, mains en porte-voix. Au premier plan, Timéo, de face, se tape le front de la main, l'air désespéré mais drôle : cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange. Pistache, oreilles aplaties.",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Timéo",
+            "Romane",
+            "Pistache"
+          ],
+          "illustration_id": "ill-c10",
+          "cartouche": "Derrière lui, une petite voix crie de toutes ses forces. Romane les a suivis ! Elle a grimpé par l'échelle du jardin.",
+          "bulles": [
+            {
+              "personnage": "Romane",
+              "voix": "enfant",
+              "lecteur": "Romane",
+              "type": "cri",
+              "texte": "Moi aussi, je suis ninja ! CHUUUT !"
+            },
+            {
+              "personnage": "Timéo",
+              "voix": "enfant",
+              "lecteur": "Timéo",
+              "type": "parole",
+              "texte": "Romane, un ninja chuchote. Il ne crie pas !"
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c11",
+          "scene": "Accroupis derrière une cheminée de briques sur le toit, Timéo, de trois-quarts, montre le ciel du doigt, Romane collée à lui, Pistache oreilles dressées. Timéo : cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange. Sur le toit d'en face, plus haut, une petite silhouette sombre d'animal à grande queue touffue passe devant la pleine lune.",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Timéo",
+            "Romane",
+            "Pistache"
+          ],
+          "illustration_id": "ill-c11",
+          "cartouche": "Pistache dresse les oreilles. Sur le toit d'en face, une petite ombre passe devant la lune. Une ombre avec une grande queue toute touffue.",
+          "bulles": [
+            {
+              "personnage": "Timéo",
+              "voix": "enfant",
+              "lecteur": "Timéo",
+              "type": "chuchote",
+              "texte": "Là-haut ! Tout le monde derrière la cheminée !"
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c12",
+          "scene": "Sur l'arête du plus haut toit, devant une énorme pleine lune, un petit renard roux au bout de queue blanc et au foulard turquoise, assis, tient dans sa gueule une carte dorée qui brille ; il fait un clin d'œil, l'air farceur et gentil. Un petit papier plié descend en virevoltant. Au premier plan, de trois-quarts face à nous, Timéo lève les mains pour attraper le papier, un sourcil levé, sourire de défi : cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange. À côté de lui, Romane serre Pistache dans ses bras.",
+          "cadrage": "contre_plongee",
+          "personnages": [
+            "Timéo",
+            "Romane",
+            "Pistache"
+          ],
+          "illustration_id": "ill-c12",
+          "cartouche": "C'est un renard ! Il tient la carte dorée dans sa gueule. Il fait un clin d'œil à Timéo, lâche un papier… et disparaît. Sur le papier : « Bravo, petit ninja ! Ta carte t'attend au bout d'une des deux pistes. L'une sent le poisson. L'autre sent la fleur. »",
+          "bulles": [
+            {
+              "personnage": "Timéo",
+              "voix": "enfant",
+              "lecteur": "Timéo",
+              "type": "parole",
+              "texte": "Pistache… ce soir, ton nez a intérêt à être en forme !"
+            }
+          ],
+          "onomatopee": ""
+        }
+      ]
+    }
+  ],
+  "options_suite": [
+    "Suivre la piste qui sent le poisson, vers le port",
+    "Suivre la piste qui sent la fleur, vers le jardin du temple"
+  ],
+  "enigme": {
+    "type": "code_secret",
+    "consigne": "Sous son empreinte, le renard a caché un mot. Chaque lettre a été remplacée par la lettre qui la suit dans l'alphabet (A devient B, B devient C…). Recule d'une lettre pour lire le mot.",
+    "contenu": "M  B  O  U  F  S  O  F\n\nAide : A B C D E F G H I J K L M N O P Q R S T U V W X Y Z",
+    "solution": "LANTERNE : comme le village des Mille Lanternes, où le renard se promène la nuit."
+  },
+  "memoire": {
+    "resume": "Chapitre 1. Timéo, 8 ans, passe les vacances chez Mamie Lise, qui tient le dojo du village des Mille Lanternes, et s'entraîne à devenir ninja avec son chat Pistache. Sa plus belle carte à collectionner, le Renard doré, a disparu de son album ; à sa place, un papier avec une empreinte de patte : « Le Renard doré est libre ! Attrape-moi si tu peux, petit ninja. » Pistache a suivi la piste par la fenêtre. Sur les toits, Timéo a évité un piège à grelots ; sa petite sœur Romane l'a suivi. Un vrai renard est apparu devant la lune avec la carte dans la gueule, a laissé un nouveau message et a disparu.",
+    "faits_etablis": [
+      "Timéo passe les vacances chez Mamie Lise, au village des Mille Lanternes",
+      "Mamie Lise tient le dojo du village et connaît tous les secrets du quartier",
+      "Timéo s'entraîne à devenir ninja ; il a un shuriken en bois à la ceinture",
+      "Pistache est le chat de Timéo ; il flaire les pièges et s'arrête net, la patte en l'air",
+      "Timéo collectionne les cartes de ninjas légendaires ; sa plus belle, le Renard doré, est la seule du village",
+      "La carte du Renard doré a disparu de l'album ; à sa place, un papier avec une empreinte de patte à l'encre",
+      "Le premier message dit : « Le Renard doré est libre ! Attrape-moi si tu peux, petit ninja. »",
+      "Mamie Lise n'avait pas vu de voleur qui écrit des messages depuis ses huit ans ; elle n'a rien dit de plus",
+      "Romane, 5 ans, a mangé les boulettes de riz de Timéo et porte sa ceinture de ninja sur la tête ; elle n'a pas pris la carte",
+      "Papa a croisé Timéo dans le couloir ; Timéo a fait semblant d'être somnambule",
+      "Un fil plein de grelots était tendu sur les toits comme un piège ; Timéo a sauté par-dessus sans le faire sonner",
+      "Romane a suivi Timéo sur les toits par l'échelle du jardin",
+      "Le voleur est un petit renard roux à foulard turquoise, malin et farceur ; il fait des clins d'œil",
+      "Le renard a la carte dorée dans la gueule",
+      "Le deuxième message dit : « Bravo, petit ninja ! Ta carte t'attend au bout d'une des deux pistes. L'une sent le poisson. L'autre sent la fleur. »"
+    ],
+    "personnages": [
+      {
+        "nom": "Timéo",
+        "caractere": "apprenti ninja drôle et courageux, transforme chaque chute en blague, adore les énigmes et les cartes à collectionner",
+        "etat": "sur les toits, le deuxième message du renard dans les mains, décidé à récupérer sa carte"
+      },
+      {
+        "nom": "Pistache",
+        "caractere": "chat câlin au flair infaillible, sent les pièges",
+        "etat": "sur les toits, dans les bras de Romane"
+      },
+      {
+        "nom": "Romane",
+        "caractere": "petite sœur de 5 ans, rigolote et intrépide, emprunte tout, crie « chut » trop fort",
+        "etat": "sur les toits avec Timéo, la ceinture de ninja sur la tête"
+      },
+      {
+        "nom": "Mamie Lise",
+        "caractere": "tient le dojo, malicieuse, connaît tous les secrets du quartier, aide sans donner la réponse",
+        "etat": "dans la maison ; semble en savoir plus qu'elle ne le dit"
+      },
+      {
+        "nom": "Papa",
+        "caractere": "gentil et distrait, surgit toujours au moment où on ne l'attend pas",
+        "etat": "retourné se coucher, croit que Timéo est somnambule"
+      },
+      {
+        "nom": "le renard",
+        "caractere": "petit renard roux au foulard turquoise, farceur, laisse des messages, pose des pièges sans danger",
+        "etat": "a disparu sur les toits avec la carte du Renard doré"
+      }
+    ],
+    "objets": [
+      "l'album de cartes de ninjas légendaires de Timéo",
+      "la carte du Renard doré (dans la gueule du renard)",
+      "le premier papier à l'empreinte de patte",
+      "le deuxième papier du renard (dans les mains de Timéo)",
+      "le fil à grelots sur les toits",
+      "la ceinture de ninja de Timéo (sur la tête de Romane)",
+      "le shuriken en bois de Timéo"
+    ],
+    "lieux": [
+      "le village des Mille Lanternes",
+      "la maison et le dojo de Mamie Lise",
+      "la chambre aux tatamis de Timéo",
+      "les toits du village",
+      "le port (piste qui sent le poisson)",
+      "le jardin du temple (piste qui sent la fleur)"
+    ],
+    "fils_ouverts": [
+      "Où le renard a-t-il caché la carte du Renard doré ?",
+      "Quelle piste suivre : le poisson ou la fleur ?",
+      "Pourquoi le renard laisse-t-il des messages à Timéo ?",
+      "Que sait Mamie Lise de ce renard depuis ses huit ans ?",
+      "Papa va-t-il découvrir que Timéo n'est pas au lit ?"
+    ],
+    "niveau_courant": {
+      "niveau": "CE2",
+      "ajustement": 0
+    }
+  },
+  "blocs": [
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "Au village des Mille Lanternes, Timéo passe les vacances chez Mamie Lise, qui tient le dojo. Il veut devenir le plus grand ninja de tous les temps. Ce soir : entraînement secret sur les toits."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Timéo",
+      "lecteur": "Timéo",
+      "texte": "Règle numéro un, Pistache : un ninja ne fait jamais de bruit."
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "Une tuile glisse. Timéo aussi. Il dégringole du toit et atterrit tête la première dans le panier de linge de Mamie Lise."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Timéo",
+      "lecteur": "Timéo",
+      "texte": "Règle numéro deux : toujours atterrir dans du linge propre !"
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "Dans sa chambre, Timéo ouvre son trésor : son album de cartes de ninjas légendaires. La plus belle, c'est le Renard doré, la seule du village. Mais ce soir, sa place est vide. À la place : un papier, avec une empreinte de patte."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Timéo",
+      "lecteur": "Timéo",
+      "texte": "Quoi ? Quelqu'un a volé mon Renard doré !"
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "Premier suspect : Romane, sa petite sœur de cinq ans. Elle emprunte tout sans demander. Elle porte même la ceinture de ninja de Timéo sur la tête."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Timéo",
+      "lecteur": "Timéo",
+      "texte": "Romane, avoue tout de suite. C'est toi qui as pris ma carte ?"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Romane",
+      "lecteur": "Romane",
+      "texte": "Non ! J'ai juste mangé tes boulettes."
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "Pistache renifle le papier, puis la fenêtre. Sur le rebord, de petites empreintes d'encre filent vers le toit. Pistache a le meilleur nez du village… quand il ne dort pas."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Timéo",
+      "lecteur": "Timéo",
+      "texte": "Bravo, Pistache ! Notre voleur est sorti par la fenêtre."
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "Mamie Lise lit le papier : « Le Renard doré est libre ! Attrape-moi si tu peux, petit ninja. » Elle sourit : « Un voleur qui écrit des messages… Je n'en avais pas vu depuis mes huit ans. » Puis elle fait un clin d'œil, et c'est tout."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Timéo",
+      "lecteur": "Timéo",
+      "texte": "Mamie, tu sais qui c'est ? Dis-le-moi, s'il te plaît !"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Romane",
+      "lecteur": "Romane",
+      "texte": "Un voleur qui écrit ? Trop fort !"
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "Timéo file vers la porte, sur la pointe des pieds. Soudain, Papa surgit du noir, la brosse à dents dans la bouche : « Timéo ? Tu ne dors pas ? »"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Timéo",
+      "lecteur": "Timéo",
+      "texte": "Euh… si, si ! Je suis somnambule, Papa !"
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "Papa repart en bâillant. Timéo et Pistache filent sur les toits. Tout à coup, Pistache s'arrête net, la patte en l'air. Un fil plein de grelots barre le chemin. Un piège !"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Timéo",
+      "lecteur": "Timéo",
+      "texte": "Bien vu, Pistache ! Un pas de plus, et ding !"
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "Timéo prend son élan et saute par-dessus le fil, comme un vrai ninja. Pas un seul grelot ne sonne."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Timéo",
+      "lecteur": "Timéo",
+      "texte": "Même pas un petit ding ! Je suis trop fort."
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "Derrière lui, une petite voix crie de toutes ses forces. Romane les a suivis ! Elle a grimpé par l'échelle du jardin."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Romane",
+      "lecteur": "Romane",
+      "texte": "Moi aussi, je suis ninja ! CHUUUT !"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Timéo",
+      "lecteur": "Timéo",
+      "texte": "Romane, un ninja chuchote. Il ne crie pas !"
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "Pistache dresse les oreilles. Sur le toit d'en face, une petite ombre passe devant la lune. Une ombre avec une grande queue toute touffue."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Timéo",
+      "lecteur": "Timéo",
+      "texte": "Là-haut ! Tout le monde derrière la cheminée !"
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "C'est un renard ! Il tient la carte dorée dans sa gueule. Il fait un clin d'œil à Timéo, lâche un papier… et disparaît. Sur le papier : « Bravo, petit ninja ! Ta carte t'attend au bout d'une des deux pistes. L'une sent le poisson. L'autre sent la fleur. »"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Timéo",
+      "lecteur": "Timéo",
+      "texte": "Pistache… ce soir, ton nez a intérêt à être en forme !"
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "ill-c1",
+      "scene": "La nuit, sous une grande pleine lune, les toits de tuiles d'un village inspiré du Japon de légende, avec des lanternes de papier rondes et allumées dans les ruelles en contrebas. Sur l'arête d'un toit, Timéo, de face, accroupi en posture de ninja, pouce levé, un sourcil levé, grand sourire en coin : cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange, shuriken en bois à la ceinture. À côté de lui, Pistache, assis, queue dressée.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Timéo, 8 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c1):\nLa nuit, sous une grande pleine lune, les toits de tuiles d'un village inspiré du Japon de légende, avec des lanternes de papier rondes et allumées dans les ruelles en contrebas. Sur l'arête d'un toit, Timéo, de face, accroupi en posture de ninja, pouce levé, un sourcil levé, grand sourire en coin : cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange, shuriken en bois à la ceinture. À côté de lui, Pistache, assis, queue dressée.\nCharacters visible in this panel: Timéo, Pistache. No other named character.\nUniverse: ninja. The setting must clearly belong to this universe.\n\nCAMERA: WIDE SHOT: the whole place is visible, characters seen full body and small in the frame (about one third of the image height), the setting tells where we are.\nFORMAT: wide landscape (16:9). Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 43% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Timéo (whispering). Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — TIMÉO (fixed for the whole season, never alter):\nAn 8-year-old boy, about 5.5 heads tall, wiry, warm light-brown skin (#C68E5E), big laughing hazel eyes (#7A5230), mobile eyebrows, a cheeky lopsided grin.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Short CHOCOLATE-BROWN SPIKY hair (#5A3A22), spikes pointing up and to the sides.\n2. A beige adhesive BANDAGE placed horizontally ACROSS THE BRIDGE OF HIS NOSE, always visible.\n3. A bright ORANGE HOODIE (#FF5F00) with white drawstrings, hood down on his back.\nOUTFIT (ninja universe): the orange hoodie over a ninja tunic, black cloth belt knotted on his right side, midnight-blue ninja trousers (#23314D), cloth wraps on the ankles, soft ninja slippers, a WOODEN shuriken on the belt. NEVER a face mask.\nPERSONALITY IN POSE: funny and brave, one eyebrow raised, often mid-joke or mid-jump, thumbs up.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Pistache: chat crème au poil court, une tache brune sur l'œil gauche, collier vert pistache avec un grelot, flaire les pièges, adore les câlins.\nOnly these characters and Timéo appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Timéo: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — MANGA FOR CHILDREN (kodomo / young shonen), fixed for the whole season:\n- Line: fine, clean, tapered black ink lines (thin to thick), crisp contours, a few expressive lines for motion.\n- Characters: large expressive eyes with two white highlights, small nose and mouth, spiky or clearly shaped hair locks, child proportions (about 5 to 6 heads tall), simple chibi-like reactions allowed for strong emotions; generic style (do not imitate any specific artist or existing character).\n- Color: soft flat colors with one cel-shading tone, light pastel backgrounds; a light screentone dot texture is allowed in shadows only.\n- Shading: simple hard-edged cel shadows, light from the top left, no gradients on faces.\n- Effects: speed lines and focus lines drawn around the action, sparkles for magic or discovery (no lettering, no onomatopoeia).\n- Framing: cinematic angles (dutch angle for action, close-up for emotion), but the whole hero stays readable; backgrounds with simple Japanese-inspired settings (dojo, bamboo forest, rooftops) drawn lightly.\n- Avoid: realistic violence or blood, frightening demons, sexualized or adult designs, black-and-white-only rendering, heavy screentone over faces, Japanese or any other written characters, 3D render look.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Timéo has: pansement sur le nez, clearly visible.\n- Timéo has: sweat à capuche, clearly visible.\n- Timéo has: cheveux bruns en épis, clearly visible.\n- Timéo's face is visible (front or three-quarter view) and looks 8 years old.\n- Aspect ratio 16:9; the TOP 43% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c2",
+      "scene": "Une petite cour de maison japonaise au clair de lune. Timéo est tombé tête la première dans un grand panier de linge en osier : il en ressort, de face, assis dans le panier, hilare, une culotte blanche à pois rouges posée sur ses cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange. Une tuile cassée par terre à côté. En haut, au bord du toit, Pistache le regarde d'un air blasé.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Timéo, 8 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c2):\nUne petite cour de maison japonaise au clair de lune. Timéo est tombé tête la première dans un grand panier de linge en osier : il en ressort, de face, assis dans le panier, hilare, une culotte blanche à pois rouges posée sur ses cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange. Une tuile cassée par terre à côté. En haut, au bord du toit, Pistache le regarde d'un air blasé.\nCharacters visible in this panel: Timéo, Pistache. No other named character.\nUniverse: ninja. The setting must clearly belong to this universe.\n\nCAMERA: MEDIUM SHOT: characters seen from the knees or the waist up, their gestures and faces clearly readable.\nFORMAT: landscape (4:3). Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 43% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Timéo. Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — TIMÉO (fixed for the whole season, never alter):\nAn 8-year-old boy, about 5.5 heads tall, wiry, warm light-brown skin (#C68E5E), big laughing hazel eyes (#7A5230), mobile eyebrows, a cheeky lopsided grin.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Short CHOCOLATE-BROWN SPIKY hair (#5A3A22), spikes pointing up and to the sides.\n2. A beige adhesive BANDAGE placed horizontally ACROSS THE BRIDGE OF HIS NOSE, always visible.\n3. A bright ORANGE HOODIE (#FF5F00) with white drawstrings, hood down on his back.\nOUTFIT (ninja universe): the orange hoodie over a ninja tunic, black cloth belt knotted on his right side, midnight-blue ninja trousers (#23314D), cloth wraps on the ankles, soft ninja slippers, a WOODEN shuriken on the belt. NEVER a face mask.\nPERSONALITY IN POSE: funny and brave, one eyebrow raised, often mid-joke or mid-jump, thumbs up.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Pistache: chat crème au poil court, une tache brune sur l'œil gauche, collier vert pistache avec un grelot, flaire les pièges, adore les câlins.\nOnly these characters and Timéo appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Timéo: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — MANGA FOR CHILDREN (kodomo / young shonen), fixed for the whole season:\n- Line: fine, clean, tapered black ink lines (thin to thick), crisp contours, a few expressive lines for motion.\n- Characters: large expressive eyes with two white highlights, small nose and mouth, spiky or clearly shaped hair locks, child proportions (about 5 to 6 heads tall), simple chibi-like reactions allowed for strong emotions; generic style (do not imitate any specific artist or existing character).\n- Color: soft flat colors with one cel-shading tone, light pastel backgrounds; a light screentone dot texture is allowed in shadows only.\n- Shading: simple hard-edged cel shadows, light from the top left, no gradients on faces.\n- Effects: speed lines and focus lines drawn around the action, sparkles for magic or discovery (no lettering, no onomatopoeia).\n- Framing: cinematic angles (dutch angle for action, close-up for emotion), but the whole hero stays readable; backgrounds with simple Japanese-inspired settings (dojo, bamboo forest, rooftops) drawn lightly.\n- Avoid: realistic violence or blood, frightening demons, sexualized or adult designs, black-and-white-only rendering, heavy screentone over faces, Japanese or any other written characters, 3D render look.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Timéo has: pansement sur le nez, clearly visible.\n- Timéo has: sweat à capuche, clearly visible.\n- Timéo has: cheveux bruns en épis, clearly visible.\n- Timéo's face is visible (front or three-quarter view) and looks 8 years old.\n- Aspect ratio 4:3; the TOP 43% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c3",
+      "scene": "Une chambre simple au sol de tatamis, éclairée par une lampe de papier. Timéo, de face, à genoux devant un album de cartes à collectionner grand ouvert, yeux immenses et bouche grande ouverte de surprise (réaction chibi), cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange. Dans l'album, toutes les pochettes sont pleines de cartes colorées sauf une, vide ; à sa place, un petit papier plié avec une empreinte de patte à l'encre noire. Pistache renifle le papier.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Timéo, 8 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c3):\nUne chambre simple au sol de tatamis, éclairée par une lampe de papier. Timéo, de face, à genoux devant un album de cartes à collectionner grand ouvert, yeux immenses et bouche grande ouverte de surprise (réaction chibi), cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange. Dans l'album, toutes les pochettes sont pleines de cartes colorées sauf une, vide ; à sa place, un petit papier plié avec une empreinte de patte à l'encre noire. Pistache renifle le papier.\nCharacters visible in this panel: Timéo, Pistache. No other named character.\nUniverse: ninja. The setting must clearly belong to this universe.\n\nCAMERA: CLOSE-UP: one face or one object fills most of the panel; strong emotion or a key detail, simple background.\nFORMAT: landscape (4:3). Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 43% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Timéo (shouting). Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — TIMÉO (fixed for the whole season, never alter):\nAn 8-year-old boy, about 5.5 heads tall, wiry, warm light-brown skin (#C68E5E), big laughing hazel eyes (#7A5230), mobile eyebrows, a cheeky lopsided grin.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Short CHOCOLATE-BROWN SPIKY hair (#5A3A22), spikes pointing up and to the sides.\n2. A beige adhesive BANDAGE placed horizontally ACROSS THE BRIDGE OF HIS NOSE, always visible.\n3. A bright ORANGE HOODIE (#FF5F00) with white drawstrings, hood down on his back.\nOUTFIT (ninja universe): the orange hoodie over a ninja tunic, black cloth belt knotted on his right side, midnight-blue ninja trousers (#23314D), cloth wraps on the ankles, soft ninja slippers, a WOODEN shuriken on the belt. NEVER a face mask.\nPERSONALITY IN POSE: funny and brave, one eyebrow raised, often mid-joke or mid-jump, thumbs up.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Pistache: chat crème au poil court, une tache brune sur l'œil gauche, collier vert pistache avec un grelot, flaire les pièges, adore les câlins.\nOnly these characters and Timéo appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Timéo: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — MANGA FOR CHILDREN (kodomo / young shonen), fixed for the whole season:\n- Line: fine, clean, tapered black ink lines (thin to thick), crisp contours, a few expressive lines for motion.\n- Characters: large expressive eyes with two white highlights, small nose and mouth, spiky or clearly shaped hair locks, child proportions (about 5 to 6 heads tall), simple chibi-like reactions allowed for strong emotions; generic style (do not imitate any specific artist or existing character).\n- Color: soft flat colors with one cel-shading tone, light pastel backgrounds; a light screentone dot texture is allowed in shadows only.\n- Shading: simple hard-edged cel shadows, light from the top left, no gradients on faces.\n- Effects: speed lines and focus lines drawn around the action, sparkles for magic or discovery (no lettering, no onomatopoeia).\n- Framing: cinematic angles (dutch angle for action, close-up for emotion), but the whole hero stays readable; backgrounds with simple Japanese-inspired settings (dojo, bamboo forest, rooftops) drawn lightly.\n- Avoid: realistic violence or blood, frightening demons, sexualized or adult designs, black-and-white-only rendering, heavy screentone over faces, Japanese or any other written characters, 3D render look.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Timéo has: pansement sur le nez, clearly visible.\n- Timéo has: sweat à capuche, clearly visible.\n- Timéo has: cheveux bruns en épis, clearly visible.\n- Timéo's face is visible (front or three-quarter view) and looks 8 years old.\n- Aspect ratio 4:3; the TOP 43% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c4",
+      "scene": "Sur les tatamis de la chambre. À droite, Romane, assise en tailleur, les joues gonflées par une boulette de riz, une ceinture de tissu noire nouée autour de la tête comme un bandeau, grands yeux innocents. À gauche, Timéo, de trois-quarts, pointe vers elle un doigt accusateur, une main au menton, un sourcil levé, pose de détective : cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange. Pistache entre eux, assis.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Timéo, 8 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c4):\nSur les tatamis de la chambre. À droite, Romane, assise en tailleur, les joues gonflées par une boulette de riz, une ceinture de tissu noire nouée autour de la tête comme un bandeau, grands yeux innocents. À gauche, Timéo, de trois-quarts, pointe vers elle un doigt accusateur, une main au menton, un sourcil levé, pose de détective : cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange. Pistache entre eux, assis.\nCharacters visible in this panel: Timéo, Romane, Pistache. No other named character.\nUniverse: ninja. The setting must clearly belong to this universe.\n\nCAMERA: MEDIUM SHOT: characters seen from the knees or the waist up, their gestures and faces clearly readable.\nFORMAT: very wide panoramic strip (21:9): spread the action horizontally. Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 45% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Timéo, Romane. Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — TIMÉO (fixed for the whole season, never alter):\nAn 8-year-old boy, about 5.5 heads tall, wiry, warm light-brown skin (#C68E5E), big laughing hazel eyes (#7A5230), mobile eyebrows, a cheeky lopsided grin.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Short CHOCOLATE-BROWN SPIKY hair (#5A3A22), spikes pointing up and to the sides.\n2. A beige adhesive BANDAGE placed horizontally ACROSS THE BRIDGE OF HIS NOSE, always visible.\n3. A bright ORANGE HOODIE (#FF5F00) with white drawstrings, hood down on his back.\nOUTFIT (ninja universe): the orange hoodie over a ninja tunic, black cloth belt knotted on his right side, midnight-blue ninja trousers (#23314D), cloth wraps on the ankles, soft ninja slippers, a WOODEN shuriken on the belt. NEVER a face mask.\nPERSONALITY IN POSE: funny and brave, one eyebrow raised, often mid-joke or mid-jump, thumbs up.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Romane: 5 ans, peau mate comme Timéo, couettes noires, salopette jaune, fait rire tout le monde.\n- Pistache: chat crème au poil court, une tache brune sur l'œil gauche, collier vert pistache avec un grelot, flaire les pièges, adore les câlins.\nOnly these characters and Timéo appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Timéo: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — MANGA FOR CHILDREN (kodomo / young shonen), fixed for the whole season:\n- Line: fine, clean, tapered black ink lines (thin to thick), crisp contours, a few expressive lines for motion.\n- Characters: large expressive eyes with two white highlights, small nose and mouth, spiky or clearly shaped hair locks, child proportions (about 5 to 6 heads tall), simple chibi-like reactions allowed for strong emotions; generic style (do not imitate any specific artist or existing character).\n- Color: soft flat colors with one cel-shading tone, light pastel backgrounds; a light screentone dot texture is allowed in shadows only.\n- Shading: simple hard-edged cel shadows, light from the top left, no gradients on faces.\n- Effects: speed lines and focus lines drawn around the action, sparkles for magic or discovery (no lettering, no onomatopoeia).\n- Framing: cinematic angles (dutch angle for action, close-up for emotion), but the whole hero stays readable; backgrounds with simple Japanese-inspired settings (dojo, bamboo forest, rooftops) drawn lightly.\n- Avoid: realistic violence or blood, frightening demons, sexualized or adult designs, black-and-white-only rendering, heavy screentone over faces, Japanese or any other written characters, 3D render look.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Timéo has: pansement sur le nez, clearly visible.\n- Timéo has: sweat à capuche, clearly visible.\n- Timéo has: cheveux bruns en épis, clearly visible.\n- Timéo's face is visible (front or three-quarter view) and looks 8 years old.\n- Aspect ratio 21:9; the TOP 45% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c5",
+      "scene": "Gros plan au bord d'une fenêtre ouverte sur la nuit et la lune. Pistache, le nez collé au rebord, renifle une ligne de petites empreintes de pattes à l'encre noire qui sortent par la fenêtre vers le toit. Juste derrière lui, Timéo, de trois-quarts, penché, yeux plissés de détective, sourire malin : cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Timéo, 8 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c5):\nGros plan au bord d'une fenêtre ouverte sur la nuit et la lune. Pistache, le nez collé au rebord, renifle une ligne de petites empreintes de pattes à l'encre noire qui sortent par la fenêtre vers le toit. Juste derrière lui, Timéo, de trois-quarts, penché, yeux plissés de détective, sourire malin : cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange.\nCharacters visible in this panel: Timéo, Pistache. No other named character.\nUniverse: ninja. The setting must clearly belong to this universe.\n\nCAMERA: CLOSE-UP: one face or one object fills most of the panel; strong emotion or a key detail, simple background.\nFORMAT: square (1:1): keep the composition centered and compact. Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 43% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Timéo. Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — TIMÉO (fixed for the whole season, never alter):\nAn 8-year-old boy, about 5.5 heads tall, wiry, warm light-brown skin (#C68E5E), big laughing hazel eyes (#7A5230), mobile eyebrows, a cheeky lopsided grin.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Short CHOCOLATE-BROWN SPIKY hair (#5A3A22), spikes pointing up and to the sides.\n2. A beige adhesive BANDAGE placed horizontally ACROSS THE BRIDGE OF HIS NOSE, always visible.\n3. A bright ORANGE HOODIE (#FF5F00) with white drawstrings, hood down on his back.\nOUTFIT (ninja universe): the orange hoodie over a ninja tunic, black cloth belt knotted on his right side, midnight-blue ninja trousers (#23314D), cloth wraps on the ankles, soft ninja slippers, a WOODEN shuriken on the belt. NEVER a face mask.\nPERSONALITY IN POSE: funny and brave, one eyebrow raised, often mid-joke or mid-jump, thumbs up.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Pistache: chat crème au poil court, une tache brune sur l'œil gauche, collier vert pistache avec un grelot, flaire les pièges, adore les câlins.\nOnly these characters and Timéo appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Timéo: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — MANGA FOR CHILDREN (kodomo / young shonen), fixed for the whole season:\n- Line: fine, clean, tapered black ink lines (thin to thick), crisp contours, a few expressive lines for motion.\n- Characters: large expressive eyes with two white highlights, small nose and mouth, spiky or clearly shaped hair locks, child proportions (about 5 to 6 heads tall), simple chibi-like reactions allowed for strong emotions; generic style (do not imitate any specific artist or existing character).\n- Color: soft flat colors with one cel-shading tone, light pastel backgrounds; a light screentone dot texture is allowed in shadows only.\n- Shading: simple hard-edged cel shadows, light from the top left, no gradients on faces.\n- Effects: speed lines and focus lines drawn around the action, sparkles for magic or discovery (no lettering, no onomatopoeia).\n- Framing: cinematic angles (dutch angle for action, close-up for emotion), but the whole hero stays readable; backgrounds with simple Japanese-inspired settings (dojo, bamboo forest, rooftops) drawn lightly.\n- Avoid: realistic violence or blood, frightening demons, sexualized or adult designs, black-and-white-only rendering, heavy screentone over faces, Japanese or any other written characters, 3D render look.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Timéo has: pansement sur le nez, clearly visible.\n- Timéo has: sweat à capuche, clearly visible.\n- Timéo has: cheveux bruns en épis, clearly visible.\n- Timéo's face is visible (front or three-quarter view) and looks 8 years old.\n- Aspect ratio 1:1; the TOP 43% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c6",
+      "scene": "Mamie Lise, assise sur un coussin, lit le petit papier à l'empreinte de patte, sourire malicieux, un œil fermé dans un clin d'œil. Penchés sur ses épaules : à gauche, Timéo, de face, sourcils levés, impatient, cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange ; à droite, Romane, la ceinture noire toujours nouée sur la tête, bouche ouverte d'admiration.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Timéo, 8 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c6):\nMamie Lise, assise sur un coussin, lit le petit papier à l'empreinte de patte, sourire malicieux, un œil fermé dans un clin d'œil. Penchés sur ses épaules : à gauche, Timéo, de face, sourcils levés, impatient, cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange ; à droite, Romane, la ceinture noire toujours nouée sur la tête, bouche ouverte d'admiration.\nCharacters visible in this panel: Timéo, Mamie Lise, Romane. No other named character.\nUniverse: ninja. The setting must clearly belong to this universe.\n\nCAMERA: MEDIUM SHOT: characters seen from the knees or the waist up, their gestures and faces clearly readable.\nFORMAT: square (1:1): keep the composition centered and compact. Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 45% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Timéo, Romane. Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — TIMÉO (fixed for the whole season, never alter):\nAn 8-year-old boy, about 5.5 heads tall, wiry, warm light-brown skin (#C68E5E), big laughing hazel eyes (#7A5230), mobile eyebrows, a cheeky lopsided grin.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Short CHOCOLATE-BROWN SPIKY hair (#5A3A22), spikes pointing up and to the sides.\n2. A beige adhesive BANDAGE placed horizontally ACROSS THE BRIDGE OF HIS NOSE, always visible.\n3. A bright ORANGE HOODIE (#FF5F00) with white drawstrings, hood down on his back.\nOUTFIT (ninja universe): the orange hoodie over a ninja tunic, black cloth belt knotted on his right side, midnight-blue ninja trousers (#23314D), cloth wraps on the ankles, soft ninja slippers, a WOODEN shuriken on the belt. NEVER a face mask.\nPERSONALITY IN POSE: funny and brave, one eyebrow raised, often mid-joke or mid-jump, thumbs up.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Mamie Lise: grand-mère souriante, cheveux blancs coupés courts, lunettes rondes dorées, gilet vert, connaît tous les secrets du quartier.\n- Romane: 5 ans, peau mate comme Timéo, couettes noires, salopette jaune, fait rire tout le monde.\nOnly these characters and Timéo appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Timéo: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — MANGA FOR CHILDREN (kodomo / young shonen), fixed for the whole season:\n- Line: fine, clean, tapered black ink lines (thin to thick), crisp contours, a few expressive lines for motion.\n- Characters: large expressive eyes with two white highlights, small nose and mouth, spiky or clearly shaped hair locks, child proportions (about 5 to 6 heads tall), simple chibi-like reactions allowed for strong emotions; generic style (do not imitate any specific artist or existing character).\n- Color: soft flat colors with one cel-shading tone, light pastel backgrounds; a light screentone dot texture is allowed in shadows only.\n- Shading: simple hard-edged cel shadows, light from the top left, no gradients on faces.\n- Effects: speed lines and focus lines drawn around the action, sparkles for magic or discovery (no lettering, no onomatopoeia).\n- Framing: cinematic angles (dutch angle for action, close-up for emotion), but the whole hero stays readable; backgrounds with simple Japanese-inspired settings (dojo, bamboo forest, rooftops) drawn lightly.\n- Avoid: realistic violence or blood, frightening demons, sexualized or adult designs, black-and-white-only rendering, heavy screentone over faces, Japanese or any other written characters, 3D render look.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Timéo has: pansement sur le nez, clearly visible.\n- Timéo has: sweat à capuche, clearly visible.\n- Timéo has: cheveux bruns en épis, clearly visible.\n- Timéo's face is visible (front or three-quarter view) and looks 8 years old.\n- Aspect ratio 1:1; the TOP 45% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c7",
+      "scene": "Un couloir de maison japonaise dans la pénombre. À gauche, Timéo, de face, figé sur la pointe des pieds, les yeux fermés et les bras tendus devant lui comme un somnambule, petit sourire coupable : cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange. À droite, Papa surgit d'une porte coulissante, une brosse à dents dans la bouche et de la mousse sur la barbe, sourcils froncés, surpris. Pistache se cache derrière les jambes de Timéo.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Timéo, 8 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c7):\nUn couloir de maison japonaise dans la pénombre. À gauche, Timéo, de face, figé sur la pointe des pieds, les yeux fermés et les bras tendus devant lui comme un somnambule, petit sourire coupable : cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange. À droite, Papa surgit d'une porte coulissante, une brosse à dents dans la bouche et de la mousse sur la barbe, sourcils froncés, surpris. Pistache se cache derrière les jambes de Timéo.\nCharacters visible in this panel: Timéo, Papa, Pistache. No other named character.\nUniverse: ninja. The setting must clearly belong to this universe.\n\nCAMERA: MEDIUM SHOT: characters seen from the knees or the waist up, their gestures and faces clearly readable.\nFORMAT: very wide panoramic strip (21:9): spread the action horizontally. Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 43% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Timéo. Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — TIMÉO (fixed for the whole season, never alter):\nAn 8-year-old boy, about 5.5 heads tall, wiry, warm light-brown skin (#C68E5E), big laughing hazel eyes (#7A5230), mobile eyebrows, a cheeky lopsided grin.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Short CHOCOLATE-BROWN SPIKY hair (#5A3A22), spikes pointing up and to the sides.\n2. A beige adhesive BANDAGE placed horizontally ACROSS THE BRIDGE OF HIS NOSE, always visible.\n3. A bright ORANGE HOODIE (#FF5F00) with white drawstrings, hood down on his back.\nOUTFIT (ninja universe): the orange hoodie over a ninja tunic, black cloth belt knotted on his right side, midnight-blue ninja trousers (#23314D), cloth wraps on the ankles, soft ninja slippers, a WOODEN shuriken on the belt. NEVER a face mask.\nPERSONALITY IN POSE: funny and brave, one eyebrow raised, often mid-joke or mid-jump, thumbs up.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Papa: la quarantaine, peau mate, barbe courte brune, chemise à carreaux bleus, apparaît toujours au moment où on ne l'attend pas.\n- Pistache: chat crème au poil court, une tache brune sur l'œil gauche, collier vert pistache avec un grelot, flaire les pièges, adore les câlins.\nOnly these characters and Timéo appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Timéo: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — MANGA FOR CHILDREN (kodomo / young shonen), fixed for the whole season:\n- Line: fine, clean, tapered black ink lines (thin to thick), crisp contours, a few expressive lines for motion.\n- Characters: large expressive eyes with two white highlights, small nose and mouth, spiky or clearly shaped hair locks, child proportions (about 5 to 6 heads tall), simple chibi-like reactions allowed for strong emotions; generic style (do not imitate any specific artist or existing character).\n- Color: soft flat colors with one cel-shading tone, light pastel backgrounds; a light screentone dot texture is allowed in shadows only.\n- Shading: simple hard-edged cel shadows, light from the top left, no gradients on faces.\n- Effects: speed lines and focus lines drawn around the action, sparkles for magic or discovery (no lettering, no onomatopoeia).\n- Framing: cinematic angles (dutch angle for action, close-up for emotion), but the whole hero stays readable; backgrounds with simple Japanese-inspired settings (dojo, bamboo forest, rooftops) drawn lightly.\n- Avoid: realistic violence or blood, frightening demons, sexualized or adult designs, black-and-white-only rendering, heavy screentone over faces, Japanese or any other written characters, 3D render look.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Timéo has: pansement sur le nez, clearly visible.\n- Timéo has: sweat à capuche, clearly visible.\n- Timéo has: cheveux bruns en épis, clearly visible.\n- Timéo's face is visible (front or three-quarter view) and looks 8 years old.\n- Aspect ratio 21:9; the TOP 43% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c8",
+      "scene": "Sur les toits de tuiles au clair de lune. Pistache, en tête, s'est arrêté net, une patte avant levée, oreilles en arrière. Juste devant lui, un fil fin tendu au ras des tuiles, couvert de petits grelots dorés. Derrière, Timéo, de face, freine en catastrophe, bras écartés, yeux ronds : cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Timéo, 8 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c8):\nSur les toits de tuiles au clair de lune. Pistache, en tête, s'est arrêté net, une patte avant levée, oreilles en arrière. Juste devant lui, un fil fin tendu au ras des tuiles, couvert de petits grelots dorés. Derrière, Timéo, de face, freine en catastrophe, bras écartés, yeux ronds : cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange.\nCharacters visible in this panel: Timéo, Pistache. No other named character.\nUniverse: ninja. The setting must clearly belong to this universe.\n\nCAMERA: MEDIUM SHOT: characters seen from the knees or the waist up, their gestures and faces clearly readable.\nFORMAT: landscape (4:3). Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 43% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Timéo (whispering). Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — TIMÉO (fixed for the whole season, never alter):\nAn 8-year-old boy, about 5.5 heads tall, wiry, warm light-brown skin (#C68E5E), big laughing hazel eyes (#7A5230), mobile eyebrows, a cheeky lopsided grin.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Short CHOCOLATE-BROWN SPIKY hair (#5A3A22), spikes pointing up and to the sides.\n2. A beige adhesive BANDAGE placed horizontally ACROSS THE BRIDGE OF HIS NOSE, always visible.\n3. A bright ORANGE HOODIE (#FF5F00) with white drawstrings, hood down on his back.\nOUTFIT (ninja universe): the orange hoodie over a ninja tunic, black cloth belt knotted on his right side, midnight-blue ninja trousers (#23314D), cloth wraps on the ankles, soft ninja slippers, a WOODEN shuriken on the belt. NEVER a face mask.\nPERSONALITY IN POSE: funny and brave, one eyebrow raised, often mid-joke or mid-jump, thumbs up.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Pistache: chat crème au poil court, une tache brune sur l'œil gauche, collier vert pistache avec un grelot, flaire les pièges, adore les câlins.\nOnly these characters and Timéo appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Timéo: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — MANGA FOR CHILDREN (kodomo / young shonen), fixed for the whole season:\n- Line: fine, clean, tapered black ink lines (thin to thick), crisp contours, a few expressive lines for motion.\n- Characters: large expressive eyes with two white highlights, small nose and mouth, spiky or clearly shaped hair locks, child proportions (about 5 to 6 heads tall), simple chibi-like reactions allowed for strong emotions; generic style (do not imitate any specific artist or existing character).\n- Color: soft flat colors with one cel-shading tone, light pastel backgrounds; a light screentone dot texture is allowed in shadows only.\n- Shading: simple hard-edged cel shadows, light from the top left, no gradients on faces.\n- Effects: speed lines and focus lines drawn around the action, sparkles for magic or discovery (no lettering, no onomatopoeia).\n- Framing: cinematic angles (dutch angle for action, close-up for emotion), but the whole hero stays readable; backgrounds with simple Japanese-inspired settings (dojo, bamboo forest, rooftops) drawn lightly.\n- Avoid: realistic violence or blood, frightening demons, sexualized or adult designs, black-and-white-only rendering, heavy screentone over faces, Japanese or any other written characters, 3D render look.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Timéo has: pansement sur le nez, clearly visible.\n- Timéo has: sweat à capuche, clearly visible.\n- Timéo has: cheveux bruns en épis, clearly visible.\n- Timéo's face is visible (front or three-quarter view) and looks 8 years old.\n- Aspect ratio 4:3; the TOP 43% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c9",
+      "scene": "Timéo en plein saut au-dessus du fil à grelots, de trois-quarts, jambes repliées, capuche orange qui vole, pouce levé, grand sourire fier : cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange, ceinture noire. Pistache saute juste à côté de lui, pattes tendues. Lignes de vitesse, lune derrière.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Timéo, 8 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c9):\nTiméo en plein saut au-dessus du fil à grelots, de trois-quarts, jambes repliées, capuche orange qui vole, pouce levé, grand sourire fier : cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange, ceinture noire. Pistache saute juste à côté de lui, pattes tendues. Lignes de vitesse, lune derrière.\nCharacters visible in this panel: Timéo, Pistache. No other named character.\nUniverse: ninja. The setting must clearly belong to this universe.\n\nCAMERA: LOW-ANGLE SHOT: the camera looks up from below, the main subject looks tall and impressive, sky or ceiling behind.\nFORMAT: landscape (4:3). Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 43% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Timéo. Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — TIMÉO (fixed for the whole season, never alter):\nAn 8-year-old boy, about 5.5 heads tall, wiry, warm light-brown skin (#C68E5E), big laughing hazel eyes (#7A5230), mobile eyebrows, a cheeky lopsided grin.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Short CHOCOLATE-BROWN SPIKY hair (#5A3A22), spikes pointing up and to the sides.\n2. A beige adhesive BANDAGE placed horizontally ACROSS THE BRIDGE OF HIS NOSE, always visible.\n3. A bright ORANGE HOODIE (#FF5F00) with white drawstrings, hood down on his back.\nOUTFIT (ninja universe): the orange hoodie over a ninja tunic, black cloth belt knotted on his right side, midnight-blue ninja trousers (#23314D), cloth wraps on the ankles, soft ninja slippers, a WOODEN shuriken on the belt. NEVER a face mask.\nPERSONALITY IN POSE: funny and brave, one eyebrow raised, often mid-joke or mid-jump, thumbs up.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Pistache: chat crème au poil court, une tache brune sur l'œil gauche, collier vert pistache avec un grelot, flaire les pièges, adore les câlins.\nOnly these characters and Timéo appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Timéo: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — MANGA FOR CHILDREN (kodomo / young shonen), fixed for the whole season:\n- Line: fine, clean, tapered black ink lines (thin to thick), crisp contours, a few expressive lines for motion.\n- Characters: large expressive eyes with two white highlights, small nose and mouth, spiky or clearly shaped hair locks, child proportions (about 5 to 6 heads tall), simple chibi-like reactions allowed for strong emotions; generic style (do not imitate any specific artist or existing character).\n- Color: soft flat colors with one cel-shading tone, light pastel backgrounds; a light screentone dot texture is allowed in shadows only.\n- Shading: simple hard-edged cel shadows, light from the top left, no gradients on faces.\n- Effects: speed lines and focus lines drawn around the action, sparkles for magic or discovery (no lettering, no onomatopoeia).\n- Framing: cinematic angles (dutch angle for action, close-up for emotion), but the whole hero stays readable; backgrounds with simple Japanese-inspired settings (dojo, bamboo forest, rooftops) drawn lightly.\n- Avoid: realistic violence or blood, frightening demons, sexualized or adult designs, black-and-white-only rendering, heavy screentone over faces, Japanese or any other written characters, 3D render look.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Timéo has: pansement sur le nez, clearly visible.\n- Timéo has: sweat à capuche, clearly visible.\n- Timéo has: cheveux bruns en épis, clearly visible.\n- Timéo's face is visible (front or three-quarter view) and looks 8 years old.\n- Aspect ratio 4:3; the TOP 43% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c10",
+      "scene": "Sur le toit. Au fond, Romane passe la tête et les mains par-dessus le bord du toit, la ceinture noire nouée sur la tête, et crie à pleins poumons, mains en porte-voix. Au premier plan, Timéo, de face, se tape le front de la main, l'air désespéré mais drôle : cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange. Pistache, oreilles aplaties.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Timéo, 8 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c10):\nSur le toit. Au fond, Romane passe la tête et les mains par-dessus le bord du toit, la ceinture noire nouée sur la tête, et crie à pleins poumons, mains en porte-voix. Au premier plan, Timéo, de face, se tape le front de la main, l'air désespéré mais drôle : cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange. Pistache, oreilles aplaties.\nCharacters visible in this panel: Timéo, Romane, Pistache. No other named character.\nUniverse: ninja. The setting must clearly belong to this universe.\n\nCAMERA: MEDIUM SHOT: characters seen from the knees or the waist up, their gestures and faces clearly readable.\nFORMAT: landscape (4:3). Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 45% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Romane (shouting), Timéo. Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — TIMÉO (fixed for the whole season, never alter):\nAn 8-year-old boy, about 5.5 heads tall, wiry, warm light-brown skin (#C68E5E), big laughing hazel eyes (#7A5230), mobile eyebrows, a cheeky lopsided grin.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Short CHOCOLATE-BROWN SPIKY hair (#5A3A22), spikes pointing up and to the sides.\n2. A beige adhesive BANDAGE placed horizontally ACROSS THE BRIDGE OF HIS NOSE, always visible.\n3. A bright ORANGE HOODIE (#FF5F00) with white drawstrings, hood down on his back.\nOUTFIT (ninja universe): the orange hoodie over a ninja tunic, black cloth belt knotted on his right side, midnight-blue ninja trousers (#23314D), cloth wraps on the ankles, soft ninja slippers, a WOODEN shuriken on the belt. NEVER a face mask.\nPERSONALITY IN POSE: funny and brave, one eyebrow raised, often mid-joke or mid-jump, thumbs up.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Romane: 5 ans, peau mate comme Timéo, couettes noires, salopette jaune, fait rire tout le monde.\n- Pistache: chat crème au poil court, une tache brune sur l'œil gauche, collier vert pistache avec un grelot, flaire les pièges, adore les câlins.\nOnly these characters and Timéo appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Timéo: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — MANGA FOR CHILDREN (kodomo / young shonen), fixed for the whole season:\n- Line: fine, clean, tapered black ink lines (thin to thick), crisp contours, a few expressive lines for motion.\n- Characters: large expressive eyes with two white highlights, small nose and mouth, spiky or clearly shaped hair locks, child proportions (about 5 to 6 heads tall), simple chibi-like reactions allowed for strong emotions; generic style (do not imitate any specific artist or existing character).\n- Color: soft flat colors with one cel-shading tone, light pastel backgrounds; a light screentone dot texture is allowed in shadows only.\n- Shading: simple hard-edged cel shadows, light from the top left, no gradients on faces.\n- Effects: speed lines and focus lines drawn around the action, sparkles for magic or discovery (no lettering, no onomatopoeia).\n- Framing: cinematic angles (dutch angle for action, close-up for emotion), but the whole hero stays readable; backgrounds with simple Japanese-inspired settings (dojo, bamboo forest, rooftops) drawn lightly.\n- Avoid: realistic violence or blood, frightening demons, sexualized or adult designs, black-and-white-only rendering, heavy screentone over faces, Japanese or any other written characters, 3D render look.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Timéo has: pansement sur le nez, clearly visible.\n- Timéo has: sweat à capuche, clearly visible.\n- Timéo has: cheveux bruns en épis, clearly visible.\n- Timéo's face is visible (front or three-quarter view) and looks 8 years old.\n- Aspect ratio 4:3; the TOP 45% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c11",
+      "scene": "Accroupis derrière une cheminée de briques sur le toit, Timéo, de trois-quarts, montre le ciel du doigt, Romane collée à lui, Pistache oreilles dressées. Timéo : cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange. Sur le toit d'en face, plus haut, une petite silhouette sombre d'animal à grande queue touffue passe devant la pleine lune.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Timéo, 8 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c11):\nAccroupis derrière une cheminée de briques sur le toit, Timéo, de trois-quarts, montre le ciel du doigt, Romane collée à lui, Pistache oreilles dressées. Timéo : cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange. Sur le toit d'en face, plus haut, une petite silhouette sombre d'animal à grande queue touffue passe devant la pleine lune.\nCharacters visible in this panel: Timéo, Romane, Pistache. No other named character.\nUniverse: ninja. The setting must clearly belong to this universe.\n\nCAMERA: MEDIUM SHOT: characters seen from the knees or the waist up, their gestures and faces clearly readable.\nFORMAT: landscape (4:3). Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 43% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Timéo (whispering). Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — TIMÉO (fixed for the whole season, never alter):\nAn 8-year-old boy, about 5.5 heads tall, wiry, warm light-brown skin (#C68E5E), big laughing hazel eyes (#7A5230), mobile eyebrows, a cheeky lopsided grin.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Short CHOCOLATE-BROWN SPIKY hair (#5A3A22), spikes pointing up and to the sides.\n2. A beige adhesive BANDAGE placed horizontally ACROSS THE BRIDGE OF HIS NOSE, always visible.\n3. A bright ORANGE HOODIE (#FF5F00) with white drawstrings, hood down on his back.\nOUTFIT (ninja universe): the orange hoodie over a ninja tunic, black cloth belt knotted on his right side, midnight-blue ninja trousers (#23314D), cloth wraps on the ankles, soft ninja slippers, a WOODEN shuriken on the belt. NEVER a face mask.\nPERSONALITY IN POSE: funny and brave, one eyebrow raised, often mid-joke or mid-jump, thumbs up.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Romane: 5 ans, peau mate comme Timéo, couettes noires, salopette jaune, fait rire tout le monde.\n- Pistache: chat crème au poil court, une tache brune sur l'œil gauche, collier vert pistache avec un grelot, flaire les pièges, adore les câlins.\nOnly these characters and Timéo appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Timéo: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — MANGA FOR CHILDREN (kodomo / young shonen), fixed for the whole season:\n- Line: fine, clean, tapered black ink lines (thin to thick), crisp contours, a few expressive lines for motion.\n- Characters: large expressive eyes with two white highlights, small nose and mouth, spiky or clearly shaped hair locks, child proportions (about 5 to 6 heads tall), simple chibi-like reactions allowed for strong emotions; generic style (do not imitate any specific artist or existing character).\n- Color: soft flat colors with one cel-shading tone, light pastel backgrounds; a light screentone dot texture is allowed in shadows only.\n- Shading: simple hard-edged cel shadows, light from the top left, no gradients on faces.\n- Effects: speed lines and focus lines drawn around the action, sparkles for magic or discovery (no lettering, no onomatopoeia).\n- Framing: cinematic angles (dutch angle for action, close-up for emotion), but the whole hero stays readable; backgrounds with simple Japanese-inspired settings (dojo, bamboo forest, rooftops) drawn lightly.\n- Avoid: realistic violence or blood, frightening demons, sexualized or adult designs, black-and-white-only rendering, heavy screentone over faces, Japanese or any other written characters, 3D render look.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Timéo has: pansement sur le nez, clearly visible.\n- Timéo has: sweat à capuche, clearly visible.\n- Timéo has: cheveux bruns en épis, clearly visible.\n- Timéo's face is visible (front or three-quarter view) and looks 8 years old.\n- Aspect ratio 4:3; the TOP 43% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c12",
+      "scene": "Sur l'arête du plus haut toit, devant une énorme pleine lune, un petit renard roux au bout de queue blanc et au foulard turquoise, assis, tient dans sa gueule une carte dorée qui brille ; il fait un clin d'œil, l'air farceur et gentil. Un petit papier plié descend en virevoltant. Au premier plan, de trois-quarts face à nous, Timéo lève les mains pour attraper le papier, un sourcil levé, sourire de défi : cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange. À côté de lui, Romane serre Pistache dans ses bras.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Timéo, 8 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c12):\nSur l'arête du plus haut toit, devant une énorme pleine lune, un petit renard roux au bout de queue blanc et au foulard turquoise, assis, tient dans sa gueule une carte dorée qui brille ; il fait un clin d'œil, l'air farceur et gentil. Un petit papier plié descend en virevoltant. Au premier plan, de trois-quarts face à nous, Timéo lève les mains pour attraper le papier, un sourcil levé, sourire de défi : cheveux bruns en épis, pansement beige en travers du nez, sweat à capuche orange. À côté de lui, Romane serre Pistache dans ses bras.\nCharacters visible in this panel: Timéo, Romane, Pistache. No other named character.\nUniverse: ninja. The setting must clearly belong to this universe.\n\nCAMERA: LOW-ANGLE SHOT: the camera looks up from below, the main subject looks tall and impressive, sky or ceiling behind.\nFORMAT: wide landscape (16:9). Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 43% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Timéo. Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — TIMÉO (fixed for the whole season, never alter):\nAn 8-year-old boy, about 5.5 heads tall, wiry, warm light-brown skin (#C68E5E), big laughing hazel eyes (#7A5230), mobile eyebrows, a cheeky lopsided grin.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Short CHOCOLATE-BROWN SPIKY hair (#5A3A22), spikes pointing up and to the sides.\n2. A beige adhesive BANDAGE placed horizontally ACROSS THE BRIDGE OF HIS NOSE, always visible.\n3. A bright ORANGE HOODIE (#FF5F00) with white drawstrings, hood down on his back.\nOUTFIT (ninja universe): the orange hoodie over a ninja tunic, black cloth belt knotted on his right side, midnight-blue ninja trousers (#23314D), cloth wraps on the ankles, soft ninja slippers, a WOODEN shuriken on the belt. NEVER a face mask.\nPERSONALITY IN POSE: funny and brave, one eyebrow raised, often mid-joke or mid-jump, thumbs up.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Romane: 5 ans, peau mate comme Timéo, couettes noires, salopette jaune, fait rire tout le monde.\n- Pistache: chat crème au poil court, une tache brune sur l'œil gauche, collier vert pistache avec un grelot, flaire les pièges, adore les câlins.\nOnly these characters and Timéo appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Timéo: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — MANGA FOR CHILDREN (kodomo / young shonen), fixed for the whole season:\n- Line: fine, clean, tapered black ink lines (thin to thick), crisp contours, a few expressive lines for motion.\n- Characters: large expressive eyes with two white highlights, small nose and mouth, spiky or clearly shaped hair locks, child proportions (about 5 to 6 heads tall), simple chibi-like reactions allowed for strong emotions; generic style (do not imitate any specific artist or existing character).\n- Color: soft flat colors with one cel-shading tone, light pastel backgrounds; a light screentone dot texture is allowed in shadows only.\n- Shading: simple hard-edged cel shadows, light from the top left, no gradients on faces.\n- Effects: speed lines and focus lines drawn around the action, sparkles for magic or discovery (no lettering, no onomatopoeia).\n- Framing: cinematic angles (dutch angle for action, close-up for emotion), but the whole hero stays readable; backgrounds with simple Japanese-inspired settings (dojo, bamboo forest, rooftops) drawn lightly.\n- Avoid: realistic violence or blood, frightening demons, sexualized or adult designs, black-and-white-only rendering, heavy screentone over faces, Japanese or any other written characters, 3D render look.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Timéo has: pansement sur le nez, clearly visible.\n- Timéo has: sweat à capuche, clearly visible.\n- Timéo has: cheveux bruns en épis, clearly visible.\n- Timéo's face is visible (front or three-quarter view) and looks 8 years old.\n- Aspect ratio 16:9; the TOP 43% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    }
+  ],
+  "evaluation": {
+    "score": 0,
+    "criteres": {},
+    "eliminatoire": false,
+    "remarques": [
+      {
+        "critere": "envie_de_lire",
+        "agent_cible": "redacteur",
+        "probleme": "Chapitre de démo écrit à la main par head-of-story, non noté par le Relecteur.",
+        "correction": ""
+      }
+    ]
+  },
+  "generation": {
+    "iterations": [],
+    "iteration_retenue": 1,
+    "statut": "pret_a_relire",
+    "cout_eur": 0.0,
+    "duree_s": 0,
+    "appels_ia": 0
+  }
+}

@@ -40,6 +40,10 @@ class Hero(BaseModel):
     univers: str
     style_graphique: str
     co_lecteurs: list[str] = Field(default_factory=list)
+    # Goûts et garde-fous saisis par le parent dans le formulaire (web/lib/fiche.ts) : ton, interets, mission,
+    # compagnon, a_eviter, intensite, alerte_niveau… Dict libre : on conserve tout, le pipeline n'en lit que
+    # quelques clés (pipeline.contexte -> variable `gouts` des prompts).
+    preferences: Optional[dict] = None
 
 
 # --- Memoire (Archiviste) ----------------------------------------------------

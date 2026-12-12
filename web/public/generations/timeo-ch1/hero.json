@@ -48,5 +48,33 @@
   ],
   "univers": "ninja",
   "style_graphique": "manga",
-  "co_lecteurs": []
+  "co_lecteurs": [],
+  "preferences": {
+    "type_prenom": "prenom",
+    "accord": "il",
+    "niveau_lecture_code": "N2",
+    "ton": {
+      "principal": "humour",
+      "secondaire": "mystere",
+      "niveau_frisson": 1
+    },
+    "interets": [
+      "les blagues",
+      "les énigmes",
+      "les cartes à collectionner"
+    ],
+    "mission": "résoudre un mystère",
+    "compagnon": {
+      "espece": "chat",
+      "nom": "Pistache",
+      "est_reel": false
+    },
+    "a_eviter": [
+      "fins tristes",
+      "monstres effrayants"
+    ],
+    "intensite": "aventure",
+    "explication_parent": "Timéo aime rire et se cacher sur les toits : nous lui proposons une saison ninja pleine d'humour et de petits mystères.",
+    "alerte_niveau": null
+  }
 }

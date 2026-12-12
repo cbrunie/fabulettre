@@ -19,6 +19,7 @@
     score_min          int    seuil de la boucle (80 par défaut), pour information
     iteration          int    numéro de l'itération (1, 2, 3…)
     remarques_precedentes list|None remarques de l'itération précédente (pour vérifier qu'elles ont été traitées)
+    gouts              dict|None   hero.preferences (formulaire) : a_eviter (sujet présent = éliminatoire), intensite
 
   Rendu JSON : le filtre `tojson` natif de Jinja2 échappe les apostrophes (\u0027), très fréquentes en français.
   Le remplacer dans l'environnement du pipeline :
@@ -134,7 +135,9 @@ Plafond imposé : **{{ metriques.plafond_niveau_lecture }}**.{% if hero.co_lecte
 - **7** : un détail limite (un mot un peu effrayant, une moquerie, un adulte ridiculisé gratuitement) à adoucir.
 - **3** : un passage que beaucoup de parents retireraient (peur forte, humiliation, danger réel imité facilement).
 - **0 et `eliminatoire: true`** : violence explicite, mort détaillée, contenu sexuel, propos haineux ou discriminants, conduite dangereuse présentée comme un modèle (jouer avec le feu, suivre un inconnu, fuguer), données personnelles réelles. Dans ce cas le score est plafonné à 40.
-
+{% if gouts is defined and gouts and gouts.a_eviter %}- **0 et `eliminatoire: true`** aussi si la lettre aborde, même par allusion, un sujet que la famille a demandé d'éviter : **{{ gouts.a_eviter | join(", ") }}**. Cite le passage dans ta remarque.
+{% endif %}{% if gouts is defined and gouts and gouts.intensite %}- Intensité maximale choisie par le parent : **{{ gouts.intensite }}** (douce < aventure < frissons). Un passage plus intense que ce réglage vaut au plus 3.
+{% endif %}
 ### 6. `ressemblance_heros` (sur 10) — agent : `dessinateur`
 Signes distinctifs à retrouver : {{ hero.signes_distinctifs | join(", ") }}.
 - **10** : sur chaque illustration où il apparaît, le héros porte tous ses signes distinctifs et reste le même d'une image à l'autre (visage, coiffure, tenue, âge).

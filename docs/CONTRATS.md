@@ -25,6 +25,16 @@ Python 3.11+. Texte : Claude (API Anthropic). Images : Gemini « Nano Banana » 
 ```
 `co_lecteurs` : prénoms des autres enfants qui lisent des répliques (frères, sœurs, copains).
 
+`preferences` (optionnel, `null` par défaut) : goûts et garde-fous saisis par le parent dans le formulaire (`web/lib/fiche.ts`). Objet libre, conservé tel quel de bout en bout (`hero.json`, export web). Clés connues :
+```json
+"preferences": { "ton": {"principal": "humour", "secondaire": "mystere", "niveau_frisson": 1},
+  "interets": ["les énigmes"], "mission": "résoudre un mystère",
+  "compagnon": {"espece": "chat", "nom": "Pistache", "est_reel": false},
+  "a_eviter": ["fins tristes", "monstres effrayants"], "intensite": "douce | aventure | frissons",
+  "alerte_niveau": null, "explication_parent": "…" }
+```
+Le pipeline le passe aux prompts sous le nom `gouts`. `a_eviter` et `intensite` sont des **interdits** pour le Scénariste et le Rédacteur ; pour le Relecteur, un sujet de `a_eviter` présent dans la lettre rend `adequation_age` éliminatoire.
+
 ## ChapterRequest (entrée du workflow)
 ```json
 { "hero": { ... }, "chapitre_numero": 4, "chapitres_total": 12,

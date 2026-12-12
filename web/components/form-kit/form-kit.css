@@ -1,0 +1,128 @@
+/* form-kit : Illu (et ses dessins de repli), Bolide, PhotoReference. Tokens de brand/tokens.css (DA v1), avec valeurs de repli
+   pour rester autonome. Code couleur par rôle : parent bleu #1E4FD8 (texte blanc), enfant orange (texte encre).
+   Mouvements en transform et opacity, 300 ms au plus, aucun sous prefers-reduced-motion. Licence MIT. */
+
+.fk-role--parent { --fk-accent: #1E4FD8; --fk-sur-accent: #FFFFFF; }
+.fk-role--enfant { --fk-accent: var(--orange, #FF5F00); --fk-sur-accent: var(--encre, #04070A); }
+
+@keyframes fk-apparait { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Illu ---------- */
+.fk-illu {
+  position: relative; display: inline-block; flex: none; vertical-align: middle;
+  width: var(--fk-l, 120px); height: var(--fk-h, 120px); max-width: 100%;
+}
+.fk-illu__img {
+  width: 100%; height: 100%; object-fit: contain; display: block;
+  opacity: 0; transition: opacity 240ms var(--ease, cubic-bezier(.2,.8,.2,1));
+}
+.fk-illu__img[data-chargee] { opacity: 1; }
+.fk-illu__repli {
+  position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden;
+  border: 3px solid var(--encre, #04070A); border-radius: 18%;
+  animation: fk-apparait 200ms var(--ease, cubic-bezier(.2,.8,.2,1)) both;
+}
+.fk-illu > .fk-bolide__svg { position: absolute; inset: 0; animation: fk-apparait 200ms both; }
+.fk-illu__dessin { position: absolute; inset: 7%; width: 86%; height: 86%; }
+.fk-illu__forme {
+  position: absolute; inset: 14%; width: 72%; height: 72%;
+  fill: var(--blanc, #fff); stroke: var(--encre, #04070A); stroke-width: 5; stroke-linejoin: round; opacity: .9;
+}
+.fk-illu__initiale {
+  position: relative; font-family: var(--font-titre, 'Archivo', sans-serif); font-weight: 900; font-style: italic;
+  font-size: calc(var(--fk-l, 120px) * .32); line-height: 1; color: var(--encre, #04070A);
+}
+
+/* ---------- Bolide ---------- */
+/* Le glisseur et le cache sont déplacés par motion (ressort) : aucune transition CSS ici. */
+.fk-bolide { --fk-bolide: 96px; position: relative; width: 100%; padding-top: 4px; }
+.fk-bolide__rail {
+  position: relative; z-index: 1; height: calc(var(--fk-bolide) * 2 / 3);
+  /* Les roues se posent sur la piste. */
+  margin-bottom: calc(var(--fk-bolide) * -0.1 - 6px);
+  padding-right: var(--fk-bolide);
+}
+.fk-bolide__glisseur { width: 100%; height: 100%; }
+.fk-bolide__voiture { position: relative; width: var(--fk-bolide); height: 100%; }
+.fk-bolide__saut { display: block; width: 100%; height: 100%; }
+.fk-bolide__saut .fk-illu { width: 100%; height: 100%; transform: scaleX(-1); } /* dessiné nez à gauche, il roule vers la droite */
+.fk-bolide__svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+.fk-bolide__piste {
+  position: relative; height: 20px; overflow: hidden;
+  border: 3px solid var(--encre, #04070A); border-radius: 999px; background: var(--blanc, #fff);
+}
+.fk-bolide__damier {
+  position: absolute; inset: 0;
+  background: repeating-conic-gradient(var(--encre, #04070A) 0 25%, var(--blanc, #fff) 0 50%) 0 0/14px 14px;
+}
+/* Partie de route à parcourir : un cache crème qui recule devant le bolide. */
+.fk-bolide__zone { position: absolute; top: 0; bottom: 0; left: calc(var(--fk-bolide) / 2); right: calc(var(--fk-bolide) / 2); }
+.fk-bolide__cache {
+  position: absolute; inset: 0; background: var(--creme, #FDF9B4);
+  border-left: 3px solid var(--encre, #04070A);
+  background-image: repeating-linear-gradient(90deg, var(--gris-piste, #B5B2AA) 0 12px, transparent 12px 22px);
+  background-size: 100% 3px; background-position: 0 50%; background-repeat: no-repeat;
+}
+.fk-bolide__cache::after { /* prolonge le cache jusqu'au bout de la piste */
+  content: ""; position: absolute; top: 0; bottom: 0; left: 100%; width: var(--fk-bolide); background: var(--creme, #FDF9B4);
+}
+.fk-bolide__eclats { position: absolute; inset: 0; pointer-events: none; }
+.fk-eclat {
+  position: absolute; top: 10%; width: 14px; height: 14px;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+/* ---------- PhotoReference ---------- */
+.fk-photo { display: grid; gap: var(--s-3, 12px); max-width: 34rem; }
+.fk-photo__ligne { display: flex; align-items: center; gap: var(--s-4, 16px); }
+.fk-photo__rond {
+  flex: none; width: 96px; height: 96px; border-radius: 50%; overflow: hidden;
+  border: 4px solid var(--encre, #04070A); background: var(--blanc, #fff); box-shadow: 0 3px 0 var(--encre, #04070A);
+  display: grid; place-items: center;
+}
+.fk-photo__img { width: 100%; height: 100%; object-fit: cover; animation: fk-apparait 200ms both; }
+.fk-photo__silhouette { width: 64%; height: 64%; fill: var(--gris-clair, #ECEAE4); stroke: var(--encre, #04070A); stroke-width: 3; stroke-linejoin: round; }
+.fk-photo__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2, 8px) var(--s-4, 16px); min-width: 0; }
+.fk-photo__input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip: rect(0 0 0 0); }
+.fk-photo__bouton {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--s-4, 16px);
+  border: 3px solid var(--encre, #04070A); border-radius: 999px; box-shadow: 0 3px 0 var(--encre, #04070A);
+  background: var(--fk-accent, #1E4FD8); color: var(--fk-sur-accent, #fff);
+  font-family: var(--font-recit, 'Lexend', sans-serif); font-weight: 600; font-size: 1rem; line-height: 1.2; text-align: center;
+  cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: transform var(--m-out, 120ms) var(--ease, cubic-bezier(.2,.8,.2,1)), background-color var(--m-out, 120ms) var(--ease, cubic-bezier(.2,.8,.2,1));
+}
+.fk-photo__lien {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; border: 0; background: none;
+  font-family: var(--font-recit, 'Lexend', sans-serif); font-weight: 600; font-size: 1rem; color: inherit; cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px;
+}
+.fk-photo__lien--camera { display: none; }
+@media (pointer: coarse) { .fk-photo__lien--camera { display: inline-flex; } }
+.fk-photo__input:focus-visible + label { outline: 3px solid var(--turquoise, #18C8D0); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .fk-photo__bouton:hover { transform: translateY(-1px); background: color-mix(in srgb, var(--fk-accent, #1E4FD8) 86%, #04070A); transition-duration: var(--m-in, 150ms); }
+  .fk-photo__lien:hover { text-decoration-color: var(--fk-accent, #1E4FD8); }
+}
+.fk-photo__bouton:active { transform: translateY(2px) scale(.985); box-shadow: 0 1px 0 var(--encre, #04070A); transition-duration: var(--m-press, 90ms); }
+.fk-photo[aria-busy] .fk-photo__bouton { opacity: .7; cursor: progress; }
+.fk-photo__mention { font-size: .9375rem; line-height: 1.45; max-width: 46ch; }
+.fk-photo__erreur {
+  font-weight: 600; font-size: 1rem; padding: var(--s-2, 8px) var(--s-3, 12px);
+  background: var(--blanc, #fff); border: 3px solid var(--encre, #04070A); border-left: 10px solid var(--orange, #FF5F00); border-radius: 12px;
+}
+
+/* ---------- Mouvement réduit : rien ne bouge, tout reste lisible. ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .fk-illu__img, .fk-photo__bouton { transition: none !important; }
+  .fk-illu__repli, .fk-illu > .fk-bolide__svg, .fk-photo__img { animation: none !important; }
+  .fk-bolide__eclats { display: none; }
+  .fk-photo__bouton:active { transform: none; }
+}
+
+@media (max-width: 480px) {
+  .fk-photo__rond { width: 80px; height: 80px; }
+  .fk-photo__ligne { gap: var(--s-3, 12px); }
+  .fk-photo__bouton { padding: 0 var(--s-3, 12px); }
+}

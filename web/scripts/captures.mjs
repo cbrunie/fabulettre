@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
-const BASE = process.argv[2] ?? "http://localhost:3000";
+const BASE = process.argv.slice(2).find((a) => a.startsWith("http")) ?? "http://localhost:3000";
 const DOSSIER = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "docs", "captures");
 mkdirSync(DOSSIER, { recursive: true });
 
@@ -115,7 +115,9 @@ async function formulaire(format, viewport) {
   await page.getByRole("button", { name: "Changer" }).first().click();
   await capture(page, p("19-changer-univers"));
   await page.getByRole("button", { name: "Fermer" }).click();
-  await page.getByRole("button", { name: "Créer la première lettre" }).click();
+  await page.getByLabel(/Je suis le parent/).check();
+  await page.getByRole("button", { name: "Terminer la fiche du héros" }).click();
+  await page.getByText("Pour la démo").click();
   await capture(page, p("20-fiche-prete"), true);
 
   const duree = ((Date.now() - t0) / 1000).toFixed(1);
@@ -159,6 +161,7 @@ async function backoffice(format, viewport) {
   await capture(page, p("03-generation"), true);
   await page.goto(`${BASE}/backoffice/relecture/leo-ch4`, { waitUntil: "networkidle" });
   await capture(page, p("04-relecture"), format === "desktop");
+  await page.getByLabel(/Aucun sujet à éviter/).check();
   await page.getByRole("button", { name: "Valider" }).click();
   await capture(page, p("05-validee"));
   await page.goto(`${BASE}/backoffice/relecture/nina-ch1`, { waitUntil: "networkidle" });
@@ -173,6 +176,61 @@ async function backoffice(format, viewport) {
   if (erreurs.length) console.log("  ERREURS console :", erreurs);
   await ctx.close();
 }
+
+/** Captures mobiles des écrans corrigés en v2 (retours du panel et du jury). */
+async function v2() {
+  const ctx = await navigateur.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, locale: "fr-FR", hasTouch: true, isMobile: true });
+  const page = await ctx.newPage();
+  page.on("dialog", (d) => d.accept());
+  const c = (n, pleine = true) => capture(page, `mobile-v2-${n}`, pleine);
+  await page.goto(`${BASE}/inscription`, { waitUntil: "networkidle" });
+  await page.evaluate(() => localStorage.clear());
+  await page.reload({ waitUntil: "networkidle" });
+  // Rechargement dès l'écran 1 : le prénom est repris.
+  await page.getByRole("button", { name: "Créer le héros" }).click();
+  await page.getByLabel("Prénom du héros").fill("Zélie");
+  await page.reload({ waitUntil: "networkidle" });
+  await c("01-accueil-reprise-donnees");
+  await page.getByRole("button", { name: /Reprendre avec Zélie/ }).click();
+  await page.getByRole("button", { name: "Continuer" }).click();
+  await page.waitForSelector('[data-etape="age"]');
+  await page.getByRole("radio", { name: "7 ans" }).click();
+  await page.waitForSelector('[data-etape="niveau"]');
+  await c("02-niveau-parent-bleu", false);
+  await page.goto(`${BASE}/inscription`, { waitUntil: "networkidle" });
+  // Démo Timéo, puis écran « éviter » et carte.
+  await page.getByRole("button", { name: /Remplir avec Timéo/ }).click();
+  await page.waitForSelector('[data-etape="fin"]');
+  await page.getByRole("button", { name: "Modifier les sujets à éviter et l'intensité" }).click();
+  await page.waitForSelector('[data-etape="eviter"]');
+  await page.getByRole("button", { name: "Le noir" }).click();
+  await page.getByRole("radio", { name: /Douce/ }).click();
+  await c("03-eviter-selection");
+  await page.getByRole("button", { name: "Revenir à la carte" }).click();
+  await page.waitForSelector('[data-etape="fin"]');
+  // q6 modifiée depuis la carte : l'intensité « Douce » choisie par le parent reste.
+  await page.getByRole("button", { name: "Changer" }).nth(2).click();
+  await page.getByRole("button", { name: /Revoir la question/ }).click();
+  await page.waitForSelector('[data-etape="q6"]');
+  await c("04-enfant-garder-ce-choix", false);
+  await page.getByRole("radio", { name: /frisson/i }).first().click();
+  await page.waitForSelector('[data-etape="fin"]');
+  await c("05-carte-heros");
+  await page.getByLabel(/Je suis le parent/).check();
+  await page.getByRole("button", { name: "Terminer la fiche du héros" }).click();
+  await c("06-fin-parent", false);
+  await page.getByText("Pour la démo").click();
+  await c("07-fin-pour-la-demo");
+  await page.goto(`${BASE}/backoffice/relecture/timeo-ch1`, { waitUntil: "networkidle" });
+  await page.locator(".bo-panneau").scrollIntoViewIfNeeded();
+  await page.locator(".bo-panneau").screenshot({ path: path.join(DOSSIER, "mobile-v2-08-relecture-famille.png") });
+  console.log("  capture mobile-v2-08-relecture-famille");
+  await page.goto(`${BASE}/backoffice/couts`, { waitUntil: "networkidle" });
+  await c("09-couts-mock", false);
+  await ctx.close();
+}
+
+if (process.argv.includes("--v2")) { await v2(); await navigateur.close(); process.exit(0); }
 
 console.log("Formulaire, mobile 390 px");
 await formulaire("mobile", { width: 390, height: 844 });

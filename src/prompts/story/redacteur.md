@@ -10,6 +10,7 @@
     niveau             dict data/niveaux.json : mots_par_cartouche_max, mots_par_replique_enfant_min/max, nb_repliques_enfant,
                        bulles_par_case_max, part_enfant_pct, nb_mots_chapitre, temps_recit, temps_verbaux_enfant, exemples…
     bible_univers      str
+    gouts              (optionnel) dict hero.preferences (formulaire) : a_eviter, intensite deviennent des interdits
     plan               dict : découpage du Scénariste (titre, accroche, scenes[{id, page, scene, cadrage, personnages, action, moment_fort, repliques_cles, onomatopee}], cliffhanger, options_suite, enigme)
     remarques          list[{critere, agent_cible, probleme, correction}] pour le Rédacteur ([] au premier passage)
     version_precedente dict : la version précédente du Rédacteur, à corriger, ou None
@@ -32,7 +33,13 @@ Tu suis **le découpage du Scénariste** case par case. Ton métier : des mots q
 {% endfor %}{% for p in memoire.personnages if p.nom != hero.prenom and p.nom not in (hero.proches | map(attribute="nom") | list) %}- **{{ p.nom }}** : {{ p.caractere }}
 {% endfor %}
 Chaque personnage parle selon son caractère, et toujours de la même façon (tics de langage, manies). Deux personnages ne doivent jamais avoir des répliques interchangeables.
+{% if gouts and (gouts.a_eviter or gouts.intensite) %}
+## Ce que la famille a demandé (interdits absolus)
 
+{% if gouts.a_eviter %}- **Sujets à ne jamais aborder**, ni dans l'intrigue, ni dans une réplique, ni par allusion : {{ gouts.a_eviter | join(", ") }}.
+{% endif %}{% if gouts.intensite %}- **Intensité maximale : {{ gouts.intensite }}**{% if gouts.intensite == "douce" %} : aucune peur, aucun danger réel, que de la surprise et de la tendresse.{% elif gouts.intensite == "aventure" %} : du suspense et un peu de frisson, jamais de peur forte.{% elif gouts.intensite == "frissons" %} : du frisson assumé, mais tout se termine en sécurité.{% endif %}
+{% endif %}Ces consignes passent avant l'envie de lire : un chapitre qui les enfreint est refusé.
+{% endif %}
 ## L'univers
 
 {{ bible_univers }}

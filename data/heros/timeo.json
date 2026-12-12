@@ -1,0 +1,95 @@
+{
+  "id": "timeo",
+  "prenom": "Timéo",
+  "age": 8,
+  "classe": "CE2",
+  "niveau": "CE2",
+  "niveau_description": "Lit des phrases courtes seul, bute sur les mots longs, se fatigue après quelques lignes",
+  "apparence": "Garçon de 8 ans, cheveux bruns courts en épis, peau mate, pansement beige en travers de l'arête du nez, sweat à capuche orange (capuche dans le dos, cordons blancs). En ninja : sweat orange par-dessus une tunique, ceinture de tissu noire nouée sur le côté droit, pantalon ninja bleu nuit, shuriken en bois à la ceinture ; jamais de masque.",
+  "signes_distinctifs": [
+    "pansement sur le nez",
+    "sweat à capuche",
+    "cheveux bruns en épis"
+  ],
+  "caractere": "Drôle et courageux : blagueur de la bande, transforme chaque chute en blague, fonce quand il faut aider. Collectionne les cartes de ninjas légendaires et adore les énigmes.",
+  "proches": [
+    {
+      "nom": "Mamie Lise",
+      "role": "grand-mère",
+      "caractere": "Tient le dojo du village. Malicieuse, connaît tous les secrets du quartier, répond par un clin d'œil plutôt que par une réponse. Aide Timéo sans jamais lui donner la solution.",
+      "apparence": "Grand-mère souriante, cheveux blancs coupés courts, lunettes rondes dorées, gilet vert.",
+      "signes_distinctifs": [
+        "cheveux blancs courts",
+        "lunettes rondes dorées",
+        "gilet vert"
+      ],
+      "niveau": null
+    },
+    {
+      "nom": "Romane",
+      "role": "petite sœur (5 ans), co-lectrice",
+      "caractere": "Rigolote et intrépide : emprunte tout sans demander, veut faire comme son grand frère, crie « chut » plus fort que tout le monde. Répliques très courtes.",
+      "apparence": "Fille de 5 ans, peau mate comme Timéo, couettes noires, salopette jaune.",
+      "signes_distinctifs": [
+        "couettes noires",
+        "salopette jaune"
+      ],
+      "niveau": "CP"
+    },
+    {
+      "nom": "Papa",
+      "role": "papa",
+      "caractere": "Gentil et un peu distrait. Surgit toujours au moment où on ne l'attend pas.",
+      "apparence": "Homme d'une quarantaine d'années, barbe courte brune, chemise à carreaux bleus.",
+      "signes_distinctifs": [
+        "barbe courte brune",
+        "chemise à carreaux bleus"
+      ],
+      "niveau": null
+    },
+    {
+      "nom": "Pistache",
+      "role": "chat, compagnon du héros",
+      "caractere": "Chat gourmand et câlin, au flair infaillible : sent les pièges avant tout le monde, s'arrête net la patte en l'air. Ronronne quand il est fier.",
+      "apparence": "Chat crème au poil court, tache brune sur l'œil gauche, collier vert pistache avec un grelot.",
+      "signes_distinctifs": [
+        "tache brune sur l'œil gauche",
+        "collier vert pistache à grelot"
+      ],
+      "niveau": null
+    }
+  ],
+  "univers": "ninja",
+  "style_graphique": "manga",
+  "co_lecteurs": [
+    "Romane"
+  ],
+  "preferences": {
+    "type_prenom": "prenom",
+    "accord": "il",
+    "niveau_lecture_code": "N2",
+    "ton": {
+      "principal": "humour",
+      "secondaire": "mystere",
+      "niveau_frisson": 1
+    },
+    "interets": [
+      "les blagues",
+      "les énigmes",
+      "les cartes à collectionner"
+    ],
+    "mission": "résoudre un mystère",
+    "compagnon": {
+      "espece": "chat",
+      "nom": "Pistache",
+      "est_reel": false
+    },
+    "a_eviter": [
+      "fins tristes",
+      "monstres effrayants"
+    ],
+    "intensite": "aventure",
+    "explication_parent": "Timéo aime rire et se cacher sur les toits : nous lui proposons une saison ninja pleine d'humour et de petits mystères.",
+    "alerte_niveau": null
+  }
+}

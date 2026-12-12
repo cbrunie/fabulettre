@@ -1,0 +1,662 @@
+{
+  "bolide-1": {
+    "fichier": "bolide-1.webp",
+    "alt": "Une caisse à savon en planches de bois, avec une étoile jaune peinte et un fanion à damier",
+    "ratio": "4:3"
+  },
+  "bolide-2": {
+    "fichier": "bolide-2.webp",
+    "alt": "La caisse à savon reçoit un volant, des phares en bocaux et un premier coup de peinture orange",
+    "ratio": "4:3"
+  },
+  "bolide-3": {
+    "fichier": "bolide-3.webp",
+    "alt": "Le bolide est peint en orange, avec une bande crème et un klaxon jaune",
+    "ratio": "4:3"
+  },
+  "bolide-4": {
+    "fichier": "bolide-4.webp",
+    "alt": "Le bolide gagne un turbo bricolé turquoise qui crache des petits nuages",
+    "ratio": "4:3"
+  },
+  "bolide-5": {
+    "fichier": "bolide-5.webp",
+    "alt": "Le bolide porte un aileron turquoise et une bande à damier",
+    "ratio": "4:3"
+  },
+  "bolide-6": {
+    "fichier": "bolide-6.webp",
+    "alt": "Le bolide de héros est complet : cape turquoise au vent, médaille étoile, siège vide qui attend son pilote",
+    "ratio": "4:3"
+  },
+  "heros-timeo": {
+    "fichier": "heros-timeo.webp",
+    "alt": "Timéo, 8 ans, en ninja, cheveux bruns en épis, pansement sur le nez et sweat orange",
+    "ratio": "3:4"
+  },
+  "heros-leo": {
+    "fichier": "heros-leo.webp",
+    "alt": "Léo, 6 ans, en chevalier, lunettes rondes rouges et cheveux bouclés",
+    "ratio": "3:4"
+  },
+  "heros-nina": {
+    "fichier": "heros-nina.webp",
+    "alt": "Nina, 9 ans, en exploratrice, bandana bleu et sac à dos trop grand",
+    "ratio": "3:4"
+  },
+  "heros-ines": {
+    "fichier": "heros-ines.webp",
+    "alt": "Inès, 7 ans, en astronaute, longue tresse sur l'épaule",
+    "ratio": "3:4"
+  },
+  "heros-sacha": {
+    "fichier": "heros-sacha.webp",
+    "alt": "Sacha, 7 ans, en ninja, cheveux blonds et sweat vert",
+    "ratio": "3:4"
+  },
+  "cheveux-courts": {
+    "fichier": "cheveux-courts.webp",
+    "alt": "Enfant aux cheveux courts",
+    "ratio": "1:1"
+  },
+  "cheveux-longs": {
+    "fichier": "cheveux-longs.webp",
+    "alt": "Enfant aux cheveux longs",
+    "ratio": "1:1"
+  },
+  "cheveux-boucles": {
+    "fichier": "cheveux-boucles.webp",
+    "alt": "Enfant aux cheveux bouclés",
+    "ratio": "1:1"
+  },
+  "cheveux-frises": {
+    "fichier": "cheveux-frises.webp",
+    "alt": "Enfant aux cheveux frisés",
+    "ratio": "1:1"
+  },
+  "cheveux-raides": {
+    "fichier": "cheveux-raides.webp",
+    "alt": "Enfant aux cheveux raides",
+    "ratio": "1:1"
+  },
+  "cheveux-en_epis": {
+    "fichier": "cheveux-en_epis.webp",
+    "alt": "Enfant aux cheveux en épis",
+    "ratio": "1:1"
+  },
+  "cheveux-tresses": {
+    "fichier": "cheveux-tresses.webp",
+    "alt": "Enfant aux cheveux en tresses",
+    "ratio": "1:1"
+  },
+  "cheveux-rases": {
+    "fichier": "cheveux-rases.webp",
+    "alt": "Enfant aux cheveux rasés",
+    "ratio": "1:1"
+  },
+  "signe-lunettes": {
+    "fichier": "signe-lunettes.webp",
+    "alt": "Enfant avec des lunettes rondes",
+    "ratio": "1:1"
+  },
+  "signe-taches": {
+    "fichier": "signe-taches.webp",
+    "alt": "Enfant avec des taches de rousseur",
+    "ratio": "1:1"
+  },
+  "signe-dent": {
+    "fichier": "signe-dent.webp",
+    "alt": "Enfant qui sourit avec une dent en moins",
+    "ratio": "1:1"
+  },
+  "signe-appareil": {
+    "fichier": "signe-appareil.webp",
+    "alt": "Enfant qui sourit avec un appareil dentaire",
+    "ratio": "1:1"
+  },
+  "signe-pansement": {
+    "fichier": "signe-pansement.webp",
+    "alt": "Enfant avec un pansement sur le nez",
+    "ratio": "1:1"
+  },
+  "signe-capuche": {
+    "fichier": "signe-capuche.webp",
+    "alt": "Enfant en sweat à capuche",
+    "ratio": "1:1"
+  },
+  "signe-casquette": {
+    "fichier": "signe-casquette.webp",
+    "alt": "Enfant avec une casquette",
+    "ratio": "1:1"
+  },
+  "signe-bonnet": {
+    "fichier": "signe-bonnet.webp",
+    "alt": "Enfant avec un bonnet à pompon",
+    "ratio": "1:1"
+  },
+  "signe-bandeau": {
+    "fichier": "signe-bandeau.webp",
+    "alt": "Enfant avec un bandeau sur le front",
+    "ratio": "1:1"
+  },
+  "signe-sac": {
+    "fichier": "signe-sac.webp",
+    "alt": "Enfant avec un sac à dos beaucoup trop grand",
+    "ratio": "1:1"
+  },
+  "accueil-hero": {
+    "fichier": "accueil-hero.webp",
+    "alt": "Un parent et un enfant ouvrent une grande enveloppe d'où s'échappent un dragon, une fusée et des étoiles, à côté de la caisse à savon",
+    "ratio": "4:3"
+  },
+  "relais-hero": {
+    "fichier": "relais-hero.webp",
+    "alt": "Le parent tend le volant à l'enfant, comme un relais, devant le bolide orange",
+    "ratio": "4:3"
+  },
+  "fin-hero": {
+    "fichier": "fin-hero.webp",
+    "alt": "Le bolide de héros complet sur la ligne d'arrivée à damier, sous les confettis, siège vide qui attend son pilote",
+    "ratio": "4:3"
+  },
+  "univers-medieval": {
+    "fichier": "univers-medieval.webp",
+    "alt": "Un petit château fort et un gentil dragon : l'univers médiéval",
+    "ratio": "1:1"
+  },
+  "univers-espace": {
+    "fichier": "univers-espace.webp",
+    "alt": "Une fusée qui file entre les planètes : l'univers de l'espace",
+    "ratio": "1:1"
+  },
+  "univers-ninja": {
+    "fichier": "univers-ninja.webp",
+    "alt": "Des toits de temple sous la lune : l'univers ninja",
+    "ratio": "1:1"
+  },
+  "univers-aventure": {
+    "fichier": "univers-aventure.webp",
+    "alt": "Une jungle avec un pont de corde et une carte au trésor : l'univers aventure",
+    "ratio": "1:1"
+  },
+  "univers-vie_quotidienne": {
+    "fichier": "univers-vie_quotidienne.webp",
+    "alt": "Une maison avec un jardin et une balançoire : l'univers de tous les jours",
+    "ratio": "1:1"
+  },
+  "univers-dragons": {
+    "fichier": "univers-dragons.webp",
+    "alt": "Un grand dragon rigolo, ailes ouvertes",
+    "ratio": "1:1"
+  },
+  "univers-fusees": {
+    "fichier": "univers-fusees.webp",
+    "alt": "Une fusée qui décolle dans un nuage de fumée",
+    "ratio": "1:1"
+  },
+  "univers-aucun": {
+    "fichier": "univers-aucun.webp",
+    "alt": "Deux copains qui rient devant une maison",
+    "ratio": "1:1"
+  },
+  "cachette-chateau": {
+    "fichier": "cachette-chateau.webp",
+    "alt": "Un château fort avec un pont-levis",
+    "ratio": "1:1"
+  },
+  "cachette-lune": {
+    "fichier": "cachette-lune.webp",
+    "alt": "Une petite base sur la Lune",
+    "ratio": "1:1"
+  },
+  "cachette-toits": {
+    "fichier": "cachette-toits.webp",
+    "alt": "Le toit d'un temple, la nuit, sous la lune",
+    "ratio": "1:1"
+  },
+  "cachette-jungle": {
+    "fichier": "cachette-jungle.webp",
+    "alt": "Une cabane perchée dans un arbre de la jungle",
+    "ratio": "1:1"
+  },
+  "cachette-cabane": {
+    "fichier": "cachette-cabane.webp",
+    "alt": "Une cabane en bois au fond du jardin",
+    "ratio": "1:1"
+  },
+  "caractere-courageux": {
+    "fichier": "caractere-courageux.webp",
+    "alt": "Enfant courageux, debout sur un rocher face à une grosse vague",
+    "ratio": "1:1"
+  },
+  "caractere-curieux": {
+    "fichier": "caractere-curieux.webp",
+    "alt": "Enfant curieux qui observe un escargot à la loupe",
+    "ratio": "1:1"
+  },
+  "caractere-drole": {
+    "fichier": "caractere-drole.webp",
+    "alt": "Enfant drôle qui fait le clown avec une cuillère sur le nez",
+    "ratio": "1:1"
+  },
+  "caractere-prudent": {
+    "fichier": "caractere-prudent.webp",
+    "alt": "Enfant prudent qui teste une planche avant de traverser",
+    "ratio": "1:1"
+  },
+  "caractere-malin": {
+    "fichier": "caractere-malin.webp",
+    "alt": "Enfant malin qui attrape les biscuits avec une poulie bricolée",
+    "ratio": "1:1"
+  },
+  "caractere-gentil": {
+    "fichier": "caractere-gentil.webp",
+    "alt": "Enfant gentil qui abrite un chiot sous son parapluie",
+    "ratio": "1:1"
+  },
+  "caractere-reveur": {
+    "fichier": "caractere-reveur.webp",
+    "alt": "Enfant rêveur allongé dans l'herbe qui regarde les nuages",
+    "ratio": "1:1"
+  },
+  "caractere-rapide": {
+    "fichier": "caractere-rapide.webp",
+    "alt": "Enfant rapide qui court à toute vitesse",
+    "ratio": "1:1"
+  },
+  "accessoire-epee": {
+    "fichier": "accessoire-epee.webp",
+    "alt": "Une épée en bois et une cape",
+    "ratio": "1:1"
+  },
+  "accessoire-casque": {
+    "fichier": "accessoire-casque.webp",
+    "alt": "Un casque d'astronaute",
+    "ratio": "1:1"
+  },
+  "accessoire-bandeau": {
+    "fichier": "accessoire-bandeau.webp",
+    "alt": "Un bandeau de ninja et des chaussons pour marcher sans bruit",
+    "ratio": "1:1"
+  },
+  "accessoire-boussole": {
+    "fichier": "accessoire-boussole.webp",
+    "alt": "Une boussole et une loupe",
+    "ratio": "1:1"
+  },
+  "accessoire-doudou": {
+    "fichier": "accessoire-doudou.webp",
+    "alt": "Un doudou et un gros goûter",
+    "ratio": "1:1"
+  },
+  "compagnon-mini_dragon": {
+    "fichier": "compagnon-mini_dragon.webp",
+    "alt": "Étincelle, un mini-dragon qui éternue des étincelles",
+    "ratio": "1:1"
+  },
+  "compagnon-robot_chien": {
+    "fichier": "compagnon-robot_chien.webp",
+    "alt": "Bip, un chien-robot avec une antenne",
+    "ratio": "1:1"
+  },
+  "compagnon-renard": {
+    "fichier": "compagnon-renard.webp",
+    "alt": "Ombre, un renard mystérieux",
+    "ratio": "1:1"
+  },
+  "compagnon-perroquet": {
+    "fichier": "compagnon-perroquet.webp",
+    "alt": "Coco, un perroquet bavard",
+    "ratio": "1:1"
+  },
+  "compagnon-chat": {
+    "fichier": "compagnon-chat.webp",
+    "alt": "Caramel, un chat tout doux",
+    "ratio": "1:1"
+  },
+  "compagnon-personne": {
+    "fichier": "compagnon-personne.webp",
+    "alt": "Enfant en pose de héros, prêt à partir seul",
+    "ratio": "1:1"
+  },
+  "monstre-rigolo": {
+    "fichier": "monstre-rigolo.webp",
+    "alt": "Un monstre tout doux qui rit sous le lit",
+    "ratio": "1:1"
+  },
+  "monstre-frisson": {
+    "fichier": "monstre-frisson.webp",
+    "alt": "Deux grands yeux qui brillent sous le lit, un peu mystérieux",
+    "ratio": "1:1"
+  },
+  "monstre-enquete": {
+    "fichier": "monstre-enquete.webp",
+    "alt": "Enfant qui mène l'enquête sous le lit avec une lampe",
+    "ratio": "1:1"
+  },
+  "monstre-non_merci": {
+    "fichier": "monstre-non_merci.webp",
+    "alt": "Un lit douillet avec un ours en peluche et un chat qui dort : pas de monstre",
+    "ratio": "1:1"
+  },
+  "mission-tresor": {
+    "fichier": "mission-tresor.webp",
+    "alt": "Un coffre au trésor ouvert",
+    "ratio": "1:1"
+  },
+  "mission-animal": {
+    "fichier": "mission-animal.webp",
+    "alt": "Enfant qui sauve un chaton dans un arbre",
+    "ratio": "1:1"
+  },
+  "mission-mystere": {
+    "fichier": "mission-mystere.webp",
+    "alt": "Enfant qui suit des traces de pas avec une loupe",
+    "ratio": "1:1"
+  },
+  "mission-chevalier": {
+    "fichier": "mission-chevalier.webp",
+    "alt": "Enfant en armure de carton devant un château",
+    "ratio": "1:1"
+  },
+  "mission-astronaute": {
+    "fichier": "mission-astronaute.webp",
+    "alt": "Enfant astronaute qui flotte au-dessus de la Lune",
+    "ratio": "1:1"
+  },
+  "mission-ami": {
+    "fichier": "mission-ami.webp",
+    "alt": "Enfant qui aide un copain à grimper",
+    "ratio": "1:1"
+  },
+  "mission-explorer": {
+    "fichier": "mission-explorer.webp",
+    "alt": "Enfant explorateur avec une carte devant un chemin inconnu",
+    "ratio": "1:1"
+  },
+  "passion-le foot": {
+    "fichier": "passion-le-foot.webp",
+    "alt": "Un ballon de foot qui entre dans le but",
+    "ratio": "1:1"
+  },
+  "passion-les dinosaures": {
+    "fichier": "passion-les-dinosaures.webp",
+    "alt": "Un gentil dinosaure",
+    "ratio": "1:1"
+  },
+  "passion-les blagues": {
+    "fichier": "passion-les-blagues.webp",
+    "alt": "Une boîte à surprise qui fait rire",
+    "ratio": "1:1"
+  },
+  "passion-les énigmes": {
+    "fichier": "passion-les-enigmes.webp",
+    "alt": "Un puzzle avec une pièce qui manque",
+    "ratio": "1:1"
+  },
+  "passion-les volcans": {
+    "fichier": "passion-les-volcans.webp",
+    "alt": "Un volcan qui fume",
+    "ratio": "1:1"
+  },
+  "passion-la danse": {
+    "fichier": "passion-la-danse.webp",
+    "alt": "Enfant qui danse",
+    "ratio": "1:1"
+  },
+  "passion-les crêpes": {
+    "fichier": "passion-les-crepes.webp",
+    "alt": "Une crêpe qui saute au-dessus de la poêle",
+    "ratio": "1:1"
+  },
+  "passion-les cartes à collectionner": {
+    "fichier": "passion-les-cartes-a-collectionner.webp",
+    "alt": "Un éventail de cartes à collectionner",
+    "ratio": "1:1"
+  },
+  "proche-maman": {
+    "fichier": "proche-maman.webp",
+    "alt": "Une maman souriante",
+    "ratio": "1:1"
+  },
+  "proche-papa": {
+    "fichier": "proche-papa.webp",
+    "alt": "Un papa qui fait un clin d'œil",
+    "ratio": "1:1"
+  },
+  "proche-mamie": {
+    "fichier": "proche-mamie.webp",
+    "alt": "Une mamie malicieuse",
+    "ratio": "1:1"
+  },
+  "proche-papi": {
+    "fichier": "proche-papi.webp",
+    "alt": "Un papi jovial avec une casquette plate",
+    "ratio": "1:1"
+  },
+  "proche-soeur": {
+    "fichier": "proche-soeur.webp",
+    "alt": "Une petite sœur qui rigole",
+    "ratio": "1:1"
+  },
+  "proche-frere": {
+    "fichier": "proche-frere.webp",
+    "alt": "Un grand frère avec un sourire en coin",
+    "ratio": "1:1"
+  },
+  "proche-copain": {
+    "fichier": "proche-copain.webp",
+    "alt": "Deux copains qui se tapent dans la main",
+    "ratio": "1:1"
+  },
+  "proche-maitre": {
+    "fichier": "proche-maitre.webp",
+    "alt": "Un maître ou une maîtresse avec un livre",
+    "ratio": "1:1"
+  },
+  "niveau-N1": {
+    "fichier": "niveau-n1.webp",
+    "alt": "Une tortue qui avance doucement avec un livre sur la carapace",
+    "ratio": "1:1"
+  },
+  "niveau-N2": {
+    "fichier": "niveau-n2.webp",
+    "alt": "Un petit vélo à roulettes avec deux livres dans le panier",
+    "ratio": "1:1"
+  },
+  "niveau-N3": {
+    "fichier": "niveau-n3.webp",
+    "alt": "Une trottinette qui roule avec un livre accroché au guidon",
+    "ratio": "1:1"
+  },
+  "niveau-N4": {
+    "fichier": "niveau-n4.webp",
+    "alt": "Une fusée en carton qui décolle avec un livre",
+    "ratio": "1:1"
+  },
+  "age-6": {
+    "fichier": "age-6.webp",
+    "alt": "Un gâteau d'anniversaire avec 6 bougies",
+    "ratio": "1:1"
+  },
+  "age-7": {
+    "fichier": "age-7.webp",
+    "alt": "Un gâteau d'anniversaire avec 7 bougies",
+    "ratio": "1:1"
+  },
+  "age-8": {
+    "fichier": "age-8.webp",
+    "alt": "Un gâteau d'anniversaire avec 8 bougies",
+    "ratio": "1:1"
+  },
+  "age-9": {
+    "fichier": "age-9.webp",
+    "alt": "Un gâteau d'anniversaire avec 9 bougies",
+    "ratio": "1:1"
+  },
+  "age-10": {
+    "fichier": "age-10.webp",
+    "alt": "Un gâteau d'anniversaire avec 10 bougies",
+    "ratio": "1:1"
+  },
+  "age-11": {
+    "fichier": "age-11.webp",
+    "alt": "Un gâteau d'anniversaire avec 11 bougies",
+    "ratio": "1:1"
+  },
+  "age-12": {
+    "fichier": "age-12.webp",
+    "alt": "Un gâteau d'anniversaire avec 12 bougies",
+    "ratio": "1:1"
+  },
+  "intensite-douce": {
+    "fichier": "intensite-douce.webp",
+    "alt": "Un village paisible au clair de lune : aventures douces",
+    "ratio": "1:1"
+  },
+  "intensite-aventure": {
+    "fichier": "intensite-aventure.webp",
+    "alt": "Un chemin de montagne ensoleillé avec un pont de corde : de l'aventure",
+    "ratio": "1:1"
+  },
+  "intensite-frissons": {
+    "fichier": "intensite-frissons.webp",
+    "alt": "Une vieille maison au crépuscule et une chouette : de légers frissons",
+    "ratio": "1:1"
+  },
+  "ton-humour": {
+    "fichier": "ton-humour.webp",
+    "alt": "Un perroquet rigolo avec des lunettes farces : l'humour",
+    "ratio": "1:1"
+  },
+  "ton-mystere": {
+    "fichier": "ton-mystere.webp",
+    "alt": "Des traces de pas jusqu'à une porte entrouverte : le mystère",
+    "ratio": "1:1"
+  },
+  "ton-frisson": {
+    "fichier": "ton-frisson.webp",
+    "alt": "L'ombre géante d'un tout petit chat : le frisson",
+    "ratio": "1:1"
+  },
+  "ton-tendresse": {
+    "fichier": "ton-tendresse.webp",
+    "alt": "Un renard et un chat blottis dans la même écharpe : la tendresse",
+    "ratio": "1:1"
+  },
+  "style-bd_europeenne": {
+    "fichier": "style-bd_europeenne.webp",
+    "alt": "Une scène dessinée en BD européenne",
+    "ratio": "1:1"
+  },
+  "style-comic_us": {
+    "fichier": "style-comic_us.webp",
+    "alt": "Une scène dessinée en comic américain",
+    "ratio": "1:1"
+  },
+  "style-manga": {
+    "fichier": "style-manga.webp",
+    "alt": "Une scène dessinée en manga",
+    "ratio": "1:1"
+  },
+  "vitrine-famille": {
+    "fichier": "vitrine-famille.webp",
+    "alt": "Timéo lit sa lettre à voix haute sur le canapé, sa petite sœur rit, son papa sourit et le chat somnole",
+    "ratio": "4:3"
+  },
+  "vitrine-hero": {
+    "fichier": "vitrine-hero.webp",
+    "alt": "Une grande enveloppe ouverte d'où jaillissent Léo le chevalier, Inès l'astronaute et Nina l'exploratrice, avec un dragon et des étoiles",
+    "ratio": "16:9"
+  },
+  "vitrine-enfant-lit": {
+    "fichier": "vitrine-enfant-lit.webp",
+    "alt": "Timéo, ravi, lit sa lettre assis sur son lit, son chat regarde par-dessus son épaule",
+    "ratio": "4:3"
+  },
+  "vitrine-boite-aux-lettres": {
+    "fichier": "vitrine-boite-aux-lettres.webp",
+    "alt": "Une boîte aux lettres turquoise d'où dépasse une enveloppe scellée d'une étoile, avec un mini-dragon et des étoiles qui s'en échappent",
+    "ratio": "4:3"
+  },
+  "vitrine-etape-1": {
+    "fichier": "vitrine-etape-1.webp",
+    "alt": "Timéo et son papa choisissent les ingrédients de l'histoire sur une tablette",
+    "ratio": "1:1"
+  },
+  "vitrine-etape-2": {
+    "fichier": "vitrine-etape-2.webp",
+    "alt": "Une plume, un crayon et une loupe à étoile écrivent, dessinent et relisent ensemble le chapitre",
+    "ratio": "1:1"
+  },
+  "vitrine-etape-3": {
+    "fichier": "vitrine-etape-3.webp",
+    "alt": "Timéo court chercher sa lettre dans la boîte aux lettres, suivi de son chat",
+    "ratio": "1:1"
+  },
+  "vitrine-etape-4": {
+    "fichier": "vitrine-etape-4.webp",
+    "alt": "Timéo coche la suite de son histoire sur sa lettre : la grotte du dragon ou le pont de corde",
+    "ratio": "1:1"
+  },
+  "vitrine-parent-confiance": {
+    "fichier": "vitrine-parent-confiance.webp",
+    "alt": "Le papa de Timéo lit tranquillement la lettre qui sort de l'imprimante, rassuré et fier",
+    "ratio": "4:3"
+  },
+  "vitrine-univers-medieval": {
+    "fichier": "vitrine-univers-medieval.webp",
+    "alt": "Léo le chevalier sur le pont-levis d'un château, un gentil dragon et son chat Moustache",
+    "ratio": "4:3"
+  },
+  "vitrine-univers-espace": {
+    "fichier": "vitrine-univers-espace.webp",
+    "alt": "Inès l'astronaute flotte près de sa fusée et attrape une petite planète",
+    "ratio": "4:3"
+  },
+  "vitrine-univers-ninja": {
+    "fichier": "vitrine-univers-ninja.webp",
+    "alt": "Sacha le ninja saute de toit en toit sous la lune, son chien Biscuit le regarde",
+    "ratio": "4:3"
+  },
+  "vitrine-univers-aventure": {
+    "fichier": "vitrine-univers-aventure.webp",
+    "alt": "Nina l'exploratrice traverse un pont de corde dans la jungle",
+    "ratio": "4:3"
+  },
+  "vitrine-univers-vie_quotidienne": {
+    "fichier": "vitrine-univers-vie_quotidienne.webp",
+    "alt": "Timéo et sa sœur mènent l'enquête dans leur rue en suivant des traces de pattes",
+    "ratio": "4:3"
+  },
+  "deco-etoile": {
+    "fichier": "deco-etoile.webp",
+    "alt": "Étoile jaune",
+    "ratio": "1:1"
+  },
+  "deco-nuage": {
+    "fichier": "deco-nuage.webp",
+    "alt": "Nuage crème",
+    "ratio": "1:1"
+  },
+  "deco-plume": {
+    "fichier": "deco-plume.webp",
+    "alt": "Plume turquoise",
+    "ratio": "1:1"
+  },
+  "deco-enveloppe": {
+    "fichier": "deco-enveloppe.webp",
+    "alt": "Enveloppe scellée d'une étoile",
+    "ratio": "1:1"
+  },
+  "deco-crayon": {
+    "fichier": "deco-crayon.webp",
+    "alt": "Crayon jaune",
+    "ratio": "1:1"
+  },
+  "deco-tache-encre": {
+    "fichier": "deco-tache-encre.webp",
+    "alt": "Tache d'encre",
+    "ratio": "1:1"
+  }
+}

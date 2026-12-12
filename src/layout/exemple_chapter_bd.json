@@ -70,10 +70,9 @@
           "bulles": [
             {
               "personnage": "Moustache",
-              "voix": "enfant",
+              "voix": "parent",
               "type": "parole",
-              "texte": "Miaou !",
-              "lecteur": "Léo"
+              "texte": "Miaou !"
             }
           ],
           "onomatopee": "CRRIII"
@@ -221,10 +220,9 @@
       "texte": "Tom tire l'anneau de fer."
     },
     {
-      "voix": "enfant",
+      "voix": "parent",
       "personnage": "Moustache",
-      "texte": "Miaou !",
-      "lecteur": "Léo"
+      "texte": "Miaou !"
     },
     {
       "voix": "parent",

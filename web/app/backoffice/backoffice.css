@@ -34,7 +34,7 @@
 .bo-qui-compteur { display: flex; align-items: center; gap: var(--s-2); padding: var(--s-2) var(--s-4) var(--s-2) var(--s-2); border: var(--contour); border-radius: var(--rayon); background: var(--blanc); box-shadow: var(--ombre-s); cursor: pointer; text-align: left; transition: transform var(--m-out) var(--ease); }
 .bo-qui-compteur__n { display: grid; place-items: center; width: 52px; height: 52px; font-family: var(--font-titre); font-weight: 900; font-style: italic; font-size: 26px; clip-path: polygon(50% 0%, 61% 14%, 79% 7%, 80% 25%, 98% 28%, 89% 44%, 100% 58%, 83% 66%, 86% 84%, 67% 82%, 57% 98%, 45% 85%, 27% 95%, 23% 77%, 5% 73%, 13% 56%, 0% 42%, 16% 32%, 12% 14%, 31% 15%); }
 .bo-qui-compteur--agents .bo-qui-compteur__n { background: var(--turquoise); }
-.bo-qui-compteur--gestionnaire .bo-qui-compteur__n { background: var(--orange); color: var(--blanc); }
+.bo-qui-compteur--gestionnaire .bo-qui-compteur__n { background: var(--orange); color: var(--encre); }
 .bo-qui-compteur--famille .bo-qui-compteur__n { background: var(--jaune); }
 .bo-qui-compteur__l { font-size: 14px; line-height: 1.25; }
 .bo-qui-compteur[aria-pressed="true"] { background: var(--encre); color: var(--blanc); }
@@ -51,7 +51,7 @@
 /* Pastilles de statut : chaque statut sa couleur, lisible aussi en niveaux de gris grâce au libellé. */
 .bo-statut { display: inline-block; padding: 2px 10px; border: 2.5px solid var(--encre); border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; background: var(--blanc); }
 .bo-statut--a_generer { background: var(--turquoise); }
-.bo-statut--a_relire { background: var(--orange); color: var(--blanc); }
+.bo-statut--a_relire { background: var(--orange); color: var(--encre); }
 .bo-statut--a_envoyer { background: var(--jaune); }
 .bo-statut--attente_choix { background: var(--creme); }
 .bo-statut--a_relancer { background: #FFD3B8; }
@@ -193,3 +193,16 @@
   .bo-qui-compteur { flex-direction: column; text-align: center; padding: var(--s-2); gap: 4px; }
   .bo-qui-compteur__l { font-size: 13px; }
 }
+
+/* ---------- Relecture : ce que la famille a demandé ---------- */
+.bo-famille { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-3) var(--s-4); background: var(--creme); border: 3px solid var(--encre); border-radius: var(--rayon-s); }
+.bo-famille__liste { margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+.bo-famille__ligne { display: grid; grid-template-columns: 8.5em 1fr; gap: var(--s-2); }
+.bo-famille__ligne dt { font-weight: 600; }
+.bo-famille__ligne dd { margin: 0; }
+.bo-famille__ligne--cle { padding: 6px var(--s-2); background: var(--blanc); border-left: 6px solid var(--orange); border-radius: 6px; }
+.bo-famille__sujets { display: flex; flex-wrap: wrap; gap: 4px; }
+.bo-famille__alerte { display: block; margin-top: 4px; }
+.bo-verif { display: flex; align-items: flex-start; gap: var(--s-3); min-height: 44px; padding: var(--s-2) var(--s-3); background: var(--blanc); border: 3px solid var(--encre); border-radius: var(--rayon-s); font-weight: 600; cursor: pointer; }
+.bo-verif input { flex: none; width: 26px; height: 26px; margin: 0; accent-color: var(--encre); cursor: pointer; }
+.bo-tag--mock { margin: 0 0 0 6px; text-transform: none; letter-spacing: 0; }

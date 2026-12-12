@@ -170,7 +170,7 @@
       <p class="enigme-consigne">{{ chapter.enigme.consigne | typo }}</p>
       <p class="enigme-contenu">{{ chapter.enigme.contenu }}</p>
       {%- if chapter.enigme.solution %}
-      <div class="reponse-enigme">{% for _ in chapter.enigme.solution | replace(" ", "") %}<span></span>{% endfor %}</div>
+      <div class="reponse-enigme">{% for _ in (chapter.enigme.solution.split(":")[0]) | replace(" ", "") | trim %}<span></span>{% endfor %}</div>
       {%- endif %}
     </div>
     {%- endif %}

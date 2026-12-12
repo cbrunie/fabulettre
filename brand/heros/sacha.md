@@ -44,7 +44,8 @@ Garçon de 7 ans, environ 5,5 têtes de haut, mince, grands yeux bleu-gris rêve
 ## Proches (description figée)
 - **Zoé** (copine) : 7 ans, peau brun foncé, cheveux crépus en deux gros macarons, kimono d'entraînement violet, grand sourire, carnet de croquis à la main.
 - **Biscuit** (chien) : petit chien beige clair aux oreilles tombantes marron, tache marron autour de l'œil droit, foulard rouge noué au cou.
-- **Le maître** : vieil homme petit, longue barbe blanche, kimono gris, bâton de bambou.
+- **Le maître** (Maître Hiro) : vieil homme petit, longue barbe blanche, kimono gris, bâton de bambou.
+- **L'ombre** (voleur du rouleau, apparu au chapitre 2) : silhouette mince en kimono sombre, capuche rabattue qui laisse le visage dans l'ombre (jamais de masque), agile sur les toits, geste moqueur ; mystérieux, jamais effrayant.
 
 <!-- canon:debut -->
 HERO REFERENCE — SACHA (fixed for the whole season, never alter):

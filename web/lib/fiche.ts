@@ -35,6 +35,8 @@ export interface EtatFormulaire {
   proches: ProcheSaisi[];
   a_eviter: string[];
   intensite: Intensite;
+  /** Vrai dès que le parent a choisi l'intensité lui-même : q6 ne la préremplit plus. */
+  intensite_choisie: boolean;
   corrections: { univers?: Univers; style_graphique?: Style; ton?: Ton };
 }
 
@@ -54,6 +56,7 @@ export const ETAT_VIDE: EtatFormulaire = {
   proches: [],
   a_eviter: [],
   intensite: "aventure",
+  intensite_choisie: false,
   corrections: {},
 };
 
@@ -82,8 +85,21 @@ export const EXEMPLE_TIMEO: EtatFormulaire = {
   ],
   a_eviter: ["fins tristes", "monstres effrayants"],
   intensite: "aventure",
+  intensite_choisie: true,
   corrections: {},
 };
+
+/** Intensité après la réponse à q6 (monstre) : préremplie seulement si le parent ne l'a jamais choisie. */
+export function intensiteApresQ6(e: Pick<EtatFormulaire, "intensite" | "intensite_choisie">, q6: string): Intensite {
+  if (e.intensite_choisie) return e.intensite;
+  return q6 === "non_merci" ? "douce" : q6 === "frisson" ? "frissons" : "aventure";
+}
+
+/** Vrai si le formulaire contient au moins une réponse (on demande alors confirmation avant d'effacer). */
+export function aDesReponses(e: EtatFormulaire): boolean {
+  return !!e.prenom.trim() || e.age != null || e.signes.length > 0 || Object.keys(e.gouts).length > 0
+    || e.proches.length > 0 || e.a_eviter.length > 0 || !!e.cheveux_forme || !!e.cheveux_couleur;
+}
 
 const lib = <T extends { id: string; libelle: string }>(liste: T[], id: string | null | undefined) =>
   liste.find((o) => o.id === id)?.libelle ?? "";

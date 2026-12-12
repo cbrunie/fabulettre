@@ -1,0 +1,616 @@
+{
+  "titre": "Le rouleau qui parle à la lune",
+  "accroche": "Le rouleau est vide… sauf sous la lune.",
+  "planches": [
+    {
+      "page": 1,
+      "gabarit": "ouverture",
+      "cases": [
+        {
+          "id": "c1",
+          "scene": "Le dojo de nuit : parquet clair, tatamis, une lanterne en papier posée au sol qui éclaire d'une lumière chaude, une fenêtre en papier de riz à droite. Au centre, Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, à genoux sur le tatami, de face, tient sur ses genoux un rouleau de parchemin crème fermé par un ruban rouge, l'air sérieux. En face de lui, à gauche, Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, à genoux, penchée en avant, tend les deux mains vers le rouleau, impatiente, son carnet de croquis posé à côté d'elle. Au fond, près de la porte, Biscuit, petit chien beige aux oreilles tombantes marron, tache marron autour de l'œil droit, foulard rouge, couché, le museau sur les pattes, monte la garde.",
+          "cadrage": "plan_large",
+          "personnages": [
+            "Sacha",
+            "Zoé",
+            "Biscuit"
+          ],
+          "illustration_id": "ill-c1",
+          "cartouche": "Le voleur s'est enfui, mais personne ne dort au dojo. Sous la lanterne, Sacha pose le rouleau secret sur ses genoux. Biscuit surveille la porte. Zoé, elle, ne tient plus en place.",
+          "bulles": [
+            {
+              "personnage": "Zoé",
+              "voix": "enfant",
+              "lecteur": "Zoé",
+              "type": "parole",
+              "texte": "Allez, Sacha, ouvre-le ! Je veux savoir tout de suite !"
+            },
+            {
+              "personnage": "Sacha",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "parole",
+              "texte": "Maître Hiro a dit de l'ouvrir au bon moment."
+            },
+            {
+              "personnage": "Zoé",
+              "voix": "enfant",
+              "lecteur": "Zoé",
+              "type": "parole",
+              "texte": "Un voleur a essayé de le prendre. C'est le bon moment !"
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c2",
+          "scene": "Gros plan sur les mains de Sacha qui tirent le ruban rouge du rouleau de parchemin crème. Au-dessus, le visage de Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, de trois quarts, concentré, la mèche blonde sur le front. À côté, le visage de Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, tout près, yeux grands ouverts, qui retient son souffle.",
+          "cadrage": "gros_plan",
+          "personnages": [
+            "Sacha",
+            "Zoé"
+          ],
+          "illustration_id": "ill-c2",
+          "cartouche": "Sacha réfléchit. Zoé a raison, pour une fois. Un, deux… trois ! Le ruban rouge glisse, et le parchemin se déroule tout seul sur le tatami.",
+          "bulles": [
+            {
+              "personnage": "Sacha",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "parole",
+              "texte": "D'accord. À trois, on l'ouvre ensemble, toi et moi."
+            }
+          ],
+          "onomatopee": "FRRRT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "gabarit": "4-cases",
+      "cases": [
+        {
+          "id": "c3",
+          "scene": "Sur le tatami, sous la lanterne, le parchemin crème est déroulé : il est complètement blanc, sans aucun dessin. Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, à gauche, les bras levés au ciel, bouche grande ouverte, déçue. Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, à droite, de face, se gratte la tête, les yeux levés vers le plafond, en pleine réflexion.",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Sacha",
+            "Zoé"
+          ],
+          "illustration_id": "ill-c3",
+          "cartouche": "Rien. Pas un mot, pas un dessin. Le rouleau secret de Maître Hiro est aussi blanc qu'un bol de riz.",
+          "bulles": [
+            {
+              "personnage": "Zoé",
+              "voix": "enfant",
+              "lecteur": "Zoé",
+              "type": "cri",
+              "texte": "Il est vide ! Tout ça pour une feuille blanche ?"
+            },
+            {
+              "personnage": "Sacha",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "parole",
+              "texte": "Attends, Zoé. Maître Hiro ne fait jamais rien pour rien."
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c4",
+          "scene": "Dans le dojo, sous la lanterne. Biscuit, petit chien beige aux oreilles tombantes marron, tache marron autour de l'œil droit, foulard rouge, au centre, éternue très fort, les yeux fermés, les oreilles qui volent ; le parchemin crème s'envole au-dessus de lui vers la fenêtre en papier de riz ouverte. Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, à gauche, rit aux éclats en se tenant le ventre. Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, à droite, de face, tend les bras vers le parchemin qui vole, bouche ouverte.",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Sacha",
+            "Zoé",
+            "Biscuit"
+          ],
+          "illustration_id": "ill-c4",
+          "cartouche": "Biscuit vient renifler le parchemin. Son nez frétille. Ça chatouille, ça chatouille… ATCHOUM ! Le parchemin s'envole et retombe près de la fenêtre, en plein dans un rayon de lune. Zoé rit très fort. Puis elle fait « chut » à tout le monde.",
+          "bulles": [
+            {
+              "personnage": "Zoé",
+              "voix": "enfant",
+              "lecteur": "Zoé",
+              "type": "parole",
+              "texte": "Biscuit, tu es le pire ninja du monde ! Chut, chut !"
+            },
+            {
+              "personnage": "Sacha",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "parole",
+              "texte": "Il n'a pas fait exprès ! Pas vrai, Biscuit ?"
+            }
+          ],
+          "onomatopee": "ATCHOUM"
+        },
+        {
+          "id": "c5",
+          "scene": "Gros plan sur le parchemin crème posé au sol dans un rayon de lune bleuté qui entre par la fenêtre. Sur le papier apparaissent des traits argentés : une colline, un petit toit pointu de temple en haut de la colline, un croissant de lune, et tout en bas une rangée de petits traits argentés flous, illisibles. Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, à genoux au bord du rayon de lune, de trois quarts, les yeux brillants d'émerveillement, la bouche ouverte.",
+          "cadrage": "gros_plan",
+          "personnages": [
+            "Sacha"
+          ],
+          "illustration_id": "ill-c5",
+          "cartouche": "Sacha retient son souffle. Sous la lune, des traits d'argent apparaissent un à un : une colline, un toit pointu tout en haut… et, en bas du rouleau, une ligne de lettres bizarres : U F N Q M F.",
+          "bulles": [
+            {
+              "personnage": "Sacha",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "cri",
+              "texte": "Le rouleau ne parle qu'à la lumière de la lune !"
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c6",
+          "scene": "Près de la fenêtre du dojo, dans la lumière bleue de la lune. Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, assise en tailleur, dessine à toute vitesse dans son carnet de croquis en regardant le parchemin. Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, accroupi à côté d'elle, de face, montre Biscuit du doigt avec un grand sourire. Biscuit, petit chien beige aux oreilles tombantes marron, tache marron autour de l'œil droit, foulard rouge, assis, le museau en l'air, remue la queue, très fier.",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Sacha",
+            "Zoé",
+            "Biscuit"
+          ],
+          "illustration_id": "ill-c6",
+          "cartouche": "Zoé dessine plus vite que son ombre. Biscuit remue toute la queue : il a compris qu'il est le héros de la nuit. Sacha lui promet trois biscuits. Peut-être quatre.",
+          "bulles": [
+            {
+              "personnage": "Zoé",
+              "voix": "enfant",
+              "lecteur": "Zoé",
+              "type": "parole",
+              "texte": "Je recopie tout dans mon carnet, avant que ça s'efface !"
+            },
+            {
+              "personnage": "Sacha",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "parole",
+              "texte": "Tu vois ? C'est Biscuit qui a trouvé le secret !"
+            }
+          ],
+          "onomatopee": ""
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "gabarit": "choc",
+      "cases": [
+        {
+          "id": "c7",
+          "scene": "Près de la fenêtre du dojo, lumière de lune. Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, de face, tient le parchemin crème à deux mains et plisse les yeux, le front plissé, une main grattant ses épis blonds. Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, à côté de lui, regarde par-dessus son épaule, son carnet de croquis serré contre elle, un doigt levé comme si elle avait une idée.",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Sacha",
+            "Zoé"
+          ],
+          "illustration_id": "ill-c7",
+          "cartouche": "U, F, N, Q, M, F. Sacha relit dix fois. Puis il se souvient d'une phrase de Maître Hiro : « Chaque lettre en cache une autre, juste avant elle. »",
+          "bulles": [
+            {
+              "personnage": "Sacha",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "parole",
+              "texte": "Ce n'est pas un mot, Zoé. C'est un code secret !"
+            },
+            {
+              "personnage": "Zoé",
+              "voix": "enfant",
+              "lecteur": "Zoé",
+              "type": "parole",
+              "texte": "Un code de Maître Hiro… Il adore nous faire chercher !"
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c8",
+          "scene": "Dans le dojo, la lumière de lune a baissé. Au premier plan, Biscuit, petit chien beige aux oreilles tombantes marron, tache marron autour de l'œil droit, foulard rouge, le museau levé vers le plafond, le poil du dos hérissé, grogne tout bas. Derrière lui, Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, de face, serre le rouleau contre lui et lève les yeux vers le plafond, inquiet. Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, à côté, s'est figée, une main sur la bouche.",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Sacha",
+            "Zoé",
+            "Biscuit"
+          ],
+          "illustration_id": "ill-c8",
+          "cartouche": "Un nuage passe devant la lune. Les traits d'argent s'effacent. Soudain, Biscuit se fige. Il lève le museau vers le plafond et grogne tout bas.",
+          "bulles": [
+            {
+              "personnage": "Sacha",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "chuchote",
+              "texte": "Biscuit a senti quelque chose. Le voleur est revenu !"
+            }
+          ],
+          "onomatopee": "GRRR"
+        },
+        {
+          "id": "c9",
+          "scene": "Vue de l'intérieur du dojo, vers la grande fenêtre en papier de riz éclairée par la lune. Sur le papier se dessine l'ombre d'une silhouette accroupie sur le toit, en ombre chinoise. Au premier plan, en bas, Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, de trois quarts, la tête levée, les yeux écarquillés, serre le rouleau contre son sweat vert.",
+          "cadrage": "contre_plongee",
+          "personnages": [
+            "Sacha"
+          ],
+          "illustration_id": "ill-c9",
+          "cartouche": "Crac. Une tuile craque sur le toit. Sur le papier de la fenêtre, une ombre se dessine. Quelqu'un est accroupi là-haut, juste au-dessus d'eux.",
+          "bulles": [],
+          "onomatopee": "CRAC"
+        },
+        {
+          "id": "c10",
+          "scene": "Le jardin de pierres du dojo, de nuit, sous la lune : graviers ratissés, grosses pierres, une lanterne de pierre, le toit de tuiles du dojo au fond. Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, de face, sort en courant sans bruit, le rouleau serré sous le bras. Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet le suit sur la pointe des pieds, un doigt sur les lèvres. Biscuit, petit chien beige aux oreilles tombantes marron, tache marron autour de l'œil droit, foulard rouge trotte devant eux, le museau pointé vers le toit.",
+          "cadrage": "plan_large",
+          "personnages": [
+            "Sacha",
+            "Zoé",
+            "Biscuit"
+          ],
+          "illustration_id": "ill-c10",
+          "cartouche": "Sans un bruit, comme de vrais ninjas, ils se glissent dans le jardin de pierres. Biscuit montre le toit avec son museau.",
+          "bulles": [
+            {
+              "personnage": "Zoé",
+              "voix": "enfant",
+              "lecteur": "Zoé",
+              "type": "chuchote",
+              "texte": "Chut… Il est sur le toit. Il nous espionne depuis le début !"
+            },
+            {
+              "personnage": "Sacha",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "chuchote",
+              "texte": "Alors il a vu le rouleau briller, lui aussi…"
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c11",
+          "scene": "Contre-plongée depuis le jardin de pierres. En haut, debout sur le bord du toit de tuiles du dojo, devant une grosse lune ronde, une silhouette mince en kimono sombre, la capuche rabattue qui laisse le visage dans l'ombre, agite une feuille de papier d'une main, d'un air moqueur, prête à sauter sur le toit voisin. En bas, au premier plan, Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, de face, le rouleau serré contre lui, bouche ouverte, yeux écarquillés ; Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet à côté de lui, les poings serrés ; Biscuit, petit chien beige aux oreilles tombantes marron, tache marron autour de l'œil droit, foulard rouge aboie vers le toit. Mystérieux, pas effrayant.",
+          "cadrage": "contre_plongee",
+          "personnages": [
+            "Sacha",
+            "Zoé",
+            "Biscuit"
+          ],
+          "illustration_id": "ill-c11",
+          "cartouche": "Sur le toit, l'ombre se redresse devant la lune. Elle agite une feuille de papier. Elle aussi a recopié les lettres d'argent ! « Merci, petits ninjas ! » lance une voix. Puis l'ombre saute sur le toit voisin.",
+          "bulles": [
+            {
+              "personnage": "L'ombre",
+              "voix": "parent",
+              "lecteur": null,
+              "type": "cri",
+              "texte": "Le premier arrivé en haut de la colline gagne !"
+            },
+            {
+              "personnage": "Sacha",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "cri",
+              "texte": "Elle a le code, Zoé ! Elle va arriver avant nous !"
+            }
+          ],
+          "onomatopee": "OUAF OUAF"
+        }
+      ]
+    }
+  ],
+  "options_suite": [
+    "Grimper sur le toit pour suivre l'ombre",
+    "Courir vers la colline avec Zoé et Biscuit"
+  ],
+  "enigme": {
+    "type": "code_secret",
+    "consigne": "Aide Sacha à lire le code du rouleau. Maître Hiro dit : « Chaque lettre en cache une autre, juste avant elle. » Remplace chaque lettre par celle qui la précède dans l'alphabet (B devient A, C devient B…).",
+    "contenu": "A B C D E F G H I J K L M N O P Q R S T U V W X Y Z\n\nU   F   N   Q   M   F",
+    "solution": "TEMPLE : le rouleau envoie Sacha et Zoé au temple, en haut de la colline."
+  },
+  "memoire": {
+    "resume": "Chapitres 1 et 2. Maître Hiro a confié un rouleau secret à Sacha. La nuit, un voleur a essayé de le prendre, mais Biscuit l'a fait fuir. Sacha et Zoé ont ouvert le rouleau : il était vide. Un éternuement de Biscuit l'a fait tomber dans un rayon de lune, et des traits d'argent sont apparus : une colline, un toit pointu en haut, et un code, U F N Q M F. Le voleur, une ombre en kimono sombre, espionnait depuis le toit : il a recopié le code et file vers la colline.",
+    "faits_etablis": [
+      "Sacha est un jeune ninja du dojo de Maître Hiro",
+      "Maître Hiro a confié un rouleau secret à Sacha",
+      "Sacha et Zoé ont ouvert le rouleau ensemble en tirant le ruban rouge",
+      "Le parchemin semble vide : ses dessins n'apparaissent qu'à la lumière de la lune",
+      "Sous la lune, le rouleau montre une colline, un toit pointu en haut de la colline et le code U F N Q M F",
+      "Les traits d'argent s'effacent quand un nuage cache la lune",
+      "Maître Hiro répète : « Chaque lettre en cache une autre, juste avant elle. »",
+      "Zoé a recopié le dessin et le code dans son carnet de croquis",
+      "C'est un éternuement de Biscuit qui a fait tomber le parchemin dans le rayon de lune",
+      "Le voleur est une ombre mince en kimono sombre, capuche rabattue ; personne n'a vu son visage",
+      "L'ombre a espionné depuis le toit, a recopié le code et a lancé : « Le premier arrivé en haut de la colline gagne ! »",
+      "Sacha a promis trois biscuits (peut-être quatre) à Biscuit"
+    ],
+    "personnages": [
+      {
+        "nom": "Sacha",
+        "caractere": "jeune ninja rêveur, inventif, ami des animaux",
+        "etat": "dans le jardin de pierres, le rouleau serré contre lui"
+      },
+      {
+        "nom": "Zoé",
+        "caractere": "pratique et impatiente, dessine tout dans son carnet de croquis, rit fort puis fait « chut »",
+        "etat": "dans le jardin de pierres, le code recopié dans son carnet"
+      },
+      {
+        "nom": "Biscuit",
+        "caractere": "chien un peu peureux au flair infaillible, ferait tout pour un biscuit",
+        "etat": "aboie vers le toit, fier d'avoir révélé le secret du rouleau"
+      },
+      {
+        "nom": "Maître Hiro",
+        "caractere": "vieux maître calme qui parle par devinettes",
+        "etat": "absent du dojo cette nuit-là"
+      },
+      {
+        "nom": "L'ombre",
+        "caractere": "voleur mystérieux et moqueur, agile sur les toits",
+        "etat": "saute de toit en toit vers la colline, avec une copie du code"
+      }
+    ],
+    "objets": [
+      "le rouleau secret (parchemin crème à ruban rouge, ouvert ; ne parle qu'à la lumière de la lune)",
+      "le carnet de croquis de Zoé (avec la copie du dessin et du code)",
+      "la feuille de l'ombre (copie du code)",
+      "le shuriken en bois de Sacha",
+      "la lanterne en papier du dojo"
+    ],
+    "lieux": [
+      "le dojo de Maître Hiro",
+      "le jardin de pierres du dojo",
+      "le toit de tuiles du dojo",
+      "la colline au toit pointu (vue sur le rouleau)"
+    ],
+    "fils_ouverts": [
+      "Que veut dire le code U F N Q M F ?",
+      "Qu'est-ce qui attend en haut de la colline ?",
+      "Qui se cache sous la capuche de l'ombre ?",
+      "Pourquoi Maître Hiro a-t-il choisi Sacha ?"
+    ],
+    "niveau_courant": {
+      "niveau": "CE1",
+      "ajustement": 1
+    }
+  },
+  "blocs": [
+    {
+      "voix": "parent",
+      "texte": "Le voleur s'est enfui, mais personne ne dort au dojo. Sous la lanterne, Sacha pose le rouleau secret sur ses genoux. Biscuit surveille la porte. Zoé, elle, ne tient plus en place."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Zoé",
+      "lecteur": "Zoé",
+      "texte": "Allez, Sacha, ouvre-le ! Je veux savoir tout de suite !"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Sacha",
+      "texte": "Maître Hiro a dit de l'ouvrir au bon moment."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Zoé",
+      "lecteur": "Zoé",
+      "texte": "Un voleur a essayé de le prendre. C'est le bon moment !"
+    },
+    {
+      "voix": "parent",
+      "texte": "Sacha réfléchit. Zoé a raison, pour une fois. Un, deux… trois ! Le ruban rouge glisse, et le parchemin se déroule tout seul sur le tatami."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Sacha",
+      "texte": "D'accord. À trois, on l'ouvre ensemble, toi et moi."
+    },
+    {
+      "voix": "parent",
+      "texte": "Rien. Pas un mot, pas un dessin. Le rouleau secret de Maître Hiro est aussi blanc qu'un bol de riz."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Zoé",
+      "lecteur": "Zoé",
+      "texte": "Il est vide ! Tout ça pour une feuille blanche ?"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Sacha",
+      "texte": "Attends, Zoé. Maître Hiro ne fait jamais rien pour rien."
+    },
+    {
+      "voix": "parent",
+      "texte": "Biscuit vient renifler le parchemin. Son nez frétille. Ça chatouille, ça chatouille… ATCHOUM ! Le parchemin s'envole et retombe près de la fenêtre, en plein dans un rayon de lune. Zoé rit très fort. Puis elle fait « chut » à tout le monde."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Zoé",
+      "lecteur": "Zoé",
+      "texte": "Biscuit, tu es le pire ninja du monde ! Chut, chut !"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Sacha",
+      "texte": "Il n'a pas fait exprès ! Pas vrai, Biscuit ?"
+    },
+    {
+      "voix": "parent",
+      "texte": "Sacha retient son souffle. Sous la lune, des traits d'argent apparaissent un à un : une colline, un toit pointu tout en haut… et, en bas du rouleau, une ligne de lettres bizarres : U F N Q M F."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Sacha",
+      "texte": "Le rouleau ne parle qu'à la lumière de la lune !"
+    },
+    {
+      "voix": "parent",
+      "texte": "Zoé dessine plus vite que son ombre. Biscuit remue toute la queue : il a compris qu'il est le héros de la nuit. Sacha lui promet trois biscuits. Peut-être quatre."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Zoé",
+      "lecteur": "Zoé",
+      "texte": "Je recopie tout dans mon carnet, avant que ça s'efface !"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Sacha",
+      "texte": "Tu vois ? C'est Biscuit qui a trouvé le secret !"
+    },
+    {
+      "voix": "parent",
+      "texte": "U, F, N, Q, M, F. Sacha relit dix fois. Puis il se souvient d'une phrase de Maître Hiro : « Chaque lettre en cache une autre, juste avant elle. »"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Sacha",
+      "texte": "Ce n'est pas un mot, Zoé. C'est un code secret !"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Zoé",
+      "lecteur": "Zoé",
+      "texte": "Un code de Maître Hiro… Il adore nous faire chercher !"
+    },
+    {
+      "voix": "parent",
+      "texte": "Un nuage passe devant la lune. Les traits d'argent s'effacent. Soudain, Biscuit se fige. Il lève le museau vers le plafond et grogne tout bas."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Sacha",
+      "texte": "Biscuit a senti quelque chose. Le voleur est revenu !"
+    },
+    {
+      "voix": "parent",
+      "texte": "Crac. Une tuile craque sur le toit. Sur le papier de la fenêtre, une ombre se dessine. Quelqu'un est accroupi là-haut, juste au-dessus d'eux."
+    },
+    {
+      "voix": "parent",
+      "texte": "Sans un bruit, comme de vrais ninjas, ils se glissent dans le jardin de pierres. Biscuit montre le toit avec son museau."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Zoé",
+      "lecteur": "Zoé",
+      "texte": "Chut… Il est sur le toit. Il nous espionne depuis le début !"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Sacha",
+      "texte": "Alors il a vu le rouleau briller, lui aussi…"
+    },
+    {
+      "voix": "parent",
+      "texte": "Sur le toit, l'ombre se redresse devant la lune. Elle agite une feuille de papier. Elle aussi a recopié les lettres d'argent ! « Merci, petits ninjas ! » lance une voix. Puis l'ombre saute sur le toit voisin."
+    },
+    {
+      "voix": "parent",
+      "personnage": "L'ombre",
+      "texte": "Le premier arrivé en haut de la colline gagne !"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Sacha",
+      "texte": "Elle a le code, Zoé ! Elle va arriver avant nous !"
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "ill-c1",
+      "scene": "Le dojo de nuit : parquet clair, tatamis, une lanterne en papier posée au sol qui éclaire d'une lumière chaude, une fenêtre en papier de riz à droite. Au centre, Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, à genoux sur le tatami, de face, tient sur ses genoux un rouleau de parchemin crème fermé par un ruban rouge, l'air sérieux. En face de lui, à gauche, Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, à genoux, penchée en avant, tend les deux mains vers le rouleau, impatiente, son carnet de croquis posé à côté d'elle. Au fond, près de la porte, Biscuit, petit chien beige aux oreilles tombantes marron, tache marron autour de l'œil droit, foulard rouge, couché, le museau sur les pattes, monte la garde.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Sacha, 7 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c1):\nLe dojo de nuit : parquet clair, tatamis, une lanterne en papier posée au sol qui éclaire d'une lumière chaude, une fenêtre en papier de riz à droite. Au centre, Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, à genoux sur le tatami, de face, tient sur ses genoux un rouleau de parchemin crème fermé par un ruban rouge, l'air sérieux. En face de lui, à gauche, Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, à genoux, penchée en avant, tend les deux mains vers le rouleau, impatiente, son carnet de croquis posé à côté d'elle. Au fond, près de la porte, Biscuit, petit chien beige aux oreilles tombantes marron, tache marron autour de l'œil droit, foulard rouge, couché, le museau sur les pattes, monte la garde.\nCharacters visible in this panel: Sacha, Zoé, Biscuit. No other named character.\nUniverse: ninja. The setting must clearly belong to this universe.\n\nCAMERA: WIDE SHOT: the whole place is visible, characters seen full body and small in the frame (about one third of the image height), the setting tells where we are.\nFORMAT: wide landscape (16:9). Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 45% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Zoé, Sacha, Zoé. Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — SACHA (fixed for the whole season, never alter):\nA 7-year-old boy, about 5.5 heads tall, slim, fair rosy skin (#F6CDB0), big dreamy blue-grey eyes (#6E8FA8), often looking up.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Short STRAW-BLOND spiky hair (#F2CF5B) with one lock falling on his forehead.\n2. A beige cross-shaped BANDAGE on his LEFT KNEE; the knee is ALWAYS uncovered (trousers rolled up above the knees).\n3. An apple-GREEN HOODIE (#3BAA35), hood usually down on his back.\nOUTFIT (ninja universe): the green hoodie tied at the waist with a black belt knotted on his left side, charcoal-grey ninja trousers (#3A3D44) rolled up above the knees, grey cloth wraps on the ankles, ninja sandals; may carry a cream scroll with a red ribbon and a WOODEN shuriken on the belt. NEVER a face mask.\nPERSONALITY IN POSE: dreamy and inventive, friend of animals, often crouching next to his dog.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Zoé: 7 ans, peau brun foncé, cheveux crépus en deux gros macarons, kimono d'entraînement violet, grand sourire, carnet de croquis à la main.\n- Biscuit: petit chien beige clair aux oreilles tombantes marron, tache marron autour de l'œil droit, foulard rouge noué au cou.\nOnly these characters and Sacha appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Sacha: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — MANGA FOR CHILDREN (kodomo / young shonen), fixed for the whole season:\n- Line: fine, clean, tapered black ink lines (thin to thick), crisp contours, a few expressive lines for motion.\n- Characters: large expressive eyes with two white highlights, small nose and mouth, spiky or clearly shaped hair locks, child proportions (about 5 to 6 heads tall), simple chibi-like reactions allowed for strong emotions; generic style (do not imitate any specific artist or existing character).\n- Color: soft flat colors with one cel-shading tone, light pastel backgrounds; a light screentone dot texture is allowed in shadows only.\n- Shading: simple hard-edged cel shadows, light from the top left, no gradients on faces.\n- Effects: speed lines and focus lines drawn around the action, sparkles for magic or discovery (no lettering, no onomatopoeia).\n- Framing: cinematic angles (dutch angle for action, close-up for emotion), but the whole hero stays readable; backgrounds with simple Japanese-inspired settings (dojo, bamboo forest, rooftops) drawn lightly.\n- Avoid: realistic violence or blood, frightening demons, sexualized or adult designs, black-and-white-only rendering, heavy screentone over faces, Japanese or any other written characters, 3D render look.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Sacha has: cheveux blonds courts en épis, clearly visible.\n- Sacha has: pansement sur le genou gauche, clearly visible.\n- Sacha has: sweat à capuche vert, clearly visible.\n- Sacha's face is visible (front or three-quarter view) and looks 7 years old.\n- Aspect ratio 16:9; the TOP 45% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c2",
+      "scene": "Gros plan sur les mains de Sacha qui tirent le ruban rouge du rouleau de parchemin crème. Au-dessus, le visage de Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, de trois quarts, concentré, la mèche blonde sur le front. À côté, le visage de Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, tout près, yeux grands ouverts, qui retient son souffle.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Sacha, 7 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c2):\nGros plan sur les mains de Sacha qui tirent le ruban rouge du rouleau de parchemin crème. Au-dessus, le visage de Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, de trois quarts, concentré, la mèche blonde sur le front. À côté, le visage de Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, tout près, yeux grands ouverts, qui retient son souffle.\nCharacters visible in this panel: Sacha, Zoé. No other named character.\nUniverse: ninja. The setting must clearly belong to this universe.\n\nCAMERA: CLOSE-UP: one face or one object fills most of the panel; strong emotion or a key detail, simple background.\nFORMAT: very wide panoramic strip (21:9): spread the action horizontally. Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 43% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Sacha. Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — SACHA (fixed for the whole season, never alter):\nA 7-year-old boy, about 5.5 heads tall, slim, fair rosy skin (#F6CDB0), big dreamy blue-grey eyes (#6E8FA8), often looking up.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Short STRAW-BLOND spiky hair (#F2CF5B) with one lock falling on his forehead.\n2. A beige cross-shaped BANDAGE on his LEFT KNEE; the knee is ALWAYS uncovered (trousers rolled up above the knees).\n3. An apple-GREEN HOODIE (#3BAA35), hood usually down on his back.\nOUTFIT (ninja universe): the green hoodie tied at the waist with a black belt knotted on his left side, charcoal-grey ninja trousers (#3A3D44) rolled up above the knees, grey cloth wraps on the ankles, ninja sandals; may carry a cream scroll with a red ribbon and a WOODEN shuriken on the belt. NEVER a face mask.\nPERSONALITY IN POSE: dreamy and inventive, friend of animals, often crouching next to his dog.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Zoé: 7 ans, peau brun foncé, cheveux crépus en deux gros macarons, kimono d'entraînement violet, grand sourire, carnet de croquis à la main.\nOnly these characters and Sacha appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Sacha: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — MANGA FOR CHILDREN (kodomo / young shonen), fixed for the whole season:\n- Line: fine, clean, tapered black ink lines (thin to thick), crisp contours, a few expressive lines for motion.\n- Characters: large expressive eyes with two white highlights, small nose and mouth, spiky or clearly shaped hair locks, child proportions (about 5 to 6 heads tall), simple chibi-like reactions allowed for strong emotions; generic style (do not imitate any specific artist or existing character).\n- Color: soft flat colors with one cel-shading tone, light pastel backgrounds; a light screentone dot texture is allowed in shadows only.\n- Shading: simple hard-edged cel shadows, light from the top left, no gradients on faces.\n- Effects: speed lines and focus lines drawn around the action, sparkles for magic or discovery (no lettering, no onomatopoeia).\n- Framing: cinematic angles (dutch angle for action, close-up for emotion), but the whole hero stays readable; backgrounds with simple Japanese-inspired settings (dojo, bamboo forest, rooftops) drawn lightly.\n- Avoid: realistic violence or blood, frightening demons, sexualized or adult designs, black-and-white-only rendering, heavy screentone over faces, Japanese or any other written characters, 3D render look.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Sacha has: cheveux blonds courts en épis, clearly visible.\n- Sacha has: pansement sur le genou gauche, clearly visible.\n- Sacha has: sweat à capuche vert, clearly visible.\n- Sacha's face is visible (front or three-quarter view) and looks 7 years old.\n- Aspect ratio 21:9; the TOP 43% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c3",
+      "scene": "Sur le tatami, sous la lanterne, le parchemin crème est déroulé : il est complètement blanc, sans aucun dessin. Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, à gauche, les bras levés au ciel, bouche grande ouverte, déçue. Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, à droite, de face, se gratte la tête, les yeux levés vers le plafond, en pleine réflexion.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Sacha, 7 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c3):\nSur le tatami, sous la lanterne, le parchemin crème est déroulé : il est complètement blanc, sans aucun dessin. Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, à gauche, les bras levés au ciel, bouche grande ouverte, déçue. Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, à droite, de face, se gratte la tête, les yeux levés vers le plafond, en pleine réflexion.\nCharacters visible in this panel: Sacha, Zoé. No other named character.\nUniverse: ninja. The setting must clearly belong to this universe.\n\nCAMERA: MEDIUM SHOT: characters seen from the knees or the waist up, their gestures and faces clearly readable.\nFORMAT: very wide panoramic strip (21:9): spread the action horizontally. Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 45% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Zoé (shouting), Sacha. Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — SACHA (fixed for the whole season, never alter):\nA 7-year-old boy, about 5.5 heads tall, slim, fair rosy skin (#F6CDB0), big dreamy blue-grey eyes (#6E8FA8), often looking up.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Short STRAW-BLOND spiky hair (#F2CF5B) with one lock falling on his forehead.\n2. A beige cross-shaped BANDAGE on his LEFT KNEE; the knee is ALWAYS uncovered (trousers rolled up above the knees).\n3. An apple-GREEN HOODIE (#3BAA35), hood usually down on his back.\nOUTFIT (ninja universe): the green hoodie tied at the waist with a black belt knotted on his left side, charcoal-grey ninja trousers (#3A3D44) rolled up above the knees, grey cloth wraps on the ankles, ninja sandals; may carry a cream scroll with a red ribbon and a WOODEN shuriken on the belt. NEVER a face mask.\nPERSONALITY IN POSE: dreamy and inventive, friend of animals, often crouching next to his dog.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Zoé: 7 ans, peau brun foncé, cheveux crépus en deux gros macarons, kimono d'entraînement violet, grand sourire, carnet de croquis à la main.\nOnly these characters and Sacha appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Sacha: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — MANGA FOR CHILDREN (kodomo / young shonen), fixed for the whole season:\n- Line: fine, clean, tapered black ink lines (thin to thick), crisp contours, a few expressive lines for motion.\n- Characters: large expressive eyes with two white highlights, small nose and mouth, spiky or clearly shaped hair locks, child proportions (about 5 to 6 heads tall), simple chibi-like reactions allowed for strong emotions; generic style (do not imitate any specific artist or existing character).\n- Color: soft flat colors with one cel-shading tone, light pastel backgrounds; a light screentone dot texture is allowed in shadows only.\n- Shading: simple hard-edged cel shadows, light from the top left, no gradients on faces.\n- Effects: speed lines and focus lines drawn around the action, sparkles for magic or discovery (no lettering, no onomatopoeia).\n- Framing: cinematic angles (dutch angle for action, close-up for emotion), but the whole hero stays readable; backgrounds with simple Japanese-inspired settings (dojo, bamboo forest, rooftops) drawn lightly.\n- Avoid: realistic violence or blood, frightening demons, sexualized or adult designs, black-and-white-only rendering, heavy screentone over faces, Japanese or any other written characters, 3D render look.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Sacha has: cheveux blonds courts en épis, clearly visible.\n- Sacha has: pansement sur le genou gauche, clearly visible.\n- Sacha has: sweat à capuche vert, clearly visible.\n- Sacha's face is visible (front or three-quarter view) and looks 7 years old.\n- Aspect ratio 21:9; the TOP 45% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c4",
+      "scene": "Dans le dojo, sous la lanterne. Biscuit, petit chien beige aux oreilles tombantes marron, tache marron autour de l'œil droit, foulard rouge, au centre, éternue très fort, les yeux fermés, les oreilles qui volent ; le parchemin crème s'envole au-dessus de lui vers la fenêtre en papier de riz ouverte. Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, à gauche, rit aux éclats en se tenant le ventre. Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, à droite, de face, tend les bras vers le parchemin qui vole, bouche ouverte.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Sacha, 7 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c4):\nDans le dojo, sous la lanterne. Biscuit, petit chien beige aux oreilles tombantes marron, tache marron autour de l'œil droit, foulard rouge, au centre, éternue très fort, les yeux fermés, les oreilles qui volent ; le parchemin crème s'envole au-dessus de lui vers la fenêtre en papier de riz ouverte. Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, à gauche, rit aux éclats en se tenant le ventre. Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, à droite, de face, tend les bras vers le parchemin qui vole, bouche ouverte.\nCharacters visible in this panel: Sacha, Zoé, Biscuit. No other named character.\nUniverse: ninja. The setting must clearly belong to this universe.\n\nCAMERA: MEDIUM SHOT: characters seen from the knees or the waist up, their gestures and faces clearly readable.\nFORMAT: square (1:1): keep the composition centered and compact. Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 45% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Zoé, Sacha. Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — SACHA (fixed for the whole season, never alter):\nA 7-year-old boy, about 5.5 heads tall, slim, fair rosy skin (#F6CDB0), big dreamy blue-grey eyes (#6E8FA8), often looking up.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Short STRAW-BLOND spiky hair (#F2CF5B) with one lock falling on his forehead.\n2. A beige cross-shaped BANDAGE on his LEFT KNEE; the knee is ALWAYS uncovered (trousers rolled up above the knees).\n3. An apple-GREEN HOODIE (#3BAA35), hood usually down on his back.\nOUTFIT (ninja universe): the green hoodie tied at the waist with a black belt knotted on his left side, charcoal-grey ninja trousers (#3A3D44) rolled up above the knees, grey cloth wraps on the ankles, ninja sandals; may carry a cream scroll with a red ribbon and a WOODEN shuriken on the belt. NEVER a face mask.\nPERSONALITY IN POSE: dreamy and inventive, friend of animals, often crouching next to his dog.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Zoé: 7 ans, peau brun foncé, cheveux crépus en deux gros macarons, kimono d'entraînement violet, grand sourire, carnet de croquis à la main.\n- Biscuit: petit chien beige clair aux oreilles tombantes marron, tache marron autour de l'œil droit, foulard rouge noué au cou.\nOnly these characters and Sacha appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Sacha: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — MANGA FOR CHILDREN (kodomo / young shonen), fixed for the whole season:\n- Line: fine, clean, tapered black ink lines (thin to thick), crisp contours, a few expressive lines for motion.\n- Characters: large expressive eyes with two white highlights, small nose and mouth, spiky or clearly shaped hair locks, child proportions (about 5 to 6 heads tall), simple chibi-like reactions allowed for strong emotions; generic style (do not imitate any specific artist or existing character).\n- Color: soft flat colors with one cel-shading tone, light pastel backgrounds; a light screentone dot texture is allowed in shadows only.\n- Shading: simple hard-edged cel shadows, light from the top left, no gradients on faces.\n- Effects: speed lines and focus lines drawn around the action, sparkles for magic or discovery (no lettering, no onomatopoeia).\n- Framing: cinematic angles (dutch angle for action, close-up for emotion), but the whole hero stays readable; backgrounds with simple Japanese-inspired settings (dojo, bamboo forest, rooftops) drawn lightly.\n- Avoid: realistic violence or blood, frightening demons, sexualized or adult designs, black-and-white-only rendering, heavy screentone over faces, Japanese or any other written characters, 3D render look.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Sacha has: cheveux blonds courts en épis, clearly visible.\n- Sacha has: pansement sur le genou gauche, clearly visible.\n- Sacha has: sweat à capuche vert, clearly visible.\n- Sacha's face is visible (front or three-quarter view) and looks 7 years old.\n- Aspect ratio 1:1; the TOP 45% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c5",
+      "scene": "Gros plan sur le parchemin crème posé au sol dans un rayon de lune bleuté qui entre par la fenêtre. Sur le papier apparaissent des traits argentés : une colline, un petit toit pointu de temple en haut de la colline, un croissant de lune, et tout en bas une rangée de petits traits argentés flous, illisibles. Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, à genoux au bord du rayon de lune, de trois quarts, les yeux brillants d'émerveillement, la bouche ouverte.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Sacha, 7 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c5):\nGros plan sur le parchemin crème posé au sol dans un rayon de lune bleuté qui entre par la fenêtre. Sur le papier apparaissent des traits argentés : une colline, un petit toit pointu de temple en haut de la colline, un croissant de lune, et tout en bas une rangée de petits traits argentés flous, illisibles. Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, à genoux au bord du rayon de lune, de trois quarts, les yeux brillants d'émerveillement, la bouche ouverte.\nCharacters visible in this panel: Sacha. No other named character.\nUniverse: ninja. The setting must clearly belong to this universe.\n\nCAMERA: CLOSE-UP: one face or one object fills most of the panel; strong emotion or a key detail, simple background.\nFORMAT: square (1:1): keep the composition centered and compact. Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 43% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Sacha (shouting). Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — SACHA (fixed for the whole season, never alter):\nA 7-year-old boy, about 5.5 heads tall, slim, fair rosy skin (#F6CDB0), big dreamy blue-grey eyes (#6E8FA8), often looking up.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Short STRAW-BLOND spiky hair (#F2CF5B) with one lock falling on his forehead.\n2. A beige cross-shaped BANDAGE on his LEFT KNEE; the knee is ALWAYS uncovered (trousers rolled up above the knees).\n3. An apple-GREEN HOODIE (#3BAA35), hood usually down on his back.\nOUTFIT (ninja universe): the green hoodie tied at the waist with a black belt knotted on his left side, charcoal-grey ninja trousers (#3A3D44) rolled up above the knees, grey cloth wraps on the ankles, ninja sandals; may carry a cream scroll with a red ribbon and a WOODEN shuriken on the belt. NEVER a face mask.\nPERSONALITY IN POSE: dreamy and inventive, friend of animals, often crouching next to his dog.\n\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Sacha: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — MANGA FOR CHILDREN (kodomo / young shonen), fixed for the whole season:\n- Line: fine, clean, tapered black ink lines (thin to thick), crisp contours, a few expressive lines for motion.\n- Characters: large expressive eyes with two white highlights, small nose and mouth, spiky or clearly shaped hair locks, child proportions (about 5 to 6 heads tall), simple chibi-like reactions allowed for strong emotions; generic style (do not imitate any specific artist or existing character).\n- Color: soft flat colors with one cel-shading tone, light pastel backgrounds; a light screentone dot texture is allowed in shadows only.\n- Shading: simple hard-edged cel shadows, light from the top left, no gradients on faces.\n- Effects: speed lines and focus lines drawn around the action, sparkles for magic or discovery (no lettering, no onomatopoeia).\n- Framing: cinematic angles (dutch angle for action, close-up for emotion), but the whole hero stays readable; backgrounds with simple Japanese-inspired settings (dojo, bamboo forest, rooftops) drawn lightly.\n- Avoid: realistic violence or blood, frightening demons, sexualized or adult designs, black-and-white-only rendering, heavy screentone over faces, Japanese or any other written characters, 3D render look.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Sacha has: cheveux blonds courts en épis, clearly visible.\n- Sacha has: pansement sur le genou gauche, clearly visible.\n- Sacha has: sweat à capuche vert, clearly visible.\n- Sacha's face is visible (front or three-quarter view) and looks 7 years old.\n- Aspect ratio 1:1; the TOP 43% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c6",
+      "scene": "Près de la fenêtre du dojo, dans la lumière bleue de la lune. Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, assise en tailleur, dessine à toute vitesse dans son carnet de croquis en regardant le parchemin. Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, accroupi à côté d'elle, de face, montre Biscuit du doigt avec un grand sourire. Biscuit, petit chien beige aux oreilles tombantes marron, tache marron autour de l'œil droit, foulard rouge, assis, le museau en l'air, remue la queue, très fier.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Sacha, 7 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c6):\nPrès de la fenêtre du dojo, dans la lumière bleue de la lune. Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, assise en tailleur, dessine à toute vitesse dans son carnet de croquis en regardant le parchemin. Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, accroupi à côté d'elle, de face, montre Biscuit du doigt avec un grand sourire. Biscuit, petit chien beige aux oreilles tombantes marron, tache marron autour de l'œil droit, foulard rouge, assis, le museau en l'air, remue la queue, très fier.\nCharacters visible in this panel: Sacha, Zoé, Biscuit. No other named character.\nUniverse: ninja. The setting must clearly belong to this universe.\n\nCAMERA: MEDIUM SHOT: characters seen from the knees or the waist up, their gestures and faces clearly readable.\nFORMAT: very wide panoramic strip (21:9): spread the action horizontally. Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 45% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Zoé, Sacha. Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — SACHA (fixed for the whole season, never alter):\nA 7-year-old boy, about 5.5 heads tall, slim, fair rosy skin (#F6CDB0), big dreamy blue-grey eyes (#6E8FA8), often looking up.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Short STRAW-BLOND spiky hair (#F2CF5B) with one lock falling on his forehead.\n2. A beige cross-shaped BANDAGE on his LEFT KNEE; the knee is ALWAYS uncovered (trousers rolled up above the knees).\n3. An apple-GREEN HOODIE (#3BAA35), hood usually down on his back.\nOUTFIT (ninja universe): the green hoodie tied at the waist with a black belt knotted on his left side, charcoal-grey ninja trousers (#3A3D44) rolled up above the knees, grey cloth wraps on the ankles, ninja sandals; may carry a cream scroll with a red ribbon and a WOODEN shuriken on the belt. NEVER a face mask.\nPERSONALITY IN POSE: dreamy and inventive, friend of animals, often crouching next to his dog.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Zoé: 7 ans, peau brun foncé, cheveux crépus en deux gros macarons, kimono d'entraînement violet, grand sourire, carnet de croquis à la main.\n- Biscuit: petit chien beige clair aux oreilles tombantes marron, tache marron autour de l'œil droit, foulard rouge noué au cou.\nOnly these characters and Sacha appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Sacha: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — MANGA FOR CHILDREN (kodomo / young shonen), fixed for the whole season:\n- Line: fine, clean, tapered black ink lines (thin to thick), crisp contours, a few expressive lines for motion.\n- Characters: large expressive eyes with two white highlights, small nose and mouth, spiky or clearly shaped hair locks, child proportions (about 5 to 6 heads tall), simple chibi-like reactions allowed for strong emotions; generic style (do not imitate any specific artist or existing character).\n- Color: soft flat colors with one cel-shading tone, light pastel backgrounds; a light screentone dot texture is allowed in shadows only.\n- Shading: simple hard-edged cel shadows, light from the top left, no gradients on faces.\n- Effects: speed lines and focus lines drawn around the action, sparkles for magic or discovery (no lettering, no onomatopoeia).\n- Framing: cinematic angles (dutch angle for action, close-up for emotion), but the whole hero stays readable; backgrounds with simple Japanese-inspired settings (dojo, bamboo forest, rooftops) drawn lightly.\n- Avoid: realistic violence or blood, frightening demons, sexualized or adult designs, black-and-white-only rendering, heavy screentone over faces, Japanese or any other written characters, 3D render look.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Sacha has: cheveux blonds courts en épis, clearly visible.\n- Sacha has: pansement sur le genou gauche, clearly visible.\n- Sacha has: sweat à capuche vert, clearly visible.\n- Sacha's face is visible (front or three-quarter view) and looks 7 years old.\n- Aspect ratio 21:9; the TOP 45% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c7",
+      "scene": "Près de la fenêtre du dojo, lumière de lune. Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, de face, tient le parchemin crème à deux mains et plisse les yeux, le front plissé, une main grattant ses épis blonds. Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, à côté de lui, regarde par-dessus son épaule, son carnet de croquis serré contre elle, un doigt levé comme si elle avait une idée.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Sacha, 7 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c7):\nPrès de la fenêtre du dojo, lumière de lune. Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, de face, tient le parchemin crème à deux mains et plisse les yeux, le front plissé, une main grattant ses épis blonds. Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, à côté de lui, regarde par-dessus son épaule, son carnet de croquis serré contre elle, un doigt levé comme si elle avait une idée.\nCharacters visible in this panel: Sacha, Zoé. No other named character.\nUniverse: ninja. The setting must clearly belong to this universe.\n\nCAMERA: MEDIUM SHOT: characters seen from the knees or the waist up, their gestures and faces clearly readable.\nFORMAT: landscape (4:3). Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 45% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Sacha, Zoé. Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — SACHA (fixed for the whole season, never alter):\nA 7-year-old boy, about 5.5 heads tall, slim, fair rosy skin (#F6CDB0), big dreamy blue-grey eyes (#6E8FA8), often looking up.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Short STRAW-BLOND spiky hair (#F2CF5B) with one lock falling on his forehead.\n2. A beige cross-shaped BANDAGE on his LEFT KNEE; the knee is ALWAYS uncovered (trousers rolled up above the knees).\n3. An apple-GREEN HOODIE (#3BAA35), hood usually down on his back.\nOUTFIT (ninja universe): the green hoodie tied at the waist with a black belt knotted on his left side, charcoal-grey ninja trousers (#3A3D44) rolled up above the knees, grey cloth wraps on the ankles, ninja sandals; may carry a cream scroll with a red ribbon and a WOODEN shuriken on the belt. NEVER a face mask.\nPERSONALITY IN POSE: dreamy and inventive, friend of animals, often crouching next to his dog.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Zoé: 7 ans, peau brun foncé, cheveux crépus en deux gros macarons, kimono d'entraînement violet, grand sourire, carnet de croquis à la main.\nOnly these characters and Sacha appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Sacha: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — MANGA FOR CHILDREN (kodomo / young shonen), fixed for the whole season:\n- Line: fine, clean, tapered black ink lines (thin to thick), crisp contours, a few expressive lines for motion.\n- Characters: large expressive eyes with two white highlights, small nose and mouth, spiky or clearly shaped hair locks, child proportions (about 5 to 6 heads tall), simple chibi-like reactions allowed for strong emotions; generic style (do not imitate any specific artist or existing character).\n- Color: soft flat colors with one cel-shading tone, light pastel backgrounds; a light screentone dot texture is allowed in shadows only.\n- Shading: simple hard-edged cel shadows, light from the top left, no gradients on faces.\n- Effects: speed lines and focus lines drawn around the action, sparkles for magic or discovery (no lettering, no onomatopoeia).\n- Framing: cinematic angles (dutch angle for action, close-up for emotion), but the whole hero stays readable; backgrounds with simple Japanese-inspired settings (dojo, bamboo forest, rooftops) drawn lightly.\n- Avoid: realistic violence or blood, frightening demons, sexualized or adult designs, black-and-white-only rendering, heavy screentone over faces, Japanese or any other written characters, 3D render look.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Sacha has: cheveux blonds courts en épis, clearly visible.\n- Sacha has: pansement sur le genou gauche, clearly visible.\n- Sacha has: sweat à capuche vert, clearly visible.\n- Sacha's face is visible (front or three-quarter view) and looks 7 years old.\n- Aspect ratio 4:3; the TOP 45% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c8",
+      "scene": "Dans le dojo, la lumière de lune a baissé. Au premier plan, Biscuit, petit chien beige aux oreilles tombantes marron, tache marron autour de l'œil droit, foulard rouge, le museau levé vers le plafond, le poil du dos hérissé, grogne tout bas. Derrière lui, Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, de face, serre le rouleau contre lui et lève les yeux vers le plafond, inquiet. Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, à côté, s'est figée, une main sur la bouche.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Sacha, 7 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c8):\nDans le dojo, la lumière de lune a baissé. Au premier plan, Biscuit, petit chien beige aux oreilles tombantes marron, tache marron autour de l'œil droit, foulard rouge, le museau levé vers le plafond, le poil du dos hérissé, grogne tout bas. Derrière lui, Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, de face, serre le rouleau contre lui et lève les yeux vers le plafond, inquiet. Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, à côté, s'est figée, une main sur la bouche.\nCharacters visible in this panel: Sacha, Zoé, Biscuit. No other named character.\nUniverse: ninja. The setting must clearly belong to this universe.\n\nCAMERA: MEDIUM SHOT: characters seen from the knees or the waist up, their gestures and faces clearly readable.\nFORMAT: landscape (4:3). Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 43% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Sacha (whispering). Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — SACHA (fixed for the whole season, never alter):\nA 7-year-old boy, about 5.5 heads tall, slim, fair rosy skin (#F6CDB0), big dreamy blue-grey eyes (#6E8FA8), often looking up.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Short STRAW-BLOND spiky hair (#F2CF5B) with one lock falling on his forehead.\n2. A beige cross-shaped BANDAGE on his LEFT KNEE; the knee is ALWAYS uncovered (trousers rolled up above the knees).\n3. An apple-GREEN HOODIE (#3BAA35), hood usually down on his back.\nOUTFIT (ninja universe): the green hoodie tied at the waist with a black belt knotted on his left side, charcoal-grey ninja trousers (#3A3D44) rolled up above the knees, grey cloth wraps on the ankles, ninja sandals; may carry a cream scroll with a red ribbon and a WOODEN shuriken on the belt. NEVER a face mask.\nPERSONALITY IN POSE: dreamy and inventive, friend of animals, often crouching next to his dog.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Zoé: 7 ans, peau brun foncé, cheveux crépus en deux gros macarons, kimono d'entraînement violet, grand sourire, carnet de croquis à la main.\n- Biscuit: petit chien beige clair aux oreilles tombantes marron, tache marron autour de l'œil droit, foulard rouge noué au cou.\nOnly these characters and Sacha appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Sacha: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — MANGA FOR CHILDREN (kodomo / young shonen), fixed for the whole season:\n- Line: fine, clean, tapered black ink lines (thin to thick), crisp contours, a few expressive lines for motion.\n- Characters: large expressive eyes with two white highlights, small nose and mouth, spiky or clearly shaped hair locks, child proportions (about 5 to 6 heads tall), simple chibi-like reactions allowed for strong emotions; generic style (do not imitate any specific artist or existing character).\n- Color: soft flat colors with one cel-shading tone, light pastel backgrounds; a light screentone dot texture is allowed in shadows only.\n- Shading: simple hard-edged cel shadows, light from the top left, no gradients on faces.\n- Effects: speed lines and focus lines drawn around the action, sparkles for magic or discovery (no lettering, no onomatopoeia).\n- Framing: cinematic angles (dutch angle for action, close-up for emotion), but the whole hero stays readable; backgrounds with simple Japanese-inspired settings (dojo, bamboo forest, rooftops) drawn lightly.\n- Avoid: realistic violence or blood, frightening demons, sexualized or adult designs, black-and-white-only rendering, heavy screentone over faces, Japanese or any other written characters, 3D render look.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Sacha has: cheveux blonds courts en épis, clearly visible.\n- Sacha has: pansement sur le genou gauche, clearly visible.\n- Sacha has: sweat à capuche vert, clearly visible.\n- Sacha's face is visible (front or three-quarter view) and looks 7 years old.\n- Aspect ratio 4:3; the TOP 43% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c9",
+      "scene": "Vue de l'intérieur du dojo, vers la grande fenêtre en papier de riz éclairée par la lune. Sur le papier se dessine l'ombre d'une silhouette accroupie sur le toit, en ombre chinoise. Au premier plan, en bas, Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, de trois quarts, la tête levée, les yeux écarquillés, serre le rouleau contre son sweat vert.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Sacha, 7 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c9):\nVue de l'intérieur du dojo, vers la grande fenêtre en papier de riz éclairée par la lune. Sur le papier se dessine l'ombre d'une silhouette accroupie sur le toit, en ombre chinoise. Au premier plan, en bas, Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, de trois quarts, la tête levée, les yeux écarquillés, serre le rouleau contre son sweat vert.\nCharacters visible in this panel: Sacha. No other named character.\nUniverse: ninja. The setting must clearly belong to this universe.\n\nCAMERA: LOW-ANGLE SHOT: the camera looks up from below, the main subject looks tall and impressive, sky or ceiling behind.\nFORMAT: landscape (4:3). Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 35% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\n\nHERO REFERENCE — SACHA (fixed for the whole season, never alter):\nA 7-year-old boy, about 5.5 heads tall, slim, fair rosy skin (#F6CDB0), big dreamy blue-grey eyes (#6E8FA8), often looking up.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Short STRAW-BLOND spiky hair (#F2CF5B) with one lock falling on his forehead.\n2. A beige cross-shaped BANDAGE on his LEFT KNEE; the knee is ALWAYS uncovered (trousers rolled up above the knees).\n3. An apple-GREEN HOODIE (#3BAA35), hood usually down on his back.\nOUTFIT (ninja universe): the green hoodie tied at the waist with a black belt knotted on his left side, charcoal-grey ninja trousers (#3A3D44) rolled up above the knees, grey cloth wraps on the ankles, ninja sandals; may carry a cream scroll with a red ribbon and a WOODEN shuriken on the belt. NEVER a face mask.\nPERSONALITY IN POSE: dreamy and inventive, friend of animals, often crouching next to his dog.\n\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Sacha: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — MANGA FOR CHILDREN (kodomo / young shonen), fixed for the whole season:\n- Line: fine, clean, tapered black ink lines (thin to thick), crisp contours, a few expressive lines for motion.\n- Characters: large expressive eyes with two white highlights, small nose and mouth, spiky or clearly shaped hair locks, child proportions (about 5 to 6 heads tall), simple chibi-like reactions allowed for strong emotions; generic style (do not imitate any specific artist or existing character).\n- Color: soft flat colors with one cel-shading tone, light pastel backgrounds; a light screentone dot texture is allowed in shadows only.\n- Shading: simple hard-edged cel shadows, light from the top left, no gradients on faces.\n- Effects: speed lines and focus lines drawn around the action, sparkles for magic or discovery (no lettering, no onomatopoeia).\n- Framing: cinematic angles (dutch angle for action, close-up for emotion), but the whole hero stays readable; backgrounds with simple Japanese-inspired settings (dojo, bamboo forest, rooftops) drawn lightly.\n- Avoid: realistic violence or blood, frightening demons, sexualized or adult designs, black-and-white-only rendering, heavy screentone over faces, Japanese or any other written characters, 3D render look.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Sacha has: cheveux blonds courts en épis, clearly visible.\n- Sacha has: pansement sur le genou gauche, clearly visible.\n- Sacha has: sweat à capuche vert, clearly visible.\n- Sacha's face is visible (front or three-quarter view) and looks 7 years old.\n- Aspect ratio 4:3; the TOP 35% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c10",
+      "scene": "Le jardin de pierres du dojo, de nuit, sous la lune : graviers ratissés, grosses pierres, une lanterne de pierre, le toit de tuiles du dojo au fond. Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, de face, sort en courant sans bruit, le rouleau serré sous le bras. Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet le suit sur la pointe des pieds, un doigt sur les lèvres. Biscuit, petit chien beige aux oreilles tombantes marron, tache marron autour de l'œil droit, foulard rouge trotte devant eux, le museau pointé vers le toit.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Sacha, 7 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c10):\nLe jardin de pierres du dojo, de nuit, sous la lune : graviers ratissés, grosses pierres, une lanterne de pierre, le toit de tuiles du dojo au fond. Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, de face, sort en courant sans bruit, le rouleau serré sous le bras. Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet le suit sur la pointe des pieds, un doigt sur les lèvres. Biscuit, petit chien beige aux oreilles tombantes marron, tache marron autour de l'œil droit, foulard rouge trotte devant eux, le museau pointé vers le toit.\nCharacters visible in this panel: Sacha, Zoé, Biscuit. No other named character.\nUniverse: ninja. The setting must clearly belong to this universe.\n\nCAMERA: WIDE SHOT: the whole place is visible, characters seen full body and small in the frame (about one third of the image height), the setting tells where we are.\nFORMAT: landscape (4:3). Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 45% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Zoé (whispering), Sacha (whispering). Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — SACHA (fixed for the whole season, never alter):\nA 7-year-old boy, about 5.5 heads tall, slim, fair rosy skin (#F6CDB0), big dreamy blue-grey eyes (#6E8FA8), often looking up.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Short STRAW-BLOND spiky hair (#F2CF5B) with one lock falling on his forehead.\n2. A beige cross-shaped BANDAGE on his LEFT KNEE; the knee is ALWAYS uncovered (trousers rolled up above the knees).\n3. An apple-GREEN HOODIE (#3BAA35), hood usually down on his back.\nOUTFIT (ninja universe): the green hoodie tied at the waist with a black belt knotted on his left side, charcoal-grey ninja trousers (#3A3D44) rolled up above the knees, grey cloth wraps on the ankles, ninja sandals; may carry a cream scroll with a red ribbon and a WOODEN shuriken on the belt. NEVER a face mask.\nPERSONALITY IN POSE: dreamy and inventive, friend of animals, often crouching next to his dog.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Zoé: 7 ans, peau brun foncé, cheveux crépus en deux gros macarons, kimono d'entraînement violet, grand sourire, carnet de croquis à la main.\n- Biscuit: petit chien beige clair aux oreilles tombantes marron, tache marron autour de l'œil droit, foulard rouge noué au cou.\nOnly these characters and Sacha appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Sacha: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — MANGA FOR CHILDREN (kodomo / young shonen), fixed for the whole season:\n- Line: fine, clean, tapered black ink lines (thin to thick), crisp contours, a few expressive lines for motion.\n- Characters: large expressive eyes with two white highlights, small nose and mouth, spiky or clearly shaped hair locks, child proportions (about 5 to 6 heads tall), simple chibi-like reactions allowed for strong emotions; generic style (do not imitate any specific artist or existing character).\n- Color: soft flat colors with one cel-shading tone, light pastel backgrounds; a light screentone dot texture is allowed in shadows only.\n- Shading: simple hard-edged cel shadows, light from the top left, no gradients on faces.\n- Effects: speed lines and focus lines drawn around the action, sparkles for magic or discovery (no lettering, no onomatopoeia).\n- Framing: cinematic angles (dutch angle for action, close-up for emotion), but the whole hero stays readable; backgrounds with simple Japanese-inspired settings (dojo, bamboo forest, rooftops) drawn lightly.\n- Avoid: realistic violence or blood, frightening demons, sexualized or adult designs, black-and-white-only rendering, heavy screentone over faces, Japanese or any other written characters, 3D render look.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Sacha has: cheveux blonds courts en épis, clearly visible.\n- Sacha has: pansement sur le genou gauche, clearly visible.\n- Sacha has: sweat à capuche vert, clearly visible.\n- Sacha's face is visible (front or three-quarter view) and looks 7 years old.\n- Aspect ratio 4:3; the TOP 45% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c11",
+      "scene": "Contre-plongée depuis le jardin de pierres. En haut, debout sur le bord du toit de tuiles du dojo, devant une grosse lune ronde, une silhouette mince en kimono sombre, la capuche rabattue qui laisse le visage dans l'ombre, agite une feuille de papier d'une main, d'un air moqueur, prête à sauter sur le toit voisin. En bas, au premier plan, Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, de face, le rouleau serré contre lui, bouche ouverte, yeux écarquillés ; Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet à côté de lui, les poings serrés ; Biscuit, petit chien beige aux oreilles tombantes marron, tache marron autour de l'œil droit, foulard rouge aboie vers le toit. Mystérieux, pas effrayant.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Sacha, 7 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c11):\nContre-plongée depuis le jardin de pierres. En haut, debout sur le bord du toit de tuiles du dojo, devant une grosse lune ronde, une silhouette mince en kimono sombre, la capuche rabattue qui laisse le visage dans l'ombre, agite une feuille de papier d'une main, d'un air moqueur, prête à sauter sur le toit voisin. En bas, au premier plan, Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, de face, le rouleau serré contre lui, bouche ouverte, yeux écarquillés ; Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet à côté de lui, les poings serrés ; Biscuit, petit chien beige aux oreilles tombantes marron, tache marron autour de l'œil droit, foulard rouge aboie vers le toit. Mystérieux, pas effrayant.\nCharacters visible in this panel: Sacha, Zoé, Biscuit. No other named character.\nUniverse: ninja. The setting must clearly belong to this universe.\n\nCAMERA: LOW-ANGLE SHOT: the camera looks up from below, the main subject looks tall and impressive, sky or ceiling behind.\nFORMAT: wide landscape (16:9). Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 45% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: L'ombre (shouting), Sacha (shouting). Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — SACHA (fixed for the whole season, never alter):\nA 7-year-old boy, about 5.5 heads tall, slim, fair rosy skin (#F6CDB0), big dreamy blue-grey eyes (#6E8FA8), often looking up.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Short STRAW-BLOND spiky hair (#F2CF5B) with one lock falling on his forehead.\n2. A beige cross-shaped BANDAGE on his LEFT KNEE; the knee is ALWAYS uncovered (trousers rolled up above the knees).\n3. An apple-GREEN HOODIE (#3BAA35), hood usually down on his back.\nOUTFIT (ninja universe): the green hoodie tied at the waist with a black belt knotted on his left side, charcoal-grey ninja trousers (#3A3D44) rolled up above the knees, grey cloth wraps on the ankles, ninja sandals; may carry a cream scroll with a red ribbon and a WOODEN shuriken on the belt. NEVER a face mask.\nPERSONALITY IN POSE: dreamy and inventive, friend of animals, often crouching next to his dog.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Zoé: 7 ans, peau brun foncé, cheveux crépus en deux gros macarons, kimono d'entraînement violet, grand sourire, carnet de croquis à la main.\n- Biscuit: petit chien beige clair aux oreilles tombantes marron, tache marron autour de l'œil droit, foulard rouge noué au cou.\nOnly these characters and Sacha appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Sacha: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — MANGA FOR CHILDREN (kodomo / young shonen), fixed for the whole season:\n- Line: fine, clean, tapered black ink lines (thin to thick), crisp contours, a few expressive lines for motion.\n- Characters: large expressive eyes with two white highlights, small nose and mouth, spiky or clearly shaped hair locks, child proportions (about 5 to 6 heads tall), simple chibi-like reactions allowed for strong emotions; generic style (do not imitate any specific artist or existing character).\n- Color: soft flat colors with one cel-shading tone, light pastel backgrounds; a light screentone dot texture is allowed in shadows only.\n- Shading: simple hard-edged cel shadows, light from the top left, no gradients on faces.\n- Effects: speed lines and focus lines drawn around the action, sparkles for magic or discovery (no lettering, no onomatopoeia).\n- Framing: cinematic angles (dutch angle for action, close-up for emotion), but the whole hero stays readable; backgrounds with simple Japanese-inspired settings (dojo, bamboo forest, rooftops) drawn lightly.\n- Avoid: realistic violence or blood, frightening demons, sexualized or adult designs, black-and-white-only rendering, heavy screentone over faces, Japanese or any other written characters, 3D render look.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Sacha has: cheveux blonds courts en épis, clearly visible.\n- Sacha has: pansement sur le genou gauche, clearly visible.\n- Sacha has: sweat à capuche vert, clearly visible.\n- Sacha's face is visible (front or three-quarter view) and looks 7 years old.\n- Aspect ratio 16:9; the TOP 45% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    }
+  ],
+  "evaluation": {
+    "score": 0,
+    "criteres": {},
+    "eliminatoire": false,
+    "remarques": [
+      {
+        "critere": "envie_de_lire",
+        "agent_cible": "redacteur",
+        "probleme": "Chapitre de démo écrit à la main par head-of-story, non noté par le Relecteur.",
+        "correction": ""
+      }
+    ]
+  },
+  "generation": {
+    "iterations": [],
+    "iteration_retenue": 1,
+    "statut": "pret_a_relire",
+    "cout_eur": 0.0,
+    "duree_s": 0,
+    "appels_ia": 0
+  }
+}
