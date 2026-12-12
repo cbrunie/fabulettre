@@ -801,7 +801,7 @@ function HerosEnCours({ etat }: { etat: EtatFormulaire }) {
     ...(g.caractere ?? []).map((c) => `caractere-${c}`),
     g.q4 && illuChoix("q4", g.q4), g.q5 && illuChoix("q5", g.q5), g.q6 && illuChoix("q6", g.q6),
     g.mission && `mission-${g.mission}`, ...(g.passions ?? []).map((p) => `passion-${p}`),
-  ].filter(Boolean).slice(-4) as string[];
+  ].filter(Boolean).slice(-3) as string[];
   if (!etat.prenom.trim()) return null;
   return (
     <span className="ins-heros-mini" aria-hidden="true">

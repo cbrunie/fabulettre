@@ -151,11 +151,11 @@ function Plateau({ onFermer, prenom, source, lettre, vitesse }: Required<Omit<Ge
             <div className={s.teteTexte}>
               <p className={s.surtitre}>{etat.fini ? "C'est prêt" : "En direct de l'atelier"}</p>
               <h2 id={titreId} ref={titre} tabIndex={-1} className={s.titre}>
-                {etat.fini ? "Une lettre prête à relire" : "Une lettre s'écrit"}
+                {etat.fini ? "La lettre est prête" : "Une lettre s'écrit"}
               </h2>
               <p className={s.intro}>
                 {prenom ? `La première lettre de ${prenom} suivra le même chemin. ` : ""}
-                Ici, {exemple}{infos?.titre ? ` : « ${infos.titre} »` : ""}.
+                Ici, {exemple}{infos?.titre ? `\u00a0: «\u00a0${infos.titre}\u00a0»` : ""}.
               </p>
             </div>
             {!etat.fini ? (
@@ -214,16 +214,15 @@ function Plateau({ onFermer, prenom, source, lettre, vitesse }: Required<Omit<Ge
             </div>
           )}
 
-          <footer className={s.pied}>
+          <footer className={`${s.pied} ${etat.fini || erreur ? s.piedFini : ""}`}>
             <AnimatePresence mode="wait">
               {etat.fini || erreur ? (
                 <motion.div key="fin" className={s.actions} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ ...RESSORT, delay: 0.35 }}>
-                  <TelechargerLettre className={`btn btn--large ${s.cta}`} />
-                  <a className="btn btn--clair" href={`/lettres/${encodeURIComponent(lettre)}/index.html`} target="_blank" rel="noopener">
-                    Lire la lettre
-                  </a>
-                  {!erreur && <button type="button" className="lien" onClick={() => setLancement((n) => n + 1)}>Revoir</button>}
-                  <button type="button" className="lien" onClick={onFermer}>Revenir à la carte du héros</button>
+                  <TelechargerLettre className="btn btn--large btn--jaune" />
+                  <span className={s.liens}>
+                    <a className="lien" href={`/lettres/${encodeURIComponent(lettre)}/index.html`} target="_blank" rel="noopener">Lire la lettre</a>
+                    {!erreur && <button type="button" className="lien" onClick={() => setLancement((n) => n + 1)}>Revoir</button>}
+                  </span>
                 </motion.div>
               ) : (
                 <motion.p key="cours" className={s.note} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>

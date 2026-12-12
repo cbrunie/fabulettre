@@ -300,14 +300,16 @@ html { scroll-padding-bottom: 104px; }
 .ins-tete__ligne { gap: var(--s-2); }
 .ins-heros-mini {
   flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 8px 0 3px;
-  background: var(--blanc); color: var(--encre); border: 3px solid var(--encre); border-radius: 999px; box-shadow: var(--ombre-s); max-width: 280px;
+  background: var(--blanc); color: var(--encre); border: 3px solid var(--encre); border-radius: 999px; box-shadow: var(--ombre-s); max-width: 280px; overflow: hidden;
 }
+.ins-compteur { flex: none; }
+.ins-heros-mini__vignettes { min-width: 0; overflow: hidden; }
 .ins-heros-mini__avatar { flex: none; width: 34px; height: 34px; border-radius: 50%; overflow: hidden; border: 2px solid var(--encre); background: var(--creme); }
 .ins-heros-mini__svg { width: 100%; height: 100%; display: block; }
 .ins-heros-mini__nom { min-width: 0; font-family: var(--font-titre); font-weight: 900; font-style: italic; font-size: .875rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ins-heros-mini__vignettes { display: flex; gap: 2px; margin-left: auto; }
 .ins-heros-mini__vignettes .fk-illu__repli { border-width: 2px; }
-@media (max-width: 400px) { .ins-heros-mini__nom { display: none; } }
+@media (max-width: 350px) { .ins-heros-mini__nom { display: none; } }
 
 /* ---------- Dessins dans les cartes ---------- */
 .ins-carte__illu { flex: none; }
@@ -318,15 +320,16 @@ html { scroll-padding-bottom: 104px; }
 .ins-proche__illu { flex: none; }
 
 /* ---------- Accueil : la lettre de Léo en vitrine ---------- */
-.ins-accueil__scene { position: relative; margin: 0; height: 236px; }
+.ins-accueil__scene { position: relative; margin: 0; height: 250px; }
 .ins-accueil__case { position: absolute; display: block; background: var(--blanc); border: 4px solid var(--encre); border-radius: 14px; box-shadow: var(--ombre); overflow: hidden; }
-.ins-accueil__case .fk-illu { display: block; max-width: none; }
-.ins-accueil__case--1 { left: 0; top: 6px; width: min(78%, 320px); }
-.ins-accueil__case--1 .fk-illu { width: 100%; height: auto; aspect-ratio: 7 / 4; }
-.ins-accueil__case--2 { right: 0; top: 112px; width: min(54%, 220px); }
-.ins-accueil__case--2 .fk-illu { width: 100%; height: auto; aspect-ratio: 7 / 4; }
-.ins-accueil__perso { position: absolute; left: 44%; top: 70px; filter: drop-shadow(0 4px 0 var(--encre)); }
-.ins-accueil__perso .fk-illu__img { mix-blend-mode: multiply; }
+.ins-accueil__case .fk-illu { display: block; max-width: none; width: 100%; height: auto; aspect-ratio: 7 / 4; }
+.ins-accueil__case--1 { left: 0; top: 0; width: 72%; }
+.ins-accueil__case--2 { left: 18%; top: 118px; width: 52%; }
+.ins-accueil__perso {
+  position: absolute; right: 0; top: 18px; width: 27%; display: block; padding: 6px 4px 0;
+  background: var(--creme); border: 4px solid var(--encre); border-radius: 18px; box-shadow: var(--ombre); overflow: hidden;
+}
+.ins-accueil__perso .fk-illu { width: 100%; height: auto; aspect-ratio: 25 / 57; display: block; max-width: none; }
 .ins-accueil__legende { position: absolute; left: 0; bottom: 0; font-size: .875rem; font-weight: 600; background: var(--jaune); color: var(--encre); border: 2px solid var(--encre); border-radius: 999px; padding: 0 10px; rotate: -2deg; }
 
 /* ---------- Relais ---------- */
@@ -356,7 +359,9 @@ html { scroll-padding-bottom: 104px; }
 .ins-rejeu__liens { display: flex; flex-direction: column; align-items: center; gap: var(--s-2); }
 .fond-bleu .ins-champ:focus { box-shadow: 0 0 0 4px var(--jaune); }
 @media (min-width: 720px) {
-  .ins-accueil__scene { height: 300px; }
-  .ins-accueil__case--2 { top: 140px; }
+  .ins-accueil__scene { height: 330px; }
+  .ins-accueil__case--1 { width: 60%; }
+  .ins-accueil__case--2 { left: 30%; top: 150px; width: 44%; }
+  .ins-accueil__perso { width: 20%; right: 4%; }
   .ins-rejeu__liens { flex-direction: row; align-items: flex-start; gap: var(--s-4); }
 }
