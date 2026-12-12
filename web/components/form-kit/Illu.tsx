@@ -11,7 +11,11 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { DessinSvg, dessinPour, fondDe, FOND_HEX } from "./dessins";
 import "./form-kit.css";
 
-export type EntreeManifeste = { fichier: string; alt?: string; ratio?: string };
+/**
+ * `fichier` : nom dans /img/form/, ou chemin absolu (« /lettres/fiches/00_fiche_leo.webp ») pour une image déjà publiée.
+ * `recadre` : [x, y, largeur, hauteur] en fractions de l'image source, pour montrer une seule pose d'une planche.
+ */
+export type EntreeManifeste = { fichier: string; alt?: string; ratio?: string; recadre?: [number, number, number, number] };
 export type Manifeste = Record<string, EntreeManifeste>;
 
 const DOSSIER = "/img/form/";
@@ -115,12 +119,17 @@ export function Illu({ id, taille = 120, libelle, ratio, repli, decoratif, prior
 
   const h = rapport(entree?.ratio ?? ratio);
   const style = { "--fk-l": `${taille}px`, "--fk-h": `${Math.round(taille * h)}px` } as CSSProperties;
-  const src = entree ? `${DOSSIER}${entree.fichier}` : "";
+  const src = entree ? (entree.fichier.startsWith("/") ? entree.fichier : `${DOSSIER}${entree.fichier}`) : "";
+  const r = entree?.recadre;
+  const styleImg: CSSProperties | undefined = r
+    ? { position: "absolute", left: 0, top: 0, width: `${100 / r[2]}%`, height: `${100 / r[3]}%`, maxWidth: "none", objectFit: "fill",
+        transform: `translate(${-r[0] * 100}%, ${-r[1] * 100}%)` }
+    : undefined;
   const alt = decoratif ? "" : entree?.alt || libelle || "";
 
   return (
     <span
-      className={`fk-illu${className ? ` ${className}` : ""}`}
+      className={`fk-illu${r ? " fk-illu--recadre" : ""}${className ? ` ${className}` : ""}`}
       style={style}
       data-etat={etat}
       role={etat === "repli" && !decoratif && libelle ? "img" : undefined}
@@ -130,6 +139,7 @@ export function Illu({ id, taille = 120, libelle, ratio, repli, decoratif, prior
         <img
           ref={img}
           className="fk-illu__img"
+          style={styleImg}
           key={src}
           src={src}
           alt={alt}

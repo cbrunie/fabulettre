@@ -17,6 +17,7 @@
   opacity: 0; transition: opacity 240ms var(--ease, cubic-bezier(.2,.8,.2,1));
 }
 .fk-illu__img[data-chargee] { opacity: 1; }
+.fk-illu--recadre { overflow: hidden; }
 .fk-illu__repli {
   position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden;
   border: 3px solid var(--encre, #04070A); border-radius: 18%;
