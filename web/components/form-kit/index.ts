@@ -1,0 +1,8 @@
+// Kit du formulaire d'inscription : vignettes BD et leurs dessins de repli, bolide de progression, photo de référence. Licence MIT.
+export { Illu, ReplIllu, chargerManifeste, rapport } from "./Illu";
+export type { IlluProps, Manifeste, EntreeManifeste } from "./Illu";
+export { DessinSvg, dessinPour, fondDe, DESSINS, IDS_AVEC_DESSIN, FOND_HEX } from "./dessins";
+export { Bolide, BolideSvg, etapeDepuisProgression, ETAPES_BOLIDE } from "./Bolide";
+export type { BolideProps } from "./Bolide";
+export { PhotoReference, redimensionnerImage, PHOTO_COTE_MAX } from "./PhotoReference";
+export type { PhotoReferenceProps } from "./PhotoReference";

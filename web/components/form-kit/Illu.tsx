@@ -3,11 +3,12 @@
  * <Illu id="univers-ninja" taille={120} libelle="Ninja" />
  * Vignette BD lue dans /img/form/manifest.json (format { "<id>": { fichier, alt, ratio } }).
  * Le manifeste est chargé une seule fois par onglet (cache de module). La boîte garde sa taille
- * pendant le chargement (pas de saut de mise en page). Sans manifeste ou sans image : repli sobre
- * (aplat DA, contour encre, forme simple, initiale du libellé), ou le `repli` fourni. Jamais d'emoji.
+ * pendant le chargement (pas de saut de mise en page). Sans manifeste ou sans image : un dessin SVG
+ * de dessins.tsx (trait encre, aplats DA), ou le `repli` fourni. Jamais d'emoji.
  * Licence MIT.
  */
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { DessinSvg, dessinPour, fondDe, FOND_HEX } from "./dessins";
 import "./form-kit.css";
 
 export type EntreeManifeste = { fichier: string; alt?: string; ratio?: string };
@@ -38,30 +39,21 @@ export function rapport(ratio?: string): number {
   return l > 0 && h > 0 ? h / l : 1;
 }
 
-const FONDS = ["var(--jaune, #FCDB01)", "var(--turquoise, #18C8D0)", "var(--creme, #FDF9B4)", "#FFB27A"];
-const FORMES = ["rond", "etoile", "carre", "goutte"] as const;
-
-function hachage(s: string): number {
-  let h = 0;
-  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
-  return h;
-}
-
-/** Repli par défaut : aplat de la palette, forme simple au trait encre, initiale du libellé. */
+/** Repli par défaut : un dessin SVG à la DA (dessins.tsx) sur un fond de la palette. Sans dessin connu : étoile et initiale. */
 export function ReplIllu({ id, libelle }: { id: string; libelle?: string }) {
-  const h = hachage(id);
-  const fond = FONDS[h % FONDS.length];
-  const forme = FORMES[(h >>> 3) % FORMES.length];
+  const nom = dessinPour(id);
+  if (nom) {
+    return (
+      <span className="fk-illu__repli" style={{ background: FOND_HEX[fondDe(nom)] }} aria-hidden="true">
+        <DessinSvg nom={nom} className="fk-illu__dessin" />
+      </span>
+    );
+  }
   const initiale = libelle?.trim().charAt(0).toLocaleUpperCase("fr-FR");
   return (
-    <span className="fk-illu__repli" style={{ background: fond }} aria-hidden="true">
+    <span className="fk-illu__repli" style={{ background: FOND_HEX.jaune }} aria-hidden="true">
       <svg viewBox="0 0 100 100" className="fk-illu__forme">
-        {forme === "rond" && <circle cx="50" cy="50" r="30" />}
-        {forme === "carre" && <rect x="22" y="22" width="56" height="56" rx="14" />}
-        {forme === "goutte" && <path d="M50 16 Q76 46 76 60 A26 26 0 0 1 24 60 Q24 46 50 16Z" />}
-        {forme === "etoile" && (
-          <path d="M50 14 L59 38 L85 38 L64 54 L72 80 L50 64 L28 80 L36 54 L15 38 L41 38Z" />
-        )}
+        <path d="M50 14 L59 38 L85 38 L64 54 L72 80 L50 64 L28 80 L36 54 L15 38 L41 38Z" />
       </svg>
       {initiale && <span className="fk-illu__initiale">{initiale}</span>}
     </span>
