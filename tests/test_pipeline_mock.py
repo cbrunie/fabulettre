@@ -158,3 +158,113 @@ def test_clients_reels_sans_reseau(tmp_path, monkeypatch):
     assert txt.complete("relecteur", "sys", "user", images=[ref], review=True) == '{"ok": true}'
     assert vus["modele"] == config.review_model
     assert compteur.appels[1].cout_eur == pytest.approx(config.review_in_mtok)
+
+
+# --- v2 : la lettre est une BD (issue #18) -----------------------------------
+from fabulettre.agents import metriques, noms_autorises  # noqa: E402
+from fabulettre.pipeline import contexte, scenes_du_plan  # noqa: E402
+from fabulettre.schemas import ChapterText  # noqa: E402
+
+
+def test_chapitre_en_planches_une_image_par_case(tmp_path):
+    ch, _, dossier = lancer(charger("leo-ch4"), tmp_path)
+    cases = [c for pl in ch.planches for c in pl.cases]
+    assert 6 <= len(cases) <= 8
+    assert [i.id for i in ch.illustrations] == [c.illustration_id for c in cases]
+    assert all((dossier / f"{c.illustration_id}.png").exists() for c in cases)
+    # blocs = ordre de lecture : cartouche puis bulles de chaque case
+    attendu = [t for c in cases for t in ([c.cartouche] if c.cartouche else []) + [b.texte for b in c.bulles]]
+    assert [b.texte for b in ch.blocs] == attendu
+
+
+def test_cache_images_et_gardien_cible(tmp_path):
+    ch, compteur, dossier = lancer(charger("leo-ch4"), tmp_path)
+    it1, it2, it3 = ch.generation.iterations
+    # it1 : 7 cases + 1 correction du Gardien ; it2 : seule la case c1 visée par le Relecteur ;
+    # it3 : relance du texte seul, scènes inchangées -> aucune image régénérée.
+    assert (it1.images, it2.images, it3.images) == (8, 1, 0)
+    assert (it2.images_reutilisees, it3.images_reutilisees) == (6, 7)
+    assert it3.economie_cache_eur > 0 and it3.cout_images_eur == 0
+    gardien = [a for a in compteur.appels if a.agent == "gardien_heros"]
+    assert len(gardien) == 6 + 1 + 1  # 6 cases avec le héros (pas le gros plan c4), recontrôle de c2, c1 redessinée
+    data = json.loads((dossier / "iterations.json").read_text(encoding="utf-8"))
+    assert data["cache_images"]["reutilisees"] == 13
+
+
+def test_cout_texte_et_images_separes(tmp_path):
+    ch, _, dossier = lancer(charger("leo-ch4"), tmp_path)
+    gen = ch.generation
+    assert gen.cout_texte_eur > 0 and gen.cout_images_eur > 0
+    assert gen.cout_texte_eur + gen.cout_images_eur == pytest.approx(gen.cout_eur, abs=1e-3)
+    for it in gen.iterations:
+        assert it.cout_texte_eur + it.cout_images_eur == pytest.approx(it.cout_eur, abs=1e-3)
+    etat = json.loads((dossier / "etat.json").read_text(encoding="utf-8"))
+    assert etat["cout_images_eur"] == pytest.approx(gen.cout_images_eur, abs=1e-3)
+    data = json.loads((dossier / "iterations.json").read_text(encoding="utf-8"))
+    assert data["cout"]["texte_eur"] == pytest.approx(gen.cout_texte_eur, abs=1e-3)
+
+
+def test_lecteur_egal_au_heros_retire():
+    """metrics.py compte le héros aux bulles SANS lecteur : `"lecteur": "Léo"` lui ferait 0 réplique."""
+    req = charger("leo-ch4")
+    ctx, *_ = contexte(req)
+    texte = ChapterText.model_validate({"titre": "T", "accroche": "A", "planches": [{"cases": [
+        {"cartouche": "La trappe grince.", "bulles": [
+            {"personnage": "Léo", "voix": "enfant", "lecteur": "Léo", "texte": "On y va !"},
+            {"personnage": "Tom", "voix": "enfant", "lecteur": "Tom", "texte": "Je te suis !"}]}]}]})
+    texte.sans_lecteur_heros("Léo")
+    assert [b.lecteur for b in texte.cases()[0].bulles] == [None, "Tom"]
+    assert [b.lecteur for b in texte.blocs if b.voix == "enfant"] == [None, "Tom"]
+    assert metriques(texte.model_dump(), ctx)["nb_repliques_heros"] == 1
+
+
+def test_ancien_format_blocs_converti_en_planches():
+    texte = ChapterText.model_validate({"titre": "T", "accroche": "A", "blocs": [
+        {"voix": "parent", "texte": "Récit 1."}, {"voix": "enfant", "personnage": "Léo", "texte": "Oui !"},
+        {"voix": "parent", "texte": "Récit 2."}]})
+    assert [c.id for c in texte.cases()] == ["c1", "c2"]
+    assert texte.cases()[0].bulles[0].texte == "Oui !" and texte.cases()[0].illustration_id == "ill-c1"
+
+
+def test_scenes_du_plan_formats():
+    v2 = {"scenes": [{"id": "s1", "scene": "Léo ouvre la trappe", "cadrage": "plan_large", "action": "…"}]}
+    v1 = {"scenes": [{"id": "s1", "action": "Léo descend"}],
+          "illustrations": [{"id": "ill-1", "scene": "Léo dans l'escalier"}]}
+    assert scenes_du_plan(v2)[0]["scene"] == "Léo ouvre la trappe"
+    assert scenes_du_plan(v1)[0]["scene"] == "Léo dans l'escalier"
+    assert scenes_du_plan({"scenes": [{"action": "Léo court"}]})[0]["scene"] == "Léo court"
+
+
+def test_niveau_lecture_borne_par_les_metriques():
+    data = {"criteres": {"envie_de_lire": 22, "niveau_lecture": 15}}
+    assert normaliser_evaluation(data, {"plafond_niveau_lecture": 9}).criteres.niveau_lecture == 9
+    assert normaliser_evaluation(data, {"plafond_niveau_lecture": 9}).score == 31
+    assert normaliser_evaluation(data).criteres.niveau_lecture == 15
+
+
+def test_noms_autorises_passes_aux_metriques(monkeypatch):
+    import evals.metrics as m
+
+    vus = {}
+    monkeypatch.setattr(m, "compute_metrics", lambda *a, **kw: vus.update(kw) or {})
+    ctx, *_ = contexte(charger("leo-ch4"))
+    metriques({"blocs": []}, ctx)
+    assert vus["noms_autorises"] == ["Léo", "Mme Dupuis", "Tom", "Moustache"] == noms_autorises(ctx["hero"])
+
+
+def test_cases_par_chapitre_par_defaut():
+    ctx, *_ = contexte(charger("leo-ch4"))
+    assert ctx["niveau"]["cases_par_chapitre"] and ctx["niveau"]["mots_par_cartouche_max"]
+
+
+def test_redacteur_recoit_l_exemple_de_reference(tmp_path):
+    req = charger("leo-ch4")
+    compteur = Compteur()
+    texte = MockText(req, compteur)
+    prompts = {}
+    origine = texte.complete
+    texte.complete = lambda agent, s, u, **kw: prompts.setdefault(agent, u) and origine(agent, s, u, **kw)
+    generer(req, Equipe(texte, MockImage(req, compteur)), compteur, tmp_path / "x", tmp_path / "_heros",
+            afficher=lambda *_: None)
+    ref = (Path(__file__).parents[1] / "data" / "exemples" / "leo-ch4-reference.md").read_text(encoding="utf-8")
+    assert ref.strip().splitlines()[0] in prompts["redacteur"]
