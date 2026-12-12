@@ -1,0 +1,114 @@
+{
+  "hero": {
+    "id": "sacha",
+    "prenom": "Sacha",
+    "age": 7,
+    "classe": "CE1",
+    "niveau": "CE1",
+    "niveau_description": "Lit couramment, mais se décourage vite",
+    "apparence": "Garçon de 7 ans, cheveux blonds courts en petits épis avec une mèche sur le front, pansement beige en croix sur le genou gauche (toujours découvert), sweat à capuche vert pomme. En ninja : ceinture noire nouée sur le côté, pantalon gris retroussé au-dessus des genoux, sandales ; jamais de masque.",
+    "signes_distinctifs": [
+      "cheveux blonds courts en épis",
+      "pansement sur le genou gauche",
+      "sweat à capuche vert"
+    ],
+    "caractere": "Rêveur, inventif, ami des animaux",
+    "proches": [
+      {
+        "nom": "Zoé",
+        "role": "copine, ninja du même dojo",
+        "caractere": "Pratique et impatiente : veut tout savoir tout de suite. Dessine tout ce qu'elle voit dans son carnet de croquis (plans, traces, visages). Rit très fort, puis fait « chut » à tout le monde. Trouve que les idées de Sacha sont folles… et finit toujours par les adorer.",
+        "apparence": "Fille de 7 ans, peau brun foncé, cheveux crépus en deux gros macarons, kimono d'entraînement violet, grand sourire, carnet de croquis à la main.",
+        "signes_distinctifs": [
+          "deux gros macarons",
+          "kimono violet",
+          "carnet de croquis"
+        ],
+        "niveau": "CE1"
+      },
+      {
+        "nom": "Biscuit",
+        "role": "chien de Sacha",
+        "caractere": "Un peu peureux mais au flair infaillible. Aboie quand il a peur, remue toute la queue quand il est fier. Ferait n'importe quoi pour un biscuit (d'où son nom). Comprend tout ce que dit Sacha.",
+        "apparence": "Petit chien beige clair aux oreilles tombantes marron, tache marron autour de l'œil droit, foulard rouge noué au cou.",
+        "signes_distinctifs": [
+          "tache marron autour de l'œil droit",
+          "foulard rouge",
+          "oreilles tombantes marron"
+        ]
+      }
+    ],
+    "univers": "ninja",
+    "style_graphique": "manga",
+    "co_lecteurs": [
+      "Zoé"
+    ]
+  },
+  "chapitre_numero": 2,
+  "chapitres_total": 12,
+  "memoire": {
+    "resume": "Chapitre 1. Le jeune ninja Sacha a reçu un rouleau secret de son maître, Maître Hiro, au dojo. La nuit même, quelqu'un a essayé de voler le rouleau dans le dojo. Biscuit a aboyé et le voleur s'est enfui en laissant une piste. Le rouleau n'a pas encore été ouvert.",
+    "faits_etablis": [
+      "Sacha est un jeune ninja du dojo de Maître Hiro",
+      "Maître Hiro a confié un rouleau secret à Sacha",
+      "Le rouleau est fermé par un ruban rouge ; Sacha ne l'a pas encore ouvert",
+      "La nuit même, quelqu'un a essayé de voler le rouleau dans le dojo",
+      "Biscuit a aboyé et le voleur s'est enfui",
+      "Personne n'a vu le visage du voleur",
+      "Le voleur a laissé une piste que Biscuit peut suivre",
+      "Zoé est la copine de Sacha au dojo"
+    ],
+    "personnages": [
+      {
+        "nom": "Sacha",
+        "caractere": "jeune ninja rêveur, inventif, ami des animaux",
+        "etat": "au dojo, le rouleau serré contre lui"
+      },
+      {
+        "nom": "Zoé",
+        "caractere": "pratique et impatiente, dessine tout dans son carnet de croquis, rit fort puis fait « chut »",
+        "etat": "arrivée au dojo, veut savoir ce qu'il y a dans le rouleau"
+      },
+      {
+        "nom": "Biscuit",
+        "caractere": "chien un peu peureux au flair infaillible, ferait tout pour un biscuit",
+        "etat": "fier d'avoir fait fuir le voleur, le nez au sol"
+      },
+      {
+        "nom": "Maître Hiro",
+        "caractere": "vieux maître calme qui parle par devinettes",
+        "etat": "absent du dojo cette nuit-là"
+      }
+    ],
+    "objets": [
+      "le rouleau secret (parchemin crème à ruban rouge, fermé)",
+      "le shuriken en bois de Sacha"
+    ],
+    "lieux": [
+      "le dojo de Maître Hiro"
+    ],
+    "fils_ouverts": [
+      "Que contient le rouleau secret ?",
+      "Qui a essayé de voler le rouleau ?",
+      "Où mène la piste du voleur ?",
+      "Pourquoi Maître Hiro a-t-il choisi Sacha ?"
+    ],
+    "niveau_courant": {
+      "niveau": "CE1",
+      "ajustement": 0
+    }
+  },
+  "options_proposees": [
+    "Suivre la piste avec Biscuit",
+    "Ouvrir le rouleau avec Zoé"
+  ],
+  "choix": {
+    "type": "option",
+    "valeur": "Ouvrir le rouleau avec Zoé"
+  },
+  "avis": "trop_facile",
+  "reglages": {
+    "score_min": 80,
+    "iterations_max": 3
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "hero": {
+    "id": "leo",
+    "prenom": "Léo",
+    "age": 6,
+    "classe": "CP",
+    "niveau": "CP",
+    "niveau_description": "Déchiffre des mots simples, syllabe par syllabe",
+    "apparence": "Petit garçon de 6 ans, cheveux bruns bouclés en touffe désordonnée, lunettes rondes rouges à monture épaisse, une dent en moins (incisive du haut) visible quand il sourit. En chevalier : tunique bleu roi avec écusson jaune en tête de chat, petite cape jaune, épée en bois, pas de casque.",
+    "signes_distinctifs": [
+      "lunettes rondes rouges",
+      "dent en moins visible au sourire",
+      "cheveux bruns bouclés en touffe"
+    ],
+    "caractere": "Prudent, curieux, pose mille questions",
+    "proches": [
+      {
+        "nom": "Mme Dupuis",
+        "role": "maîtresse, devenue la Reine Dupuis dans l'histoire",
+        "caractere": "Sévère en apparence, toujours juste. Adore les devinettes et les mots bien prononcés. Ne crie jamais : elle lève un sourcil au-dessus de ses lunettes, et tout le château se tait. Rit très fort quand on la surprend.",
+        "apparence": "Femme d'une cinquantaine d'années, chignon gris, lunettes en demi-lune violettes, robe violette ; en reine, couronne dorée simple (celle qui a disparu).",
+        "signes_distinctifs": [
+          "chignon gris",
+          "lunettes en demi-lune violettes",
+          "robe violette"
+        ]
+      },
+      {
+        "nom": "Tom",
+        "role": "copain, écuyer du chevalier Léo",
+        "caractere": "Gourmand et trop pressé : il fonce avant de réfléchir, le contraire de Léo. Toujours un quignon de pain dans la poche. Maladroit mais très courageux, il brandit son bouclier en bois dès qu'il a peur. Fidèle quoi qu'il arrive.",
+        "apparence": "Garçon de 6 ans, cheveux noirs raides coupés au bol, peau claire, grand sourire, tunique verte trop large, bouclier rond en bois.",
+        "signes_distinctifs": [
+          "cheveux noirs coupés au bol",
+          "tunique verte trop large",
+          "bouclier rond en bois"
+        ],
+        "niveau": "CP"
+      },
+      {
+        "nom": "Moustache",
+        "role": "chat de Léo",
+        "caractere": "Chat malin et paresseux. Guide seulement quand il en a envie, connaît tous les passages secrets du château. Miaule une fois pour oui, deux fois pour non. Déteste l'eau.",
+        "apparence": "Chat roux tigré, longues moustaches blanches très visibles, bout de la queue blanc, yeux verts malins.",
+        "signes_distinctifs": [
+          "longues moustaches blanches",
+          "bout de queue blanc",
+          "yeux verts"
+        ]
+      }
+    ],
+    "univers": "medieval",
+    "style_graphique": "bd_europeenne",
+    "co_lecteurs": [
+      "Tom"
+    ]
+  },
+  "chapitre_numero": 4,
+  "chapitres_total": 12,
+  "memoire": {
+    "resume": "Chapitres 1 à 3. Au château de la Reine Dupuis, le chevalier Léo et son écuyer Tom ont découvert que la couronne de la Reine a disparu. Le chat Moustache les a menés jusqu'à une trappe cachée sous la tour du château. Ils sont devant la trappe, encore fermée.",
+    "faits_etablis": [
+      "Léo est chevalier au château de la Reine Dupuis ; Tom est son écuyer",
+      "Moustache est le chat de Léo",
+      "La couronne de la Reine Dupuis a disparu",
+      "Moustache a mené Léo et Tom jusqu'à une trappe sous la tour du château",
+      "Léo et Tom n'ont pas encore ouvert la trappe",
+      "La Reine Dupuis ne sait pas encore que Léo et Tom ont trouvé la trappe",
+      "Personne ne sait encore qui a pris la couronne"
+    ],
+    "personnages": [
+      {
+        "nom": "Léo",
+        "caractere": "chevalier prudent et curieux, pose mille questions",
+        "etat": "devant la trappe, hésite et réfléchit"
+      },
+      {
+        "nom": "Tom",
+        "caractere": "écuyer gourmand et trop pressé, fonce sans réfléchir, courageux et fidèle",
+        "etat": "devant la trappe, impatient de l'ouvrir"
+      },
+      {
+        "nom": "Moustache",
+        "caractere": "chat malin et paresseux, connaît les passages secrets, miaule une fois pour oui, deux fois pour non",
+        "etat": "assis sur la trappe, la queue qui bat"
+      },
+      {
+        "nom": "Reine Dupuis",
+        "caractere": "sévère en apparence mais juste, adore les devinettes, lève un sourcil au lieu de crier",
+        "etat": "dans la grande salle du château, inquiète pour sa couronne"
+      }
+    ],
+    "objets": [
+      "la couronne dorée de la Reine (disparue)",
+      "l'épée en bois de Léo",
+      "le bouclier rond en bois de Tom"
+    ],
+    "lieux": [
+      "le château de la Reine Dupuis",
+      "la tour du château",
+      "la trappe sous la tour (fermée)",
+      "la grande salle du château"
+    ],
+    "fils_ouverts": [
+      "Qui a pris la couronne de la Reine ?",
+      "Où mène la trappe sous la tour ?",
+      "Comment Moustache connaît-il cette trappe ?"
+    ],
+    "niveau_courant": {
+      "niveau": "CP",
+      "ajustement": 0
+    }
+  },
+  "options_proposees": [
+    "Descendre par la trappe",
+    "Prévenir la Reine d'abord"
+  ],
+  "choix": {
+    "type": "option",
+    "valeur": "Prévenir la Reine d'abord"
+  },
+  "avis": "trop_dur",
+  "reglages": {
+    "score_min": 80,
+    "iterations_max": 3
+  }
+}

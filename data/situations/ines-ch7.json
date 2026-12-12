@@ -1,0 +1,113 @@
+{
+  "hero": {
+    "id": "ines",
+    "prenom": "Inès",
+    "age": 7,
+    "classe": "CE1",
+    "niveau": "CE1",
+    "niveau_description": "Lit des phrases courtes, lentement",
+    "apparence": "Fille de 7 ans, longue tresse noire unique qui passe devant l'épaule droite jusqu'à la taille (élastique jaune), taches de rousseur sur le nez et les pommettes. En capitaine : salopette jaune façon combinaison de vol, sous-pull blanc rayé turquoise, bottes spatiales blanches, casque bulle transparent optionnel.",
+    "signes_distinctifs": [
+      "longue tresse noire devant l'épaule droite",
+      "taches de rousseur",
+      "salopette jaune"
+    ],
+    "caractere": "Fonceuse, drôle, déteste perdre",
+    "proches": [
+      {
+        "nom": "Lina",
+        "role": "grande sœur (12 ans), copilote du vaisseau",
+        "caractere": "Calme, précise, fan de cartes des étoiles. Lève les yeux au ciel quand Inès fonce, mais la suit toujours. Les deux sœurs se disputent pour savoir qui pilote, puis se réconcilient en riant. Dit « Statistiquement… » avant chaque conseil.",
+        "apparence": "Fille de 12 ans, plus grande d'une tête qu'Inès, cheveux noirs courts au carré avec une barrette turquoise, mêmes taches de rousseur, combinaison turquoise, casque audio de pilote autour du cou.",
+        "signes_distinctifs": [
+          "carré noir à barrette turquoise",
+          "combinaison turquoise",
+          "casque audio autour du cou"
+        ],
+        "niveau": "CM2"
+      },
+      {
+        "nom": "Papi Jo",
+        "role": "grand-père, ancien pilote de l'espace",
+        "caractere": "Farceur et distrait, inventeur de machines bizarres qui marchent presque. Raconte des histoires incroyables (souvent vraies). Laisse des messages codés à ses petites-filles. Adore les crêpes.",
+        "apparence": "Grand-père mince, moustache blanche en guidon, crâne chauve avec une couronne de cheveux blancs, lunettes d'aviateur sur le front, veste de pilote marron rapiécée.",
+        "signes_distinctifs": [
+          "moustache blanche en guidon",
+          "lunettes d'aviateur sur le front",
+          "veste de pilote marron rapiécée"
+        ]
+      }
+    ],
+    "univers": "espace",
+    "style_graphique": "comic_us",
+    "co_lecteurs": [
+      "Lina"
+    ]
+  },
+  "chapitre_numero": 7,
+  "chapitres_total": 12,
+  "memoire": {
+    "resume": "Chapitres 1 à 6. La capitaine Inès et sa grande sœur Lina, copilote, ont capté un signal venu d'une planète inconnue. En se posant sur cette planète couverte de sable, elles ont trouvé le vieux vaisseau de Papi Jo, vide, avec un message à moitié effacé. Des traces partent du vaisseau dans le sable. La radio du vaisseau de Papi Jo ne marche plus.",
+    "faits_etablis": [
+      "Inès est la capitaine du vaisseau ; Lina, sa grande sœur, est sa copilote",
+      "Elles ont capté un signal venu d'une planète inconnue",
+      "Le sol de la planète est couvert de sable",
+      "Le vieux vaisseau de Papi Jo est posé sur la planète, vide",
+      "Papi Jo a disparu ; personne ne sait où il est",
+      "Dans le vaisseau, un message de Papi Jo est à moitié effacé ; on lit seulement : « Mes chéries… ne vous… je suis parti… les… bleues. Papi Jo »",
+      "Des traces partent du vaisseau de Papi Jo dans le sable",
+      "La radio du vaisseau de Papi Jo est en panne"
+    ],
+    "personnages": [
+      {
+        "nom": "Inès",
+        "caractere": "capitaine fonceuse et drôle, déteste perdre",
+        "etat": "dans le vaisseau de Papi Jo, décidée à le retrouver"
+      },
+      {
+        "nom": "Lina",
+        "caractere": "copilote calme et précise, fan de cartes des étoiles, dit « Statistiquement… », se dispute avec Inès pour piloter puis la suit toujours",
+        "etat": "avec Inès, examine le message effacé"
+      },
+      {
+        "nom": "Papi Jo",
+        "caractere": "ancien pilote farceur et distrait, inventeur de machines qui marchent presque, laisse des messages codés",
+        "etat": "disparu"
+      }
+    ],
+    "objets": [
+      "le vaisseau d'Inès et Lina",
+      "le vieux vaisseau de Papi Jo",
+      "le message à moitié effacé",
+      "la radio en panne du vaisseau de Papi Jo"
+    ],
+    "lieux": [
+      "la planète inconnue couverte de sable",
+      "l'intérieur du vaisseau de Papi Jo"
+    ],
+    "fils_ouverts": [
+      "Où est Papi Jo ?",
+      "Que dit le message en entier ?",
+      "Qui a envoyé le signal ?",
+      "Où mènent les traces dans le sable ?",
+      "Que sont « les… bleues » ?"
+    ],
+    "niveau_courant": {
+      "niveau": "CE1",
+      "ajustement": 0
+    }
+  },
+  "options_proposees": [
+    "Suivre les traces dans le sable",
+    "Réparer la radio du vaisseau"
+  ],
+  "choix": {
+    "type": "idee_libre",
+    "valeur": "on demande au robot du vaisseau"
+  },
+  "avis": "parfait",
+  "reglages": {
+    "score_min": 80,
+    "iterations_max": 3
+  }
+}

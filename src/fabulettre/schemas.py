@@ -20,6 +20,10 @@ class Proche(BaseModel):
     nom: str
     role: str = ""
     caractere: str = ""
+    # Ajouts optionnels (présents dans data/heros/*.json) : utiles au Dessinateur.
+    apparence: str = ""
+    signes_distinctifs: list[str] = Field(default_factory=list)
+    niveau: Optional[str] = None
 
 
 class Hero(BaseModel):

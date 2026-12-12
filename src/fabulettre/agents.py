@@ -30,7 +30,7 @@ SECOURS = {
     "story/scenariste.md": (
         "[PROMPT DE SECOURS] Tu es le Scénariste. Décide de ce qui se passe dans le chapitre "
         "{{ chapitre_numero }}/{{ chapitres_total }}, en respectant le choix de l'enfant et la mémoire. "
-        'Réponds en JSON : {"titre": "", "resume": "", "scenes": [{"id": "s1", "description": ""}], '
+        'Réponds en JSON : {"titre": "", "resume": "", "scenes": [{"id": "s1", "scene": "", "cadrage": "plan moyen", "personnages": []}], '
         '"options_suite": ["", ""], "enigme": {"type": "", "consigne": "", "contenu": "", "solution": ""}}'),
     "story/redacteur.md": (
         "[PROMPT DE SECOURS] Tu es le Rédacteur. Écris le chapitre à plusieurs voix d'après le plan : "
@@ -48,14 +48,14 @@ SECOURS = {
         '"caractere": "", "etat": ""}], "objets": [], "lieux": [], "fils_ouverts": [], '
         '"niveau_courant": {"niveau": "CP", "ajustement": 0}}'),
     "art/dessinateur.md": (
-        "[PROMPT DE SECOURS] Tu es le Dessinateur. Choisis {{ nb_illustrations }} scènes du chapitre et "
-        "écris pour chacune un prompt d'image en anglais, style {{ hero.style_graphique }}, héros fidèle "
-        'à sa fiche. Réponds en JSON : {"illustrations": [{"id": "ill-1", "scene": "", "prompt": ""}]}'),
+        "[PROMPT DE SECOURS] Children's book illustration, single panel, no text. "
+        "Scene: {{ scene.scene }}. Hero {{ heros.prenom }}, copy the attached reference sheet exactly. "
+        "{{ fiche_heros }} Distinctive features: {{ heros.signes_distinctifs | join(', ') }}. "
+        "{% for r in remarques_gardien %}Fix: {{ r.correction if r is mapping else r }}. {% endfor %}{{ style }}"),
     "art/fiche_heros.md": (
-        "[PROMPT DE SECOURS] Character reference sheet, children's book illustration, style "
-        "{{ hero.style_graphique }}. Child hero: {{ hero.apparence }}. Distinctive features: "
-        "{{ hero.signes_distinctifs | join(', ') }}. Front view and three-quarter view, neutral "
-        "background, full body, consistent colors."),
+        "[PROMPT DE SECOURS] Character reference sheet, four full-body views, plain background, no text. "
+        "{{ fiche_heros }} Hero {{ heros.prenom }}, {{ heros.age }} years old: {{ heros.apparence }}. "
+        "Distinctive features: {{ heros.signes_distinctifs | join(', ') }}. {{ style }}"),
     "review/relecteur.md": (
         "[PROMPT DE SECOURS] Tu es le Relecteur. Note le chapitre (texte et illustrations jointes) selon "
         "la grille. Réponds en JSON : {\"score\": 0, \"criteres\": {\"envie_de_lire\": 0, "
