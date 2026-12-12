@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 110">
+  <!-- Blason Fabulettre (MIT, creative-director) -->
+  <path d="M10 10 H90 V50 C90 80 70 96 50 104 C30 96 10 80 10 50 Z" fill="#FFFFFF" stroke="#04070A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M50 12 H88 V50 C88 62 85 72 79 80 L50 50 Z" fill="#FF5F00"/>
+  <path d="M12 50 C12 70 22 86 38 96 L50 102 V50 Z" fill="#FCDB01"/>
+  <path d="M50 10 V104 M10 50 H90" stroke="#04070A" stroke-width="3"/>
+  <path d="M10 10 H90 V50 C90 80 70 96 50 104 C30 96 10 80 10 50 Z" fill="none" stroke="#04070A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M28 30 l4 -10 4 10 4 -10 4 10 v6 h-16z" fill="#FCDB01" stroke="#04070A" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M66 70 q6 -12 12 0 q-6 6 -12 0z" fill="#18C8D0" stroke="#04070A" stroke-width="2.5"/>
+</svg>

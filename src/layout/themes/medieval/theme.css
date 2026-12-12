@@ -1,0 +1,29 @@
+/* Thème « médiéval » : parchemin, blason, créneaux. Propriétaire : creative-director. Licence MIT.
+   Palette Fabulettre (brand/DA.md) + un ocre de parchemin. */
+.theme-medieval {
+  --accent: var(--orange);
+  --accent-2: var(--jaune);
+  --accent-3: var(--turquoise);
+  --fond-case-vide: #F6EBC0;
+  --cartouche-fond: #FBF1C7;
+  --onomatopee: var(--jaune);
+  --onomatopee-ombre: var(--orange);
+  --decor-entete: url("creneaux.svg");
+  --decor-choix: url("blason.svg");
+  --decor-enigme: url("parchemin.svg");
+  --fond-enigme: var(--blanc);
+}
+/* cadre de page : double filet vertical façon enluminure */
+.theme-medieval .page::after {
+  background:
+    linear-gradient(var(--encre), var(--encre)) 3.2mm 0 / .5mm 100% no-repeat,
+    linear-gradient(var(--orange), var(--orange)) 4.4mm 0 / .9mm 100% no-repeat,
+    linear-gradient(var(--encre), var(--encre)) calc(100% - 3.2mm) 0 / .5mm 100% no-repeat,
+    linear-gradient(var(--orange), var(--orange)) calc(100% - 4.4mm) 0 / .9mm 100% no-repeat;
+}
+/* cartouche : bandeau de parchemin à coin arrondi et filet ocre */
+.theme-medieval .cartouche { box-shadow: inset 0 0 0 .8mm #E8C96A; padding: 1.9mm 3.4mm 2mm; }
+.theme-medieval .cartouche--haut { border-bottom-right-radius: 4mm; }
+.theme-medieval .cartouche--bas { border-top-left-radius: 4mm; }
+.theme-medieval .enigme { border: 0; background-color: transparent; padding: 11mm 14mm 9mm 18mm; }
+.theme-medieval .jeu-titre h2 { color: var(--jaune); }

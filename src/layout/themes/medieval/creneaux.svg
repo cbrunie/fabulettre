@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -4 408 44">
+  <!-- Frise de créneaux avec bannières (MIT, creative-director) : ornement d'en-tête médiéval -->
+  <path d="M0 38 V20 h12 v-10 h12 v10 h12 v-10 h12 v10 h12 v-10 h12 v10 h12 v-10 h12 v10 h12 v-10 h12 v10 h12 v-10 h12 v10 h12 v-10 h12 v10 h12 v-10 h12 v10 h12 v-10 h12 v10 h12 v-10 h12 v10 h12 v-10 h12 v10 h12 v-10 h12 v10 h12 v-10 h12 v10 h12 v-10 h12 v10 h12 v-10 h12 v10 h12 v-10 h12 v10 h12 v-10 h12 v10 V38 Z" fill="#B5B2AA" stroke="#04070A" stroke-width="2.5" stroke-linejoin="round"/>
+  <g stroke="#04070A" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M120 10 V-2" /><path d="M120 0 h22 l-6 6 6 6 h-22z" fill="#FF5F00"/>
+    <path d="M280 10 V-2" /><path d="M280 0 h22 l-6 6 6 6 h-22z" fill="#18C8D0"/>
+  </g>
+</svg>
