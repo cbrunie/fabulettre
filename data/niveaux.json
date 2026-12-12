@@ -6,11 +6,11 @@
       "mots_par_replique_enfant_max": "Longueur maximale d'une réplique lue par l'enfant (héros ou co-lecteur).",
       "mots_par_replique_enfant_min": "Longueur minimale conseillée : une réplique trop courte n'entraîne pas la lecture.",
       "part_enfant_pct": "Part des mots du chapitre lus par l'enfant (répliques), en pourcentage.",
-      "nb_mots_chapitre": "Longueur totale visée du chapitre (récit + répliques), tolérance ±15 %.",
+      "nb_mots_chapitre": "Longueur totale visée du chapitre en BD (cartouches + bulles), tolérance ±15 %.",
       "nb_repliques_enfant": "Nombre de répliques du héros dans le chapitre [min, max].",
       "taille_police_enfant_pt": "Taille de la police des répliques de l'enfant (Andika) à l'impression.",
       "taille_police_recit_pt": "Taille de la police du récit parent.",
-      "nb_illustrations": "Nombre d'illustrations du chapitre (part d'images).",
+      "nb_illustrations": "Égal à cases_par_chapitre (le pipeline plafonne le nombre de scènes dessinées avec ce champ).",
       "graphemes_autorises": "Ce que l'enfant sait déchiffrer à ce stade (repère, pas une liste fermée).",
       "graphemes_a_eviter": "Graphèmes atomiques à bannir des répliques de l'enfant (pas du récit parent), détectés par sous-chaîne dans evals/metrics.py. Les prénoms de l'histoire et les mots-outils restent autorisés (le Relecteur en tient compte).",
       "mots_outils_autorises": "Mots fréquents appris globalement, autorisés même s'ils contiennent un graphème à éviter.",
@@ -18,7 +18,10 @@
       "temps_recit": "Temps conseillé pour le récit parent.",
       "enigmes_adaptees": "Types d'énigme papier réalisables seul à ce niveau.",
       "exemples": "Répliques modèles (bonnes) et contre-exemples (à ne pas faire).",
-      "regles_a_eviter": "Version lisible et complète des contraintes (groupes de consonnes, lettres muettes, longueur des mots…) pour les prompts."
+      "regles_a_eviter": "Version lisible et complète des contraintes (groupes de consonnes, lettres muettes, longueur des mots…) pour les prompts.",
+      "cases_par_chapitre": "Nombre de cases de BD du chapitre (une illustration par case). Plus d'images et moins de texte aux petits niveaux.",
+      "mots_par_cartouche_max": "Longueur maximale du cartouche d'une case (texte narratif lu par le parent).",
+      "bulles_par_case_max": "Nombre maximal de bulles par case (lisibilité de la planche)."
     },
     "regle_avis": "Voir regles_avis : « trop_dur » applique, sur les champs listés, les valeurs du niveau précédent dans « ordre » ; « trop_facile » celles du niveau suivant. Le CP a un niveau d'appui CP_debut pour l'avis « trop_dur ». Le CM2 n'a pas de niveau au-dessus : « trop_facile » y augmente nb_mots_chapitre et part_enfant_pct de 15 %."
   },
@@ -53,7 +56,10 @@
       "graphemes_autorises",
       "graphemes_a_eviter",
       "temps_verbaux_enfant",
-      "enigmes_adaptees"
+      "enigmes_adaptees",
+      "cases_par_chapitre",
+      "mots_par_cartouche_max",
+      "bulles_par_case_max"
     ],
     "champs_jamais_concernes": [
       "maturité de l'intrigue",
@@ -70,14 +76,14 @@
       "mots_par_replique_enfant_min": 2,
       "mots_par_replique_enfant_max": 4,
       "part_enfant_pct": 10,
-      "nb_mots_chapitre": 400,
+      "nb_mots_chapitre": 260,
       "nb_repliques_enfant": [
         5,
         7
       ],
       "taille_police_enfant_pt": 24,
       "taille_police_recit_pt": 13,
-      "nb_illustrations": 4,
+      "nb_illustrations": 10,
       "graphemes_autorises": [
         "a",
         "e",
@@ -198,9 +204,8 @@
       "temps_recit": "présent de narration",
       "enigmes_adaptees": [
         "code_secret à 3 symboles donnant un mot de 3 lettres",
-        "relier les points de 1 à 10",
-        "labyrinthe simple",
-        "jeu des 3 différences"
+        "syllabes_melangees : remettre 2 syllabes dans l'ordre (mo-to)",
+        "devinette à 2 indices dont la réponse est un mot simple de l'histoire"
       ],
       "exemples": {
         "bons": [
@@ -216,7 +221,10 @@
           "Il fait vraiment trop noir ici. (trop long, oi, ai)",
           "Regarde, une couronne brillante ! (gr, ou+ill, an)"
         ]
-      }
+      },
+      "cases_par_chapitre": 10,
+      "mots_par_cartouche_max": 35,
+      "bulles_par_case_max": 2
     },
     "CP": {
       "description": "CP à mi-année : déchiffre des mots simples syllabe par syllabe, connaît les graphèmes les plus fréquents.",
@@ -224,14 +232,14 @@
       "mots_par_replique_enfant_min": 2,
       "mots_par_replique_enfant_max": 6,
       "part_enfant_pct": 15,
-      "nb_mots_chapitre": 450,
+      "nb_mots_chapitre": 320,
       "nb_repliques_enfant": [
         6,
         9
       ],
       "taille_police_enfant_pt": 22,
       "taille_police_recit_pt": 13,
-      "nb_illustrations": 4,
+      "nb_illustrations": 10,
       "graphemes_autorises": [
         "voyelles a e i o u y é è",
         "l r m s f v ch j p t d n b",
@@ -329,9 +337,9 @@
       "temps_recit": "présent de narration ou passé composé",
       "enigmes_adaptees": [
         "code_secret à symboles (mot de 3 à 5 lettres)",
-        "rébus de 2 images",
-        "labyrinthe",
-        "relier les points"
+        "syllabes_melangees (3 syllabes)",
+        "mots_meles 3x4 avec 2 mots de l'histoire",
+        "devinette à 3 indices"
       ],
       "exemples": {
         "bons": [
@@ -345,7 +353,10 @@
           "Je crois que j'entends quelqu'un. (oi, en, qu, lettres muettes)",
           "Fantastique ! (4 syllabes, qu)"
         ]
-      }
+      },
+      "cases_par_chapitre": 10,
+      "mots_par_cartouche_max": 40,
+      "bulles_par_case_max": 2
     },
     "CE1": {
       "description": "Lit des phrases courtes, lentement. Le code est presque maîtrisé, la fluidité reste fragile.",
@@ -353,14 +364,14 @@
       "mots_par_replique_enfant_min": 3,
       "mots_par_replique_enfant_max": 9,
       "part_enfant_pct": 25,
-      "nb_mots_chapitre": 550,
+      "nb_mots_chapitre": 420,
       "nb_repliques_enfant": [
         7,
         11
       ],
       "taille_police_enfant_pt": 20,
       "taille_police_recit_pt": 12,
-      "nb_illustrations": 3,
+      "nb_illustrations": 9,
       "graphemes_autorises": [
         "tous les graphèmes courants",
         "ill, ail, eil, gn, au, eau, eu, in, ain"
@@ -396,10 +407,10 @@
       ],
       "temps_recit": "présent de narration ou passé composé",
       "enigmes_adaptees": [
-        "code_secret par décalage de symboles (message de 2 à 4 mots)",
-        "rébus de 3 images",
-        "mots mêlés de 4 mots",
-        "labyrinthe avec lettres à ramasser"
+        "code_secret par symboles (message de 2 à 4 mots)",
+        "mots_meles de 4 mots",
+        "charade simple en 2 parties",
+        "message_cache (1re lettre de chaque ligne)"
       ],
       "exemples": {
         "bons": [
@@ -410,7 +421,10 @@
         "a_eviter": [
           "Extraordinaire, une civilisation extraterrestre ! (mots de 5 syllabes et plus)"
         ]
-      }
+      },
+      "cases_par_chapitre": 9,
+      "mots_par_cartouche_max": 50,
+      "bulles_par_case_max": 3
     },
     "CE2": {
       "description": "Lit couramment des textes courts ; la compréhension de phrases longues se construit.",
@@ -418,14 +432,14 @@
       "mots_par_replique_enfant_min": 3,
       "mots_par_replique_enfant_max": 12,
       "part_enfant_pct": 35,
-      "nb_mots_chapitre": 650,
+      "nb_mots_chapitre": 520,
       "nb_repliques_enfant": [
         8,
         12
       ],
       "taille_police_enfant_pt": 18,
       "taille_police_recit_pt": 12,
-      "nb_illustrations": 3,
+      "nb_illustrations": 8,
       "graphemes_autorises": [
         "tous"
       ],
@@ -448,9 +462,9 @@
       "temps_recit": "passé composé et imparfait, ou présent de narration",
       "enigmes_adaptees": [
         "code_secret alphabet décalé (A=B)",
-        "rébus de 4 images",
-        "mots croisés de 5 mots",
-        "message à lire dans un miroir"
+        "charade en 3 parties",
+        "mots_meles de 6 mots",
+        "message à l'envers (à lire de droite à gauche)"
       ],
       "exemples": {
         "bons": [
@@ -460,7 +474,10 @@
         "a_eviter": [
           "Il est indispensable de procéder méthodiquement. (registre adulte, mots longs)"
         ]
-      }
+      },
+      "cases_par_chapitre": 8,
+      "mots_par_cartouche_max": 65,
+      "bulles_par_case_max": 3
     },
     "CM1": {
       "description": "Lit seule des textes courts ; bute encore sur les mots longs et rares.",
@@ -468,14 +485,14 @@
       "mots_par_replique_enfant_min": 4,
       "mots_par_replique_enfant_max": 15,
       "part_enfant_pct": 45,
-      "nb_mots_chapitre": 750,
+      "nb_mots_chapitre": 620,
       "nb_repliques_enfant": [
         9,
         14
       ],
       "taille_police_enfant_pt": 16,
       "taille_police_recit_pt": 12,
-      "nb_illustrations": 2,
+      "nb_illustrations": 7,
       "graphemes_autorises": [
         "tous"
       ],
@@ -505,7 +522,10 @@
         "a_eviter": [
           "Cette concrétion calcaire est particulièrement impressionnante. (trois mots longs sans aide)"
         ]
-      }
+      },
+      "cases_par_chapitre": 7,
+      "mots_par_cartouche_max": 85,
+      "bulles_par_case_max": 3
     },
     "CM2": {
       "description": "Lecteur autonome ; on travaille l'endurance, le vocabulaire et l'implicite.",
@@ -513,14 +533,14 @@
       "mots_par_replique_enfant_min": 4,
       "mots_par_replique_enfant_max": 18,
       "part_enfant_pct": 55,
-      "nb_mots_chapitre": 900,
+      "nb_mots_chapitre": 760,
       "nb_repliques_enfant": [
         10,
         16
       ],
       "taille_police_enfant_pt": 14,
       "taille_police_recit_pt": 12,
-      "nb_illustrations": 2,
+      "nb_illustrations": 6,
       "graphemes_a_eviter": [],
       "regles_a_eviter": [
         "vocabulaire technique non expliqué"
@@ -548,7 +568,10 @@
         "a_eviter": [
           "Phrases de plus de 18 mots dans une réplique"
         ]
-      }
+      },
+      "cases_par_chapitre": 6,
+      "mots_par_cartouche_max": 110,
+      "bulles_par_case_max": 3
     }
   }
 }

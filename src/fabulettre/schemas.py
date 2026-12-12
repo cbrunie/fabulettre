@@ -1,4 +1,4 @@
-"""Modèles pydantic conformes à docs/CONTRATS.md (v1).
+"""Modèles pydantic conformes à docs/CONTRATS.md (v2 : découpage BD, issue #18).
 
 Changer un champ ici = changer le contrat = nouvelle entrée dans team/memory/decisions.md.
 Les champs inconnus sont ignorés (tolérance aux sorties des modèles et aux fichiers de data/).
@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from typing import Literal, Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 Niveau = Literal["CP", "CE1", "CE2", "CM1", "CM2"]
 Avis = Literal["trop_facile", "parfait", "trop_dur"]
@@ -130,6 +130,10 @@ class Iteration(BaseModel):
     remarques: list[Remarque] = Field(default_factory=list)
     agents_relances: list[AgentCible] = Field(default_factory=list)
     cout_eur: float = 0.0
+    cout_texte_eur: float = 0.0   # appels texte et vision (agents, Gardien, Relecteur)
+    cout_images_eur: float = 0.0  # générations d'images
+    images_reutilisees: int = 0   # cases dont la scène n'a pas changé (cache, aucune image régénérée)
+    economie_cache_eur: float = 0.0
     duree_s: float = 0.0
     appels_ia: int = 0
     tokens: Tokens = Field(default_factory=Tokens)
@@ -141,6 +145,8 @@ class Generation(BaseModel):
     iteration_retenue: int
     statut: Literal["pret_a_relire", "a_arbitrer"]
     cout_eur: float
+    cout_texte_eur: float = 0.0
+    cout_images_eur: float = 0.0
     duree_s: float
     appels_ia: int
 
@@ -167,18 +173,100 @@ class Enigme(BaseModel):
     solution: str
 
 
+class Bulle(BaseModel):
+    personnage: str = ""
+    voix: Literal["parent", "enfant"] = "enfant"
+    lecteur: Optional[str] = None
+    type: str = "parole"  # parole | pensee | cri | chuchote (tolérant : la mise en page normalise)
+    texte: str
+
+
+class Case(BaseModel):
+    id: str = ""
+    scene: str = ""
+    cadrage: str = "plan_moyen"
+    personnages: list[str] = Field(default_factory=list)
+    illustration_id: str = ""
+    cartouche: str = ""
+    bulles: list[Bulle] = Field(default_factory=list)
+    onomatopee: str = ""
+
+
+class Planche(BaseModel):
+    page: int = 1
+    gabarit: str = ""
+    cases: list[Case] = Field(default_factory=list)
+
+
+def blocs_depuis_planches(planches: list[Planche]) -> list[Bloc]:
+    """Ordre de lecture : pour chaque case, le cartouche (parent) puis les bulles."""
+    blocs = []
+    for pl in planches:
+        for c in pl.cases:
+            if c.cartouche.strip():
+                blocs.append(Bloc(voix="parent", texte=c.cartouche))
+            blocs += [Bloc(voix=b.voix, personnage=b.personnage or None, lecteur=b.lecteur, texte=b.texte)
+                      for b in c.bulles if b.texte.strip()]
+    return blocs
+
+
+def planches_depuis_blocs(blocs: list[Bloc], par_planche: int = 4) -> list[Planche]:
+    """Ancien format (blocs seuls) : un récit parent ouvre une case, les répliques suivantes y deviennent des bulles."""
+    cases: list[Case] = []
+    for b in blocs:
+        if b.voix == "parent" or not cases:
+            cases.append(Case(cartouche=b.texte if b.voix == "parent" else ""))
+        if b.voix == "enfant" or (b.voix == "parent" and b.personnage):
+            cases[-1].bulles.append(Bulle(personnage=b.personnage or "", voix=b.voix, lecteur=b.lecteur,
+                                          texte=b.texte))
+            if b.voix == "parent":
+                cases[-1].cartouche = ""
+    return [Planche(page=i // par_planche + 1, cases=cases[i:i + par_planche])
+            for i in range(0, len(cases), par_planche)]
+
+
+def numeroter_cases(planches: list[Planche]) -> None:
+    """Ids uniques c1..cN dans l'ordre de lecture, et illustration_id = ill-<id> (une image par case)."""
+    vus, k = set(), 0
+    for pl in planches:
+        for c in pl.cases:
+            k += 1
+            if not c.id or c.id in vus:
+                c.id = f"c{k}"
+            vus.add(c.id)
+            c.illustration_id = c.illustration_id or f"ill-{c.id}"
+
+
 class ChapterText(BaseModel):
-    """Sortie du Rédacteur et de l'Adaptateur (sous-ensemble de Chapter, interne au pipeline)."""
+    """Sortie du Rédacteur et de l'Adaptateur (sous-ensemble de Chapter, interne au pipeline).
+    Les planches sont la source ; les blocs en sont dérivés (métriques, Relecteur). L'ancien format
+    (blocs seuls, prompts de secours v1) est converti en planches."""
     titre: str
     accroche: str
-    blocs: list[Bloc]
+    planches: list[Planche] = Field(default_factory=list)
+    blocs: list[Bloc] = Field(default_factory=list)
     options_suite: list[str] = Field(default_factory=list)
     enigme: Optional[Enigme] = None
+
+    @model_validator(mode="after")
+    def _synchroniser(self):
+        if not self.planches and self.blocs:
+            self.planches = planches_depuis_blocs(self.blocs)
+        numeroter_cases(self.planches)
+        if self.planches:
+            self.blocs = blocs_depuis_planches(self.planches)
+        if not self.blocs:
+            raise ValueError("ni planches ni blocs : chapitre vide")
+        return self
+
+    def cases(self) -> list[Case]:
+        return [c for pl in self.planches for c in pl.cases]
 
 
 class Chapter(BaseModel):
     titre: str
     accroche: str
+    planches: list[Planche] = Field(default_factory=list)
     blocs: list[Bloc]
     illustrations: list[Illustration]
     options_suite: list[str]

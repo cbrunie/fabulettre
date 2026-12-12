@@ -1,7 +1,8 @@
 """Faux clients déterministes : tout le pipeline tourne sans réseau ni clé (démo de secours, tests).
 
 Le score monte d'une itération à l'autre (68 -> 79 -> 88), les remarques visent des agents précis,
-le Gardien refuse une fois une illustration, et les images sont des PNG de remplacement (Pillow).
+le chapitre est découpé en 7 cases (une image par case), le Gardien refuse une fois la case c2,
+et les images sont des PNG de remplacement (Pillow).
 Les coûts sont SIMULÉS (tokens estimés à 4 caractères/token, tarifs de .env.example).
 """
 from __future__ import annotations
@@ -9,6 +10,7 @@ from __future__ import annotations
 import json
 import re
 import textwrap
+import threading
 import time
 from pathlib import Path
 
@@ -30,7 +32,7 @@ REMARQUES = [
       "probleme": "Les répliques de l'enfant dépassent 5 mots et contiennent « mystérieusement ».",
       "correction": "Répliques de 2 à 4 mots, mots simples à syllabes régulières."},
      {"critere": "style_graphique", "agent_cible": "dessinateur",
-      "probleme": "L'illustration 1 a des ombres trop dures, loin de la ligne claire.",
+      "probleme": "Case c1 : ombres trop dures, loin de la ligne claire.",
       "correction": "Aplats clairs, contours noirs réguliers, fond pâle."}],
     [{"critere": "niveau_lecture", "agent_cible": "adaptateur",
       "probleme": "Encore deux phrases de plus de 8 mots dans la partie enfant.",
@@ -44,11 +46,15 @@ class MockText:
         self.req, self.compteur, self.delai = req, compteur, delai
         self.config = Config.depuis_env()
         self.nb: dict[str, int] = {}
+        self.refusees: set[str] = set()
+        self._verrou = threading.Lock()  # le Gardien est appelé depuis le pool d'images
 
     def complete(self, agent: str, system: str, user: str, images=(), review: bool = False, **_) -> str:
-        k = self.nb[agent] = self.nb.get(agent, 0) + 1
+        with self._verrou:
+            k = self.nb[agent] = self.nb.get(agent, 0) + 1
         time.sleep(self.delai)
-        sortie = json.dumps(getattr(self, agent)(k), ensure_ascii=False)
+        reponse = self.gardien_heros(user) if agent == "gardien_heros" else getattr(self, agent)(k)
+        sortie = json.dumps(reponse, ensure_ascii=False)
         c = self.config
         ti, to = (len(system) + len(user)) // 4 + 1500 * len(images), len(sortie) // 4
         pin, pout = (c.review_in_mtok, c.review_out_mtok) if review else (c.text_in_mtok, c.text_out_mtok)
@@ -70,44 +76,74 @@ class MockText:
         return "partir à l'aventure"
 
     # --- agents --------------------------------------------------------------
+    def _cases(self):
+        """Découpage commun au Scénariste et au Rédacteur : 7 cases, dont une sans le héros (gros plan)."""
+        p, ami, animal = self.h.prenom, self._ami(1, "Tom"), self._ami(2, "Moustache")
+        return [
+            ("c1", f"{p} et {ami} devant une trappe ouverte dans le sol de la tour, {animal} assis à côté",
+             "plan_large", [p, ami, animal]),
+            ("c2", f"{p} descend l'escalier de pierre, une petite lanterne à la main", "plan_moyen", [p]),
+            ("c3", f"{ami} suit {p} en tremblant, il serre son bouclier en bois", "plan_moyen", [p, ami]),
+            ("c4", f"Gros plan sur une clé dorée qui brille dans la poussière, la patte de {animal} posée dessus",
+             "gros_plan", [animal]),
+            ("c5", f"{p} ramasse la clé, ses yeux brillent derrière ses lunettes", "gros_plan", [p]),
+            ("c6", f"{p}, {ami} et {animal} découvrent une porte aux trois serrures au fond du couloir",
+             "contre_plongee", [p, ami, animal]),
+            ("c7", f"{animal} renifle des traces de pattes qui partent dans le noir, {p} les regarde",
+             "plongee", [p, animal]),
+        ]
+
     def scenariste(self, k):
-        p, ami, animal = self.h.prenom, self._ami(1, "son ami"), self._ami(2, "son chat")
+        p, ami, animal = self.h.prenom, self._ami(1, "Tom"), self._ami(2, "Moustache")
         return {
             "titre": f"{p} et le passage secret",
             "resume": f"{p} choisit de {self._choix().lower()}. Avec {ami} et {animal}, il trouve un indice.",
-            "scenes": [
-                {"id": "s1", "scene": f"{p} et {ami} devant l'entrée sombre, {animal} les guide",
-                 "cadrage": "plan moyen", "personnages": [ami, animal]},
-                {"id": "s2", "scene": f"{p} découvre une clé dorée qui brille dans la poussière",
-                 "cadrage": "gros plan", "personnages": [animal]},
-                {"id": "s3", "scene": f"{p}, {ami} et {animal} face à une porte aux trois serrures",
-                 "cadrage": "plan large", "personnages": [ami, animal]},
-            ],
+            "scenes": [{"id": f"s{i}", "scene": sc, "cadrage": cad, "personnages": pers}
+                       for i, (_, sc, cad, pers) in enumerate(self._cases(), 1)],
             "options_suite": ["Ouvrir la porte avec la clé dorée", "Suivre les traces de pattes"],
             "enigme": {"type": "code_secret", "consigne": "Remplace chaque chiffre par la lettre de l'alphabet.",
                        "contenu": "3 12 5", "solution": "CLE"},
         }
 
     def _texte(self, court: bool):
+        """Chapitre en planches. `court=False` : version du Rédacteur, trop dure pour le niveau ;
+        `court=True` : version adaptée (répliques de 2 à 4 mots, graphèmes simples)."""
         p, ami, animal = self.h.prenom, self._ami(1, "Tom"), self._ami(2, "Moustache")
         lecteur = self.h.co_lecteurs[0] if self.h.co_lecteurs else None
-        replique = "On y va !" if court else "On y va tout de suite, mystérieusement, sans faire de bruit !"
+
+        def b(qui, texte, typ="parole"):
+            return {"personnage": qui, "voix": "enfant", "lecteur": lecteur if qui == ami else None,
+                    "type": typ, "texte": texte}
+
+        dialogues = {  # case -> (cartouche lu par le parent, bulles lues par l'enfant, onomatopée)
+            "c1": (f"{p} a choisi : {self._choix().lower()}. La nuit tombe sur le château, et la trappe grince.",
+                   [b(p, "On y va !" if court else
+                      "On y va tout de suite, mystérieusement, sans faire le moindre bruit !")], "CRRIII"),
+            "c2": ("L'escalier descend, descend, descend. Il fait de plus en plus sombre, et ça sent le vieux fromage.",
+                   [b(p, "Tu as vu ?", "chuchote")], ""),
+            "c3": (f"{ami} avale sa dernière bouchée de pain. Il tremble un peu, mais il ne lâche pas son ami.",
+                   [b(ami, "Je te suis !")], ""),
+            "c4": (f"En bas, quelque chose brille dans la poussière. {animal} pose la patte dessus et miaule une fois.",
+                   [], "MIAOU"),
+            "c5": ("C'est une clé dorée, toute petite et toute chaude, comme si quelqu'un venait de la perdre.",
+                   [b(p, "Une clé ! À qui ?" if court else "Une clé extraordinaire ! Mais à qui appartient-elle ?")],
+                   ""),
+            "c6": ("Au fond du couloir, une porte attend. Elle a trois serrures et une drôle de poignée.",
+                   [b(p, "Qui est là ?", "chuchote"),
+                    {"personnage": "Voix derrière la porte", "voix": "parent", "type": "cri",
+                     "texte": "Qui ose descendre dans mon couloir à cette heure-ci ?"},
+                    b(p, "Pas si vite !")], "TOC TOC"),
+            "c7": (f"Par terre, des traces de pattes filent dans le noir. {animal} les renifle, la queue en l'air.",
+                   [b(p, "Chut, Moustache !" if animal == "Moustache" else f"Chut, {animal} !", "chuchote")], ""),
+        }
+        cases = [{"id": cid, "scene": sc, "cadrage": cad, "personnages": pers, "cartouche": dialogues[cid][0],
+                  "bulles": dialogues[cid][1], "onomatopee": dialogues[cid][2]}
+                 for cid, sc, cad, pers in self._cases()]
         return {
             "titre": f"{p} et le passage secret",
             "accroche": f"{p} a choisi : {self._choix()} !",
-            "blocs": [
-                {"voix": "parent", "texte": f"{p} a choisi : {self._choix().lower()}. "
-                                            f"La nuit tombe. {p} serre sa petite épée en bois. "
-                                            f"Devant lui, la trappe grince. {animal} remue la queue."},
-                {"voix": "enfant", "personnage": p, "texte": replique},
-                {"voix": "parent", "texte": f"{ami} avale sa dernière bouchée de pain. Il tremble un peu, "
-                                            "mais il suit son ami dans l'escalier."},
-                {"voix": "enfant", "personnage": ami, "lecteur": lecteur, "texte": "J'ai pas peur !"},
-                {"voix": "parent", "texte": f"En bas, quelque chose brille. {animal} miaule une fois : oui. "
-                                            "C'est une clé dorée !"},
-                {"voix": "enfant", "personnage": p, "texte": "Une clé ! À qui ?"},
-                {"voix": "parent", "texte": "Au fond du couloir, une porte attend. Elle a trois serrures."},
-            ],
+            "planches": [{"page": 1, "gabarit": "ouverture", "cases": cases[:3]},
+                         {"page": 2, "gabarit": "4-cases", "cases": cases[3:]}],
             "options_suite": ["Ouvrir la porte avec la clé dorée", "Suivre les traces de pattes"],
             "enigme": {"type": "code_secret", "consigne": "Remplace chaque chiffre par la lettre de l'alphabet.",
                        "contenu": "3 12 5", "solution": "CLE"},
@@ -124,9 +160,14 @@ class MockText:
         return {"score": sum(SCORES[i].values()), "criteres": SCORES[i], "eliminatoire": False,
                 "remarques": REMARQUES[i]}
 
-    def gardien_heros(self, k):
+    def gardien_heros(self, prompt: str):
+        """Déterministe malgré le parallélisme : la case c2 est refusée à sa première vérification."""
         signes = self.h.signes_distinctifs or ["signe distinctif"]
-        ko = k == 2  # la 2e illustration vérifiée oublie un signe : renvoi au Dessinateur
+        m = re.search(r"ill-c\d+", prompt)
+        cid = m.group(0) if m else ""
+        with self._verrou:
+            ko = cid == "ill-c2" and cid not in self.refusees
+            self.refusees.add(cid)
         return {"conforme": not ko, "signes": {s: not (ko and i == 0) for i, s in enumerate(signes)},
                 "style_respecte": True, "score_ressemblance": 6 if ko else 9,
                 "correction": f"{signes[0]} absent : le dessiner bien visible, comme sur la référence." if ko else ""}

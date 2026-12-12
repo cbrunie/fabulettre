@@ -34,14 +34,19 @@ SECOURS = {
         'Réponds en JSON : {"titre": "", "resume": "", "scenes": [{"id": "s1", "scene": "", "cadrage": "plan moyen", "personnages": []}], '
         '"options_suite": ["", ""], "enigme": {"type": "", "consigne": "", "contenu": "", "solution": ""}}'),
     "story/redacteur.md": (
-        "[PROMPT DE SECOURS] Tu es le Rédacteur. Écris le chapitre à plusieurs voix d'après le plan : "
-        "le parent lit le récit, l'enfant lit les répliques de son héros. "
-        'Réponds en JSON : {"titre": "", "accroche": "", "blocs": [{"voix": "parent|enfant", '
-        '"personnage": null, "lecteur": null, "texte": ""}], "options_suite": [], "enigme": {...}}'),
+        "[PROMPT DE SECOURS] Tu es le Rédacteur. Écris le chapitre en bande dessinée d'après le plan : "
+        "{{ niveau.cases_par_chapitre }} cases, une scène par case ; le parent lit les cartouches "
+        "({{ niveau.mots_par_cartouche_max }} mots maximum), l'enfant lit les bulles de son héros. "
+        "Aucun texte n'est dessiné dans l'image. "
+        'Réponds en JSON : {"titre": "", "accroche": "", "planches": [{"page": 1, "gabarit": "3-cases", '
+        '"cases": [{"id": "c1", "scene": "ce qu\'on voit", "cadrage": "plan_moyen", "personnages": [], '
+        '"cartouche": "", "bulles": [{"personnage": "", "voix": "enfant|parent", "lecteur": null, '
+        '"type": "parole", "texte": ""}], "onomatopee": ""}]}], "options_suite": ["", ""], "enigme": {...}}'),
     "story/adaptateur.md": (
         "[PROMPT DE SECOURS] Tu es l'Adaptateur de niveau. Ajuste longueur, vocabulaire et part lue par "
         "l'enfant au niveau {{ niveau_nom }} (paramètres fournis) et à son dernier avis ({{ avis }}). "
-        "Réponds avec le même JSON que le Rédacteur."),
+        "Garde le découpage en planches et en cases (mêmes scènes), ne change que le texte. "
+        "Réponds avec le même JSON que le Rédacteur (planches)."),
     "story/archiviste.md": (
         "[PROMPT DE SECOURS] Tu es l'Archiviste. Mets à jour la mémoire de continuité après ce chapitre "
         "validé (résumé cumulé, faits établis, personnages, objets, lieux, fils ouverts). "
@@ -85,6 +90,8 @@ NIVEAUX_SECOURS = {
             "nb_mots_chapitre": 850, "taille_police_enfant_pt": 13, "nb_illustrations": 2},
 }
 ORDRE_NIVEAUX = ["CP", "CE1", "CE2", "CM1", "CM2"]
+# Découpage BD par défaut, tant que data/niveaux.json (head-of-story) ne les fournit pas.
+DEFAUTS_BD = {"CP_debut": (6, 15), "CP": (6, 20), "CE1": (7, 25), "CE2": (8, 30), "CM1": (8, 35), "CM2": (8, 40)}
 
 # Critère -> agent à relancer, quand le Relecteur oublie ou se trompe d'agent_cible.
 AGENT_PAR_CRITERE = {"envie_de_lire": "scenariste", "respect_du_choix": "scenariste",
@@ -111,11 +118,27 @@ def _evals_metrics():
 def parametres_niveau(base: str, ajustement: int) -> dict:
     m = _evals_metrics()
     if m:
-        return m.parametres_niveau(base, None, ajustement)
-    table = niveaux()
-    table = table.get("niveaux", table)
-    nom = niveau_decale(base, ajustement)
-    return {**NIVEAUX_SECOURS[nom], **table.get(nom, {}), "niveau_effectif": nom}
+        params = m.parametres_niveau(base, None, ajustement)
+    else:
+        table = niveaux()
+        table = table.get("niveaux", table)
+        nom = niveau_decale(base, ajustement)
+        params = {**NIVEAUX_SECOURS[nom], **table.get(nom, {}), "niveau_effectif": nom}
+    cases, cartouche = DEFAUTS_BD.get(params.get("niveau_effectif", base), DEFAUTS_BD["CP"])
+    params.setdefault("cases_par_chapitre", cases)
+    params.setdefault("mots_par_cartouche_max", cartouche)
+    return params
+
+
+def nb_cases_max(params: dict) -> int:
+    """`cases_par_chapitre` : entier ou [min, max]. Plafond d'images (coût), avec une marge de 2 cases."""
+    v = params.get("cases_par_chapitre", 8)
+    return (max(v) if isinstance(v, list) and v else int(v)) + 2
+
+
+def noms_autorises(hero: dict) -> list[str]:
+    """Prénom du héros et noms des proches : jamais comptés comme mots difficiles (quality-lead)."""
+    return [hero["prenom"]] + [p["nom"] for p in hero.get("proches", [])]
 
 
 def metriques(chapitre: dict, ctx: dict) -> dict:
@@ -123,7 +146,8 @@ def metriques(chapitre: dict, ctx: dict) -> dict:
     if not m:
         return {}
     try:
-        return m.compute_metrics(chapitre, ctx["niveau_base"], None, ctx["ajustement"])
+        return m.compute_metrics(chapitre, ctx["niveau_base"], None, ctx["ajustement"],
+                                 noms_autorises=noms_autorises(ctx["hero"]))
     except Exception as e:  # une métrique cassée ne doit pas bloquer la génération
         return {"erreur": str(e)}
 
@@ -198,6 +222,13 @@ class Equipe:
             texte += "\n\n## Données\n```json\n" + json.dumps(reste, ensure_ascii=False, indent=1) + "\n```\n"
         return texte
 
+    def scene_var(self, scene: dict):
+        """Le prompt du Dessinateur lit `scene.scene` (v1) ou `scene` seul (v2, avec `cadrage` et
+        `personnages` à part) : on passe le dict ou la description selon le template présent."""
+        f = PROMPTS / "art" / "dessinateur.md"
+        source = f.read_text(encoding="utf-8") if f.exists() else SECOURS["art/dessinateur.md"]
+        return scene if re.search(r"\bscene\s*(\.|\[)", source) else scene["scene"]
+
     def _json(self, agent: str, chemin: str, variables: dict, images=(), review=False, modele=None):
         """Appel texte -> JSON, avec une relance si la réponse n'est pas valide."""
         prompt = self.rendre(chemin, variables)
@@ -238,30 +269,24 @@ class Equipe:
         prompt = self.rendre("art/fiche_heros.md", art, donnees=False)
         return self.image.generate("dessinateur", prompt, sortie)
 
-    def dessinateur(self, art: dict, scenes: list[dict], remarques: list, dossier: Path, n: int,
-                    fiche: Path) -> list[Illustration]:
-        """Une image par scène. Références : planche du héros, puis l'illustration précédente du chapitre."""
-        ills, precedente = [], None
-        for k, scene in enumerate(scenes, 1):
-            scene = {**scene, "id": f"ill-{k}"}
-            refs = [{"fichier": str(fiche), "role": "planche de référence officielle du héros"}]
-            if precedente:
-                refs.append({"fichier": precedente, "role": "illustration précédente du même chapitre (même style)"})
-            prompt = self.rendre("art/dessinateur.md", {
-                **art, "scene": scene, "references": refs, "proches": proches_de(art, scene),
-                "remarques_gardien": remarques}, donnees=False)
-            sortie = dossier / f"ill-{k}-it{n}.png"
-            self.image.generate("dessinateur", prompt, sortie, [Path(r["fichier"]) for r in refs])
-            ills.append(Illustration(id=scene["id"], scene=scene["scene"], prompt=prompt, fichier=str(sortie)))
-            precedente = str(sortie)
-        return ills
+    def dessiner_case(self, art: dict, case, refs: list[dict], remarques: list, sortie: Path) -> Illustration:
+        """Une image pour une case. `refs` : planche du héros (n°1), puis la case d'ancrage du style."""
+        scene = {"id": case.illustration_id, "scene": case.scene, "cadrage": case.cadrage,
+                 "personnages": case.personnages}
+        bulles = [{"personnage": b.personnage, "type": b.type} for b in case.bulles]  # jamais le texte
+        prompt = self.rendre("art/dessinateur.md", {
+            **art, "scene": self.scene_var(scene), "cadrage": case.cadrage, "personnages": case.personnages,
+            "bulles": bulles, "nb_bulles": len(bulles), "cartouche": bool(case.cartouche.strip()),
+            "references": refs, "proches": proches_de(art, scene), "remarques_gardien": remarques}, donnees=False)
+        self.image.generate("dessinateur", prompt, sortie, [Path(r["fichier"]) for r in refs])
+        return Illustration(id=case.illustration_id, scene=case.scene, prompt=prompt, fichier=str(sortie))
 
     def corriger(self, art: dict, ill: Illustration, fiche: Path, remarques_gardien: list, sortie: Path) -> None:
         """Mode ÉDITION du prompt dessinateur : corrige l'image refusée par le Gardien."""
         refs = [{"fichier": str(fiche), "role": "planche de référence officielle du héros"},
                 {"fichier": ill.fichier, "role": "illustration refusée, à corriger"}]
         prompt = self.rendre("art/dessinateur.md", {
-            **art, "scene": {"id": ill.id, "scene": ill.scene}, "references": refs, "proches": [],
+            **art, "scene": self.scene_var({"id": ill.id, "scene": ill.scene}), "references": refs, "proches": [],
             "remarques_gardien": remarques_gardien, "image_a_corriger": ill.fichier}, donnees=False)
         self.image.generate("dessinateur", prompt, sortie, [Path(r["fichier"]) for r in refs])
         ill.fichier, ill.prompt = str(sortie), prompt
@@ -283,18 +308,24 @@ class Equipe:
                   verdicts_gardien: list[dict], iteration: int, score_min: int,
                   remarques_precedentes: list) -> Evaluation:
         ch = {**chapitre.model_dump(), "illustrations": [i.model_dump(include={"id", "scene"}) for i in ills]}
+        mesures = metriques(ch, ctx)
         data = self._json("relecteur", "review/relecteur.md",
-                          {**ctx, "plan": plan, "chapitre": ch, "metriques": metriques(ch, ctx),
+                          {**ctx, "plan": plan, "chapitre": ch, "metriques": mesures,
                            "illustrations": [i.model_dump(include={"id", "scene", "prompt"}) for i in ills],
                            "verdicts_gardien": verdicts_gardien, "iteration": iteration, "score_min": score_min,
                            "remarques_precedentes": remarques_precedentes},
                           images=[Path(i.fichier) for i in ills], review=True)
-        return normaliser_evaluation(data)
+        return normaliser_evaluation(data, mesures)
 
 
-def normaliser_evaluation(data: dict) -> Evaluation:
-    """Borne les critères, recalcule le score (= somme des critères, sur 100) et répare agent_cible."""
+def normaliser_evaluation(data: dict, metriques: dict | None = None) -> Evaluation:
+    """Borne les critères, recalcule le score (= somme des critères, sur 100) et répare agent_cible.
+    `niveau_lecture` est aussi borné par `metriques.plafond_niveau_lecture` (evals/metrics.py) : le Relecteur
+    ne peut pas noter le niveau au-dessus de ce que mesurent les métriques objectives."""
     crit = {k: max(0, min(CRITERES_MAX[k], int(data.get("criteres", {}).get(k, 0)))) for k in CRITERES_MAX}
+    plafond = (metriques or {}).get("plafond_niveau_lecture")
+    if isinstance(plafond, (int, float)):
+        crit["niveau_lecture"] = min(crit["niveau_lecture"], int(plafond))
     remarques = []
     for r in data.get("remarques", []):
         cible = r.get("agent_cible")

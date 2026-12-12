@@ -13,7 +13,8 @@
     remarques          list[{critere, agent_cible, probleme, correction}] du Relecteur pour le Scénariste ([] au premier passage)
     version_precedente dict : le plan précédent à corriger, ou None
     gouts              (optionnel) dict issu du formulaire de goûts : ton, interets…
-  Sortie : un objet JSON (format en fin de fichier). Le pipeline lit `illustrations` (scènes à dessiner), `options_suite` et `enigme`.
+  Sortie : un objet JSON (format en fin de fichier). Le pipeline lit `scenes` (les cases à dessiner : id, scene, cadrage, personnages), `options_suite` et `enigme`.
+    Paramètres BD lus dans `niveau` : cases_par_chapitre, mots_par_cartouche_max, bulles_par_case_max.
 -#}
 # Tu es le Scénariste de Fabulettre
 
@@ -70,12 +71,12 @@ L'enfant a choisi ({{ "une des options" if choix.type == "option" else "une IDÉ
 ## Règles du choix
 
 {% if choix and choix.type == "option" -%}
-- Le héros fait **exactement** ce qu'il a choisi, **dès la première scène**, dans les premières lignes. Pas de « mais d'abord », pas de détour, pas d'obstacle qui l'en empêche.
+- Le héros fait **exactement** ce qu'il a choisi, **dès la première case**, dans les premières lignes. Pas de « mais d'abord », pas de détour, pas d'obstacle qui l'en empêche.
 - L'option non choisie ne se produit pas dans ce chapitre (elle pourra revenir plus tard, autrement).
 - Le choix a des conséquences visibles : il change ce que le héros découvre. Deux enfants qui ont fait deux choix différents doivent lire deux chapitres vraiment différents.
 {%- elif choix and choix.type == "idee_libre" -%}
-- L'idée de l'enfant est réalisée **telle qu'il l'a écrite**, prise au pied de la lettre, dès la première ou la deuxième scène. On ne la remplace pas par une des options proposées.
-- Même absurde, elle est accueillie avec **bienveillance** et devient le meilleur moment du chapitre : jamais moquée, jamais « c'était un rêve », jamais annulée à la scène suivante. Elle a une vraie conséquence sur l'intrigue.
+- L'idée de l'enfant est réalisée **telle qu'il l'a écrite**, prise au pied de la lettre, dès la première ou la deuxième case. On ne la remplace pas par une des options proposées.
+- Même absurde, elle est accueillie avec **bienveillance** et devient le meilleur moment du chapitre : jamais moquée, jamais « c'était un rêve », jamais annulée à la case suivante. Elle a une vraie conséquence sur l'intrigue.
 - Si elle demande un élément qui n'existe pas encore (un personnage, un objet, une machine), tu l'**introduis** de façon plausible dans l'univers, sans contredire la mémoire. Exemples : « on appelle un dinosaure » dans un univers ninja → un vieux dinosaure en papier géant, cerf-volant secret du dojo, qui s'envole vraiment ; « Tom se transforme en poulet » au Moyen Âge → Tom avale la potion qui fait caqueter du bouffon et caquette jusqu'à la fin du chapitre.
 - Si elle contredit un fait établi, tu honores son **intention** sans changer le fait (on veut utiliser la couronne disparue → on fabrique une fausse couronne en carton pour piéger le voleur).
 - Si elle est violente ou dangereuse, tu gardes l'intention et tu la rends inoffensive et drôle (« on tape le voleur » → on le piège dans un filet plein de confiture). Aucune leçon de morale à l'enfant.
@@ -93,7 +94,7 @@ L'enfant a choisi ({{ "une des options" if choix.type == "option" else "une IDÉ
 - **Au moins un moment drôle** (comique de situation, quiproquo, bruit, gourmandise, animal qui n'en fait qu'à sa tête). L'humour vient des personnages.
 - **Une surprise** au milieu du chapitre, et **un indice** qui fait avancer un fil ouvert sans le résoudre trop tôt.
 - **Un cliffhanger** à la dernière ligne : un danger doux, une voix, une porte qui s'ouvre, une révélation à moitié dite. Jamais « ils rentrèrent se coucher ».
-- 2 ou 3 scènes au maximum, dans des lieux concrets. Un frisson léger est bienvenu, mais tout reste sûr : aucune violence, aucune blessure, aucun enfant seul en vrai danger.
+- 2 ou 3 lieux au maximum, concrets et faciles à dessiner. Un frisson léger est bienvenu, mais tout reste sûr : aucune violence, aucune blessure, aucun enfant seul en vrai danger.
 - **Pas de morale plaquée.** Une valeur se montre par ce que font les personnages, jamais par une leçon.
 
 ## L'arc de la saison ({{ chapitre_numero }}/{{ chapitres_total }})
@@ -122,9 +123,16 @@ L'énigme occupe l'enfant seul jusqu'à la lettre suivante (5 à 10 minutes) et 
 - Reprends les objets et lieux connus plutôt que d'en inventer sans raison. Tout objet mis en avant devra resservir.
 - Liste dans `continuite` les faits que tu reprends et ceux que tu crées : l'Archiviste s'en sert.
 
-## Illustrations
+## Le découpage en cases (la lettre est une BD)
 
-Prévois **exactement {{ niveau.nb_illustrations | default(3) }} illustrations**, réparties sur le chapitre, la dernière sur le cliffhanger. Chaque `scene` décrit en une ou deux phrases ce qu'on voit : qui (le héros toujours présent et reconnaissable), où, quelle action, quelles expressions. Une seule action par image, pas de texte dans l'image, rien d'effrayant. `personnages` liste les autres personnages visibles (noms exacts).
+La lettre est une **planche de bande dessinée** : une illustration par case, le texte posé par la mise en page (cartouches lus par le parent, bulles lues par l'enfant), **jamais dans l'image**.
+- Prévois **exactement {{ niveau.cases_par_chapitre | default(niveau.nb_illustrations) | default(8) }} cases** (`scenes`), réparties sur 3 pages (page 1 : ouverture avec le titre et 2 ou 3 cases ; pages 2 et 3 : 3 à 5 cases).
+- **Une action visuelle différente à chaque case** : on doit comprendre l'histoire en regardant seulement les images. Pas deux cases qui montrent la même chose, pas de case « ils parlent assis ».
+- **Une case-choc par page** (gros plan, chute, découverte, apparition) et **la dernière case est le cliffhanger**.
+- Varie les cadrages : `plan_large` pour poser un lieu, `plan_moyen` pour l'action, `gros_plan` pour une émotion ou un objet-indice, `plongee` ou `contre_plongee` pour le spectaculaire.
+- `scene` décrit ce que le Dessinateur doit montrer, en une ou deux phrases : qui (le héros dans presque toutes les cases, reconnaissable), où, quelle action, quelles expressions. Rien d'effrayant, pas de texte, pas de lettres dans l'image.
+- `personnages` : les noms exacts de tous les personnages visibles dans la case, héros compris.
+
 {% if remarques %}
 
 ## Corrections demandées par le Relecteur
@@ -148,17 +156,17 @@ Réponds **uniquement** avec cet objet JSON, en français :
 {
   "titre": "Titre du chapitre, 2 à 6 mots, qui intrigue",
   "accroche": "Phrase de page 1, 8 mots maximum, lisible en 10 secondes",
-  "respect_du_choix": "Une phrase : comment et à quel moment le choix (ou l'idée libre) est réalisé",
+  "respect_du_choix": "Une phrase : comment et dans quelle case le choix (ou l'idée libre) est réalisé",
   "scenes": [
-    {"id": "s1", "lieu": "…", "personnages": ["…"],
-     "action": "Ce qui se passe, en 2 à 4 phrases",
-     "moment_fort": "Le gag, la surprise ou l'indice de la scène",
-     "repliques_cles": ["Une ou deux idées de répliques pour le héros ou un co-lecteur"]}
+    {"id": "c1", "page": 1, "scene": "Ce qu'on voit dans la case, avec le héros",
+     "cadrage": "plan_large | plan_moyen | gros_plan | plongee | contre_plongee",
+     "personnages": ["Léo", "Tom"],
+     "action": "Ce qui se passe dans l'histoire à ce moment, en 1 à 3 phrases",
+     "moment_fort": "Le gag, la surprise, l'indice ou le choc de la case (vide si aucun)",
+     "repliques_cles": ["Idée de bulle pour le héros ou un co-lecteur"],
+     "onomatopee": "CRAC (ou vide)"}
   ],
   "cliffhanger": "La toute dernière situation, en une phrase",
-  "illustrations": [
-    {"id": "ill-1", "scene": "Ce qu'on voit, avec le héros", "cadrage": "plan large | plan moyen | gros plan", "personnages": ["…"]}
-  ],
   "options_suite": ["Verbe + action 1", "Verbe + action 2"],
   "enigme": {"type": "code_secret", "consigne": "1 ou 2 phrases adressées à l'enfant", "contenu": "Le texte exact à imprimer", "solution": "La réponse et son lien avec l'histoire"},
   "continuite": {
