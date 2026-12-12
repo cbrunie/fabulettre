@@ -49,6 +49,12 @@ Chaque agent relit son carnet en début de tâche et y ajoute ses apprentissages
 - Code sous licence MIT.
 - Une génération n'échoue pas : elle boucle jusqu'au score minimum, sinon elle passe au gestionnaire avec le meilleur score.
 
+## GitHub : c'est là qu'on avance
+- **Un chantier = une issue** (modèle « Chantier »), avec un label `agent:*`, une priorité (`P0-coeur` > `P1-demo` > `P2-bonus`) et un jalon (S1 à S5, calés sur `docs/ROADMAP.md`). Ce qui attend les humains porte le label `décision-fondateurs` ; ce qui est bloqué, le label `bloqué`.
+- Le CEO crée et met à jour les issues ; chaque brief d'agent cite son numéro d'issue.
+- **`master` est toujours démontrable.** On y intègre par PR (modèle `.github/pull_request_template.md`, avec `Closes #n`), seulement une fois la CI au vert : pipeline en mode mock, pytest et recherche de secrets.
+- Branche de travail de la session : `claude/magical-newton-ff757t`.
+
 ## Conventions
-- Branche de travail : `claude/magical-newton-ff757t`. Commits petits et fréquents, en français, au présent.
+- Commits petits et fréquents, en français, au présent.
 - Faire simple et livrer vite : une partie 1 solide vaut mieux qu'un backoffice bancal.
