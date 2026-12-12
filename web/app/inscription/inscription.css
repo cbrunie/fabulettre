@@ -1,6 +1,6 @@
 /* Formulaire d'inscription : mobile d'abord. Qui répond, par la couleur :
    parent sur bleu (texte blanc, 6,4:1), enfant sur orange (texte encre, 6,6:1), ensemble sur crème. */
-.ins { min-height: 100svh; display: flex; flex-direction: column; transition: background-color 200ms var(--ease); }
+.ins { min-height: 100svh; display: flex; flex-direction: column; overflow-x: clip; transition: background-color 200ms var(--ease); }
 .fond-creme { background: var(--creme); }
 .fond-orange { background: var(--orange); color: var(--encre); }
 .fond-turquoise { background: var(--turquoise); }
@@ -42,9 +42,7 @@
 /* ---------- Écran ---------- */
 .ins-ecran {
   flex: 1; width: 100%; max-width: 640px; margin: 0 auto; padding: var(--s-4) var(--s-4) var(--s-7);
-  animation: entree 300ms var(--ressort) both;
 }
-@keyframes entree { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
 .ins-pile { display: flex; flex-direction: column; gap: var(--s-4); }
 .ins-q {
   font-family: var(--font-titre); font-weight: 800; font-style: italic; font-stretch: 125%;
@@ -87,37 +85,34 @@
   transition: transform var(--m-out) var(--ease), background-color var(--m-out) var(--ease);
 }
 /* Sélection visible sur tous les fonds : encre et coche jaune. */
-.ins-puce[aria-checked="true"], .ins-puce[aria-pressed="true"] { background: var(--encre); color: var(--blanc); animation: pop 220ms var(--ressort); }
-.ins-puce[aria-checked="true"]::before, .ins-puce[aria-pressed="true"]::before { content: "✓ "; color: var(--jaune); font-weight: 900; }
-@keyframes pop { 0% { transform: scale(.94); } 60% { transform: scale(1.05); } 100% { transform: none; } }
+.ins-puce { display: inline-flex; align-items: center; gap: 6px; }
+.ins-puce[aria-checked="true"], .ins-puce[aria-pressed="true"] { background: var(--encre); color: var(--blanc); }
+.ins-puce[aria-checked="true"] .ins-coche-mini, .ins-puce[aria-pressed="true"] .ins-coche-mini { color: var(--jaune); }
+.ins-coche-mini { flex: none; }
 .ins-puce:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
-@media (hover: hover) and (pointer: fine) { .ins-puce:not(:disabled):hover { transform: translateY(-1px); transition-duration: var(--m-in); } }
-.ins-puce:not(:disabled):active { transform: translateY(1px) scale(.985); box-shadow: 0 1px 0 var(--encre); transition-duration: var(--m-press); }
+@media (hover: hover) and (pointer: fine) { .ins-puce:not(:disabled):hover { translate: 0 -1px; } }
+.ins-puce:not(:disabled):active { translate: 0 1px; box-shadow: 0 1px 0 var(--encre); }
 
 .ins-pastilles { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 .ins-pastille { min-height: 44px; display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: 0; padding: 0; cursor: pointer; width: 62px; text-align: center; }
 .ins-pastille__rond { width: 48px; height: 48px; border-radius: 50%; border: 3px solid var(--encre); box-shadow: var(--ombre-s); transition: transform var(--m-out) var(--ease); }
 .ins-pastille__rond { position: relative; }
 .ins-pastille[aria-checked="true"] .ins-pastille__rond { box-shadow: 0 0 0 4px var(--blanc), 0 0 0 7px var(--encre); }
-.ins-pastille[aria-checked="true"] .ins-pastille__rond::after {
-  content: "✓"; position: absolute; top: -10px; right: -12px; width: 24px; height: 24px; display: grid; place-items: center;
-  background: var(--jaune); color: var(--encre); border: 2px solid var(--encre); border-radius: 50%; font-weight: 900; font-size: .8125rem;
-  animation: coche 260ms var(--ressort) both;
-}
+.ins-pastille__coche { position: absolute; top: -10px; right: -12px; width: 26px; height: 26px; display: block; }
 .ins-pastille__nom { font-size: 0.8125rem; font-weight: 600; line-height: 1.2; }
-@media (hover: hover) and (pointer: fine) { .ins-pastille:hover .ins-pastille__rond { transform: translateY(-2px); } }
+@media (hover: hover) and (pointer: fine) { .ins-pastille:hover .ins-pastille__rond { translate: 0 -2px; } }
 
 /* ---------- Âges ---------- */
 .ins-ages { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-3); }
 .ins-age {
-  aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: relative; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
   background: var(--blanc); border: var(--contour); border-radius: var(--rayon); box-shadow: var(--ombre); cursor: pointer;
   font-weight: 600; transition: transform var(--m-out) var(--ease), background-color var(--m-out) var(--ease);
 }
 .ins-age__n { font-family: var(--font-titre); font-weight: 900; font-style: italic; font-stretch: 125%; font-size: 2.125rem; line-height: 1; }
-.ins-age[aria-checked="true"] { background: var(--jaune); animation: pop 240ms var(--ressort); }
-@media (hover: hover) and (pointer: fine) { .ins-age:hover { transform: translateY(-2px); transition-duration: var(--m-in); } }
-.ins-age:active { transform: translateY(2px) scale(.985); box-shadow: 0 1px 0 var(--encre); }
+.ins-age[aria-checked="true"] { background: var(--jaune); }
+@media (hover: hover) and (pointer: fine) { .ins-age:hover { translate: 0 -2px; } }
+.ins-age:active { translate: 0 2px; box-shadow: 0 1px 0 var(--encre); }
 
 /* ---------- Grandes cartes ---------- */
 .ins-cartes { display: grid; grid-template-columns: 1fr; gap: var(--s-3); }
@@ -132,22 +127,13 @@
 }
 .ins-cartes--petites .ins-carte { flex-direction: column; justify-content: center; text-align: center; min-height: 116px; padding: var(--s-3); font-size: 1rem; }
 .ins-cartes--liste .ins-carte { flex-direction: row; text-align: left; min-height: 76px; }
-@media (hover: hover) and (pointer: fine) { .ins-carte:hover { transform: translateY(-2px); transition-duration: 180ms; } }
-.ins-carte:active { transform: translateY(3px) scale(.985); box-shadow: 0 1px 0 var(--encre); transition-duration: var(--m-press); }
-.ins-carte[aria-checked="true"], .ins-carte[aria-pressed="true"] { background: var(--jaune); animation: pop 240ms var(--ressort); }
-.ins-carte[aria-checked="true"]::after, .ins-carte[aria-pressed="true"]::after {
-  content: "✓"; position: absolute; top: -12px; right: -8px; width: 34px; height: 34px; display: grid; place-items: center;
-  background: var(--jaune); border: 3px solid var(--encre); border-radius: 50%; font-weight: 900; font-size: 1.125rem; color: var(--encre);
-  animation: coche 260ms var(--ressort) both;
-}
-@keyframes coche { from { transform: scale(0) rotate(-30deg); } to { transform: none; } }
+@media (hover: hover) and (pointer: fine) { .ins-carte:hover { translate: 0 -2px; } }
+.ins-carte:active { translate: 0 3px; box-shadow: 0 1px 0 var(--encre); }
+.ins-carte[aria-checked="true"], .ins-carte[aria-pressed="true"] { background: var(--jaune); }
+.ins-coche { position: absolute; top: -12px; right: -8px; width: 34px; height: 34px; display: block; z-index: 2; }
+.ins-age .ins-coche { top: -10px; right: -10px; width: 28px; height: 28px; }
 .ins-carte__texte { display: flex; flex-direction: column; gap: 2px; }
 .ins-carte__aide { font-size: 0.875rem; font-weight: 400; }
-.ins-disque {
-  flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
-  background: var(--creme); border: 3px solid var(--encre); font-size: 1.875rem; line-height: 1;
-}
-.ins-cartes--petites .ins-disque { width: 52px; height: 52px; font-size: 1.75rem; }
 .ins-touche { display: none; }
 @media (hover: hover) and (pointer: fine) {
   .ins-touche {
@@ -161,14 +147,11 @@
 .ins-cartes--enfant .ins-carte:nth-child(odd) { rotate: -1deg; }
 .ins-cartes--enfant .ins-carte:nth-child(even) { rotate: .8deg; }
 .ins-cartes--enfant .ins-carte[aria-checked="true"], .ins-cartes--enfant .ins-carte[aria-pressed="true"] { background: var(--encre); color: var(--blanc); }
-.ins-cartes--enfant .ins-disque { background: var(--blanc); }
 .ins-cartes--duo .ins-carte { min-height: 120px; font-size: 1.375rem; font-family: var(--font-titre); font-weight: 800; font-style: italic; }
-.ins-cartes--duo .ins-disque { width: 76px; height: 76px; font-size: 2.75rem; }
 
 .ins-cartes--styles { grid-template-columns: 1fr; }
 .ins-cartes--compactes { grid-template-columns: 1fr 1fr; gap: var(--s-2) var(--s-3); }
 .ins-cartes--compactes .ins-carte { min-height: 64px; padding: var(--s-2) var(--s-3); font-size: 0.9375rem; gap: var(--s-2); }
-.ins-cartes--compactes .ins-disque { width: 40px; height: 40px; font-size: 1.375rem; }
 .ins-cartes--compactes .ins-touche, .ins-cartes--liste .ins-touche { display: none; }
 .ins-carte--vignette { background: var(--jaune); flex-direction: row; }
 .ins-vignette { width: 132px; flex: none; height: auto; }
@@ -229,15 +212,16 @@ html { scroll-padding-bottom: 104px; }
 /* ---------- Carte d'identité du héros ---------- */
 .ins[data-etape="fin"] .ins-tete { background: var(--creme); }
 .ins-fin { display: flex; flex-direction: column; gap: var(--s-5); }
-.carte-id { background: var(--blanc); border: 5px solid var(--encre); border-radius: var(--rayon); box-shadow: 0 7px 0 var(--encre); overflow: hidden; animation: carte 420ms cubic-bezier(.22,1,.36,1) both; }
-@keyframes carte { from { opacity: 0; transform: translateY(16px) rotate(-1.5deg); } to { opacity: 1; transform: none; } }
+.carte-id { background: var(--blanc); border: 5px solid var(--encre); border-radius: var(--rayon); box-shadow: 0 7px 0 var(--encre); overflow: hidden; }
 .carte-id .damier { border-inline: 0; }
 .carte-id__tete { background: var(--orange); padding: var(--s-4) var(--s-4) var(--s-3); border-bottom: 4px solid var(--encre); }
 .carte-id__surtitre { font-family: var(--font-titre); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: 0.875rem; display: inline-block; background: var(--jaune); border: 3px solid var(--encre); border-radius: 999px; padding: 1px 12px; rotate: -2deg; }
 .carte-id__nom { font-size: clamp(2.75rem, 13vw, 4.5rem); margin-top: var(--s-2); outline: none; overflow-wrap: anywhere; color: var(--encre); -webkit-text-stroke: 0; text-shadow: none; }
 .carte-id__sous { color: var(--encre); font-weight: 600; margin-top: var(--s-1); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
 .carte-id__portrait { display: flex; gap: var(--s-4); align-items: center; padding: var(--s-4); background: var(--creme); border-bottom: 4px solid var(--encre); }
-.carte-id__avatar { width: 116px; height: 124px; flex: none; background: var(--blanc); border: 4px solid var(--encre); border-radius: 50%; padding: 6px 4px 0; overflow: hidden; }
+.carte-id__avatar { flex: none; background: var(--blanc); border: 4px solid var(--encre); border-radius: 50%; overflow: hidden; }
+.carte-id__avatar-svg { position: absolute; inset: 0; width: 100%; height: 100%; padding: 6px 4px 0; }
+.carte-id__proches { display: flex; gap: 6px; }
 .carte-id__traits { display: flex; flex-wrap: wrap; gap: 6px; }
 .pastille--jaune { background: var(--jaune); }
 .carte-id__deduits { margin: 0; padding: var(--s-2) var(--s-4); }
@@ -262,7 +246,6 @@ html { scroll-padding-bottom: 104px; }
 .carte-id__compagnon { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: center; }
 .carte-id__compagnon .ins-champ { flex: 1 1 100%; }
 .carte-id__portrait { flex-wrap: wrap; }
-.carte-id__compagnon .ins-disque { grid-row: span 2; }
 .carte-id__petit { font-size: 0.9375rem; }
 .carte-id__note { font-size: 0.875rem; color: #3b3a36; }
 .carte-id__liens { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
@@ -279,16 +262,7 @@ html { scroll-padding-bottom: 104px; }
 .ins-fin__actions .lien { white-space: nowrap; }
 .ins-resultat { background: var(--blanc); border: var(--contour); border-radius: var(--rayon); box-shadow: var(--ombre); padding: var(--s-5) var(--s-4); display: flex; flex-direction: column; gap: var(--s-4); }
 .ins-resultat__titre { font-size: 1.625rem; color: var(--encre); outline: none; }
-.ins-resultat__boutons { display: flex; flex-wrap: wrap; gap: var(--s-3); }
-.ins-resultat__etapes { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: var(--s-3); }
-.ins-resultat code { font-size: 0.875rem; background: var(--creme); padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
-.ins-commande { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--s-2); margin-top: var(--s-2); padding: var(--s-2) var(--s-2) var(--s-2) var(--s-3); background: var(--encre); border-radius: var(--rayon-s); }
-.ins-commande code { flex: 1 1 100%; background: none; color: var(--jaune); font-size: 0.8125rem; white-space: pre-wrap; word-break: keep-all; padding: 4px 0; overflow-wrap: normal; }
-.ins-json summary, .ins-demo summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 600; }
 .ins-resultat__promesse { font-family: var(--font-titre); font-weight: 800; font-style: italic; font-size: 1.375rem; line-height: 1.2; }
-.ins-demo { border: 3px dashed var(--encre); border-radius: var(--rayon-s); padding: 0 var(--s-3); background: var(--creme); }
-.ins-demo[open] { padding-bottom: var(--s-3); }
-.ins-demo__corps { display: flex; flex-direction: column; gap: var(--s-3); }
 .ins-fin__envoi { display: flex; flex-direction: column; gap: var(--s-3); }
 .ins-case--accord { align-items: flex-start; padding: var(--s-3) var(--s-4); background: var(--blanc); border: 3px solid var(--encre); border-radius: var(--rayon-s); font-size: 1rem; }
 
@@ -296,8 +270,6 @@ html { scroll-padding-bottom: 104px; }
 .ins-donnees { display: flex; flex-direction: column; gap: var(--s-2); align-items: flex-start; padding: var(--s-4); background: var(--blanc); border: 3px solid var(--encre); border-radius: var(--rayon); }
 .ins-donnees__titre { font-family: var(--font-titre); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: 1rem; }
 .ins-donnees ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 0.9375rem; }
-.ins-json pre { max-height: 320px; overflow: auto; font-size: 0.75rem; background: var(--creme); border: 3px solid var(--encre); border-radius: var(--rayon-s); padding: var(--s-3); }
-.ins-copie:empty { display: none; }
 
 /* ---------- Desktop ---------- */
 @media (min-width: 720px) {
@@ -323,19 +295,68 @@ html { scroll-padding-bottom: 104px; }
   .ins-fin__actions { flex-direction: row; justify-content: flex-start; gap: var(--s-4); }
 }
 
-/* ---------- Emplacements des composants partagés (form-kit, generation-live) ---------- */
-/* Repli sobre des illustrations : aplat de la DA bordé d'encre, sans emoji. Remplacé par <Illu>. */
-.ins-illu { flex: none; display: block; width: 56px; height: 56px; border-radius: 50%; border: 3px solid var(--encre); background: var(--creme); }
-.ins-illu::after { content: ""; display: block; width: 100%; height: 100%; border-radius: 50%; background: var(--damier); opacity: .12; }
-.ins-cartes--duo .ins-illu { width: 76px; height: 76px; }
-.ins-cartes--petites .ins-illu { width: 52px; height: 52px; }
-.ins-cartes--enfant .ins-illu { background: var(--blanc); }
-.carte-id__illu { width: 56px; height: 56px; }
-.ins-accueil__illu, .ins-resultat__illu { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--rayon); background: var(--jaune); }
-.ins-accueil__illu:empty, .ins-resultat__illu:empty { display: none; } /* repli : rien tant que l'image n'existe pas */
-.ins-slot-bolide:empty, .ins-slot-photo:empty { display: none; }
-.carte-id__portrait-slot { display: contents; }
+/* ---------- Bolide (progression) et héros en construction ---------- */
+.ins-bolide { max-width: 640px; margin: 0 auto; }
+.ins-tete__ligne { gap: var(--s-2); }
+.ins-heros-mini {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 8px 0 3px;
+  background: var(--blanc); color: var(--encre); border: 3px solid var(--encre); border-radius: 999px; box-shadow: var(--ombre-s); max-width: 280px;
+}
+.ins-heros-mini__avatar { flex: none; width: 34px; height: 34px; border-radius: 50%; overflow: hidden; border: 2px solid var(--encre); background: var(--creme); }
+.ins-heros-mini__svg { width: 100%; height: 100%; display: block; }
+.ins-heros-mini__nom { min-width: 0; font-family: var(--font-titre); font-weight: 900; font-style: italic; font-size: .875rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ins-heros-mini__vignettes { display: flex; gap: 2px; margin-left: auto; }
+.ins-heros-mini__vignettes .fk-illu__repli { border-width: 2px; }
+@media (max-width: 400px) { .ins-heros-mini__nom { display: none; } }
+
+/* ---------- Dessins dans les cartes ---------- */
+.ins-carte__illu { flex: none; }
+.ins-carte__illu .fk-illu__repli, .ins-carte__illu .fk-illu__img { border-radius: 16px; }
+.ins-cartes--duo .ins-carte__illu { width: 96px; height: 96px; }
+.ins-puce__illu .fk-illu__repli { border-width: 2px; border-radius: 50%; }
+.ins-puce--ajout { padding-left: 6px; }
+.ins-proche__illu { flex: none; }
+
+/* ---------- Accueil : la lettre de Léo en vitrine ---------- */
+.ins-accueil__scene { position: relative; margin: 0; height: 236px; }
+.ins-accueil__case { position: absolute; display: block; background: var(--blanc); border: 4px solid var(--encre); border-radius: 14px; box-shadow: var(--ombre); overflow: hidden; }
+.ins-accueil__case .fk-illu { display: block; max-width: none; }
+.ins-accueil__case--1 { left: 0; top: 6px; width: min(78%, 320px); }
+.ins-accueil__case--1 .fk-illu { width: 100%; height: auto; aspect-ratio: 7 / 4; }
+.ins-accueil__case--2 { right: 0; top: 112px; width: min(54%, 220px); }
+.ins-accueil__case--2 .fk-illu { width: 100%; height: auto; aspect-ratio: 7 / 4; }
+.ins-accueil__perso { position: absolute; left: 44%; top: 70px; filter: drop-shadow(0 4px 0 var(--encre)); }
+.ins-accueil__perso .fk-illu__img { mix-blend-mode: multiply; }
+.ins-accueil__legende { position: absolute; left: 0; bottom: 0; font-size: .875rem; font-weight: 600; background: var(--jaune); color: var(--encre); border: 2px solid var(--encre); border-radius: 999px; padding: 0 10px; rotate: -2deg; }
+
+/* ---------- Relais ---------- */
+.ins-relais__scene { display: flex; align-items: flex-end; gap: var(--s-3); }
+.ins-relais__avatar { display: block; width: 120px; height: 128px; border-radius: 50%; overflow: hidden; border: 4px solid var(--encre); background: var(--creme); box-shadow: var(--ombre); }
+.ins-relais__svg { width: 100%; height: 100%; display: block; padding: 6px 4px 0; }
+
+/* ---------- Proches : l'exemple de Léo ---------- */
+.ins-exemple { margin: 0; display: flex; align-items: center; gap: var(--s-3); padding: var(--s-3); background: var(--blanc); border: 3px solid var(--encre); border-radius: var(--rayon-s); box-shadow: var(--ombre-s); }
+.ins-exemple__persos { flex: none; display: flex; align-items: flex-end; }
+.ins-exemple__persos .fk-illu__img { mix-blend-mode: multiply; }
+.ins-exemple figcaption { font-size: .9375rem; }
+
+/* ---------- Photo de référence ---------- */
+.fond-bleu .ins-photo .fk-photo__bouton { background: var(--blanc); color: var(--encre); }
+.fond-bleu .ins-photo .fk-photo__lien, .fond-bleu .ins-photo .fk-photo__mention { color: var(--blanc); }
+.ins-photo--petite .fk-photo__rond { width: 64px; height: 64px; }
+
+/* ---------- Fin ---------- */
+.ins-resultat__illu { display: block; align-self: center; width: min(100%, 300px); }
+.ins-resultat__illu .fk-illu { width: 100%; height: auto; aspect-ratio: 3 / 2; }
 .ins-rejeu { display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-4); background: var(--creme); border: 3px solid var(--encre); border-radius: var(--rayon-s); }
 .ins-rejeu__titre { align-self: flex-start; font-family: var(--font-titre); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: .875rem; background: var(--jaune); border: 3px solid var(--encre); border-radius: 999px; padding: 1px 12px; rotate: -2deg; }
-.ins-slot-generation { display: flex; flex-direction: column; gap: var(--s-2); align-items: flex-start; }
+.ins-rejeu__cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-2); }
+.ins-rejeu__case { display: block; border: 3px solid var(--encre); border-radius: 10px; overflow: hidden; background: var(--blanc); box-shadow: var(--ombre-s); }
+.ins-rejeu__case .fk-illu { width: 100%; height: auto; aspect-ratio: 7 / 4; display: block; }
+.ins-rejeu__liens { display: flex; flex-direction: column; align-items: center; gap: var(--s-2); }
 .fond-bleu .ins-champ:focus { box-shadow: 0 0 0 4px var(--jaune); }
+@media (min-width: 720px) {
+  .ins-accueil__scene { height: 300px; }
+  .ins-accueil__case--2 { top: 140px; }
+  .ins-rejeu__liens { flex-direction: row; align-items: flex-start; gap: var(--s-4); }
+}

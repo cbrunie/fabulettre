@@ -6,7 +6,6 @@ export type NiveauCode = "N1" | "N2" | "N3" | "N4";
 export interface Option {
   id: string;
   libelle: string;
-  emoji?: string;
   aide?: string;
 }
 
@@ -16,10 +15,10 @@ export const CLASSE_PAR_AGE: Record<number, Classe> = { 6: "CP", 7: "CE1", 8: "C
 
 /** Les 4 profils de lecture du dossier jury (QCM q2). */
 export const NIVEAUX: (Option & { id: NiveauCode; description: string })[] = [
-  { id: "N1", emoji: "🐢", libelle: "Déchiffre syllabe par syllabe", description: "Déchiffre des mots simples, syllabe par syllabe" },
-  { id: "N2", emoji: "🚲", libelle: "Lit des phrases courtes, se fatigue vite", description: "Lit des phrases courtes seul, bute sur les mots longs, se fatigue après quelques lignes" },
-  { id: "N3", emoji: "🛴", libelle: "Lit un petit paragraphe, évite les livres sans images", description: "Lit un petit paragraphe seul, évite les livres sans images" },
-  { id: "N4", emoji: "🚀", libelle: "Lit bien, refuse dès que c'est long", description: "Lit couramment, mais refuse dès que le texte est long" },
+  { id: "N1", libelle: "Déchiffre syllabe par syllabe", description: "Déchiffre des mots simples, syllabe par syllabe" },
+  { id: "N2", libelle: "Lit des phrases courtes, se fatigue vite", description: "Lit des phrases courtes seul, bute sur les mots longs, se fatigue après quelques lignes" },
+  { id: "N3", libelle: "Lit un petit paragraphe, évite les livres sans images", description: "Lit un petit paragraphe seul, évite les livres sans images" },
+  { id: "N4", libelle: "Lit bien, refuse dès que c'est long", description: "Lit couramment, mais refuse dès que le texte est long" },
 ];
 /** Niveau de lecture → classe la plus haute qu'il peut suivre (règle : en cas de doute, le plus bas). */
 export const CLASSE_MAX_PAR_NIVEAU: Record<NiveauCode, Classe> = { N1: "CE1", N2: "CE2", N3: "CM1", N4: "CM2" };
@@ -51,27 +50,27 @@ export const PEAUX: (Option & { hex: string })[] = [
   { id: "tres_foncee", libelle: "très foncée", hex: "#5b3a29" },
 ];
 export const SIGNES: Option[] = [
-  { id: "lunettes", emoji: "👓", libelle: "lunettes rondes" },
-  { id: "taches", emoji: "✨", libelle: "taches de rousseur" },
-  { id: "dent", emoji: "😁", libelle: "une dent en moins" },
-  { id: "appareil", emoji: "🦷", libelle: "appareil dentaire" },
-  { id: "pansement", emoji: "🩹", libelle: "pansement sur le nez" },
-  { id: "capuche", emoji: "🧥", libelle: "sweat à capuche" },
-  { id: "casquette", emoji: "🧢", libelle: "casquette" },
-  { id: "bonnet", emoji: "🧶", libelle: "bonnet" },
-  { id: "bandeau", emoji: "🎀", libelle: "bandeau sur le front" },
-  { id: "sac", emoji: "🎒", libelle: "sac à dos trop grand" },
+  { id: "lunettes", libelle: "lunettes rondes" },
+  { id: "taches", libelle: "taches de rousseur" },
+  { id: "dent", libelle: "une dent en moins" },
+  { id: "appareil", libelle: "appareil dentaire" },
+  { id: "pansement", libelle: "pansement sur le nez" },
+  { id: "capuche", libelle: "sweat à capuche" },
+  { id: "casquette", libelle: "casquette" },
+  { id: "bonnet", libelle: "bonnet" },
+  { id: "bandeau", libelle: "bandeau sur le front" },
+  { id: "sac", libelle: "sac à dos trop grand" },
 ];
 
 export const CARACTERES: Option[] = [
-  { id: "courageux", emoji: "🦁", libelle: "Courageux" },
-  { id: "curieux", emoji: "🔍", libelle: "Curieux" },
-  { id: "drole", emoji: "🤪", libelle: "Drôle" },
-  { id: "prudent", emoji: "🛡️", libelle: "Prudent" },
-  { id: "malin", emoji: "🦊", libelle: "Malin" },
-  { id: "gentil", emoji: "💛", libelle: "Gentil" },
-  { id: "reveur", emoji: "☁️", libelle: "Rêveur" },
-  { id: "rapide", emoji: "⚡", libelle: "Rapide" },
+  { id: "courageux", libelle: "Courageux" },
+  { id: "curieux", libelle: "Curieux" },
+  { id: "drole", libelle: "Drôle" },
+  { id: "prudent", libelle: "Prudent" },
+  { id: "malin", libelle: "Malin" },
+  { id: "gentil", libelle: "Gentil" },
+  { id: "reveur", libelle: "Rêveur" },
+  { id: "rapide", libelle: "Rapide" },
 ];
 export const LIBELLE_CARACTERE: Record<string, string> = {
   courageux: "courageux", curieux: "curieux", drole: "drôle", prudent: "prudent",
@@ -79,24 +78,24 @@ export const LIBELLE_CARACTERE: Record<string, string> = {
 };
 
 export const MISSIONS: (Option & { texte: string })[] = [
-  { id: "tresor", emoji: "💎", libelle: "Trouver un trésor", texte: "trouver un trésor" },
-  { id: "animal", emoji: "🐾", libelle: "Sauver un animal", texte: "sauver un animal" },
-  { id: "mystere", emoji: "🕵️", libelle: "Résoudre un mystère", texte: "résoudre un mystère" },
-  { id: "chevalier", emoji: "🏰", libelle: "Devenir chevalier", texte: "devenir chevalier" },
-  { id: "astronaute", emoji: "👩‍🚀", libelle: "Devenir astronaute", texte: "devenir astronaute" },
-  { id: "ami", emoji: "🤝", libelle: "Aider un ami", texte: "aider un ami" },
-  { id: "explorer", emoji: "🗺️", libelle: "Explorer un endroit inconnu", texte: "explorer un endroit inconnu" },
+  { id: "tresor", libelle: "Trouver un trésor", texte: "trouver un trésor" },
+  { id: "animal", libelle: "Sauver un animal", texte: "sauver un animal" },
+  { id: "mystere", libelle: "Résoudre un mystère", texte: "résoudre un mystère" },
+  { id: "chevalier", libelle: "Devenir chevalier", texte: "devenir chevalier" },
+  { id: "astronaute", libelle: "Devenir astronaute", texte: "devenir astronaute" },
+  { id: "ami", libelle: "Aider un ami", texte: "aider un ami" },
+  { id: "explorer", libelle: "Explorer un endroit inconnu", texte: "explorer un endroit inconnu" },
 ];
 
 export const PASSIONS: Option[] = [
-  { id: "le foot", emoji: "⚽", libelle: "le foot" },
-  { id: "les dinosaures", emoji: "🦖", libelle: "les dinosaures" },
-  { id: "les blagues", emoji: "😂", libelle: "les blagues" },
-  { id: "les énigmes", emoji: "🧩", libelle: "les énigmes" },
-  { id: "les volcans", emoji: "🌋", libelle: "les volcans" },
-  { id: "la danse", emoji: "💃", libelle: "la danse" },
-  { id: "les crêpes", emoji: "🥞", libelle: "les crêpes" },
-  { id: "les cartes à collectionner", emoji: "🃏", libelle: "les cartes à collectionner" },
+  { id: "le foot", libelle: "le foot" },
+  { id: "les dinosaures", libelle: "les dinosaures" },
+  { id: "les blagues", libelle: "les blagues" },
+  { id: "les énigmes", libelle: "les énigmes" },
+  { id: "les volcans", libelle: "les volcans" },
+  { id: "la danse", libelle: "la danse" },
+  { id: "les crêpes", libelle: "les crêpes" },
+  { id: "les cartes à collectionner", libelle: "les cartes à collectionner" },
 ];
 
 /** Compagnon (QCM q8 fusionné avec gouts q5) : espèce et nom proposé par défaut. */
@@ -107,20 +106,17 @@ export const COMPAGNONS: Record<string, { espece: string; nom: string; caractere
   perroquet: { espece: "perroquet", nom: "Coco", caractere: "parle beaucoup trop, répète les secrets", reel: false },
   chat: { espece: "chat", nom: "Caramel", caractere: "flaire les pièges, adore les câlins", reel: true },
 };
-export const EMOJI_COMPAGNON: Record<string, string> = {
-  mini_dragon: "🐉", robot_chien: "🤖", renard: "🦊", perroquet: "🦜", chat: "🐱", personne: "🦸",
-};
 
 /** Proches (QCM q9) : un tap ajoute la personne avec un nom par défaut, modifiable. */
 export const TYPES_PROCHES: (Option & { role: string; enfant: boolean })[] = [
-  { id: "maman", emoji: "👩", libelle: "Maman", role: "maman", enfant: false },
-  { id: "papa", emoji: "👨", libelle: "Papa", role: "papa", enfant: false },
-  { id: "mamie", emoji: "👵", libelle: "Mamie", role: "grand-mère", enfant: false },
-  { id: "papi", emoji: "👴", libelle: "Papi", role: "grand-père", enfant: false },
-  { id: "soeur", emoji: "👧", libelle: "Sa sœur", role: "sœur", enfant: true },
-  { id: "frere", emoji: "👦", libelle: "Son frère", role: "frère", enfant: true },
-  { id: "copain", emoji: "🧒", libelle: "Un copain ou une copine", role: "copain ou copine", enfant: true },
-  { id: "maitre", emoji: "🧑‍🏫", libelle: "Sa maîtresse ou son maître", role: "maîtresse ou maître", enfant: false },
+  { id: "maman", libelle: "Maman", role: "maman", enfant: false },
+  { id: "papa", libelle: "Papa", role: "papa", enfant: false },
+  { id: "mamie", libelle: "Mamie", role: "grand-mère", enfant: false },
+  { id: "papi", libelle: "Papi", role: "grand-père", enfant: false },
+  { id: "soeur", libelle: "Sa sœur", role: "sœur", enfant: true },
+  { id: "frere", libelle: "Son frère", role: "frère", enfant: true },
+  { id: "copain", libelle: "Un copain ou une copine", role: "copain ou copine", enfant: true },
+  { id: "maitre", libelle: "Sa maîtresse ou son maître", role: "maîtresse ou maître", enfant: false },
 ];
 export const PLACES: Option[] = [
   { id: "aide", libelle: "aide le héros" },
@@ -142,20 +138,12 @@ export const SUJETS_A_EVITER: Option[] = [
   { id: "fins tristes", libelle: "Fins tristes" },
 ];
 export const INTENSITES: Option[] = [
-  { id: "douce", emoji: "🌙", libelle: "Douce", aide: "Pas de méchant inquiétant" },
-  { id: "aventure", emoji: "⛰️", libelle: "Aventure", aide: "Du suspense, jamais de peur" },
-  { id: "frissons", emoji: "⚡", libelle: "Frissons légers", aide: "Un vrai suspense, sans violence" },
+  { id: "douce", libelle: "Douce", aide: "Pas de méchant inquiétant" },
+  { id: "aventure", libelle: "Aventure", aide: "Du suspense, jamais de peur" },
+  { id: "frissons", libelle: "Frissons légers", aide: "Un vrai suspense, sans violence" },
 ];
 
-/** Pictos des choix de data/gouts.json (les libellés viennent du fichier). */
-export const EMOJI_GOUTS: Record<string, string> = {
-  "q1:dragons": "🐉", "q1:fusees": "🚀", "q1:aucun": "🏡",
-  "q2:chateau": "🏰", "q2:lune": "🌙", "q2:toits": "🏯", "q2:jungle": "🌴", "q2:cabane": "🛖",
-  "q4:epee": "🗡️", "q4:casque": "👨‍🚀", "q4:bandeau": "🥷", "q4:boussole": "🧭", "q4:doudou": "🧸",
-  "q5:mini_dragon": "🐉", "q5:robot_chien": "🤖", "q5:renard": "🦊", "q5:perroquet": "🦜", "q5:chat": "🐱",
-  "q6:rigolo": "🤭", "q6:frisson": "😱", "q6:enquete": "🔦", "q6:non_merci": "🙅",
-};
+/** Emoji des univers : encore lus par le tableau du backoffice (à remplacer par des dessins). */
 export const EMOJI_UNIVERS: Record<string, string> = {
   medieval: "🏰", espace: "🚀", ninja: "🥷", aventure: "🧭", vie_quotidienne: "🏡",
 };
-export const EMOJI_TON: Record<string, string> = { humour: "😂", mystere: "🔍", frisson: "⚡", tendresse: "💛" };
