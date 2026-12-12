@@ -12,12 +12,13 @@
       "taille_police_recit_pt": "Taille de la police du récit parent.",
       "nb_illustrations": "Nombre d'illustrations du chapitre (part d'images).",
       "graphemes_autorises": "Ce que l'enfant sait déchiffrer à ce stade (repère, pas une liste fermée).",
-      "graphemes_a_eviter": "À bannir des répliques de l'enfant (pas du récit parent). Les prénoms de l'histoire sont toujours autorisés : ils sont présentés en page 1 et lus comme des mots-étiquettes.",
+      "graphemes_a_eviter": "Graphèmes atomiques à bannir des répliques de l'enfant (pas du récit parent), détectés par sous-chaîne dans evals/metrics.py. Les prénoms de l'histoire et les mots-outils restent autorisés (le Relecteur en tient compte).",
       "mots_outils_autorises": "Mots fréquents appris globalement, autorisés même s'ils contiennent un graphème à éviter.",
       "temps_verbaux_enfant": "Temps autorisés dans les répliques.",
       "temps_recit": "Temps conseillé pour le récit parent.",
       "enigmes_adaptees": "Types d'énigme papier réalisables seul à ce niveau.",
-      "exemples": "Répliques modèles (bonnes) et contre-exemples (à ne pas faire)."
+      "exemples": "Répliques modèles (bonnes) et contre-exemples (à ne pas faire).",
+      "regles_a_eviter": "Version lisible et complète des contraintes (groupes de consonnes, lettres muettes, longueur des mots…) pour les prompts."
     },
     "regle_avis": "Voir regles_avis : « trop_dur » applique, sur les champs listés, les valeurs du niveau précédent dans « ordre » ; « trop_facile » celles du niveau suivant. Le CP a un niveau d'appui CP_debut pour l'avis « trop_dur ». Le CM2 n'a pas de niveau au-dessus : « trop_facile » y augmente nb_mots_chapitre et part_enfant_pct de 15 %."
   },
@@ -65,11 +66,11 @@
   "niveaux": {
     "CP_debut": {
       "description": "Niveau d'appui pour un CP qui a trouvé la lettre trop dure. Syllabes simples consonne-voyelle uniquement.",
-      "mots_par_phrase_max": 12,
+      "mots_par_phrase_max": 14,
       "mots_par_replique_enfant_min": 2,
       "mots_par_replique_enfant_max": 4,
       "part_enfant_pct": 10,
-      "nb_mots_chapitre": 300,
+      "nb_mots_chapitre": 400,
       "nb_repliques_enfant": [
         5,
         7
@@ -104,6 +105,40 @@
         "s du pluriel"
       ],
       "graphemes_a_eviter": [
+        "oi",
+        "an",
+        "am",
+        "en",
+        "em",
+        "in",
+        "im",
+        "ain",
+        "ein",
+        "au",
+        "eau",
+        "eu",
+        "œu",
+        "ai",
+        "ei",
+        "è",
+        "ê",
+        "gn",
+        "ill",
+        "oin",
+        "ien",
+        "tion",
+        "ph",
+        "ç",
+        "ce",
+        "ci",
+        "ge",
+        "gi",
+        "x",
+        "w",
+        "k",
+        "y"
+      ],
+      "regles_a_eviter": [
         "oi",
         "an/en/am/em",
         "in/ain/ein/im/un",
@@ -185,11 +220,11 @@
     },
     "CP": {
       "description": "CP à mi-année : déchiffre des mots simples syllabe par syllabe, connaît les graphèmes les plus fréquents.",
-      "mots_par_phrase_max": 14,
+      "mots_par_phrase_max": 15,
       "mots_par_replique_enfant_min": 2,
       "mots_par_replique_enfant_max": 6,
       "part_enfant_pct": 15,
-      "nb_mots_chapitre": 380,
+      "nb_mots_chapitre": 450,
       "nb_repliques_enfant": [
         6,
         9
@@ -209,6 +244,30 @@
         "groupes simples pr, tr, br, pl, bl"
       ],
       "graphemes_a_eviter": [
+        "in",
+        "im",
+        "ain",
+        "ein",
+        "au",
+        "eau",
+        "eu",
+        "œu",
+        "gn",
+        "ill",
+        "oin",
+        "ien",
+        "tion",
+        "ph",
+        "ç",
+        "ce",
+        "ci",
+        "ge",
+        "gi",
+        "x",
+        "w",
+        "y"
+      ],
+      "regles_a_eviter": [
         "in/ain/ein/im",
         "au/eau",
         "eu/œu",
@@ -294,7 +353,7 @@
       "mots_par_replique_enfant_min": 3,
       "mots_par_replique_enfant_max": 9,
       "part_enfant_pct": 25,
-      "nb_mots_chapitre": 480,
+      "nb_mots_chapitre": 550,
       "nb_repliques_enfant": [
         7,
         11
@@ -307,6 +366,12 @@
         "ill, ail, eil, gn, au, eau, eu, in, ain"
       ],
       "graphemes_a_eviter": [
+        "ph",
+        "tion",
+        "œu",
+        "oeu"
+      ],
+      "regles_a_eviter": [
         "ph",
         "tion prononcé « sion »",
         "x prononcé « gz » ou « ss »",
@@ -353,7 +418,7 @@
       "mots_par_replique_enfant_min": 3,
       "mots_par_replique_enfant_max": 12,
       "part_enfant_pct": 35,
-      "nb_mots_chapitre": 580,
+      "nb_mots_chapitre": 650,
       "nb_repliques_enfant": [
         8,
         12
@@ -364,7 +429,8 @@
       "graphemes_autorises": [
         "tous"
       ],
-      "graphemes_a_eviter": [
+      "graphemes_a_eviter": [],
+      "regles_a_eviter": [
         "mots de plus de 5 syllabes",
         "plus d'un mot rare par réplique",
         "phrases avec subordonnée dans les répliques"
@@ -402,7 +468,7 @@
       "mots_par_replique_enfant_min": 4,
       "mots_par_replique_enfant_max": 15,
       "part_enfant_pct": 45,
-      "nb_mots_chapitre": 700,
+      "nb_mots_chapitre": 750,
       "nb_repliques_enfant": [
         9,
         14
@@ -413,7 +479,8 @@
       "graphemes_autorises": [
         "tous"
       ],
-      "graphemes_a_eviter": [
+      "graphemes_a_eviter": [],
+      "regles_a_eviter": [
         "plus de deux mots de 4 syllabes ou plus par réplique",
         "mot long ou rare sans indice dans la phrase ou l'image"
       ],
@@ -446,7 +513,7 @@
       "mots_par_replique_enfant_min": 4,
       "mots_par_replique_enfant_max": 18,
       "part_enfant_pct": 55,
-      "nb_mots_chapitre": 850,
+      "nb_mots_chapitre": 900,
       "nb_repliques_enfant": [
         10,
         16
@@ -454,7 +521,8 @@
       "taille_police_enfant_pt": 14,
       "taille_police_recit_pt": 12,
       "nb_illustrations": 2,
-      "graphemes_a_eviter": [
+      "graphemes_a_eviter": [],
+      "regles_a_eviter": [
         "vocabulaire technique non expliqué"
       ],
       "graphemes_autorises": [

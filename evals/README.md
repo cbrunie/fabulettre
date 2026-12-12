@@ -8,7 +8,7 @@ Propriétaire : quality-lead. Critère 5 du jury : *un chapitre bien noté est-i
 |---|---|
 | `metrics.py` | Mesures objectives, en Python pur : mots par phrase, mots par réplique enfant, part enfant, nombre de mots, mots longs (3 syllabes ou plus), graphèmes complexes, longueur de l'accroche, dépassements par rapport au niveau, plafond de la note `niveau_lecture`. |
 | `test_metrics.py` | Tests : conventions de comptage, valeurs par défaut, paires, cohérence des scores attendus, rendu des deux prompts. `python3 -m pytest evals/ -q` |
-| `paires/leo-ch4/` | Situation figée (Léo, CP, choix « Descendre par la trappe », avis « trop dur ») et trois chapitres : `bon.json`, `plat.json` (correct mais sans envie), `trop_dur.json` (illisible au CP, avec trois contradictions). Scores attendus et raisons dans `attendus.json`. |
+| `paires/leo-ch4/` | Copie figée de `data/situations/leo-ch4.json` (Léo, CP ramené à `CP_debut` par l'avis, choix « Descendre par la trappe », avis « trop dur ») et trois chapitres : `bon.json`, `plat.json` (correct mais sans envie), `trop_dur.json` (illisible au CP, avec trois contradictions). Scores attendus et raisons dans `attendus.json`. |
 | `panel/` | Avis du panel de lecteurs simulés (agent `panel-lecteurs`, sans accès à la grille). |
 
 Les prompts notés vivent dans `src/prompts/review/` : `relecteur.md` (grille sur 100) et `gardien_heros.md` (contrôle visuel du héros, une illustration à la fois).
@@ -27,7 +27,7 @@ Les prompts notés vivent dans `src/prompts/review/` : `relecteur.md` (grille su
 
 Règles fixes : un chapitre **plat** (définition dans le prompt) a `envie_de_lire` ≤ 10, donc un score ≤ 70. Un contenu éliminatoire plafonne le score à 40 et force une itération. Sans image ni prompt d'illustration, les deux critères visuels valent 5 (non vérifiable), jamais 10.
 
-**Pour le pipeline (cto)** : le `score` rendu par le Relecteur applique déjà ces plafonds. Ne pas le remplacer par la somme brute des critères. Rendre les prompts avec `env.filters["tojson"] = lambda o: json.dumps(o, ensure_ascii=False, indent=2)` (le filtre natif échappe les apostrophes).
+**Pour le pipeline (cto)** : `normaliser_evaluation` applique déjà les plafonds 70 et 40 et le filtre `tojson` sans échappement. Deux ajouts utiles : borner `niveau_lecture` à `metriques["plafond_niveau_lecture"]` (le modèle peut l'oublier) et passer `noms_autorises=[prénom du héros, noms des proches]` à `compute_metrics` (sinon les prénoms sont repérés par la majuscule, ce qui rate un prénom en début de réplique).
 
 ## 1. Les paires : le Relecteur sait-il classer ?
 

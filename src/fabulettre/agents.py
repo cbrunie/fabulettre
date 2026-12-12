@@ -9,9 +9,10 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from pathlib import Path
 
-from jinja2 import Environment, FileSystemLoader, meta
+from jinja2 import ChainableUndefined, Environment, FileSystemLoader, meta
 
 from .llm import ROOT, extraire_json
 from .schemas import (AGENTS_CIBLES, CRITERES_MAX, ChapterText, Evaluation, Illustration, Memoire)
@@ -92,6 +93,41 @@ AGENT_PAR_CRITERE = {"envie_de_lire": "scenariste", "respect_du_choix": "scenari
                      "style_graphique": "dessinateur"}
 
 
+# Variables équivalentes (le contrat et les prompts n'emploient pas toujours le même nom).
+ALIAS = [{"hero", "heros"}, {"niveau", "niveau_params"}]
+
+
+def _evals_metrics():
+    """evals/metrics.py (quality-lead) : source unique des paramètres de niveau et des métriques."""
+    try:
+        if str(ROOT) not in sys.path:
+            sys.path.append(str(ROOT))
+        from evals import metrics
+        return metrics
+    except Exception:
+        return None
+
+
+def parametres_niveau(base: str, ajustement: int) -> dict:
+    m = _evals_metrics()
+    if m:
+        return m.parametres_niveau(base, None, ajustement)
+    table = niveaux()
+    table = table.get("niveaux", table)
+    nom = niveau_decale(base, ajustement)
+    return {**NIVEAUX_SECOURS[nom], **table.get(nom, {}), "niveau_effectif": nom}
+
+
+def metriques(chapitre: dict, ctx: dict) -> dict:
+    m = _evals_metrics()
+    if not m:
+        return {}
+    try:
+        return m.compute_metrics(chapitre, ctx["niveau_base"], None, ctx["ajustement"])
+    except Exception as e:  # une métrique cassée ne doit pas bloquer la génération
+        return {"erreur": str(e)}
+
+
 def lire_texte(chemin: Path) -> str:
     return chemin.read_text(encoding="utf-8") if chemin.exists() else ""
 
@@ -109,7 +145,7 @@ def niveau_decale(niveau: str, ajustement: int) -> str:
 def fiche_canon(hero_id: str) -> tuple[str, str]:
     """Texte canonique (anglais) de brand/heros/<id>.md entre les balises canon, et la section Proches."""
     md = lire_texte(ROOT / "brand" / "heros" / f"{hero_id}.md")
-    canon = re.search(r"<!-- canon:debut -->(.*?)<!-- canon:fin -->", md, re.S)
+    canon = re.search(r"^<!-- canon:debut -->\s*$(.*?)^<!-- canon:fin -->", md, re.S | re.M)  # balises seules sur leur ligne
     proches = re.search(r"## Proches[^\n]*\n(.*?)(?:\n## |<!--|\Z)", md, re.S)
     return (canon.group(1).strip() if canon else ""), (proches.group(1) if proches else "")
 
@@ -138,7 +174,10 @@ class Equipe:
 
     def __init__(self, texte, image):
         self.texte, self.image = texte, image
-        self.env = Environment(loader=FileSystemLoader(str(PROMPTS)), keep_trailing_newline=True)
+        # ChainableUndefined : une variable absente s'affiche vide au lieu de faire planter le rendu.
+        self.env = Environment(loader=FileSystemLoader(str(PROMPTS)), keep_trailing_newline=True,
+                               undefined=ChainableUndefined)
+        self.env.filters["tojson"] = lambda o: json.dumps(o, ensure_ascii=False, indent=2)  # garde les apostrophes
         self.secours_utilises: set[str] = set()
 
     # --- prompts ------------------------------------------------------------
@@ -151,8 +190,9 @@ class Equipe:
             self.secours_utilises.add(chemin)
         utilisees = meta.find_undeclared_variables(self.env.parse(source))
         texte = self.env.from_string(source).render(**variables)
-        if utilisees & {"hero", "heros"}:
-            utilisees |= {"hero", "heros"}  # alias : le contrat dit `hero`, les prompts d'art `heros`
+        for alias in ALIAS:  # ne pas dupliquer une donnée que le template utilise sous un autre nom
+            if utilisees & alias:
+                utilisees |= alias
         reste = {k: v for k, v in variables.items() if k not in utilisees and v not in (None, "", [], {})}
         if donnees and reste:
             texte += "\n\n## Données\n```json\n" + json.dumps(reste, ensure_ascii=False, indent=1) + "\n```\n"
@@ -228,21 +268,27 @@ class Equipe:
 
     # --- contrôle -----------------------------------------------------------
     def gardien(self, ctx: dict, art: dict, ill: Illustration, fiche: Path) -> dict:
-        """Compare une illustration (image 2) à la planche de référence (image 1)."""
+        """Compare une illustration (image 2) à la planche de référence (image 1). Verdict + "id"."""
         r = self._json("gardien_heros", "review/gardien_heros.md",
-                       {"hero": ctx["hero"], "heros": ctx["hero"],
-                        "signes_distinctifs": ctx["hero"]["signes_distinctifs"],
-                        "fiche_heros": art["fiche_heros"], "illustration": ill.model_dump(exclude={"prompt"})},
-                       images=[fiche, Path(ill.fichier)], review=True)
-        return {"id": ill.id, "conforme": bool(r.get("conforme", True)),
-                "signes_manquants": list(r.get("signes_manquants", [])), "correction": r.get("correction", "")}
+                       {"hero": ctx["hero"], "signes_distinctifs": ctx["hero"]["signes_distinctifs"],
+                        "style_description": art["style"], "a_reference": fiche.exists(),
+                        "illustration": ill.model_dump(include={"id", "scene", "prompt"})},
+                       images=[p for p in (fiche, Path(ill.fichier)) if p.exists()], review=True)
+        signes = r.get("signes") or {}
+        manquants = [k for k, ok in signes.items() if not ok] or list(r.get("signes_manquants", []))
+        return {**r, "id": ill.id, "conforme": bool(r.get("conforme", not manquants)),
+                "signes_manquants": manquants, "correction": r.get("correction", "")}
 
     def relecteur(self, ctx: dict, plan: dict, chapitre: ChapterText, ills: list[Illustration],
-                  fiche: Path, rapport_gardien: list[dict]) -> Evaluation:
+                  verdicts_gardien: list[dict], iteration: int, score_min: int,
+                  remarques_precedentes: list) -> Evaluation:
+        ch = {**chapitre.model_dump(), "illustrations": [i.model_dump(include={"id", "scene"}) for i in ills]}
         data = self._json("relecteur", "review/relecteur.md",
-                          {**ctx, "plan": plan, "chapitre": chapitre.model_dump(),
-                           "illustrations": [i.model_dump(exclude={"prompt"}) for i in ills], "rapport_gardien": rapport_gardien},
-                          images=[fiche] + [Path(i.fichier) for i in ills], review=True)
+                          {**ctx, "plan": plan, "chapitre": ch, "metriques": metriques(ch, ctx),
+                           "illustrations": [i.model_dump(include={"id", "scene", "prompt"}) for i in ills],
+                           "verdicts_gardien": verdicts_gardien, "iteration": iteration, "score_min": score_min,
+                           "remarques_precedentes": remarques_precedentes},
+                          images=[Path(i.fichier) for i in ills], review=True)
         return normaliser_evaluation(data)
 
 
@@ -256,5 +302,10 @@ def normaliser_evaluation(data: dict) -> Evaluation:
             cible = AGENT_PAR_CRITERE.get(r.get("critere", ""), "redacteur")
         remarques.append({**r, "agent_cible": cible, "critere": r.get("critere", ""),
                           "probleme": r.get("probleme", "")})
-    return Evaluation(score=sum(crit.values()), criteres=crit,
-                      eliminatoire=bool(data.get("eliminatoire", False)), remarques=remarques)
+    eliminatoire = bool(data.get("eliminatoire", False))
+    score = sum(crit.values())  # règle quality-lead : somme des critères, puis plafonds
+    if crit["envie_de_lire"] <= 10:
+        score = min(score, 70)
+    if eliminatoire:
+        score = min(score, 40)
+    return Evaluation(score=score, criteres=crit, eliminatoire=eliminatoire, remarques=remarques)

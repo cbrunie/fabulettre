@@ -94,9 +94,10 @@ class MockText:
         replique = "On y va !" if court else "On y va tout de suite, mystérieusement, sans faire de bruit !"
         return {
             "titre": f"{p} et le passage secret",
-            "accroche": f"Ce soir, {p} ose enfin ouvrir la trappe…",
+            "accroche": f"{p} a choisi : {self._choix()} !",
             "blocs": [
-                {"voix": "parent", "texte": f"La nuit tombe sur le château. {p} serre sa petite épée en bois. "
+                {"voix": "parent", "texte": f"{p} a choisi : {self._choix().lower()}. "
+                                            f"La nuit tombe. {p} serre sa petite épée en bois. "
                                             f"Devant lui, la trappe grince. {animal} remue la queue."},
                 {"voix": "enfant", "personnage": p, "texte": replique},
                 {"voix": "parent", "texte": f"{ami} avale sa dernière bouchée de pain. Il tremble un peu, "
@@ -124,11 +125,11 @@ class MockText:
                 "remarques": REMARQUES[i]}
 
     def gardien_heros(self, k):
-        signe = (self.h.signes_distinctifs or ["signe distinctif"])[0]
-        if k == 2:  # la 2e illustration vérifiée oublie un signe : renvoi au Dessinateur
-            return {"conforme": False, "signes_manquants": [signe],
-                    "correction": f"Redessiner {self.h.prenom} avec : {signe}."}
-        return {"conforme": True, "signes_manquants": [], "correction": ""}
+        signes = self.h.signes_distinctifs or ["signe distinctif"]
+        ko = k == 2  # la 2e illustration vérifiée oublie un signe : renvoi au Dessinateur
+        return {"conforme": not ko, "signes": {s: not (ko and i == 0) for i, s in enumerate(signes)},
+                "style_respecte": True, "score_ressemblance": 6 if ko else 9,
+                "correction": f"{signes[0]} absent : le dessiner bien visible, comme sur la référence." if ko else ""}
 
     def archiviste(self, k):
         m = (self.req.memoire.model_dump() if self.req.memoire else
@@ -179,6 +180,12 @@ class MockImage:
 
 
 def _police(taille: int):
+    """DejaVu Sans (accents) si présente sur la machine, sinon la police intégrée de Pillow."""
+    for nom in ("DejaVuSans.ttf", "Arial.ttf", "LiberationSans-Regular.ttf"):
+        try:
+            return ImageFont.truetype(nom, taille)
+        except OSError:
+            continue
     try:
         return ImageFont.load_default(size=taille)
     except TypeError:  # Pillow < 10.1

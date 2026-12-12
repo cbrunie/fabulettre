@@ -12,10 +12,12 @@ from __future__ import annotations
 import json
 import os
 import shutil
+import subprocess
+import sys
 import time
 from pathlib import Path
 
-from .agents import ROOT, Equipe, AGENT_PAR_CRITERE, fiche_canon, lire_texte, niveau_decale, niveaux, proches_canon
+from .agents import ROOT, Equipe, AGENT_PAR_CRITERE, fiche_canon, lire_texte, parametres_niveau, proches_canon
 from .llm import Compteur
 from .schemas import (CRITERES_MAX, ChapterRequest, Chapter, Generation, Iteration, Memoire, NiveauCourant,
                       Remarque)
@@ -58,14 +60,13 @@ def contexte(req: ChapterRequest) -> tuple[dict, dict, Memoire, int]:
     memoire = req.memoire or Memoire(niveau_courant=NiveauCourant(niveau=hero.niveau))
     base = memoire.niveau_courant.niveau
     ajustement = max(-1, min(1, memoire.niveau_courant.ajustement + DELTA_AVIS[req.avis]))
-    table = niveaux()
-    table = table.get("niveaux", table)
-    nom = niveau_decale(base, ajustement)
+    params = parametres_niveau(base, ajustement)
+    nom = params.get("niveau_effectif", base)
     h = hero.model_dump()
     ctx = {"hero": h, "heros": h, "memoire": memoire.model_dump(), "chapitre_numero": req.chapitre_numero,
            "chapitres_total": req.chapitres_total, "options_proposees": req.options_proposees,
            "choix": req.choix.model_dump() if req.choix else None, "avis": req.avis,
-           "niveau_nom": nom, "niveau": table.get(nom, {}), "niveau_base": base, "ajustement": ajustement,
+           "niveau_nom": nom, "niveau": params, "niveau_params": params, "niveau_base": base, "ajustement": ajustement,
            "univers": hero.univers, "bible_univers": lire_texte(ROOT / "data" / "univers" / f"{hero.univers}.md")}
     canon, section_proches = fiche_canon(hero.id)
     style_md = ROOT / "src" / "prompts" / "art" / "styles" / f"{hero.style_graphique}.md"
@@ -136,7 +137,8 @@ def generer(req: ChapterRequest, equipe: Equipe, compteur: Compteur, dossier: Pa
                     verdict = equipe.gardien(ctx, art, ill, fiche)
                 rapport.append(verdict)
         etape("relecteur", n)
-        evaluation = equipe.relecteur(ctx, plan, adapte, ills, fiche, rapport)
+        evaluation = equipe.relecteur(ctx, plan, adapte, ills, rapport, n, reg.score_min,
+                                      [r.model_dump() for r in remarques])
         for v in rapport:
             if not v["conforme"]:
                 evaluation.remarques.append(Remarque(
@@ -196,6 +198,7 @@ def generer(req: ChapterRequest, equipe: Equipe, compteur: Compteur, dossier: Pa
         "statut": statut, "reglages": reg.model_dump(), "planche_heros": chemin_relatif(fiche),
         "prompts_de_secours": sorted(equipe.secours_utilises), "appels": compteur.export(),
         "mock": os.environ.get("FABULETTRE_MOCK") == "1"})
+    rendre_lettre(req, dossier, afficher)
     etat.update(statut=statut, agent=None, cout_eur=tot["cout_eur"])
     ecrire(dossier / "etat.json", etat)
     return chapitre
@@ -203,3 +206,17 @@ def generer(req: ChapterRequest, equipe: Equipe, compteur: Compteur, dossier: Pa
 
 def ecrire(chemin: Path, data) -> None:
     chemin.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def rendre_lettre(req: ChapterRequest, dossier: Path, afficher=print) -> None:
+    """Mise en page A4 (src/layout/rendu.py, creative-director). Un échec ne bloque pas la génération."""
+    script = ROOT / "src" / "layout" / "rendu.py"
+    if not script.exists():
+        return
+    ecrire(dossier / "hero.json", req.hero.model_dump(mode="json"))
+    cmd = [sys.executable, str(script), "--chapter", str(dossier / "chapter.json"), "--heros",
+           str(dossier / "hero.json"), "--numero", str(req.chapitre_numero), "--total", str(req.chapitres_total),
+           "--out", str(dossier / "lettre.html")]
+    r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=120)
+    if r.returncode != 0:
+        afficher(f"      Mise en page en échec (lettre.html non produite) : {r.stderr.strip()[-300:]}")

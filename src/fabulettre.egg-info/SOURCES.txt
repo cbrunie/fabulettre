@@ -14,3 +14,4 @@ src/fabulettre.egg-info/SOURCES.txt
 src/fabulettre.egg-info/dependency_links.txt
 src/fabulettre.egg-info/requires.txt
 src/fabulettre.egg-info/top_level.txt
+tests/test_pipeline_mock.py

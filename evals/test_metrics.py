@@ -33,11 +33,25 @@ def test_defauts_sans_niveaux_json():
     p = parametres_niveau("CP", niveaux={})
     assert p["mots_par_replique_enfant_max"] == 6
     p_dur = parametres_niveau("CP", niveaux={}, ajustement=-1)
-    assert p_dur["niveau_effectif"] == "CP-"
-    assert p_dur["mots_par_replique_enfant_max"] < 6
+    assert p_dur["niveau_effectif"] == "CP_debut"
+    assert p_dur["mots_par_replique_enfant_max"] == 4
     assert parametres_niveau("CE1", niveaux={}, ajustement=-1)["niveau_effectif"] == "CP"
-    # format imbriqué {"niveaux": {...}} et surcharge partielle
+    assert parametres_niveau("CM2", niveaux={}, ajustement=1)["niveau_effectif"] == "CM2"
+    # table plate et surcharge partielle
     assert parametres_niveau("CP", niveaux={"CP": {"mots_par_replique_enfant_max": 5}})["mots_par_replique_enfant_max"] == 5
+
+
+def test_lit_data_niveaux_json_si_present():
+    p = parametres_niveau("CP", ajustement=-1)  # charge data/niveaux.json, ou les défauts
+    assert p["niveau_effectif"] == "CP_debut"
+    assert p["mots_par_replique_enfant_max"] <= 4
+
+
+def test_graphemes_et_exceptions():
+    ch = {"blocs": [{"voix": "enfant", "personnage": "Léo", "texte": "Une lune ! Tom, vite ! J'entends Moustache."}]}
+    g = compute_metrics(ch, "CP", niveaux={}, ajustement=-1, noms_autorises=["Moustache"])["graphemes_complexes_enfant"]
+    assert "une" not in g and "lune" not in g and "tom" not in g and "moustache" not in g
+    assert "en" in g["j'entends"]
 
 
 def test_chapitre_minimal():

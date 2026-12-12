@@ -123,7 +123,7 @@ Un chapitre est **plat** s'il remplit au moins deux de ces conditions : aucun ob
 - **0-3** : plusieurs contradictions : l'histoire ne tient plus.
 
 ### 4. `niveau_lecture` (sur 15) — agent : `adaptateur`
-Plafond imposé : **{{ metriques.plafond_niveau_lecture }}**.
+Plafond imposé : **{{ metriques.plafond_niveau_lecture }}**.{% if hero.co_lecteurs %} Les répliques des co-lecteurs ({{ hero.co_lecteurs | join(", ") }}) se jugent comme celles du héros : ils lisent eux aussi.{% endif %}
 - **15** : aucune alerte dans `metriques.depassements` ; les répliques de l'enfant se déchiffrent d'un trait à son niveau ; l'avis « {{ avis or "aucun" }} » est visiblement pris en compte ; le récit du parent se lit bien à voix haute.
 - **10** : une ou deux alertes faibles, ou une réplique qui accroche (mot rare, tournure écrite, passé simple dans la bouche de l'enfant).
 - **5** : plusieurs répliques trop longues ou trop difficiles ; l'enfant devra se faire aider pour sa propre part.
