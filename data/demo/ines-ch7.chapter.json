@@ -1,0 +1,609 @@
+{
+  "titre": "Le robot qui faisait des crêpes",
+  "accroche": "Dans le placard du vaisseau, quelqu'un dort…",
+  "planches": [
+    {
+      "page": 1,
+      "gabarit": "ouverture",
+      "cases": [
+        {
+          "id": "c1",
+          "scene": "Le poste de pilotage poussiéreux du vieux vaisseau de Papi Jo : deux sièges usés, un hublot rond qui montre des dunes de sable. À droite, Inès, de trois-quarts, tire à deux mains la porte d'un grand placard en métal, langue tirée sur le côté, longue tresse noire devant l'épaule droite, taches de rousseur, salopette jaune. Dans le placard, un vieux robot rond et cuivré est replié sur lui-même, couvert de poussière, une poêle à crêpes vissée sur la tête comme un chapeau. À gauche, Lina tient une feuille froissée et lève un sourcil.",
+          "cadrage": "plan_large",
+          "personnages": [
+            "Inès",
+            "Lina"
+          ],
+          "illustration_id": "ill-c1",
+          "cartouche": "La radio est en panne. Les traces filent dans le sable. Mais Inès a une idée : tous les vaisseaux ont un robot ! Elle fouille partout. Et dans le grand placard… bingo !",
+          "bulles": [
+            {
+              "personnage": "Inès",
+              "voix": "enfant",
+              "lecteur": "Inès",
+              "type": "cri",
+              "texte": "Je savais qu'il était caché ici !"
+            }
+          ],
+          "onomatopee": "CLANG"
+        },
+        {
+          "id": "c2",
+          "scene": "Dans le poste de pilotage, le vieux robot est assis par terre : petit robot rond et cabossé couleur cuivre, haut comme Inès, une seule roue, un grand œil rond éteint au milieu du visage, deux bras à pinces, une poêle à crêpes vissée sur la tête, un gros bouton rouge sur le ventre, une petite plaque sans écriture sur la poitrine. À gauche, Lina, à genoux, essuie la plaque du doigt, l'air sceptique. À droite, Inès, de face, poings sur les hanches, sourire en coin de défi, tresse noire devant l'épaule droite, taches de rousseur, salopette jaune.",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Inès",
+            "Lina"
+          ],
+          "illustration_id": "ill-c2",
+          "cartouche": "Sur sa poitrine, une plaque dit : « Crêpito. Ne pas réveiller avant le dessert. » C'est bien l'écriture de Papi Jo.",
+          "bulles": [
+            {
+              "personnage": "Lina",
+              "voix": "enfant",
+              "lecteur": "Lina",
+              "type": "parole",
+              "texte": "Statistiquement, il ne marche plus."
+            },
+            {
+              "personnage": "Inès",
+              "voix": "enfant",
+              "lecteur": "Inès",
+              "type": "parole",
+              "texte": "On parie ? Moi, je dis qu'il marche !"
+            }
+          ],
+          "onomatopee": ""
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "gabarit": "4-cases",
+      "cases": [
+        {
+          "id": "c3",
+          "scene": "Gros plan : le doigt ganté de blanc d'Inès enfonce le gros bouton rouge sur le ventre cuivré du robot. Inès, de trois-quarts, langue tirée sur le côté, taches de rousseur, tresse noire devant l'épaule droite, bretelle de salopette jaune. Le grand œil rond du robot vient de s'allumer en turquoise, un petit nuage de poussière sort de sa poêle à crêpes, des étincelles en forme d'étoiles autour de lui.",
+          "cadrage": "gros_plan",
+          "personnages": [
+            "Inès"
+          ],
+          "illustration_id": "ill-c3",
+          "cartouche": "Inès appuie sur le gros bouton rouge. Crêpito tremble, tousse de la poussière, puis son œil s'allume. Il parle avec une voix de vieille radio : « Bip ! Bonjour ! Une crêpe ? »",
+          "bulles": [
+            {
+              "personnage": "Inès",
+              "voix": "enfant",
+              "lecteur": "Inès",
+              "type": "cri",
+              "texte": "Pas de crêpe ! Où est Papi Jo ?"
+            }
+          ],
+          "onomatopee": "BZZIOU"
+        },
+        {
+          "id": "c4",
+          "scene": "Dans le poste de pilotage. Au centre, le petit robot rond couleur cuivre, poêle à crêpes sur la tête, a une petite trappe ouverte dans le ventre. À gauche, Lina, une crêpe toute plate posée sur la tête comme un béret, lève les yeux au ciel, bras croisés. À droite, Inès, de face, pliée de rire, une main sur le ventre, tresse noire devant l'épaule droite, taches de rousseur, salopette jaune.",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Inès",
+            "Lina"
+          ],
+          "illustration_id": "ill-c4",
+          "cartouche": "Une trappe s'ouvre dans son ventre, et… flop ! Une crêpe tiède atterrit sur la tête de Lina. Papi Jo invente des machines qui marchent… presque.",
+          "bulles": [
+            {
+              "personnage": "Inès",
+              "voix": "enfant",
+              "lecteur": "Inès",
+              "type": "parole",
+              "texte": "Elle te va super bien, Lina !"
+            },
+            {
+              "personnage": "Lina",
+              "voix": "enfant",
+              "lecteur": "Lina",
+              "type": "parole",
+              "texte": "Très drôle, capitaine."
+            }
+          ],
+          "onomatopee": "FLOP"
+        },
+        {
+          "id": "c5",
+          "scene": "Face à face dans le poste de pilotage. À gauche, Inès, de profil trois-quarts, penchée en avant, le nez presque collé au grand œil rond du robot, sourcils froncés, poings serrés, tresse noire devant l'épaule droite, taches de rousseur, salopette jaune. À droite, le petit robot rond couleur cuivre, poêle à crêpes sur la tête, cligne de son œil turquoise ; un fin cône de lumière bleue commence à sortir de l'œil. Derrière, Lina, la crêpe à la main.",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Inès",
+            "Lina"
+          ],
+          "illustration_id": "ill-c5",
+          "cartouche": "Inès plante ses yeux dans l'œil du robot. Une capitaine ne perd jamais contre une crêpe. Crêpito cligne, grésille… et un rayon bleu sort de son œil.",
+          "bulles": [
+            {
+              "personnage": "Inès",
+              "voix": "enfant",
+              "lecteur": "Inès",
+              "type": "parole",
+              "texte": "Crêpito, montre-moi Papi Jo. S'il te plaît !"
+            }
+          ],
+          "onomatopee": "BZZT"
+        },
+        {
+          "id": "c6",
+          "scene": "Le cône de lumière bleue qui sort de l'œil du petit robot cuivré dessine sur le sol un Papi Jo miniature, tout bleu et transparent comme un hologramme, qui fait coucou de la main : moustache en guidon, lunettes d'aviateur sur le front, veste de pilote rapiécée. Inès, de face, à genoux devant lui, bouche grande ouverte de joie, tresse noire devant l'épaule droite, taches de rousseur, salopette jaune. Lina, à genoux à côté, émue, une main sur la bouche.",
+          "cadrage": "plan_large",
+          "personnages": [
+            "Inès",
+            "Lina",
+            "Papi Jo"
+          ],
+          "illustration_id": "ill-c6",
+          "cartouche": "Papi Jo apparaît, tout bleu et tout petit ! Il dit : « Mes chéries, ne vous inquiétez pas. Je suis parti trouver qui envoie le signal. Suivez les pierres bleues. Et gardez-moi une crêpe ! »",
+          "bulles": [
+            {
+              "personnage": "Inès",
+              "voix": "enfant",
+              "lecteur": "Inès",
+              "type": "cri",
+              "texte": "Les pierres bleues ! C'est le mot qui manquait !"
+            },
+            {
+              "personnage": "Lina",
+              "voix": "enfant",
+              "lecteur": "Lina",
+              "type": "parole",
+              "texte": "Le message est enfin complet."
+            }
+          ],
+          "onomatopee": ""
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "gabarit": "choc",
+      "cases": [
+        {
+          "id": "c7",
+          "scene": "La porte du vaisseau de Papi Jo est ouverte en haut d'une petite rampe. Inès, de face, en haut de la rampe, montre le dehors du doigt, ravie, tresse noire devant l'épaule droite, taches de rousseur, salopette jaune. Dehors, sur le sable clair, les traces de pas de Papi Jo s'éloignent entre les dunes, bordées de petites pierres rondes qui brillent d'un bleu doux. Derrière Inès, Lina tient deux casques bulles transparents.",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Inès",
+            "Lina"
+          ],
+          "illustration_id": "ill-c7",
+          "cartouche": "Inès ouvre la porte du vaisseau. Dehors, le long des traces de Papi Jo, de petites pierres brillent dans le sable. Bleues, évidemment.",
+          "bulles": [
+            {
+              "personnage": "Inès",
+              "voix": "enfant",
+              "lecteur": "Inès",
+              "type": "cri",
+              "texte": "Regarde, Lina ! Elles brillent comme des bonbons !"
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c8",
+          "scene": "Au pied de la rampe, sur le sable. Inès et Lina portent des casques bulles transparents (visages et tresse bien visibles). Elles tirent chacune d'un côté sur la poignée de la poêle à crêpes du petit robot rond couleur cuivre, qui est au milieu et tourne son grand œil de l'une à l'autre. À gauche, Lina, sûre d'elle ; à droite, Inès, de trois-quarts, langue tirée, tresse noire devant l'épaule droite, taches de rousseur, salopette jaune.",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Inès",
+            "Lina"
+          ],
+          "illustration_id": "ill-c8",
+          "cartouche": "Casques sur la tête, les deux sœurs se disputent la première place. Comme d'habitude. Crêpito les regarde, l'une, puis l'autre, comme au tennis.",
+          "bulles": [
+            {
+              "personnage": "Lina",
+              "voix": "enfant",
+              "lecteur": "Lina",
+              "type": "parole",
+              "texte": "Statistiquement, la copilote passe devant."
+            },
+            {
+              "personnage": "Inès",
+              "voix": "enfant",
+              "lecteur": "Inès",
+              "type": "cri",
+              "texte": "Non ! La capitaine, c'est moi !"
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c9",
+          "scene": "Un chemin de petites pierres bleues brillantes serpente entre de grandes dunes de sable clair aux lignes ondulées, ciel pâle avec deux lunes. Inès marche en tête, de face, en casque bulle transparent, riant, tresse noire devant l'épaule droite, taches de rousseur, salopette jaune. À côté d'elle, Lina rit aussi. Derrière, le petit robot rond couleur cuivre roule sur sa roue unique, poêle à crêpes sur la tête, et sautille sur une pierre.",
+          "cadrage": "plan_large",
+          "personnages": [
+            "Inès",
+            "Lina"
+          ],
+          "illustration_id": "ill-c9",
+          "cartouche": "Puis elles éclatent de rire et partent côte à côte. Les dunes chantent tout bas, comme un frigo qui ronronne. Derrière, Crêpito fait « bip » à chaque pierre.",
+          "bulles": [
+            {
+              "personnage": "Inès",
+              "voix": "enfant",
+              "lecteur": "Inès",
+              "type": "parole",
+              "texte": "Plus vite, Crêpito ! Papi Jo nous attend !"
+            }
+          ],
+          "onomatopee": "BIP"
+        },
+        {
+          "id": "c10",
+          "scene": "Au pied d'une très grande dune, l'entrée ronde et sombre d'une grotte. Le chemin de pierres bleues s'arrête devant. Au premier plan, Inès, accroupie, de trois-quarts, en casque bulle transparent, une pierre bleue dans la main, regarde le sable en fronçant les sourcils, tresse noire devant l'épaule droite, taches de rousseur, salopette jaune. Dans le sable, à côté des grandes traces de bottes, de petites empreintes rondes à trois doigts. Derrière elle, le petit robot cuivré dort debout, œil éteint, poêle à crêpes penchée de travers. Lina se penche sur l'épaule d'Inès.",
+          "cadrage": "plongee",
+          "personnages": [
+            "Inès",
+            "Lina"
+          ],
+          "illustration_id": "ill-c10",
+          "cartouche": "Les pierres s'arrêtent devant une grotte. Crêpito ralentit… et s'endort net : batterie vide. À côté des bottes de Papi Jo, Inès voit d'autres traces. Petites, rondes, avec trois doigts.",
+          "bulles": [
+            {
+              "personnage": "Inès",
+              "voix": "enfant",
+              "lecteur": "Inès",
+              "type": "chuchote",
+              "texte": "Ce ne sont pas les pieds de Papi Jo…"
+            }
+          ],
+          "onomatopee": "ZZZ"
+        },
+        {
+          "id": "c11",
+          "scene": "Vue basse depuis le sable, devant l'entrée ronde de la grotte. Dans le noir de la grotte, deux grands yeux ronds et jaunes brillent, curieux, ronds comme des assiettes, sans autre détail : mystérieux, pas effrayant. Au premier plan, Inès, de trois-quarts face à nous, en casque bulle transparent, penchée en avant, poings serrés, sourire en coin, tresse noire devant l'épaule droite, taches de rousseur, salopette jaune. Lina, juste derrière, tient l'épaule de sa sœur, yeux écarquillés. Au fond à gauche, le petit robot cuivré endormi.",
+          "cadrage": "contre_plongee",
+          "personnages": [
+            "Inès",
+            "Lina"
+          ],
+          "illustration_id": "ill-c11",
+          "cartouche": "Soudain, dans le noir de la grotte, deux grands yeux ronds s'allument. Ils clignent. Une fois. Deux fois. Lina serre l'épaule de sa sœur. Mais Inès, elle, fait un pas en avant.",
+          "bulles": [
+            {
+              "personnage": "Inès",
+              "voix": "enfant",
+              "lecteur": "Inès",
+              "type": "cri",
+              "texte": "Coucou ! Tu n'as pas vu mon papi ?"
+            }
+          ],
+          "onomatopee": ""
+        }
+      ]
+    }
+  ],
+  "options_suite": [
+    "Entrer dans la grotte pour parler aux grands yeux",
+    "Réveiller Crêpito pour qu'il éclaire la grotte"
+  ],
+  "enigme": {
+    "type": "message_cache",
+    "consigne": "Crêpito a caché un mot dans ce petit poème. Lis seulement la première lettre de chaque ligne, de haut en bas.",
+    "contenu": "Bip, bip, fait le robot.\nLina lève les yeux au ciel.\nÉtoiles et sable partout.\nUne crêpe vole !",
+    "solution": "BLEU : la couleur des pierres qui montrent le chemin de Papi Jo."
+  },
+  "memoire": {
+    "resume": "Chapitres 1 à 7. La capitaine Inès et sa grande sœur Lina, copilote, ont capté un signal venu d'une planète inconnue couverte de sable. Elles y ont trouvé le vieux vaisseau de Papi Jo, vide, avec un message à moitié effacé. Dans un placard, Inès a réveillé Crêpito, le vieux robot de Papi Jo, qui lance des crêpes. Crêpito a montré un message de Papi Jo : il est parti trouver qui envoie le signal et demande de suivre les pierres bleues. Les sœurs ont suivi les pierres jusqu'à une grotte. Crêpito s'est endormi, batterie vide. Dans la grotte, deux grands yeux ronds se sont allumés.",
+    "faits_etablis": [
+      "Inès est la capitaine du vaisseau ; Lina, sa grande sœur, est sa copilote",
+      "Elles ont capté un signal venu d'une planète inconnue",
+      "Le sol de la planète est couvert de sable ; les dunes chantent tout bas",
+      "Le vieux vaisseau de Papi Jo est posé sur la planète, vide",
+      "La radio du vaisseau de Papi Jo est en panne",
+      "Crêpito est le vieux robot de Papi Jo : rond, couleur cuivre, une seule roue, un grand œil rond, une poêle à crêpes vissée sur la tête, un gros bouton rouge sur le ventre",
+      "Crêpito dit « Bip ! Bonjour ! Une crêpe ? » et lance des crêpes par une trappe dans son ventre",
+      "L'œil de Crêpito peut projeter un message en lumière bleue",
+      "Le message complet de Papi Jo : « Mes chéries, ne vous inquiétez pas. Je suis parti trouver qui envoie le signal. Suivez les pierres bleues. Et gardez-moi une crêpe ! »",
+      "Des petites pierres bleues qui brillent bordent les traces de Papi Jo dans le sable",
+      "Hors du vaisseau, Inès et Lina portent des casques bulles transparents",
+      "Les pierres bleues mènent à une grotte au pied d'une très grande dune",
+      "Près de la grotte, il y a de petites empreintes rondes à trois doigts, à côté des traces de bottes de Papi Jo",
+      "Crêpito s'est endormi devant la grotte : sa batterie est vide",
+      "Dans le noir de la grotte, deux grands yeux ronds se sont allumés et ont cligné deux fois",
+      "Papi Jo n'a pas encore été retrouvé"
+    ],
+    "personnages": [
+      {
+        "nom": "Inès",
+        "caractere": "capitaine fonceuse et drôle, déteste perdre",
+        "etat": "devant la grotte, vient de demander aux grands yeux s'ils ont vu son papi"
+      },
+      {
+        "nom": "Lina",
+        "caractere": "copilote calme et précise, fan de cartes des étoiles, dit « Statistiquement… », se dispute avec Inès pour passer devant puis la suit toujours",
+        "etat": "derrière Inès, la main sur son épaule, inquiète"
+      },
+      {
+        "nom": "Papi Jo",
+        "caractere": "ancien pilote farceur et distrait, inventeur de machines qui marchent presque, adore les crêpes, laisse des messages",
+        "etat": "parti trouver qui envoie le signal ; introuvable pour l'instant"
+      },
+      {
+        "nom": "Crêpito",
+        "caractere": "vieux robot de Papi Jo, gentil et un peu détraqué, propose des crêpes à tout le monde, fait « bip »",
+        "etat": "endormi devant la grotte, batterie vide"
+      }
+    ],
+    "objets": [
+      "le vaisseau d'Inès et Lina",
+      "le vieux vaisseau de Papi Jo",
+      "le message à moitié effacé (complété grâce à Crêpito)",
+      "la radio en panne du vaisseau de Papi Jo",
+      "Crêpito, le robot à crêpes",
+      "une pierre bleue qui brille (dans la main d'Inès)",
+      "les casques bulles transparents"
+    ],
+    "lieux": [
+      "la planète inconnue couverte de sable",
+      "l'intérieur du vaisseau de Papi Jo",
+      "le chemin de pierres bleues entre les dunes",
+      "la grotte au pied de la très grande dune"
+    ],
+    "fils_ouverts": [
+      "Où est Papi Jo ?",
+      "Qui a envoyé le signal ?",
+      "À qui sont les grands yeux ronds dans la grotte ?",
+      "Qui a laissé les empreintes rondes à trois doigts ?",
+      "Comment recharger la batterie de Crêpito ?"
+    ],
+    "niveau_courant": {
+      "niveau": "CE1",
+      "ajustement": 0
+    }
+  },
+  "blocs": [
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "La radio est en panne. Les traces filent dans le sable. Mais Inès a une idée : tous les vaisseaux ont un robot ! Elle fouille partout. Et dans le grand placard… bingo !"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Inès",
+      "lecteur": "Inès",
+      "texte": "Je savais qu'il était caché ici !"
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "Sur sa poitrine, une plaque dit : « Crêpito. Ne pas réveiller avant le dessert. » C'est bien l'écriture de Papi Jo."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Lina",
+      "lecteur": "Lina",
+      "texte": "Statistiquement, il ne marche plus."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Inès",
+      "lecteur": "Inès",
+      "texte": "On parie ? Moi, je dis qu'il marche !"
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "Inès appuie sur le gros bouton rouge. Crêpito tremble, tousse de la poussière, puis son œil s'allume. Il parle avec une voix de vieille radio : « Bip ! Bonjour ! Une crêpe ? »"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Inès",
+      "lecteur": "Inès",
+      "texte": "Pas de crêpe ! Où est Papi Jo ?"
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "Une trappe s'ouvre dans son ventre, et… flop ! Une crêpe tiède atterrit sur la tête de Lina. Papi Jo invente des machines qui marchent… presque."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Inès",
+      "lecteur": "Inès",
+      "texte": "Elle te va super bien, Lina !"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Lina",
+      "lecteur": "Lina",
+      "texte": "Très drôle, capitaine."
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "Inès plante ses yeux dans l'œil du robot. Une capitaine ne perd jamais contre une crêpe. Crêpito cligne, grésille… et un rayon bleu sort de son œil."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Inès",
+      "lecteur": "Inès",
+      "texte": "Crêpito, montre-moi Papi Jo. S'il te plaît !"
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "Papi Jo apparaît, tout bleu et tout petit ! Il dit : « Mes chéries, ne vous inquiétez pas. Je suis parti trouver qui envoie le signal. Suivez les pierres bleues. Et gardez-moi une crêpe ! »"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Inès",
+      "lecteur": "Inès",
+      "texte": "Les pierres bleues ! C'est le mot qui manquait !"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Lina",
+      "lecteur": "Lina",
+      "texte": "Le message est enfin complet."
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "Inès ouvre la porte du vaisseau. Dehors, le long des traces de Papi Jo, de petites pierres brillent dans le sable. Bleues, évidemment."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Inès",
+      "lecteur": "Inès",
+      "texte": "Regarde, Lina ! Elles brillent comme des bonbons !"
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "Casques sur la tête, les deux sœurs se disputent la première place. Comme d'habitude. Crêpito les regarde, l'une, puis l'autre, comme au tennis."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Lina",
+      "lecteur": "Lina",
+      "texte": "Statistiquement, la copilote passe devant."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Inès",
+      "lecteur": "Inès",
+      "texte": "Non ! La capitaine, c'est moi !"
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "Puis elles éclatent de rire et partent côte à côte. Les dunes chantent tout bas, comme un frigo qui ronronne. Derrière, Crêpito fait « bip » à chaque pierre."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Inès",
+      "lecteur": "Inès",
+      "texte": "Plus vite, Crêpito ! Papi Jo nous attend !"
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "Les pierres s'arrêtent devant une grotte. Crêpito ralentit… et s'endort net : batterie vide. À côté des bottes de Papi Jo, Inès voit d'autres traces. Petites, rondes, avec trois doigts."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Inès",
+      "lecteur": "Inès",
+      "texte": "Ce ne sont pas les pieds de Papi Jo…"
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "Soudain, dans le noir de la grotte, deux grands yeux ronds s'allument. Ils clignent. Une fois. Deux fois. Lina serre l'épaule de sa sœur. Mais Inès, elle, fait un pas en avant."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Inès",
+      "lecteur": "Inès",
+      "texte": "Coucou ! Tu n'as pas vu mon papi ?"
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "ill-c1",
+      "scene": "Le poste de pilotage poussiéreux du vieux vaisseau de Papi Jo : deux sièges usés, un hublot rond qui montre des dunes de sable. À droite, Inès, de trois-quarts, tire à deux mains la porte d'un grand placard en métal, langue tirée sur le côté, longue tresse noire devant l'épaule droite, taches de rousseur, salopette jaune. Dans le placard, un vieux robot rond et cuivré est replié sur lui-même, couvert de poussière, une poêle à crêpes vissée sur la tête comme un chapeau. À gauche, Lina tient une feuille froissée et lève un sourcil.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Inès, 7 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c1):\nLe poste de pilotage poussiéreux du vieux vaisseau de Papi Jo : deux sièges usés, un hublot rond qui montre des dunes de sable. À droite, Inès, de trois-quarts, tire à deux mains la porte d'un grand placard en métal, langue tirée sur le côté, longue tresse noire devant l'épaule droite, taches de rousseur, salopette jaune. Dans le placard, un vieux robot rond et cuivré est replié sur lui-même, couvert de poussière, une poêle à crêpes vissée sur la tête comme un chapeau. À gauche, Lina tient une feuille froissée et lève un sourcil.\nCharacters visible in this panel: Inès, Lina. No other named character.\nUniverse: espace. The setting must clearly belong to this universe.\n\nCAMERA: WIDE SHOT: the whole place is visible, characters seen full body and small in the frame (about one third of the image height), the setting tells where we are.\nFORMAT: wide landscape (16:9). Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 43% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Inès (shouting). Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — INÈS (fixed for the whole season, never alter):\nA 7-year-old girl, about 5.5 heads tall, oval face, determined chin, light golden skin (#E8B98E), big hazel eyes, mischievous half-smile.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. ONE long BLACK braid (#15161C) falling in front of her RIGHT shoulder down to her waist, tied with a yellow hair tie. Never two braids, never loose hair.\n2. Clearly visible FRECKLES across her nose and cheeks (#A8623A).\n3. YELLOW OVERALLS (#FFC20E) with bib, two round buttons and shoulder straps.\nOUTFIT (space universe): the yellow overalls are her captain flight suit, with a small turquoise rocket patch on the bib; long-sleeved off-white top with turquoise (#18C8D0) stripes; white space boots and gloves. Optional helmet: a fully TRANSPARENT round bubble, her face and braid always visible.\nPERSONALITY IN POSE: bold and funny, leaning forward, fists clenched, ready to run; tongue out on the side when concentrating.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Lina: 12 ans, plus grande d'une tête, cheveux noirs courts au carré avec une barrette turquoise, mêmes taches de rousseur, combinaison turquoise, casque audio de pilote autour du cou.\n- Papi Jo: grand-père mince, moustache blanche en guidon, crâne chauve avec couronne de cheveux blancs, lunettes d'aviateur sur le front, veste de pilote marron rapiécée.\nOnly these characters and Inès appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Inès: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — AMERICAN COMIC FOR KIDS (all-ages adventure comic), fixed for the whole season:\n- Line: bold black ink with varying line weight (thick outer contours, thinner inner details), confident and dynamic strokes.\n- Characters: energetic poses, slightly exaggerated perspective and foreshortening, expressive faces, child proportions kept (no adult superhero bodies), generic style (do not imitate any specific artist, publisher or existing character).\n- Color: saturated flat colors with simple two-tone cel shading; a light Ben-Day dot texture is allowed in skies and backgrounds only; no gradients on faces.\n- Shading: crisp black shadow shapes on one side of characters (spotted blacks kept small for ink saving), rim light on the hero to separate them from the background.\n- Effects: speed lines, impact stars and bursts drawn as shapes (never with lettering).\n- Framing: dynamic camera, low angle for heroic moments, diagonal compositions, wide shot for discovery scenes.\n- Avoid: realistic gore, grim and gritty mood, dark night scenes filling the image with black, photorealism, 3D render look, manga eyes, any lettering or sound-effect words.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Inès has: longue tresse noire devant l'épaule droite, clearly visible.\n- Inès has: taches de rousseur, clearly visible.\n- Inès has: salopette jaune, clearly visible.\n- Inès's face is visible (front or three-quarter view) and looks 7 years old.\n- Aspect ratio 16:9; the TOP 43% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c2",
+      "scene": "Dans le poste de pilotage, le vieux robot est assis par terre : petit robot rond et cabossé couleur cuivre, haut comme Inès, une seule roue, un grand œil rond éteint au milieu du visage, deux bras à pinces, une poêle à crêpes vissée sur la tête, un gros bouton rouge sur le ventre, une petite plaque sans écriture sur la poitrine. À gauche, Lina, à genoux, essuie la plaque du doigt, l'air sceptique. À droite, Inès, de face, poings sur les hanches, sourire en coin de défi, tresse noire devant l'épaule droite, taches de rousseur, salopette jaune.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Inès, 7 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c2):\nDans le poste de pilotage, le vieux robot est assis par terre : petit robot rond et cabossé couleur cuivre, haut comme Inès, une seule roue, un grand œil rond éteint au milieu du visage, deux bras à pinces, une poêle à crêpes vissée sur la tête, un gros bouton rouge sur le ventre, une petite plaque sans écriture sur la poitrine. À gauche, Lina, à genoux, essuie la plaque du doigt, l'air sceptique. À droite, Inès, de face, poings sur les hanches, sourire en coin de défi, tresse noire devant l'épaule droite, taches de rousseur, salopette jaune.\nCharacters visible in this panel: Inès, Lina. No other named character.\nUniverse: espace. The setting must clearly belong to this universe.\n\nCAMERA: MEDIUM SHOT: characters seen from the knees or the waist up, their gestures and faces clearly readable.\nFORMAT: very wide panoramic strip (21:9): spread the action horizontally. Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 45% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Lina, Inès. Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — INÈS (fixed for the whole season, never alter):\nA 7-year-old girl, about 5.5 heads tall, oval face, determined chin, light golden skin (#E8B98E), big hazel eyes, mischievous half-smile.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. ONE long BLACK braid (#15161C) falling in front of her RIGHT shoulder down to her waist, tied with a yellow hair tie. Never two braids, never loose hair.\n2. Clearly visible FRECKLES across her nose and cheeks (#A8623A).\n3. YELLOW OVERALLS (#FFC20E) with bib, two round buttons and shoulder straps.\nOUTFIT (space universe): the yellow overalls are her captain flight suit, with a small turquoise rocket patch on the bib; long-sleeved off-white top with turquoise (#18C8D0) stripes; white space boots and gloves. Optional helmet: a fully TRANSPARENT round bubble, her face and braid always visible.\nPERSONALITY IN POSE: bold and funny, leaning forward, fists clenched, ready to run; tongue out on the side when concentrating.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Lina: 12 ans, plus grande d'une tête, cheveux noirs courts au carré avec une barrette turquoise, mêmes taches de rousseur, combinaison turquoise, casque audio de pilote autour du cou.\nOnly these characters and Inès appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Inès: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — AMERICAN COMIC FOR KIDS (all-ages adventure comic), fixed for the whole season:\n- Line: bold black ink with varying line weight (thick outer contours, thinner inner details), confident and dynamic strokes.\n- Characters: energetic poses, slightly exaggerated perspective and foreshortening, expressive faces, child proportions kept (no adult superhero bodies), generic style (do not imitate any specific artist, publisher or existing character).\n- Color: saturated flat colors with simple two-tone cel shading; a light Ben-Day dot texture is allowed in skies and backgrounds only; no gradients on faces.\n- Shading: crisp black shadow shapes on one side of characters (spotted blacks kept small for ink saving), rim light on the hero to separate them from the background.\n- Effects: speed lines, impact stars and bursts drawn as shapes (never with lettering).\n- Framing: dynamic camera, low angle for heroic moments, diagonal compositions, wide shot for discovery scenes.\n- Avoid: realistic gore, grim and gritty mood, dark night scenes filling the image with black, photorealism, 3D render look, manga eyes, any lettering or sound-effect words.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Inès has: longue tresse noire devant l'épaule droite, clearly visible.\n- Inès has: taches de rousseur, clearly visible.\n- Inès has: salopette jaune, clearly visible.\n- Inès's face is visible (front or three-quarter view) and looks 7 years old.\n- Aspect ratio 21:9; the TOP 45% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c3",
+      "scene": "Gros plan : le doigt ganté de blanc d'Inès enfonce le gros bouton rouge sur le ventre cuivré du robot. Inès, de trois-quarts, langue tirée sur le côté, taches de rousseur, tresse noire devant l'épaule droite, bretelle de salopette jaune. Le grand œil rond du robot vient de s'allumer en turquoise, un petit nuage de poussière sort de sa poêle à crêpes, des étincelles en forme d'étoiles autour de lui.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Inès, 7 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c3):\nGros plan : le doigt ganté de blanc d'Inès enfonce le gros bouton rouge sur le ventre cuivré du robot. Inès, de trois-quarts, langue tirée sur le côté, taches de rousseur, tresse noire devant l'épaule droite, bretelle de salopette jaune. Le grand œil rond du robot vient de s'allumer en turquoise, un petit nuage de poussière sort de sa poêle à crêpes, des étincelles en forme d'étoiles autour de lui.\nCharacters visible in this panel: Inès. No other named character.\nUniverse: espace. The setting must clearly belong to this universe.\n\nCAMERA: CLOSE-UP: one face or one object fills most of the panel; strong emotion or a key detail, simple background.\nFORMAT: very wide panoramic strip (21:9): spread the action horizontally. Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 43% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Inès (shouting). Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — INÈS (fixed for the whole season, never alter):\nA 7-year-old girl, about 5.5 heads tall, oval face, determined chin, light golden skin (#E8B98E), big hazel eyes, mischievous half-smile.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. ONE long BLACK braid (#15161C) falling in front of her RIGHT shoulder down to her waist, tied with a yellow hair tie. Never two braids, never loose hair.\n2. Clearly visible FRECKLES across her nose and cheeks (#A8623A).\n3. YELLOW OVERALLS (#FFC20E) with bib, two round buttons and shoulder straps.\nOUTFIT (space universe): the yellow overalls are her captain flight suit, with a small turquoise rocket patch on the bib; long-sleeved off-white top with turquoise (#18C8D0) stripes; white space boots and gloves. Optional helmet: a fully TRANSPARENT round bubble, her face and braid always visible.\nPERSONALITY IN POSE: bold and funny, leaning forward, fists clenched, ready to run; tongue out on the side when concentrating.\n\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Inès: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — AMERICAN COMIC FOR KIDS (all-ages adventure comic), fixed for the whole season:\n- Line: bold black ink with varying line weight (thick outer contours, thinner inner details), confident and dynamic strokes.\n- Characters: energetic poses, slightly exaggerated perspective and foreshortening, expressive faces, child proportions kept (no adult superhero bodies), generic style (do not imitate any specific artist, publisher or existing character).\n- Color: saturated flat colors with simple two-tone cel shading; a light Ben-Day dot texture is allowed in skies and backgrounds only; no gradients on faces.\n- Shading: crisp black shadow shapes on one side of characters (spotted blacks kept small for ink saving), rim light on the hero to separate them from the background.\n- Effects: speed lines, impact stars and bursts drawn as shapes (never with lettering).\n- Framing: dynamic camera, low angle for heroic moments, diagonal compositions, wide shot for discovery scenes.\n- Avoid: realistic gore, grim and gritty mood, dark night scenes filling the image with black, photorealism, 3D render look, manga eyes, any lettering or sound-effect words.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Inès has: longue tresse noire devant l'épaule droite, clearly visible.\n- Inès has: taches de rousseur, clearly visible.\n- Inès has: salopette jaune, clearly visible.\n- Inès's face is visible (front or three-quarter view) and looks 7 years old.\n- Aspect ratio 21:9; the TOP 43% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c4",
+      "scene": "Dans le poste de pilotage. Au centre, le petit robot rond couleur cuivre, poêle à crêpes sur la tête, a une petite trappe ouverte dans le ventre. À gauche, Lina, une crêpe toute plate posée sur la tête comme un béret, lève les yeux au ciel, bras croisés. À droite, Inès, de face, pliée de rire, une main sur le ventre, tresse noire devant l'épaule droite, taches de rousseur, salopette jaune.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Inès, 7 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c4):\nDans le poste de pilotage. Au centre, le petit robot rond couleur cuivre, poêle à crêpes sur la tête, a une petite trappe ouverte dans le ventre. À gauche, Lina, une crêpe toute plate posée sur la tête comme un béret, lève les yeux au ciel, bras croisés. À droite, Inès, de face, pliée de rire, une main sur le ventre, tresse noire devant l'épaule droite, taches de rousseur, salopette jaune.\nCharacters visible in this panel: Inès, Lina. No other named character.\nUniverse: espace. The setting must clearly belong to this universe.\n\nCAMERA: MEDIUM SHOT: characters seen from the knees or the waist up, their gestures and faces clearly readable.\nFORMAT: square (1:1): keep the composition centered and compact. Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 45% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Inès, Lina. Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — INÈS (fixed for the whole season, never alter):\nA 7-year-old girl, about 5.5 heads tall, oval face, determined chin, light golden skin (#E8B98E), big hazel eyes, mischievous half-smile.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. ONE long BLACK braid (#15161C) falling in front of her RIGHT shoulder down to her waist, tied with a yellow hair tie. Never two braids, never loose hair.\n2. Clearly visible FRECKLES across her nose and cheeks (#A8623A).\n3. YELLOW OVERALLS (#FFC20E) with bib, two round buttons and shoulder straps.\nOUTFIT (space universe): the yellow overalls are her captain flight suit, with a small turquoise rocket patch on the bib; long-sleeved off-white top with turquoise (#18C8D0) stripes; white space boots and gloves. Optional helmet: a fully TRANSPARENT round bubble, her face and braid always visible.\nPERSONALITY IN POSE: bold and funny, leaning forward, fists clenched, ready to run; tongue out on the side when concentrating.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Lina: 12 ans, plus grande d'une tête, cheveux noirs courts au carré avec une barrette turquoise, mêmes taches de rousseur, combinaison turquoise, casque audio de pilote autour du cou.\nOnly these characters and Inès appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Inès: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — AMERICAN COMIC FOR KIDS (all-ages adventure comic), fixed for the whole season:\n- Line: bold black ink with varying line weight (thick outer contours, thinner inner details), confident and dynamic strokes.\n- Characters: energetic poses, slightly exaggerated perspective and foreshortening, expressive faces, child proportions kept (no adult superhero bodies), generic style (do not imitate any specific artist, publisher or existing character).\n- Color: saturated flat colors with simple two-tone cel shading; a light Ben-Day dot texture is allowed in skies and backgrounds only; no gradients on faces.\n- Shading: crisp black shadow shapes on one side of characters (spotted blacks kept small for ink saving), rim light on the hero to separate them from the background.\n- Effects: speed lines, impact stars and bursts drawn as shapes (never with lettering).\n- Framing: dynamic camera, low angle for heroic moments, diagonal compositions, wide shot for discovery scenes.\n- Avoid: realistic gore, grim and gritty mood, dark night scenes filling the image with black, photorealism, 3D render look, manga eyes, any lettering or sound-effect words.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Inès has: longue tresse noire devant l'épaule droite, clearly visible.\n- Inès has: taches de rousseur, clearly visible.\n- Inès has: salopette jaune, clearly visible.\n- Inès's face is visible (front or three-quarter view) and looks 7 years old.\n- Aspect ratio 1:1; the TOP 45% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c5",
+      "scene": "Face à face dans le poste de pilotage. À gauche, Inès, de profil trois-quarts, penchée en avant, le nez presque collé au grand œil rond du robot, sourcils froncés, poings serrés, tresse noire devant l'épaule droite, taches de rousseur, salopette jaune. À droite, le petit robot rond couleur cuivre, poêle à crêpes sur la tête, cligne de son œil turquoise ; un fin cône de lumière bleue commence à sortir de l'œil. Derrière, Lina, la crêpe à la main.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Inès, 7 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c5):\nFace à face dans le poste de pilotage. À gauche, Inès, de profil trois-quarts, penchée en avant, le nez presque collé au grand œil rond du robot, sourcils froncés, poings serrés, tresse noire devant l'épaule droite, taches de rousseur, salopette jaune. À droite, le petit robot rond couleur cuivre, poêle à crêpes sur la tête, cligne de son œil turquoise ; un fin cône de lumière bleue commence à sortir de l'œil. Derrière, Lina, la crêpe à la main.\nCharacters visible in this panel: Inès, Lina. No other named character.\nUniverse: espace. The setting must clearly belong to this universe.\n\nCAMERA: MEDIUM SHOT: characters seen from the knees or the waist up, their gestures and faces clearly readable.\nFORMAT: square (1:1): keep the composition centered and compact. Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 43% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Inès. Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — INÈS (fixed for the whole season, never alter):\nA 7-year-old girl, about 5.5 heads tall, oval face, determined chin, light golden skin (#E8B98E), big hazel eyes, mischievous half-smile.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. ONE long BLACK braid (#15161C) falling in front of her RIGHT shoulder down to her waist, tied with a yellow hair tie. Never two braids, never loose hair.\n2. Clearly visible FRECKLES across her nose and cheeks (#A8623A).\n3. YELLOW OVERALLS (#FFC20E) with bib, two round buttons and shoulder straps.\nOUTFIT (space universe): the yellow overalls are her captain flight suit, with a small turquoise rocket patch on the bib; long-sleeved off-white top with turquoise (#18C8D0) stripes; white space boots and gloves. Optional helmet: a fully TRANSPARENT round bubble, her face and braid always visible.\nPERSONALITY IN POSE: bold and funny, leaning forward, fists clenched, ready to run; tongue out on the side when concentrating.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Lina: 12 ans, plus grande d'une tête, cheveux noirs courts au carré avec une barrette turquoise, mêmes taches de rousseur, combinaison turquoise, casque audio de pilote autour du cou.\nOnly these characters and Inès appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Inès: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — AMERICAN COMIC FOR KIDS (all-ages adventure comic), fixed for the whole season:\n- Line: bold black ink with varying line weight (thick outer contours, thinner inner details), confident and dynamic strokes.\n- Characters: energetic poses, slightly exaggerated perspective and foreshortening, expressive faces, child proportions kept (no adult superhero bodies), generic style (do not imitate any specific artist, publisher or existing character).\n- Color: saturated flat colors with simple two-tone cel shading; a light Ben-Day dot texture is allowed in skies and backgrounds only; no gradients on faces.\n- Shading: crisp black shadow shapes on one side of characters (spotted blacks kept small for ink saving), rim light on the hero to separate them from the background.\n- Effects: speed lines, impact stars and bursts drawn as shapes (never with lettering).\n- Framing: dynamic camera, low angle for heroic moments, diagonal compositions, wide shot for discovery scenes.\n- Avoid: realistic gore, grim and gritty mood, dark night scenes filling the image with black, photorealism, 3D render look, manga eyes, any lettering or sound-effect words.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Inès has: longue tresse noire devant l'épaule droite, clearly visible.\n- Inès has: taches de rousseur, clearly visible.\n- Inès has: salopette jaune, clearly visible.\n- Inès's face is visible (front or three-quarter view) and looks 7 years old.\n- Aspect ratio 1:1; the TOP 43% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c6",
+      "scene": "Le cône de lumière bleue qui sort de l'œil du petit robot cuivré dessine sur le sol un Papi Jo miniature, tout bleu et transparent comme un hologramme, qui fait coucou de la main : moustache en guidon, lunettes d'aviateur sur le front, veste de pilote rapiécée. Inès, de face, à genoux devant lui, bouche grande ouverte de joie, tresse noire devant l'épaule droite, taches de rousseur, salopette jaune. Lina, à genoux à côté, émue, une main sur la bouche.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Inès, 7 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c6):\nLe cône de lumière bleue qui sort de l'œil du petit robot cuivré dessine sur le sol un Papi Jo miniature, tout bleu et transparent comme un hologramme, qui fait coucou de la main : moustache en guidon, lunettes d'aviateur sur le front, veste de pilote rapiécée. Inès, de face, à genoux devant lui, bouche grande ouverte de joie, tresse noire devant l'épaule droite, taches de rousseur, salopette jaune. Lina, à genoux à côté, émue, une main sur la bouche.\nCharacters visible in this panel: Inès, Lina, Papi Jo. No other named character.\nUniverse: espace. The setting must clearly belong to this universe.\n\nCAMERA: WIDE SHOT: the whole place is visible, characters seen full body and small in the frame (about one third of the image height), the setting tells where we are.\nFORMAT: very wide panoramic strip (21:9): spread the action horizontally. Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 45% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Inès (shouting), Lina. Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — INÈS (fixed for the whole season, never alter):\nA 7-year-old girl, about 5.5 heads tall, oval face, determined chin, light golden skin (#E8B98E), big hazel eyes, mischievous half-smile.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. ONE long BLACK braid (#15161C) falling in front of her RIGHT shoulder down to her waist, tied with a yellow hair tie. Never two braids, never loose hair.\n2. Clearly visible FRECKLES across her nose and cheeks (#A8623A).\n3. YELLOW OVERALLS (#FFC20E) with bib, two round buttons and shoulder straps.\nOUTFIT (space universe): the yellow overalls are her captain flight suit, with a small turquoise rocket patch on the bib; long-sleeved off-white top with turquoise (#18C8D0) stripes; white space boots and gloves. Optional helmet: a fully TRANSPARENT round bubble, her face and braid always visible.\nPERSONALITY IN POSE: bold and funny, leaning forward, fists clenched, ready to run; tongue out on the side when concentrating.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Lina: 12 ans, plus grande d'une tête, cheveux noirs courts au carré avec une barrette turquoise, mêmes taches de rousseur, combinaison turquoise, casque audio de pilote autour du cou.\n- Papi Jo: grand-père mince, moustache blanche en guidon, crâne chauve avec couronne de cheveux blancs, lunettes d'aviateur sur le front, veste de pilote marron rapiécée.\nOnly these characters and Inès appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Inès: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — AMERICAN COMIC FOR KIDS (all-ages adventure comic), fixed for the whole season:\n- Line: bold black ink with varying line weight (thick outer contours, thinner inner details), confident and dynamic strokes.\n- Characters: energetic poses, slightly exaggerated perspective and foreshortening, expressive faces, child proportions kept (no adult superhero bodies), generic style (do not imitate any specific artist, publisher or existing character).\n- Color: saturated flat colors with simple two-tone cel shading; a light Ben-Day dot texture is allowed in skies and backgrounds only; no gradients on faces.\n- Shading: crisp black shadow shapes on one side of characters (spotted blacks kept small for ink saving), rim light on the hero to separate them from the background.\n- Effects: speed lines, impact stars and bursts drawn as shapes (never with lettering).\n- Framing: dynamic camera, low angle for heroic moments, diagonal compositions, wide shot for discovery scenes.\n- Avoid: realistic gore, grim and gritty mood, dark night scenes filling the image with black, photorealism, 3D render look, manga eyes, any lettering or sound-effect words.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Inès has: longue tresse noire devant l'épaule droite, clearly visible.\n- Inès has: taches de rousseur, clearly visible.\n- Inès has: salopette jaune, clearly visible.\n- Inès's face is visible (front or three-quarter view) and looks 7 years old.\n- Aspect ratio 21:9; the TOP 45% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c7",
+      "scene": "La porte du vaisseau de Papi Jo est ouverte en haut d'une petite rampe. Inès, de face, en haut de la rampe, montre le dehors du doigt, ravie, tresse noire devant l'épaule droite, taches de rousseur, salopette jaune. Dehors, sur le sable clair, les traces de pas de Papi Jo s'éloignent entre les dunes, bordées de petites pierres rondes qui brillent d'un bleu doux. Derrière Inès, Lina tient deux casques bulles transparents.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Inès, 7 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c7):\nLa porte du vaisseau de Papi Jo est ouverte en haut d'une petite rampe. Inès, de face, en haut de la rampe, montre le dehors du doigt, ravie, tresse noire devant l'épaule droite, taches de rousseur, salopette jaune. Dehors, sur le sable clair, les traces de pas de Papi Jo s'éloignent entre les dunes, bordées de petites pierres rondes qui brillent d'un bleu doux. Derrière Inès, Lina tient deux casques bulles transparents.\nCharacters visible in this panel: Inès, Lina. No other named character.\nUniverse: espace. The setting must clearly belong to this universe.\n\nCAMERA: MEDIUM SHOT: characters seen from the knees or the waist up, their gestures and faces clearly readable.\nFORMAT: landscape (4:3). Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 43% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Inès (shouting). Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — INÈS (fixed for the whole season, never alter):\nA 7-year-old girl, about 5.5 heads tall, oval face, determined chin, light golden skin (#E8B98E), big hazel eyes, mischievous half-smile.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. ONE long BLACK braid (#15161C) falling in front of her RIGHT shoulder down to her waist, tied with a yellow hair tie. Never two braids, never loose hair.\n2. Clearly visible FRECKLES across her nose and cheeks (#A8623A).\n3. YELLOW OVERALLS (#FFC20E) with bib, two round buttons and shoulder straps.\nOUTFIT (space universe): the yellow overalls are her captain flight suit, with a small turquoise rocket patch on the bib; long-sleeved off-white top with turquoise (#18C8D0) stripes; white space boots and gloves. Optional helmet: a fully TRANSPARENT round bubble, her face and braid always visible.\nPERSONALITY IN POSE: bold and funny, leaning forward, fists clenched, ready to run; tongue out on the side when concentrating.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Lina: 12 ans, plus grande d'une tête, cheveux noirs courts au carré avec une barrette turquoise, mêmes taches de rousseur, combinaison turquoise, casque audio de pilote autour du cou.\n- Papi Jo: grand-père mince, moustache blanche en guidon, crâne chauve avec couronne de cheveux blancs, lunettes d'aviateur sur le front, veste de pilote marron rapiécée.\nOnly these characters and Inès appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Inès: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — AMERICAN COMIC FOR KIDS (all-ages adventure comic), fixed for the whole season:\n- Line: bold black ink with varying line weight (thick outer contours, thinner inner details), confident and dynamic strokes.\n- Characters: energetic poses, slightly exaggerated perspective and foreshortening, expressive faces, child proportions kept (no adult superhero bodies), generic style (do not imitate any specific artist, publisher or existing character).\n- Color: saturated flat colors with simple two-tone cel shading; a light Ben-Day dot texture is allowed in skies and backgrounds only; no gradients on faces.\n- Shading: crisp black shadow shapes on one side of characters (spotted blacks kept small for ink saving), rim light on the hero to separate them from the background.\n- Effects: speed lines, impact stars and bursts drawn as shapes (never with lettering).\n- Framing: dynamic camera, low angle for heroic moments, diagonal compositions, wide shot for discovery scenes.\n- Avoid: realistic gore, grim and gritty mood, dark night scenes filling the image with black, photorealism, 3D render look, manga eyes, any lettering or sound-effect words.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Inès has: longue tresse noire devant l'épaule droite, clearly visible.\n- Inès has: taches de rousseur, clearly visible.\n- Inès has: salopette jaune, clearly visible.\n- Inès's face is visible (front or three-quarter view) and looks 7 years old.\n- Aspect ratio 4:3; the TOP 43% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c8",
+      "scene": "Au pied de la rampe, sur le sable. Inès et Lina portent des casques bulles transparents (visages et tresse bien visibles). Elles tirent chacune d'un côté sur la poignée de la poêle à crêpes du petit robot rond couleur cuivre, qui est au milieu et tourne son grand œil de l'une à l'autre. À gauche, Lina, sûre d'elle ; à droite, Inès, de trois-quarts, langue tirée, tresse noire devant l'épaule droite, taches de rousseur, salopette jaune.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Inès, 7 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c8):\nAu pied de la rampe, sur le sable. Inès et Lina portent des casques bulles transparents (visages et tresse bien visibles). Elles tirent chacune d'un côté sur la poignée de la poêle à crêpes du petit robot rond couleur cuivre, qui est au milieu et tourne son grand œil de l'une à l'autre. À gauche, Lina, sûre d'elle ; à droite, Inès, de trois-quarts, langue tirée, tresse noire devant l'épaule droite, taches de rousseur, salopette jaune.\nCharacters visible in this panel: Inès, Lina. No other named character.\nUniverse: espace. The setting must clearly belong to this universe.\n\nCAMERA: MEDIUM SHOT: characters seen from the knees or the waist up, their gestures and faces clearly readable.\nFORMAT: landscape (4:3). Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 45% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Lina, Inès (shouting). Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — INÈS (fixed for the whole season, never alter):\nA 7-year-old girl, about 5.5 heads tall, oval face, determined chin, light golden skin (#E8B98E), big hazel eyes, mischievous half-smile.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. ONE long BLACK braid (#15161C) falling in front of her RIGHT shoulder down to her waist, tied with a yellow hair tie. Never two braids, never loose hair.\n2. Clearly visible FRECKLES across her nose and cheeks (#A8623A).\n3. YELLOW OVERALLS (#FFC20E) with bib, two round buttons and shoulder straps.\nOUTFIT (space universe): the yellow overalls are her captain flight suit, with a small turquoise rocket patch on the bib; long-sleeved off-white top with turquoise (#18C8D0) stripes; white space boots and gloves. Optional helmet: a fully TRANSPARENT round bubble, her face and braid always visible.\nPERSONALITY IN POSE: bold and funny, leaning forward, fists clenched, ready to run; tongue out on the side when concentrating.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Lina: 12 ans, plus grande d'une tête, cheveux noirs courts au carré avec une barrette turquoise, mêmes taches de rousseur, combinaison turquoise, casque audio de pilote autour du cou.\nOnly these characters and Inès appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Inès: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — AMERICAN COMIC FOR KIDS (all-ages adventure comic), fixed for the whole season:\n- Line: bold black ink with varying line weight (thick outer contours, thinner inner details), confident and dynamic strokes.\n- Characters: energetic poses, slightly exaggerated perspective and foreshortening, expressive faces, child proportions kept (no adult superhero bodies), generic style (do not imitate any specific artist, publisher or existing character).\n- Color: saturated flat colors with simple two-tone cel shading; a light Ben-Day dot texture is allowed in skies and backgrounds only; no gradients on faces.\n- Shading: crisp black shadow shapes on one side of characters (spotted blacks kept small for ink saving), rim light on the hero to separate them from the background.\n- Effects: speed lines, impact stars and bursts drawn as shapes (never with lettering).\n- Framing: dynamic camera, low angle for heroic moments, diagonal compositions, wide shot for discovery scenes.\n- Avoid: realistic gore, grim and gritty mood, dark night scenes filling the image with black, photorealism, 3D render look, manga eyes, any lettering or sound-effect words.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Inès has: longue tresse noire devant l'épaule droite, clearly visible.\n- Inès has: taches de rousseur, clearly visible.\n- Inès has: salopette jaune, clearly visible.\n- Inès's face is visible (front or three-quarter view) and looks 7 years old.\n- Aspect ratio 4:3; the TOP 45% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c9",
+      "scene": "Un chemin de petites pierres bleues brillantes serpente entre de grandes dunes de sable clair aux lignes ondulées, ciel pâle avec deux lunes. Inès marche en tête, de face, en casque bulle transparent, riant, tresse noire devant l'épaule droite, taches de rousseur, salopette jaune. À côté d'elle, Lina rit aussi. Derrière, le petit robot rond couleur cuivre roule sur sa roue unique, poêle à crêpes sur la tête, et sautille sur une pierre.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Inès, 7 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c9):\nUn chemin de petites pierres bleues brillantes serpente entre de grandes dunes de sable clair aux lignes ondulées, ciel pâle avec deux lunes. Inès marche en tête, de face, en casque bulle transparent, riant, tresse noire devant l'épaule droite, taches de rousseur, salopette jaune. À côté d'elle, Lina rit aussi. Derrière, le petit robot rond couleur cuivre roule sur sa roue unique, poêle à crêpes sur la tête, et sautille sur une pierre.\nCharacters visible in this panel: Inès, Lina. No other named character.\nUniverse: espace. The setting must clearly belong to this universe.\n\nCAMERA: WIDE SHOT: the whole place is visible, characters seen full body and small in the frame (about one third of the image height), the setting tells where we are.\nFORMAT: landscape (4:3). Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 43% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Inès. Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — INÈS (fixed for the whole season, never alter):\nA 7-year-old girl, about 5.5 heads tall, oval face, determined chin, light golden skin (#E8B98E), big hazel eyes, mischievous half-smile.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. ONE long BLACK braid (#15161C) falling in front of her RIGHT shoulder down to her waist, tied with a yellow hair tie. Never two braids, never loose hair.\n2. Clearly visible FRECKLES across her nose and cheeks (#A8623A).\n3. YELLOW OVERALLS (#FFC20E) with bib, two round buttons and shoulder straps.\nOUTFIT (space universe): the yellow overalls are her captain flight suit, with a small turquoise rocket patch on the bib; long-sleeved off-white top with turquoise (#18C8D0) stripes; white space boots and gloves. Optional helmet: a fully TRANSPARENT round bubble, her face and braid always visible.\nPERSONALITY IN POSE: bold and funny, leaning forward, fists clenched, ready to run; tongue out on the side when concentrating.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Lina: 12 ans, plus grande d'une tête, cheveux noirs courts au carré avec une barrette turquoise, mêmes taches de rousseur, combinaison turquoise, casque audio de pilote autour du cou.\nOnly these characters and Inès appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Inès: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — AMERICAN COMIC FOR KIDS (all-ages adventure comic), fixed for the whole season:\n- Line: bold black ink with varying line weight (thick outer contours, thinner inner details), confident and dynamic strokes.\n- Characters: energetic poses, slightly exaggerated perspective and foreshortening, expressive faces, child proportions kept (no adult superhero bodies), generic style (do not imitate any specific artist, publisher or existing character).\n- Color: saturated flat colors with simple two-tone cel shading; a light Ben-Day dot texture is allowed in skies and backgrounds only; no gradients on faces.\n- Shading: crisp black shadow shapes on one side of characters (spotted blacks kept small for ink saving), rim light on the hero to separate them from the background.\n- Effects: speed lines, impact stars and bursts drawn as shapes (never with lettering).\n- Framing: dynamic camera, low angle for heroic moments, diagonal compositions, wide shot for discovery scenes.\n- Avoid: realistic gore, grim and gritty mood, dark night scenes filling the image with black, photorealism, 3D render look, manga eyes, any lettering or sound-effect words.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Inès has: longue tresse noire devant l'épaule droite, clearly visible.\n- Inès has: taches de rousseur, clearly visible.\n- Inès has: salopette jaune, clearly visible.\n- Inès's face is visible (front or three-quarter view) and looks 7 years old.\n- Aspect ratio 4:3; the TOP 43% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c10",
+      "scene": "Au pied d'une très grande dune, l'entrée ronde et sombre d'une grotte. Le chemin de pierres bleues s'arrête devant. Au premier plan, Inès, accroupie, de trois-quarts, en casque bulle transparent, une pierre bleue dans la main, regarde le sable en fronçant les sourcils, tresse noire devant l'épaule droite, taches de rousseur, salopette jaune. Dans le sable, à côté des grandes traces de bottes, de petites empreintes rondes à trois doigts. Derrière elle, le petit robot cuivré dort debout, œil éteint, poêle à crêpes penchée de travers. Lina se penche sur l'épaule d'Inès.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Inès, 7 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c10):\nAu pied d'une très grande dune, l'entrée ronde et sombre d'une grotte. Le chemin de pierres bleues s'arrête devant. Au premier plan, Inès, accroupie, de trois-quarts, en casque bulle transparent, une pierre bleue dans la main, regarde le sable en fronçant les sourcils, tresse noire devant l'épaule droite, taches de rousseur, salopette jaune. Dans le sable, à côté des grandes traces de bottes, de petites empreintes rondes à trois doigts. Derrière elle, le petit robot cuivré dort debout, œil éteint, poêle à crêpes penchée de travers. Lina se penche sur l'épaule d'Inès.\nCharacters visible in this panel: Inès, Lina. No other named character.\nUniverse: espace. The setting must clearly belong to this universe.\n\nCAMERA: HIGH-ANGLE SHOT: the camera looks down on the scene from above, characters look small, the floor or ground is visible.\nFORMAT: landscape (4:3). Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 43% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Inès (whispering). Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — INÈS (fixed for the whole season, never alter):\nA 7-year-old girl, about 5.5 heads tall, oval face, determined chin, light golden skin (#E8B98E), big hazel eyes, mischievous half-smile.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. ONE long BLACK braid (#15161C) falling in front of her RIGHT shoulder down to her waist, tied with a yellow hair tie. Never two braids, never loose hair.\n2. Clearly visible FRECKLES across her nose and cheeks (#A8623A).\n3. YELLOW OVERALLS (#FFC20E) with bib, two round buttons and shoulder straps.\nOUTFIT (space universe): the yellow overalls are her captain flight suit, with a small turquoise rocket patch on the bib; long-sleeved off-white top with turquoise (#18C8D0) stripes; white space boots and gloves. Optional helmet: a fully TRANSPARENT round bubble, her face and braid always visible.\nPERSONALITY IN POSE: bold and funny, leaning forward, fists clenched, ready to run; tongue out on the side when concentrating.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Lina: 12 ans, plus grande d'une tête, cheveux noirs courts au carré avec une barrette turquoise, mêmes taches de rousseur, combinaison turquoise, casque audio de pilote autour du cou.\nOnly these characters and Inès appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Inès: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — AMERICAN COMIC FOR KIDS (all-ages adventure comic), fixed for the whole season:\n- Line: bold black ink with varying line weight (thick outer contours, thinner inner details), confident and dynamic strokes.\n- Characters: energetic poses, slightly exaggerated perspective and foreshortening, expressive faces, child proportions kept (no adult superhero bodies), generic style (do not imitate any specific artist, publisher or existing character).\n- Color: saturated flat colors with simple two-tone cel shading; a light Ben-Day dot texture is allowed in skies and backgrounds only; no gradients on faces.\n- Shading: crisp black shadow shapes on one side of characters (spotted blacks kept small for ink saving), rim light on the hero to separate them from the background.\n- Effects: speed lines, impact stars and bursts drawn as shapes (never with lettering).\n- Framing: dynamic camera, low angle for heroic moments, diagonal compositions, wide shot for discovery scenes.\n- Avoid: realistic gore, grim and gritty mood, dark night scenes filling the image with black, photorealism, 3D render look, manga eyes, any lettering or sound-effect words.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Inès has: longue tresse noire devant l'épaule droite, clearly visible.\n- Inès has: taches de rousseur, clearly visible.\n- Inès has: salopette jaune, clearly visible.\n- Inès's face is visible (front or three-quarter view) and looks 7 years old.\n- Aspect ratio 4:3; the TOP 43% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c11",
+      "scene": "Vue basse depuis le sable, devant l'entrée ronde de la grotte. Dans le noir de la grotte, deux grands yeux ronds et jaunes brillent, curieux, ronds comme des assiettes, sans autre détail : mystérieux, pas effrayant. Au premier plan, Inès, de trois-quarts face à nous, en casque bulle transparent, penchée en avant, poings serrés, sourire en coin, tresse noire devant l'épaule droite, taches de rousseur, salopette jaune. Lina, juste derrière, tient l'épaule de sa sœur, yeux écarquillés. Au fond à gauche, le petit robot cuivré endormi.",
+      "prompt": "Draw ONE PANEL of a French children's comic book (readers aged 6 to 12). The hero is Inès, 7 years old.\nThis image is a single comic panel: the layout will add the black panel border, the speech balloons, the captions and the sound effects with real fonts. So the image itself contains NO text and NO balloon.\n\nPANEL (ill-c11):\nVue basse depuis le sable, devant l'entrée ronde de la grotte. Dans le noir de la grotte, deux grands yeux ronds et jaunes brillent, curieux, ronds comme des assiettes, sans autre détail : mystérieux, pas effrayant. Au premier plan, Inès, de trois-quarts face à nous, en casque bulle transparent, penchée en avant, poings serrés, sourire en coin, tresse noire devant l'épaule droite, taches de rousseur, salopette jaune. Lina, juste derrière, tient l'épaule de sa sœur, yeux écarquillés. Au fond à gauche, le petit robot cuivré endormi.\nCharacters visible in this panel: Inès, Lina. No other named character.\nUniverse: espace. The setting must clearly belong to this universe.\n\nCAMERA: LOW-ANGLE SHOT: the camera looks up from below, the main subject looks tall and impressive, sky or ceiling behind.\nFORMAT: wide landscape (16:9). Compose for exactly this aspect ratio; nothing important near the edges.\nFREE SPACE FOR BALLOONS (mandatory): keep the TOP 43% of the panel as calm, empty, light-colored background (sky, wall, ceiling, floor, plain ground): no face, no hand, no key object, no busy detail there. The characters and the action go in the rest of the panel, heads below that zone.\nSpeaking in this panel: Inès (shouting). Show it through the pose and the open or closed mouth, and turn the speaker toward the free space.\n\nHERO REFERENCE — INÈS (fixed for the whole season, never alter):\nA 7-year-old girl, about 5.5 heads tall, oval face, determined chin, light golden skin (#E8B98E), big hazel eyes, mischievous half-smile.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. ONE long BLACK braid (#15161C) falling in front of her RIGHT shoulder down to her waist, tied with a yellow hair tie. Never two braids, never loose hair.\n2. Clearly visible FRECKLES across her nose and cheeks (#A8623A).\n3. YELLOW OVERALLS (#FFC20E) with bib, two round buttons and shoulder straps.\nOUTFIT (space universe): the yellow overalls are her captain flight suit, with a small turquoise rocket patch on the bib; long-sleeved off-white top with turquoise (#18C8D0) stripes; white space boots and gloves. Optional helmet: a fully TRANSPARENT round bubble, her face and braid always visible.\nPERSONALITY IN POSE: bold and funny, leaning forward, fists clenched, ready to run; tongue out on the side when concentrating.\n\n\nOTHER CHARACTERS IN THIS PANEL (fixed designs, keep them identical to previous panels):\n- Lina: 12 ans, plus grande d'une tête, cheveux noirs courts au carré avec une barrette turquoise, mêmes taches de rousseur, combinaison turquoise, casque audio de pilote autour du cou.\nOnly these characters and Inès appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\nImage 1 is the official reference sheet of Inès: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — AMERICAN COMIC FOR KIDS (all-ages adventure comic), fixed for the whole season:\n- Line: bold black ink with varying line weight (thick outer contours, thinner inner details), confident and dynamic strokes.\n- Characters: energetic poses, slightly exaggerated perspective and foreshortening, expressive faces, child proportions kept (no adult superhero bodies), generic style (do not imitate any specific artist, publisher or existing character).\n- Color: saturated flat colors with simple two-tone cel shading; a light Ben-Day dot texture is allowed in skies and backgrounds only; no gradients on faces.\n- Shading: crisp black shadow shapes on one side of characters (spotted blacks kept small for ink saving), rim light on the hero to separate them from the background.\n- Effects: speed lines, impact stars and bursts drawn as shapes (never with lettering).\n- Framing: dynamic camera, low angle for heroic moments, diagonal compositions, wide shot for discovery scenes.\n- Avoid: realistic gore, grim and gritty mood, dark night scenes filling the image with black, photorealism, 3D render look, manga eyes, any lettering or sound-effect words.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nNON-NEGOTIABLE CHECKLIST (verify each point before rendering):\n- Inès has: longue tresse noire devant l'épaule droite, clearly visible.\n- Inès has: taches de rousseur, clearly visible.\n- Inès has: salopette jaune, clearly visible.\n- Inès's face is visible (front or three-quarter view) and looks 7 years old.\n- Aspect ratio 16:9; the TOP 43% of the panel left empty and light for the balloons.\n- Same art style as the reference sheet and the previous panels of the season.\n- Absolutely no text, letters, numbers, speech balloons, captions, sound-effect lettering or panel borders in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed in black and white: thick outlines, simple background, strong contrast.",
+      "fichier": ""
+    }
+  ],
+  "evaluation": {
+    "score": 0,
+    "criteres": {},
+    "eliminatoire": false,
+    "remarques": [
+      {
+        "critere": "envie_de_lire",
+        "agent_cible": "redacteur",
+        "probleme": "Chapitre de démo écrit à la main par head-of-story, non noté par le Relecteur.",
+        "correction": ""
+      }
+    ]
+  },
+  "generation": {
+    "iterations": [],
+    "iteration_retenue": 1,
+    "statut": "pret_a_relire",
+    "cout_eur": 0.0,
+    "duree_s": 0,
+    "appels_ia": 0
+  }
+}

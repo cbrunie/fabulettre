@@ -31,3 +31,13 @@ Apprentissages, prompts qui marchent, pièges rencontrés. Ajouter en bas, une l
 - Rouleau « vide » qui ne parle qu'à la lune (merveilleux autorisé par la bible ninja) ; c'est le chien qui le révèle en éternuant : l'animal agit, il n'est pas décor. Le code du rouleau (U F N Q M F, A=B) EST l'énigme papier : l'enfant décode ce que les héros n'ont pas encore lu.
 - Dans les scènes, aucune écriture dessinable : « carte dessinée à la main, sans aucune écriture », « une rangée de petits traits argentés flous, illisibles ». Le texte du code n'est que dans le cartouche.
 - Méchant : « capuche rabattue qui laisse le visage dans l'ombre (jamais de masque) », ajouté au bloc Proches de brand/heros/sacha.md.
+
+## 2026-12-12 — Démo v2 (data/demo/ines-ch7, data/demo/timeo-ch1, écrits à la main faute de clé)
+- Méthode rapide : source JSON (titre, accroche, planches, options, énigme, mémoire) → ChapterText (numérote, dérive les blocs) → prompts d'image rendus avec `art/dessinateur.md` exactement comme `scripts/demo_prompts.py` (formats de `rendu.consignes_cases`) → `Chapter.model_validate` → metrics sur une copie passée par `sans_lecteur_heros`. 20 min par chapitre.
+- Les prompts de l'étalon Léo étaient assemblés à la main (pas de canon héros, « ` et ` » parasite) : les nouveaux chapitres utilisent le vrai template, plus fidèle.
+- Un personnage qui n'est pas dans `proches` (robot Crêpito, le renard) n'a pas de fiche : décrire son apparence complète dans CHAQUE scène où il apparaît (couleur, roue, œil, poêle sur la tête…).
+- Choix libre « on demande au robot du vaisseau » : le robot existe, il est drôle (machine de Papi Jo qui marche « presque », lance des crêpes) ET il fait avancer l'enquête (message complet). Une idée libre doit résoudre un fil et en ouvrir un autre.
+- Fourchettes atteintes : CE1 11 cases, 392 mots, 24 % enfant, 11 répliques héros ; CE2 12 cases, 490 mots, 26 % enfant, 12 répliques héros. Au CE2, cartouches courts + répliques de 8-10 mots sinon la part enfant tombe sous 21 %.
+- Piège : une réplique CE1 « Ça, ce ne sont pas… » fait 10 mots : compter les petits mots. 11 ou 12 cases = 4 pages A4 (avertissement rendu.py, comme l'étalon).
+- Le canon brand peut bouger pendant qu'on écrit (Romane a reçu « peau mate ») : relire `brand/heros/<id>.md` juste avant de construire les prompts.
+- Énigme « message caché » (première lettre de chaque ligne) : parfaite au CE1, se relie au chapitre (BLEU). Code décalé A=B au CE2 avec l'alphabet en aide.
