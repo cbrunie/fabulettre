@@ -46,8 +46,8 @@ img { max-width: 100%; display: block; }
   display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
   min-height: 56px; padding: 0 var(--s-5); border: var(--contour); border-radius: 999px;
   background: var(--orange); color: var(--blanc); box-shadow: var(--ombre);
-  font-family: var(--font-titre); font-weight: 900; font-stretch: 125%; font-style: italic;
-  text-transform: uppercase; font-size: 18px; letter-spacing: .01em; text-decoration: none;
+  font-family: var(--font-titre); font-weight: 900; font-stretch: 108%; font-style: italic;
+  text-transform: uppercase; font-size: 17px; letter-spacing: .01em; text-decoration: none; text-wrap: balance; text-align: center;
   cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
   transition: transform var(--m-out) var(--ease), background-color var(--m-out) var(--ease), box-shadow var(--m-out) var(--ease);
 }
@@ -56,6 +56,7 @@ img { max-width: 100%; display: block; }
 .btn--jaune { background: var(--jaune); color: var(--encre); }
 .btn--petit { min-height: 44px; font-size: 15px; padding: 0 var(--s-4); box-shadow: var(--ombre-s); border-width: 3px; }
 .btn--large { width: 100%; }
+@media (max-width: 480px) { .btn { font-stretch: 100%; font-size: 16px; padding: 0 var(--s-4); } }
 @media (hover: hover) and (pointer: fine) {
   .btn:not(:disabled):hover { transform: translateY(-1px); background: color-mix(in srgb, var(--orange) 86%, var(--encre)); transition-duration: var(--m-in); }
   .btn--clair:not(:disabled):hover { background: color-mix(in srgb, var(--blanc) 86%, var(--encre)); }

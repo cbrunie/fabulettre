@@ -74,6 +74,31 @@
       "mock": true,
       "planche_heros": "_heros/nina-reference.png",
       "exporte_le": "2026-12-12T13:08:12+00:00"
+    },
+    {
+      "id": "timeo-ch1",
+      "hero_id": "timeo",
+      "prenom": "Timéo",
+      "univers": "ninja",
+      "style_graphique": "manga",
+      "chapitre": 1,
+      "chapitres_total": 12,
+      "choix": null,
+      "avis": null,
+      "titre": "Timéo et le passage secret",
+      "statut": "pret_a_relire",
+      "score": 87,
+      "iterations": 3,
+      "cout_eur": 0.7704,
+      "cout_texte_eur": 0.4058,
+      "cout_images_eur": 0.3646,
+      "economie_cache_eur": 0.468,
+      "images_reutilisees": 13,
+      "duree_s": 3.22,
+      "appels_ia": 27,
+      "mock": true,
+      "planche_heros": "_heros/timeo-reference.png",
+      "exporte_le": "2026-12-12T13:33:50+00:00"
     }
   ]
 }

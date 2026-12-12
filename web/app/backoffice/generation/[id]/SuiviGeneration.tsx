@@ -173,29 +173,29 @@ function groupe(rs: Iteration["remarques"]) {
 
 function Courbe({ scores, min, max, retenue }: { scores: number[]; min: number; max: number; retenue?: number }) {
   const n = Math.max(max, scores.length, 2);
-  const L = 640, H = 220, g = 44, d = 20, h = 16, b = 34;
-  const x = (i: number) => g + (i * (L - g - d)) / (n - 1);
+  const L = 1000, H = 260, g = 48, d = 40, h = 28, b = 36;
+  const x = (i: number) => g + 24 + (i * (L - g - d - 48)) / (n - 1);
   const y = (s: number) => h + ((100 - s) * (H - h - b)) / 100;
   const pts = scores.map((s, i) => `${x(i)},${y(s)}`).join(" ");
   return (
     <svg viewBox={`0 0 ${L} ${H}`} className="bo-courbe" role="img" aria-label={`Scores : ${scores.join(", ")} ; minimum ${min}`}>
-      {[0, 25, 50, 75, 100].map((s) => (
+      {[0, 50, 100].map((s) => (
         <g key={s}>
           <line x1={g} x2={L - d} y1={y(s)} y2={y(s)} stroke="#ECEAE4" strokeWidth="2" />
-          <text x={g - 10} y={y(s) + 5} textAnchor="end" fontSize="13" fill="#6d6a63">{s}</text>
+          <text x={g - 10} y={y(s) + 5} textAnchor="end" fontSize="15" fill="#6d6a63">{s}</text>
         </g>
       ))}
-      <rect x={g} y={h} width={L - g - d} height={y(min) - h} fill="#18C8D0" opacity=".14" />
+      <rect x={g} y={y(100)} width={L - g - d} height={y(min) - y(100)} fill="#18C8D0" opacity=".16" />
       <line x1={g} x2={L - d} y1={y(min)} y2={y(min)} stroke="#04070A" strokeWidth="2.5" strokeDasharray="8 6" />
-      <text x={L - d} y={y(min) - 8} textAnchor="end" fontSize="13" fontWeight="600">minimum {min}</text>
+      <text x={g + 8} y={y(min) - 8} fontSize="14" fontWeight="600">score minimum {min}</text>
       {Array.from({ length: n }, (_, i) => (
-        <text key={i} x={x(i)} y={H - 8} textAnchor="middle" fontSize="13" fill="#6d6a63">it. {i + 1}</text>
+        <text key={i} x={x(i)} y={H - 6} textAnchor="middle" fontSize="15" fill="#4a4843">itération {i + 1}</text>
       ))}
-      <polyline points={pts} fill="none" stroke="#FF5F00" strokeWidth="5" strokeLinejoin="round" strokeLinecap="round" />
+      <polyline points={pts} fill="none" stroke="#FF5F00" strokeWidth="6" strokeLinejoin="round" strokeLinecap="round" />
       {scores.map((s, i) => (
         <g key={i}>
-          <circle cx={x(i)} cy={y(s)} r={i + 1 === retenue ? 13 : 10} fill={s >= min ? "#FCDB01" : "#fff"} stroke="#04070A" strokeWidth="4" />
-          <text x={x(i)} y={y(s) - 20} textAnchor="middle" fontSize="16" fontWeight="800">{s}</text>
+          <circle cx={x(i)} cy={y(s)} r={i + 1 === retenue ? 24 : 21} fill={s >= min ? "#FCDB01" : "#fff"} stroke="#04070A" strokeWidth="4" />
+          <text x={x(i)} y={y(s) + 7} textAnchor="middle" fontSize="19" fontWeight="800">{s}</text>
         </g>
       ))}
     </svg>

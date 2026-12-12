@@ -2,6 +2,18 @@
 
 Format : `## AAAA-MM-JJ HHhMM — Titre` puis **Contexte / Décision / Conséquences**. Les plus récentes en haut.
 
+## 2026-12-12 — Formulaire d'inscription et backoffice web (product-engineer, issues #11 et #12)
+**Contexte** : les fondateurs veulent un formulaire fluide, construit à partir des personas (`docs/jury/dossier-jury.md`), et le backoffice. Déploiement Vercel depuis `web/`.
+**Décision** :
+- Stack : Next.js 16 (App Router) + TypeScript dans `web/`, CSS maison avec les tokens de `brand/`, aucune base de données ni lib UI. Le formulaire tourne côté client (localStorage) ; le backoffice lit des JSON statiques exportés par `scripts/export_web.py` depuis `out/`.
+- **Fusion QCM jury (12 questions) + goûts (10 questions) en 17 écrans, environ 4 min 50** : on garde du QCM le prénom, l'âge, le niveau (N1-N4), l'apparence (cheveux et signes), le caractère en 2 traits, le compagnon, le grand rêve, les proches et les sujets à éviter ; des goûts, q1, q2, q4, q6, q7 et q10. **Coupés** : q3 (doublon du caractère : drôle, courageux, malin, gentil gardent leurs points), q8 (doublon du ton, déjà mesuré par le caractère et le monstre) et q9 (le super-pouvoir, doublon de l'univers), ainsi que la question « avec qui tu vas lire » (remplacée par une case « lit aussi ses répliques » sur un frère, une sœur ou un copain) et l'objet fétiche (fondu dans les signes distinctifs). q5 (animal rêvé) devient le compagnon du QCM.
+- Points ajoutés pour les questions du QCM : `CARACTERE_POINTS` et `MISSION_POINTS` dans `web/lib/gouts.ts`. Les règles de `data/gouts.json` sont appliquées telles quelles (q7 triple, départage par q1 puis q2, ordre humour > mystère > frisson > tendresse). Niveau de frisson : celui de q6, plafonné par l'intensité choisie par le parent et à 1 en CP.
+- Niveau du contrat : la classe, sauf si le niveau de lecture est plus bas (N1 → CE1 au plus, N2 → CE2, N3 → CM1) : on prend le plus bas et on lève `alerte_niveau`, selon la règle du dossier jury.
+- Pas de genre demandé ; un « Il / Elle » facultatif sert à accorder le texte.
+- Sortie : une ChapterRequest du chapitre 1 conforme au contrat (validée par pydantic, génération mock réussie avec Timéo). Les données que le contrat n'a pas encore (ton, frisson, intérêts, grand rêve, compagnon, sujets à éviter, intensité) vont dans `hero.preferences`, **ignoré par le pipeline**.
+- Backoffice : une génération terminée fait passer une histoire « Lettre à générer » en « Lettre à relire ». Valider → « Lettre à envoyer » ; renvoyer → « Lettre à générer » avec le commentaire. Les décisions restent dans le navigateur.
+**Conséquences** : le CTO doit décider s'il ajoute `preferences` au contrat Hero (surtout `a_eviter`, une question de sécurité). « Renvoyer en génération » ne relance pas encore le pipeline. `web/public/generations/` est à réexporter avant chaque déploiement.
+
 ## 2026-12-12 — Pipeline v2 (cto, issue #18) : une image par case, cache de scènes, coûts séparés
 **Contexte** : la lettre devient une BD (décision ci-dessous, section « Découpage BD » de `docs/CONTRATS.md`).
 **Décision** :

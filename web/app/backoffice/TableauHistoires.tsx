@@ -90,7 +90,7 @@ export default function TableauHistoires({ lignes }: { lignes: LigneHistoire[] }
                   {pret && h.journal[0]?.commentaire && <span className="bo-meta bo-meta--com">« {h.journal[0].commentaire} »</span>}
                 </td>
                 <td data-label="Dernière lettre">{dateCourte(h.derniere_lettre)}{h.histoires_terminees > 0 && <span className="bo-meta">{h.histoires_terminees} saison{h.histoires_terminees > 1 ? "s" : ""} finie{h.histoires_terminees > 1 ? "s" : ""}</span>}</td>
-                <td className="bo-actions">
+                <td><div className="bo-actions">
                   {h.statut === "a_relire" && derniereGen && <Link className="btn btn--petit" href={`/backoffice/relecture/${derniereGen.id}`}>Relire</Link>}
                   {h.statut === "a_relire" && !derniereGen && <span className="bo-meta">contenu non exporté</span>}
                   {h.statut === "a_envoyer" && (
@@ -101,10 +101,10 @@ export default function TableauHistoires({ lignes }: { lignes: LigneHistoire[] }
                   )}
                   {h.generations.map((g) => (
                     <Link key={g.id} className="bo-lien" href={`/backoffice/generation/${g.id}`}>
-                      Suivi{h.generations.length > 1 ? ` (${g.choix ? `choix : ${g.choix}` : g.id})` : ""}
+                      Suivi{h.generations.length > 1 ? ` : ${g.choix ?? g.id}` : ""}
                     </Link>
                   ))}
-                </td>
+                </div></td>
               </tr>
             );
           })}

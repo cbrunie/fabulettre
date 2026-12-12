@@ -1,0 +1,14 @@
+{
+  "statut": "pret_a_relire",
+  "agent": null,
+  "iteration": 3,
+  "iterations_max": 3,
+  "scores": [
+    68,
+    79,
+    87
+  ],
+  "cout_eur": 0.7704,
+  "cout_texte_eur": 0.4058,
+  "cout_images_eur": 0.3646
+}

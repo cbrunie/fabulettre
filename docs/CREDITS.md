@@ -25,3 +25,10 @@
 | Éléments SVG des thèmes de lettre (`src/layout/themes/*/` : parchemin, blason, créneaux, HUD, écran de bord, planète, étoiles, coins de viseur, rouleau, seigaiha, emblème, carte au trésor, boussole, piste, cahier, lignes, scotch, crayon, gribouillis) | Images SVG | MIT (créées par l'équipe) | Décor des thèmes de la lettre BD, aucune image tierce |
 | Cases factices de démonstration (`src/layout/demo/`, générées par `generer_cases_factices.py` avec Pillow) | Images PNG | MIT (générées par l'équipe) | Aperçus de mise en page uniquement : aplats et silhouettes, aucune photo, aucun personnage de marque |
 | Skill taste-ui (adapté de taste-skill, Leonxlnx) | Références de goût UI | MIT | Checklist de la lettre BD (`.claude/skills/taste-ui/`) |
+| Next.js 16.5 (Vercel) | Bibliothèque JavaScript | MIT | Application web `web/` : formulaire d'inscription et backoffice |
+| React 19.3 et React DOM (Meta) | Bibliothèque JavaScript | MIT | Interface de `web/` |
+| TypeScript 5.9 (Microsoft) | Outil de développement | Apache 2.0 | Typage de `web/` |
+| @types/node, @types/react, @types/react-dom (DefinitelyTyped) | Outil de développement | MIT | Types de `web/` |
+| Noto Color Emoji (Google), ou les emoji du système | Pictos | SIL OFL 1.1 (selon la police de l'appareil) | Pictos des choix du formulaire, rendus par la police emoji de l'appareil ; aucune image embarquée |
+| Pictos SVG du formulaire et du backoffice (vignettes de style, portrait du héros, drapeau, damier) | Images SVG / CSS | MIT (créées par l'équipe) | `web/components/Pictos.tsx` ; aucune photo |
+| Skill taste-ui, adapté de taste-skill (Leonxlnx) | Guide de conception | MIT | Règles de mouvement, cartes, textes appliquées à `web/` |

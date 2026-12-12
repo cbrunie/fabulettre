@@ -97,7 +97,6 @@ export const PASSIONS: Option[] = [
   { id: "la danse", emoji: "💃", libelle: "la danse" },
   { id: "les crêpes", emoji: "🥞", libelle: "les crêpes" },
   { id: "les cartes à collectionner", emoji: "🃏", libelle: "les cartes à collectionner" },
-  { id: "les jeux de construction", emoji: "🧱", libelle: "les jeux de construction" },
 ];
 
 /** Compagnon (QCM q8 fusionné avec gouts q5) : espèce et nom proposé par défaut. */

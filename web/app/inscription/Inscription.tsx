@@ -51,6 +51,9 @@ const BADGE: Record<Partie, string> = {
   "parent-seul": "Parent seul",
 };
 
+/** Typographie française : espace insécable avant ! ? : ; */
+const fr = (t: string) => t.replace(/ ([!?:;])/g, "\u00a0$1");
+
 const questionGouts = (id: string) => GOUTS.questions.find((q) => q.id === id);
 
 /** Libellés de questions adaptés au parcours fusionné (les choix restent ceux de data/gouts.json). */
@@ -182,7 +185,7 @@ export default function Inscription() {
 
         {etape.id === "niveau" && (
           <div className="ins-pile">
-            <h1 className="ins-q" ref={titreRef} tabIndex={-1}>Quand {prenom} lit seul, ça donne quoi ?</h1>
+            <h1 className="ins-q" ref={titreRef} tabIndex={-1}>Quand {prenom} lit sans aide, ça donne quoi ?</h1>
             <Puces legende="Classe" options={CLASSES.map((c) => ({ id: c, libelle: c }))} valeur={etat.classe}
               onChoix={(v) => maj({ classe: v as EtatFormulaire["classe"] })} />
             <Cartes
@@ -208,7 +211,7 @@ export default function Inscription() {
           <div className="ins-pile">
             <h1 className="ins-q" ref={titreRef} tabIndex={-1}>À quoi le reconnaît-on tout de suite ?</h1>
             <p className="ins-aide">Choisissez 1 ou 2 détails : ils seront sur chaque dessin.</p>
-            <Cartes options={SIGNES} multiple max={2} valeurs={etat.signes} petites
+            <Cartes options={SIGNES} multiple max={2} valeurs={etat.signes} compactes
               onBascule={(v) => {
                 const deja = etat.signes.includes(v);
                 const signes = deja ? etat.signes.filter((s) => s !== v) : [...etat.signes, v].slice(-2);
@@ -240,13 +243,13 @@ export default function Inscription() {
 
         {etape.id === "q7" && (
           <div className="ins-pile">
-            <h1 className="ins-q ins-q--enfant" ref={titreRef} tabIndex={-1}>{TITRES_ENFANT.q7}</h1>
+            <h1 className="ins-q ins-q--enfant" ref={titreRef} tabIndex={-1}>{fr(TITRES_ENFANT.q7)}</h1>
             <div className="ins-cartes ins-cartes--styles" role="radiogroup" aria-label="Style de dessin">
               {questionGouts("q7")?.choix?.map((c, k) => (
                 <button key={c.id} type="button" role="radio" aria-checked={etat.gouts.q7 === c.id} className="ins-carte ins-carte--vignette"
                   onClick={() => { majGouts({ q7: c.id }); avancerBientot(); }}>
                   <VignetteStyle style={c.id} className="ins-vignette" />
-                  <span className="ins-carte__libelle">{c.libelle}</span>
+                  <span className="ins-carte__libelle">{fr(c.libelle)}</span>
                   <kbd className="ins-touche" aria-hidden="true">{k + 1}</kbd>
                 </button>
               ))}
@@ -279,12 +282,12 @@ export default function Inscription() {
         {etape.id === "passions" && (
           <div className="ins-pile">
             <h1 className="ins-q ins-q--enfant" ref={titreRef} tabIndex={-1}>Et en ce moment, tu adores…</h1>
-            <Cartes options={PASSIONS} multiple max={3} valeurs={etat.gouts.passions ?? []} enfant petites
+            <Cartes options={PASSIONS} multiple max={3} valeurs={etat.gouts.passions ?? []} enfant compactes
               onBascule={(v) => {
                 const avant = etat.gouts.passions ?? [];
                 majGouts({ passions: avant.includes(v) ? avant.filter((s) => s !== v) : [...avant, v].slice(-3) });
               }} />
-            <label className="ins-label" htmlFor="passion">Autre chose ? Un animal, un mot qui le fait rire (facultatif)</label>
+            <label className="ins-label" htmlFor="passion">Autre chose ? Un animal, un mot qui fait rire {prenom} (facultatif)</label>
             <input id="passion" className="ins-champ" maxLength={60} value={etat.gouts.passion_libre ?? ""} autoComplete="off"
               placeholder="Ex. les crocodiles" onChange={(ev) => majGouts({ passion_libre: ev.target.value })} />
             <p className="ins-aide ins-aide--sur-orange">Rien qui permette de reconnaître votre enfant : pas de nom de famille, d&apos;école ni d&apos;adresse.</p>
@@ -307,8 +310,8 @@ export default function Inscription() {
               ))}
             </div>
             <p className="ins-label">Intensité des aventures</p>
-            <Cartes options={INTENSITES} valeur={etat.intensite} petites onChoix={(v) => maj({ intensite: v as EtatFormulaire["intensite"] })} />
-            <BarreAction><button type="button" className="btn btn--large" onClick={suivant}>Voir la carte du héros</button></BarreAction>
+            <Cartes options={INTENSITES} valeur={etat.intensite} liste onChoix={(v) => maj({ intensite: v as EtatFormulaire["intensite"] })} />
+            <BarreAction><button type="button" className="btn btn--large" onClick={suivant}>Voir sa carte de héros</button></BarreAction>
           </div>
         )}
 
@@ -344,7 +347,9 @@ function Accueil({ sauvegarde, onReprendre, onCommencer, onTimeo, titreRef }: {
           {sauvegarde ? (
             <>
               <button type="button" className="btn btn--large" onClick={onReprendre}>
-                Reprendre{sauvegarde.prenom ? ` avec ${sauvegarde.prenom}` : ""} ({sauvegarde.i}/{NB_QUESTIONS})
+                {sauvegarde.i > NB_QUESTIONS
+                  ? `Revoir la carte${sauvegarde.prenom ? ` de ${sauvegarde.prenom}` : ""}`
+                  : `Reprendre${sauvegarde.prenom ? ` avec ${sauvegarde.prenom}` : ""} (${sauvegarde.i}/${NB_QUESTIONS})`}
               </button>
               <button type="button" className="lien" onClick={onCommencer}>Recommencer à zéro</button>
             </>
@@ -367,7 +372,7 @@ function QuestionEnfant({ id, valeur, onChoix, titreRef }: {
   if (id === "q5") options.push({ id: "personne", libelle: "Personne : je pars en solo", emoji: "🦸" });
   return (
     <div className="ins-pile">
-      <h1 className="ins-q ins-q--enfant" ref={titreRef} tabIndex={-1}>{TITRES_ENFANT[id] ?? q?.question}</h1>
+      <h1 className="ins-q ins-q--enfant" ref={titreRef} tabIndex={-1}>{fr(TITRES_ENFANT[id] ?? q?.question ?? "")}</h1>
       <Cartes options={options} valeur={valeur} onChoix={onChoix} enfant duo={options.length <= 3} />
     </div>
   );
@@ -558,14 +563,16 @@ function Deduit({ nom, emoji, visuel, valeur, pourquoi, ouvert, onOuvrir, choix,
 }) {
   return (
     <div className={`deduit${ouvert ? " deduit--ouvert" : ""}`}>
-      <dt className="deduit__nom">{nom}</dt>
+      <dt className="deduit__nom">
+        <span>{nom}</span>
+        <button type="button" className="deduit__changer" aria-expanded={ouvert} onClick={onOuvrir}>{ouvert ? "Fermer" : "Changer"}</button>
+      </dt>
       <dd className="deduit__corps">
         <span className="deduit__visuel" aria-hidden="true">{visuel ?? <span className="ins-disque">{emoji}</span>}</span>
         <span className="deduit__texte">
           <strong className="deduit__valeur">{valeur}</strong>
           <span className="deduit__pourquoi">{pourquoi}</span>
         </span>
-        <button type="button" className="btn btn--petit btn--clair deduit__changer" aria-expanded={ouvert} onClick={onOuvrir}>Changer</button>
         {ouvert && (
           <span className="deduit__choix" role="radiogroup" aria-label={`Choisir : ${nom}`}>
             {choix.map((c) => (
@@ -634,9 +641,9 @@ function Pastilles({ legende, options, valeur, onChoix }: { legende: string; opt
 function Cartes(props: {
   options: Option[]; valeur?: string | null; onChoix?: (v: string) => void;
   multiple?: boolean; max?: number; valeurs?: string[]; onBascule?: (v: string) => void;
-  enfant?: boolean; petites?: boolean; liste?: boolean; duo?: boolean;
+  enfant?: boolean; petites?: boolean; liste?: boolean; duo?: boolean; compactes?: boolean;
 }) {
-  const { options, valeur, onChoix, multiple, valeurs = [], onBascule, enfant, petites, liste, duo } = props;
+  const { options, valeur, onChoix, multiple, valeurs = [], onBascule, enfant, petites, liste, duo, compactes } = props;
   const choisir = useCallback((id: string) => (multiple ? onBascule?.(id) : onChoix?.(id)), [multiple, onBascule, onChoix]);
   useEffect(() => {
     const touche = (ev: KeyboardEvent) => {
@@ -648,7 +655,7 @@ function Cartes(props: {
     window.addEventListener("keydown", touche);
     return () => window.removeEventListener("keydown", touche);
   }, [options, choisir]);
-  const classes = ["ins-cartes", enfant && "ins-cartes--enfant", petites && "ins-cartes--petites", liste && "ins-cartes--liste", duo && "ins-cartes--duo"].filter(Boolean).join(" ");
+  const classes = ["ins-cartes", enfant && "ins-cartes--enfant", petites && "ins-cartes--petites", liste && "ins-cartes--liste", duo && "ins-cartes--duo", compactes && "ins-cartes--compactes"].filter(Boolean).join(" ");
   return (
     <div className={classes} role={multiple ? "group" : "radiogroup"}>
       {options.map((o, k) => {
@@ -658,7 +665,7 @@ function Cartes(props: {
             {...(multiple ? { "aria-pressed": actif } : { role: "radio", "aria-checked": actif })}>
             {o.emoji && <span className="ins-disque" aria-hidden="true">{o.emoji}</span>}
             <span className="ins-carte__texte">
-              <span className="ins-carte__libelle">{o.libelle}</span>
+              <span className="ins-carte__libelle">{fr(o.libelle)}</span>
               {o.aide && <span className="ins-carte__aide">{o.aide}</span>}
             </span>
             {k < 9 && <kbd className="ins-touche" aria-hidden="true">{k + 1}</kbd>}

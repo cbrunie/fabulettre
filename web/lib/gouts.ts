@@ -116,7 +116,7 @@ export const RAISONS: Record<string, string> = {
   "q1:aucun": "aime ses copains et sa maison",
   "q2:chateau": "veut un château fort pour cachette",
   "q2:lune": "rêve d'une base sur la Lune",
-  "q2:toits": "se cache sur les toits d'un temple, la nuit",
+  "q2:toits": "se cache la nuit sur le toit d'un temple",
   "q2:jungle": "veut une cabane au fond de la jungle",
   "q2:cabane": "aime la cabane du jardin",
   "q4:epee": "part avec une épée en bois et une cape",
