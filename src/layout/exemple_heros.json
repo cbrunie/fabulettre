@@ -1,0 +1,12 @@
+{ "id": "leo", "prenom": "Léo", "age": 6, "classe": "CP", "niveau": "CP",
+  "niveau_description": "Déchiffre des mots simples, syllabe par syllabe",
+  "apparence": "Cheveux bruns bouclés, lunettes rondes rouges, une dent en moins",
+  "signes_distinctifs": ["lunettes rondes rouges", "dent en moins", "cheveux bruns bouclés"],
+  "caractere": "Prudent, curieux, pose mille questions",
+  "proches": [
+    {"nom": "Tom", "role": "copain, écuyer", "caractere": "Rieur, un peu gourmand"},
+    {"nom": "Moustache", "role": "chat", "caractere": "Malin, guide"},
+    {"nom": "Mme Dupuis", "role": "maîtresse, la Reine Dupuis", "caractere": "Douce et ferme"}
+  ],
+  "univers": "medieval", "style_graphique": "bd_europeenne",
+  "co_lecteurs": ["Tom"] }

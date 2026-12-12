@@ -7,3 +7,16 @@
 | Lexend (Bonnie Shaver-Troup, Thomas Jockin) | Police | SIL OFL 1.1 | Récit lu par le parent |
 | Andika (SIL International) | Police | SIL OFL 1.1 | Répliques lues par l'enfant |
 | Template Canva « Hackathon » (modèle EAHYE1VXih0) | Référence de DA | Licence Canva ; éléments de marque Mattel / Hot Wheels exclus | Inspiration de palette et de formes uniquement, aucun élément repris |
+| Jinja2 (Pallets) | Bibliothèque Python | BSD-3-Clause | Gabarits des prompts (chargés par `src/fabulettre/agents.py`) et de la lettre A4 (`src/layout/`) |
+| Playwright + Chromium (Microsoft, projet Chromium) | Outil de test | Apache 2.0 / BSD-3-Clause | Capture PNG et PDF de contrôle de la lettre A4 (non livré dans la lettre) |
+| Pictos de la lettre (visages d'avis, badge étoile, damier) | Images SVG / CSS | MIT (créées par l'équipe) | Lettre A4, aucune image tierce |
+| Feuilles de référence des héros (`brand/heros/`) | Descriptions de personnages | MIT (créées par l'équipe, d'après les fiches fictives du brief) | Prompts d'illustration ; aucune photo d'enfant réel |
+| Claude (Anthropic), modèle `TEXT_MODEL` / `REVIEW_MODEL` (défaut `claude-sonnet-5-5`) | Modèle d'IA (API) | Conditions commerciales d'Anthropic | Scénariste, Rédacteur, Adaptateur, Archiviste, Relecteur, Gardien du héros (vision) |
+| Gemini 2.5 Flash Image « Nano Banana » (Google), modèle `IMAGE_MODEL` | Modèle d'IA (API) | Conditions de l'API Gemini (Google AI Studio) | Planche de référence du héros et illustrations |
+| anthropic (SDK Python) | Bibliothèque Python | MIT | Client texte (`src/fabulettre/llm.py`) |
+| httpx (Encode) | Bibliothèque Python | BSD-3-Clause | Client REST Gemini |
+| pydantic | Bibliothèque Python | MIT | Contrats de données (`src/fabulettre/schemas.py`) |
+| Pillow | Bibliothèque Python | MIT-CMU (HPND) | Images de remplacement du mode `--mock` |
+| python-dotenv | Bibliothèque Python | BSD-3-Clause | Lecture d'un `.env` local (jamais versionné) |
+| pytest | Outil de test | MIT | Tests du pipeline (`tests/`) |
+| DejaVu Sans (police système, si présente) | Police | Licence Bitstream Vera / domaine public | Texte des images de remplacement du mode `--mock` uniquement, non distribuée |

@@ -1,0 +1,577 @@
+{
+  "_doc": {
+    "source": "Progression de l'apprentissage de la lecture en France (Éduscol, guide « Pour enseigner la lecture et l'écriture au CP », 2018 ; programmes du cycle 2 et du cycle 3). Le CP apprend les correspondances graphèmes-phonèmes une à une, des plus simples et fréquentes aux plus complexes ; en décembre, un élève de CP en connaît environ la moitié.",
+    "champs": {
+      "mots_par_phrase_max": "Longueur maximale d'une phrase du RÉCIT lu par le parent à voix haute (il doit rester clair à l'oral pour l'enfant qui écoute).",
+      "mots_par_replique_enfant_max": "Longueur maximale d'une réplique lue par l'enfant (héros ou co-lecteur).",
+      "mots_par_replique_enfant_min": "Longueur minimale conseillée : une réplique trop courte n'entraîne pas la lecture.",
+      "part_enfant_pct": "Part des mots du chapitre lus par l'enfant (répliques), en pourcentage.",
+      "nb_mots_chapitre": "Longueur totale visée du chapitre en BD (cartouches + bulles), tolérance ±15 %.",
+      "nb_repliques_enfant": "Nombre de répliques du héros dans le chapitre [min, max].",
+      "taille_police_enfant_pt": "Taille de la police des répliques de l'enfant (Andika) à l'impression.",
+      "taille_police_recit_pt": "Taille de la police du récit parent.",
+      "nb_illustrations": "Égal à cases_par_chapitre (le pipeline plafonne le nombre de scènes dessinées avec ce champ).",
+      "graphemes_autorises": "Ce que l'enfant sait déchiffrer à ce stade (repère, pas une liste fermée).",
+      "graphemes_a_eviter": "Graphèmes atomiques à bannir des répliques de l'enfant (pas du récit parent), détectés par sous-chaîne dans evals/metrics.py. Les prénoms de l'histoire et les mots-outils restent autorisés (le Relecteur en tient compte).",
+      "mots_outils_autorises": "Mots fréquents appris globalement, autorisés même s'ils contiennent un graphème à éviter.",
+      "temps_verbaux_enfant": "Temps autorisés dans les répliques.",
+      "temps_recit": "Temps conseillé pour le récit parent.",
+      "enigmes_adaptees": "Types d'énigme papier réalisables seul à ce niveau.",
+      "exemples": "Répliques modèles (bonnes) et contre-exemples (à ne pas faire).",
+      "regles_a_eviter": "Version lisible et complète des contraintes (groupes de consonnes, lettres muettes, longueur des mots…) pour les prompts.",
+      "cases_par_chapitre": "Nombre de cases de BD du chapitre (une illustration par case). Plus d'images et moins de texte aux petits niveaux.",
+      "mots_par_cartouche_max": "Longueur maximale du cartouche d'une case (texte narratif lu par le parent).",
+      "bulles_par_case_max": "Nombre maximal de bulles par case (lisibilité de la planche)."
+    },
+    "regle_avis": "Voir regles_avis : « trop_dur » applique, sur les champs listés, les valeurs du niveau précédent dans « ordre » ; « trop_facile » celles du niveau suivant. Le CP a un niveau d'appui CP_debut pour l'avis « trop_dur ». Le CM2 n'a pas de niveau au-dessus : « trop_facile » y augmente nb_mots_chapitre et part_enfant_pct de 15 %."
+  },
+  "ordre": [
+    "CP_debut",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2"
+  ],
+  "regles_avis": {
+    "delta": {
+      "trop_dur": -1,
+      "parfait": 0,
+      "trop_facile": 1
+    },
+    "ajustement_borne": [
+      -1,
+      1
+    ],
+    "calcul": "ajustement = borne(ajustement_precedent + delta[avis]). Niveau appliqué = ordre[index(niveau du héros) + ajustement]. Si l'avis est absent, l'ajustement précédent est conservé.",
+    "champs_concernes": [
+      "mots_par_replique_enfant_max",
+      "mots_par_replique_enfant_min",
+      "part_enfant_pct",
+      "nb_mots_chapitre",
+      "nb_repliques_enfant",
+      "taille_police_enfant_pt",
+      "taille_police_recit_pt",
+      "nb_illustrations",
+      "graphemes_autorises",
+      "graphemes_a_eviter",
+      "temps_verbaux_enfant",
+      "enigmes_adaptees",
+      "cases_par_chapitre",
+      "mots_par_cartouche_max",
+      "bulles_par_case_max"
+    ],
+    "champs_jamais_concernes": [
+      "maturité de l'intrigue",
+      "humour",
+      "suspense",
+      "âge des personnages"
+    ],
+    "pourquoi": "Un enfant qui trouve la lettre trop dure reste un enfant de son âge : on simplifie ce qu'il lit, jamais l'histoire. Un enfant de CM1 ne doit pas recevoir une histoire de bébé."
+  },
+  "niveaux": {
+    "CP_debut": {
+      "description": "Niveau d'appui pour un CP qui a trouvé la lettre trop dure. Syllabes simples consonne-voyelle uniquement.",
+      "mots_par_phrase_max": 14,
+      "mots_par_replique_enfant_min": 2,
+      "mots_par_replique_enfant_max": 4,
+      "part_enfant_pct": 10,
+      "nb_mots_chapitre": 260,
+      "nb_repliques_enfant": [
+        5,
+        7
+      ],
+      "taille_police_enfant_pt": 24,
+      "taille_police_recit_pt": 13,
+      "nb_illustrations": 10,
+      "graphemes_autorises": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u",
+        "é",
+        "l",
+        "r",
+        "m",
+        "s",
+        "f",
+        "v",
+        "ch",
+        "p",
+        "t",
+        "n",
+        "d",
+        "b",
+        "j",
+        "c dur (ca, co, cu, c final)",
+        "ou",
+        "on",
+        "e muet final",
+        "s du pluriel"
+      ],
+      "graphemes_a_eviter": [
+        "oi",
+        "an",
+        "am",
+        "en",
+        "em",
+        "in",
+        "im",
+        "ain",
+        "ein",
+        "au",
+        "eau",
+        "eu",
+        "œu",
+        "ai",
+        "ei",
+        "è",
+        "ê",
+        "gn",
+        "ill",
+        "oin",
+        "ien",
+        "tion",
+        "ph",
+        "ç",
+        "ce",
+        "ci",
+        "ge",
+        "gi",
+        "x",
+        "w",
+        "k",
+        "y"
+      ],
+      "regles_a_eviter": [
+        "oi",
+        "an/en/am/em",
+        "in/ain/ein/im/un",
+        "au/eau",
+        "eu/œu",
+        "ai/ei/è/ê",
+        "gn",
+        "ill/ail/eil/euil/ouil",
+        "oin",
+        "ien",
+        "tion",
+        "ph",
+        "qu (hors mots-outils)",
+        "c et g doux (ce, ci, ge, gi)",
+        "x",
+        "w",
+        "k",
+        "y entre voyelles",
+        "consonnes doubles",
+        "groupes de consonnes (bl, cr, str, tr…)",
+        "lettres muettes finales autres que e et s"
+      ],
+      "mots_outils_autorises": [
+        "le",
+        "la",
+        "les",
+        "un",
+        "une",
+        "et",
+        "est",
+        "il",
+        "elle",
+        "on",
+        "je",
+        "tu",
+        "a",
+        "as",
+        "de",
+        "du",
+        "à",
+        "là",
+        "y",
+        "c'est",
+        "pas",
+        "qui",
+        "oui",
+        "non",
+        "va",
+        "vu",
+        "moi",
+        "toi"
+      ],
+      "temps_verbaux_enfant": [
+        "présent",
+        "impératif"
+      ],
+      "temps_recit": "présent de narration",
+      "enigmes_adaptees": [
+        "code_secret à 3 symboles donnant un mot de 3 lettres",
+        "syllabes_melangees : remettre 2 syllabes dans l'ordre (mo-to)",
+        "devinette à 2 indices dont la réponse est un mot simple de l'histoire"
+      ],
+      "exemples": {
+        "bons": [
+          "On y va !",
+          "Tu as vu ?",
+          "Pas si vite, Moustache !",
+          "Une perle !",
+          "Qui est là ?",
+          "Chut !"
+        ],
+        "a_eviter": [
+          "Attends-moi, j'arrive ! (an, consonnes doubles)",
+          "Il fait vraiment trop noir ici. (trop long, oi, ai)",
+          "Regarde, une couronne brillante ! (gr, ou+ill, an)"
+        ]
+      },
+      "cases_par_chapitre": 10,
+      "mots_par_cartouche_max": 35,
+      "bulles_par_case_max": 2
+    },
+    "CP": {
+      "description": "CP à mi-année : déchiffre des mots simples syllabe par syllabe, connaît les graphèmes les plus fréquents.",
+      "mots_par_phrase_max": 15,
+      "mots_par_replique_enfant_min": 2,
+      "mots_par_replique_enfant_max": 6,
+      "part_enfant_pct": 15,
+      "nb_mots_chapitre": 320,
+      "nb_repliques_enfant": [
+        6,
+        9
+      ],
+      "taille_police_enfant_pt": 22,
+      "taille_police_recit_pt": 13,
+      "nb_illustrations": 10,
+      "graphemes_autorises": [
+        "voyelles a e i o u y é è",
+        "l r m s f v ch j p t d n b",
+        "ou",
+        "on",
+        "oi",
+        "an/en",
+        "e muet final",
+        "s du pluriel",
+        "groupes simples pr, tr, br, pl, bl"
+      ],
+      "graphemes_a_eviter": [
+        "in",
+        "im",
+        "ain",
+        "ein",
+        "au",
+        "eau",
+        "eu",
+        "œu",
+        "gn",
+        "ill",
+        "oin",
+        "ien",
+        "tion",
+        "ph",
+        "ç",
+        "ce",
+        "ci",
+        "ge",
+        "gi",
+        "x",
+        "w",
+        "y"
+      ],
+      "regles_a_eviter": [
+        "in/ain/ein/im",
+        "au/eau",
+        "eu/œu",
+        "gn",
+        "ill/ail/eil/euil/ouil",
+        "oin",
+        "ien",
+        "tion",
+        "ph",
+        "c et g doux (ce, ci, ge, gi, ç)",
+        "x",
+        "w",
+        "y entre voyelles (crayon)",
+        "lettres muettes finales autres que e, s et t des mots-outils",
+        "-ent muet des verbes au pluriel",
+        "mots de plus de 3 syllabes"
+      ],
+      "mots_outils_autorises": [
+        "le",
+        "la",
+        "les",
+        "un",
+        "une",
+        "des",
+        "et",
+        "est",
+        "il",
+        "elle",
+        "on",
+        "je",
+        "tu",
+        "nous",
+        "a",
+        "as",
+        "de",
+        "du",
+        "à",
+        "là",
+        "y",
+        "c'est",
+        "pas",
+        "ne",
+        "qui",
+        "que",
+        "oui",
+        "non",
+        "moi",
+        "toi",
+        "avec",
+        "dans",
+        "sur",
+        "vite",
+        "aussi"
+      ],
+      "temps_verbaux_enfant": [
+        "présent",
+        "impératif"
+      ],
+      "temps_recit": "présent de narration ou passé composé",
+      "enigmes_adaptees": [
+        "code_secret à symboles (mot de 3 à 5 lettres)",
+        "syllabes_melangees (3 syllabes)",
+        "mots_meles 3x4 avec 2 mots de l'histoire",
+        "devinette à 3 indices"
+      ],
+      "exemples": {
+        "bons": [
+          "On va en bas !",
+          "Moi, je passe avant toi !",
+          "C'est une porte !",
+          "Tom, ton bouclier !",
+          "Il y a du bruit…"
+        ],
+        "a_eviter": [
+          "Je crois que j'entends quelqu'un. (oi, en, qu, lettres muettes)",
+          "Fantastique ! (4 syllabes, qu)"
+        ]
+      },
+      "cases_par_chapitre": 10,
+      "mots_par_cartouche_max": 40,
+      "bulles_par_case_max": 2
+    },
+    "CE1": {
+      "description": "Lit des phrases courtes, lentement. Le code est presque maîtrisé, la fluidité reste fragile.",
+      "mots_par_phrase_max": 16,
+      "mots_par_replique_enfant_min": 3,
+      "mots_par_replique_enfant_max": 9,
+      "part_enfant_pct": 25,
+      "nb_mots_chapitre": 420,
+      "nb_repliques_enfant": [
+        7,
+        11
+      ],
+      "taille_police_enfant_pt": 20,
+      "taille_police_recit_pt": 12,
+      "nb_illustrations": 9,
+      "graphemes_autorises": [
+        "tous les graphèmes courants",
+        "ill, ail, eil, gn, au, eau, eu, in, ain"
+      ],
+      "graphemes_a_eviter": [
+        "ph",
+        "tion",
+        "œu",
+        "oeu"
+      ],
+      "regles_a_eviter": [
+        "ph",
+        "tion prononcé « sion »",
+        "x prononcé « gz » ou « ss »",
+        "ch prononcé « k » (chorale)",
+        "-ent muet en fin de verbe dans plus d'une réplique sur trois",
+        "mots de plus de 4 syllabes",
+        "mots rares sans aide de l'image"
+      ],
+      "mots_outils_autorises": [
+        "tous les mots-outils du CP",
+        "parce que",
+        "toujours",
+        "maintenant",
+        "beaucoup",
+        "peut-être"
+      ],
+      "temps_verbaux_enfant": [
+        "présent",
+        "impératif",
+        "futur proche",
+        "passé composé"
+      ],
+      "temps_recit": "présent de narration ou passé composé",
+      "enigmes_adaptees": [
+        "code_secret par symboles (message de 2 à 4 mots)",
+        "mots_meles de 4 mots",
+        "charade simple en 2 parties",
+        "message_cache (1re lettre de chaque ligne)"
+      ],
+      "exemples": {
+        "bons": [
+          "Accroche-toi, Lina, on décolle !",
+          "C'est moi la capitaine, d'accord ?",
+          "Biscuit, tu sens quelque chose ?"
+        ],
+        "a_eviter": [
+          "Extraordinaire, une civilisation extraterrestre ! (mots de 5 syllabes et plus)"
+        ]
+      },
+      "cases_par_chapitre": 9,
+      "mots_par_cartouche_max": 50,
+      "bulles_par_case_max": 3
+    },
+    "CE2": {
+      "description": "Lit couramment des textes courts ; la compréhension de phrases longues se construit.",
+      "mots_par_phrase_max": 18,
+      "mots_par_replique_enfant_min": 3,
+      "mots_par_replique_enfant_max": 12,
+      "part_enfant_pct": 35,
+      "nb_mots_chapitre": 520,
+      "nb_repliques_enfant": [
+        8,
+        12
+      ],
+      "taille_police_enfant_pt": 18,
+      "taille_police_recit_pt": 12,
+      "nb_illustrations": 8,
+      "graphemes_autorises": [
+        "tous"
+      ],
+      "graphemes_a_eviter": [],
+      "regles_a_eviter": [
+        "mots de plus de 5 syllabes",
+        "plus d'un mot rare par réplique",
+        "phrases avec subordonnée dans les répliques"
+      ],
+      "mots_outils_autorises": [
+        "tous"
+      ],
+      "temps_verbaux_enfant": [
+        "présent",
+        "impératif",
+        "futur",
+        "passé composé",
+        "imparfait"
+      ],
+      "temps_recit": "passé composé et imparfait, ou présent de narration",
+      "enigmes_adaptees": [
+        "code_secret alphabet décalé (A=B)",
+        "charade en 3 parties",
+        "mots_meles de 6 mots",
+        "message à l'envers (à lire de droite à gauche)"
+      ],
+      "exemples": {
+        "bons": [
+          "Zoé, si on ouvre le rouleau, on ne peut plus reculer.",
+          "Attends, j'ai une idée complètement folle !"
+        ],
+        "a_eviter": [
+          "Il est indispensable de procéder méthodiquement. (registre adulte, mots longs)"
+        ]
+      },
+      "cases_par_chapitre": 8,
+      "mots_par_cartouche_max": 65,
+      "bulles_par_case_max": 3
+    },
+    "CM1": {
+      "description": "Lit seule des textes courts ; bute encore sur les mots longs et rares.",
+      "mots_par_phrase_max": 20,
+      "mots_par_replique_enfant_min": 4,
+      "mots_par_replique_enfant_max": 15,
+      "part_enfant_pct": 45,
+      "nb_mots_chapitre": 620,
+      "nb_repliques_enfant": [
+        9,
+        14
+      ],
+      "taille_police_enfant_pt": 16,
+      "taille_police_recit_pt": 12,
+      "nb_illustrations": 7,
+      "graphemes_autorises": [
+        "tous"
+      ],
+      "graphemes_a_eviter": [],
+      "regles_a_eviter": [
+        "plus de deux mots de 4 syllabes ou plus par réplique",
+        "mot long ou rare sans indice dans la phrase ou l'image"
+      ],
+      "mots_outils_autorises": [
+        "tous"
+      ],
+      "temps_verbaux_enfant": [
+        "tous les temps de l'indicatif courants, conditionnel présent"
+      ],
+      "temps_recit": "passé simple et imparfait possibles, ou présent de narration",
+      "enigmes_adaptees": [
+        "code_secret par chiffres (A=1)",
+        "message caché (1re lettre de chaque ligne)",
+        "carte au trésor avec coordonnées",
+        "énigme logique à 3 indices"
+      ],
+      "exemples": {
+        "bons": [
+          "Malo, tiens ta lampe bien droite, je vois quelque chose qui brille !",
+          "Mamie, tu savais que cette grotte existait, avoue !"
+        ],
+        "a_eviter": [
+          "Cette concrétion calcaire est particulièrement impressionnante. (trois mots longs sans aide)"
+        ]
+      },
+      "cases_par_chapitre": 7,
+      "mots_par_cartouche_max": 85,
+      "bulles_par_case_max": 3
+    },
+    "CM2": {
+      "description": "Lecteur autonome ; on travaille l'endurance, le vocabulaire et l'implicite.",
+      "mots_par_phrase_max": 22,
+      "mots_par_replique_enfant_min": 4,
+      "mots_par_replique_enfant_max": 18,
+      "part_enfant_pct": 55,
+      "nb_mots_chapitre": 760,
+      "nb_repliques_enfant": [
+        10,
+        16
+      ],
+      "taille_police_enfant_pt": 14,
+      "taille_police_recit_pt": 12,
+      "nb_illustrations": 6,
+      "graphemes_a_eviter": [],
+      "regles_a_eviter": [
+        "vocabulaire technique non expliqué"
+      ],
+      "graphemes_autorises": [
+        "tous"
+      ],
+      "mots_outils_autorises": [
+        "tous"
+      ],
+      "temps_verbaux_enfant": [
+        "tous"
+      ],
+      "temps_recit": "passé simple et imparfait",
+      "enigmes_adaptees": [
+        "code de César",
+        "énigme logique à 4 indices",
+        "message en morse simplifié",
+        "carte avec boussole"
+      ],
+      "exemples": {
+        "bons": [
+          "Statistiquement, on a une chance sur mille… mais avec Papi Jo, les statistiques ne marchent jamais."
+        ],
+        "a_eviter": [
+          "Phrases de plus de 18 mots dans une réplique"
+        ]
+      },
+      "cases_par_chapitre": 6,
+      "mots_par_cartouche_max": 110,
+      "bulles_par_case_max": 3
+    }
+  }
+}

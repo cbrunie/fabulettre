@@ -10,6 +10,7 @@ import base64
 import json
 import os
 import re
+import threading
 import time
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -82,14 +83,18 @@ class Appel:
 @dataclass
 class Compteur:
     appels: list[Appel] = field(default_factory=list)
+    _verrou: threading.Lock = field(default_factory=threading.Lock, repr=False, compare=False)
 
-    def ajouter(self, appel: Appel) -> None:
-        self.appels.append(appel)
+    def ajouter(self, appel: Appel) -> None:  # appelé depuis le pool d'images : protégé
+        with self._verrou:
+            self.appels.append(appel)
 
     def totaux(self, depuis: int = 0) -> dict:
         a = self.appels[depuis:]
         return {
             "cout_eur": round(sum(x.cout_eur for x in a), 4),
+            "cout_texte_eur": round(sum(x.cout_eur for x in a if x.type != "image"), 4),
+            "cout_images_eur": round(sum(x.cout_eur for x in a if x.type == "image"), 4),
             "duree_s": round(sum(x.duree_s for x in a), 2),
             "appels_ia": len(a),
             "tokens": {"entree": sum(x.tokens_entree for x in a), "sortie": sum(x.tokens_sortie for x in a)},

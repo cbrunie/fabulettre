@@ -5,27 +5,41 @@
   "classe": "CE1",
   "niveau": "CE1",
   "niveau_description": "Lit couramment, mais se décourage vite",
-  "apparence": "Garçon de 7 ans, cheveux blonds courts et ébouriffés, pansement sur le genou droit, sweat à capuche vert (capuche relevée en mode ninja), ceinture de tissu blanche de jeune ninja.",
-  "signes_distinctifs": ["sweat à capuche vert", "pansement sur le genou droit", "cheveux blonds courts", "ceinture blanche de jeune ninja"],
+  "apparence": "Garçon de 7 ans, cheveux blonds courts en petits épis avec une mèche sur le front, pansement beige en croix sur le genou gauche (toujours découvert), sweat à capuche vert pomme. En ninja : ceinture noire nouée sur le côté, pantalon gris retroussé au-dessus des genoux, sandales ; jamais de masque.",
+  "signes_distinctifs": [
+    "cheveux blonds courts en épis",
+    "pansement sur le genou gauche",
+    "sweat à capuche vert"
+  ],
   "caractere": "Rêveur, inventif, ami des animaux",
   "proches": [
     {
       "nom": "Zoé",
       "role": "copine, ninja du même dojo",
-      "caractere": "Pratique et impatiente : veut tout savoir tout de suite. Championne de grimpe et de nœuds. Rit très fort, puis fait « chut » à tout le monde. Trouve que les idées de Sacha sont folles… et finit toujours par les adorer.",
-      "apparence": "Fille de 7 ans, cheveux châtains en deux macarons, bandeau violet sur le front, genouillères rouges, corde enroulée à l'épaule.",
-      "signes_distinctifs": ["deux macarons châtains", "bandeau violet", "corde enroulée à l'épaule"],
+      "caractere": "Pratique et impatiente : veut tout savoir tout de suite. Dessine tout ce qu'elle voit dans son carnet de croquis (plans, traces, visages). Rit très fort, puis fait « chut » à tout le monde. Trouve que les idées de Sacha sont folles… et finit toujours par les adorer.",
+      "apparence": "Fille de 7 ans, peau brun foncé, cheveux crépus en deux gros macarons, kimono d'entraînement violet, grand sourire, carnet de croquis à la main.",
+      "signes_distinctifs": [
+        "deux gros macarons",
+        "kimono violet",
+        "carnet de croquis"
+      ],
       "niveau": "CE1"
     },
     {
       "nom": "Biscuit",
       "role": "chien de Sacha",
       "caractere": "Un peu peureux mais au flair infaillible. Aboie quand il a peur, remue toute la queue quand il est fier. Ferait n'importe quoi pour un biscuit (d'où son nom). Comprend tout ce que dit Sacha.",
-      "apparence": "Petit chien beige aux oreilles tombantes, tache brune autour de l'œil gauche, foulard rouge noué au cou.",
-      "signes_distinctifs": ["tache brune autour de l'œil gauche", "foulard rouge", "oreilles tombantes"]
+      "apparence": "Petit chien beige clair aux oreilles tombantes marron, tache marron autour de l'œil droit, foulard rouge noué au cou.",
+      "signes_distinctifs": [
+        "tache marron autour de l'œil droit",
+        "foulard rouge",
+        "oreilles tombantes marron"
+      ]
     }
   ],
   "univers": "ninja",
   "style_graphique": "manga",
-  "co_lecteurs": ["Zoé"]
+  "co_lecteurs": [
+    "Zoé"
+  ]
 }

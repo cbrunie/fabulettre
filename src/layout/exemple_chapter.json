@@ -1,0 +1,98 @@
+{
+  "titre": "Le secret de la trappe",
+  "accroche": "Sous la tour, une petite lumière brille dans le noir…",
+  "blocs": [
+    {
+      "voix": "parent",
+      "texte": "Le chevalier Léo soulève la trappe. Elle grince très fort : crrriii ! Un vieil escalier de pierre descend dans le noir. Moustache est déjà en bas. Ses yeux verts brillent comme deux lampes."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Léo",
+      "texte": "On y va ?"
+    },
+    {
+      "voix": "parent",
+      "texte": "Tom serre son bouclier en bois. Il n'aime pas trop le noir, mais il ne laisse jamais son ami tout seul."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Tom",
+      "lecteur": "Tom",
+      "texte": "Je te suis !"
+    },
+    {
+      "voix": "parent",
+      "texte": "Marche après marche, les deux amis descendent. Au fond, ils trouvent une salle ronde. Sur le sol, il y a des traces de pas toutes petites… et une plume dorée."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Léo",
+      "texte": "Une plume ! À qui est-elle ?"
+    },
+    {
+      "voix": "parent",
+      "texte": "Moustache renifle la plume. Puis il miaule et file vers une petite porte bleue, tout au fond de la salle. Derrière la porte, quelqu'un chante doucement."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Léo",
+      "texte": "Chut ! Tu as vu ?"
+    },
+    {
+      "voix": "parent",
+      "texte": "Par le trou de la serrure, Léo voit briller quelque chose de rond et de doré. On dirait… la couronne de la Reine Dupuis !"
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "ill-1",
+      "scene": "Léo et Tom descendent l'escalier sous la tour, Moustache les attend en bas, ses yeux verts brillent.",
+      "prompt": "",
+      "fichier": "out/leo/ch4/ill-1.png"
+    },
+    {
+      "id": "ill-2",
+      "scene": "Léo regarde par le trou de la serrure d'une petite porte bleue ; une plume dorée sur le sol.",
+      "prompt": "",
+      "fichier": "out/leo/ch4/ill-2.png"
+    }
+  ],
+  "options_suite": [
+    "Ouvrir la porte bleue",
+    "Aller chercher la Reine"
+  ],
+  "enigme": {
+    "type": "code_secret",
+    "consigne": "Qui a trouvé la plume ? Change chaque chiffre en lettre : 1 = A, 2 = C, 3 = H, 4 = T.",
+    "contenu": "2  3  1  4",
+    "solution": "CHAT"
+  },
+  "memoire": {
+    "resume": "…",
+    "faits_etablis": [],
+    "personnages": [],
+    "objets": [],
+    "lieux": [],
+    "fils_ouverts": [
+      "Qui chante derrière la porte bleue ?"
+    ],
+    "niveau_courant": {
+      "niveau": "CP",
+      "ajustement": -1
+    }
+  },
+  "evaluation": {
+    "score": 84,
+    "criteres": {},
+    "remarques": []
+  },
+  "generation": {
+    "iterations": [],
+    "iteration_retenue": 1,
+    "statut": "pret_a_relire",
+    "cout_eur": 0.0,
+    "duree_s": 0,
+    "appels_ia": 0
+  }
+}
