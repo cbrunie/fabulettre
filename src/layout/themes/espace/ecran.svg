@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="none">
+  <!-- Écran de bord HUD (MIT, creative-director) : fond de l'énigme du thème espace -->
+  <rect x="0" y="0" width="400" height="240" fill="#F0FBFC"/>
+  <g stroke="#BDEFF2" stroke-width="1.5">
+    <path d="M0 40 H400 M0 80 H400 M0 120 H400 M0 160 H400 M0 200 H400 M50 0 V240 M100 0 V240 M150 0 V240 M200 0 V240 M250 0 V240 M300 0 V240 M350 0 V240"/>
+  </g>
+  <g fill="none" stroke="#18C8D0" stroke-width="6" stroke-linecap="square">
+    <path d="M14 44 V14 H44 M356 14 H386 V44 M386 196 V226 H356 M44 226 H14 V196"/>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 40">
+  <!-- Barre HUD de cockpit (MIT, creative-director) : ornement d'en-tête du thème espace -->
+  <g fill="none" stroke="#04070A" stroke-width="2.5" stroke-linecap="round">
+    <path d="M6 8 H2 V32 H6 M394 8 H398 V32 H394"/>
+    <path d="M30 20 H150 M250 20 H370" stroke="#18C8D0" stroke-width="3"/>
+    <path d="M40 14 V26 M60 16 V24 M80 14 V26 M100 16 V24 M120 14 V26 M280 14 V26 M300 16 V24 M320 14 V26 M340 16 V24 M360 14 V26"/>
+  </g>
+  <circle cx="200" cy="20" r="15" fill="#FFFFFF" stroke="#04070A" stroke-width="2.5"/>
+  <circle cx="200" cy="20" r="8" fill="none" stroke="#18C8D0" stroke-width="2"/>
+  <path d="M200 20 L211 10" stroke="#04070A" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="193" cy="25" r="2.5" fill="#FF5F00"/>
+  <path d="M165 20 l6 -5 v10z M235 20 l-6 -5 v10z" fill="#FCDB01" stroke="#04070A" stroke-width="1.5"/>
+</svg>

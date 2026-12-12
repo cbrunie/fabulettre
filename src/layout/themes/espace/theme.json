@@ -1,0 +1,10 @@
+{
+  "nom": "Espace",
+  "univers": ["espace", "space", "galaxie", "fusee", "planetes"],
+  "textes": {
+    "surtitre": "Les aventures de la capitaine",
+    "titre_choix": "Cap sur quelle mission ?",
+    "titre_enigme": "Code",
+    "retour": "Montre tes réponses à ton parent : il envoie le message au vaisseau, et la lettre suivante décolle !"
+  }
+}

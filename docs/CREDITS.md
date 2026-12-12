@@ -20,3 +20,4 @@
 | python-dotenv | Bibliothèque Python | BSD-3-Clause | Lecture d'un `.env` local (jamais versionné) |
 | pytest | Outil de test | MIT | Tests du pipeline (`tests/`) |
 | DejaVu Sans (police système, si présente) | Police | Licence Bitstream Vera / domaine public | Texte des images de remplacement du mode `--mock` uniquement, non distribuée |
+| taste-skill (Leonxlnx), références de design uniquement | Guide de design (skill) | MIT | `.claude/skills/taste-ui/` : exigence de goût des interfaces |
