@@ -95,7 +95,7 @@ def main() -> None:
                 ratio = c.get("format") or FORMAT_PAR_DEFAUT
                 scene = {"id": ill, "scene": case["scene"], "cadrage": case.get("cadrage"),
                          "personnages": case.get("personnages", [])}
-                refs = [{"fichier": fiche, "role": f"reference sheet of {h['prenom']} (the hero): copy his face, hair, glasses and outfit exactly"}]
+                refs = [{"fichier": fiche, "role": f"reference sheet of {h['prenom']} (the hero): copy the face, hair, distinctive features and outfit exactly"}]
                 for p in proches_de(art, scene):
                     if p["nom"] in fiches_proches:
                         refs.append({"fichier": fiches_proches[p["nom"]], "role": f"reference sheet of {p['nom']}"})
