@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FicheHeros",
+  "description": "Fiche héros produite par le QCM d'entrée (parent + enfant). Aucune donnée réelle obligatoire, aucune photo.",
+  "type": "object",
+  "required": ["id_heros","prenom","age","classe","niveau_lecture","apparence","caractere","univers","style_graphique","lecteurs","a_eviter","intensite","prompt_reference_visuel"],
+  "properties": {
+    "id_heros": {"type":"string","description":"identifiant pseudonyme, ex. H-2026-0042"},
+    "prenom": {"type":"string","maxLength":20},
+    "type_prenom": {"enum":["prenom","surnom","invente"]},
+    "age": {"type":"integer","minimum":6,"maximum":12},
+    "classe": {"enum":["CP","CE1","CE2","CM1","CM2","6e"]},
+    "niveau_lecture": {"type":"object","required":["code","description"],
+      "properties":{"code":{"enum":["N1","N2","N3","N4"]},"description":{"type":"string"}}},
+    "apparence": {"type":"object","properties":{
+      "cheveux":{"type":"object","properties":{"forme":{"type":"string"},"couleur":{"type":"string"}}},
+      "teinte_peau":{"enum":["tres_claire","claire","doree","mate","brune","foncee",null]},
+      "signes_distinctifs":{"type":"array","items":{"type":"string"},"maxItems":2}}},
+    "objet_fetiche": {"type":"string"},
+    "caractere": {"type":"array","items":{"type":"string"},"minItems":2,"maxItems":2},
+    "univers": {"type":"object","properties":{"code":{"enum":["medieval","espace","ninja","pirates","foret_magique","dinosaures","detectives","vie_quotidienne","autre"]},"libelle":{"type":"string"}}},
+    "style_graphique": {"type":"object","properties":{"code":{"enum":["bd_euro","comic_us","manga","aquarelle","cartoon"]},"libelle":{"type":"string"}}},
+    "compagnon": {"type":["object","null"],"properties":{"espece":{"type":"string"},"nom":{"type":"string"},"est_reel":{"type":"boolean"}}},
+    "proches": {"type":"array","maxItems":3,"items":{"type":"object","required":["nom","role"],
+      "properties":{"nom":{"type":"string"},"role":{"type":"string"},"place":{"enum":["aide","rigolo","surprise"]}}}},
+    "mission": {"type":"string"},
+    "lecteurs": {"type":"array","minItems":1,"items":{"type":"object","required":["role","niveau_code"],
+      "properties":{"role":{"type":"string"},"age":{"type":["integer","null"]},"niveau_code":{"enum":["N1","N2","N3","N4","adulte"]},"part":{"type":"string"}}}},
+    "a_eviter": {"type":"array","items":{"type":"string"}},
+    "intensite": {"enum":["douce","aventure","frissons_legers"]},
+    "prompt_reference_visuel": {"type":"string","description":"phrase en anglais, stable, réutilisée telle quelle dans chaque prompt Gemini ; jamais le prénom"},
+    "meta": {"type":"object","properties":{"canal":{"enum":["papier","web"]},"date":{"type":"string","format":"date"},"alerte_niveau":{"type":"boolean"}}}
+  }
+}

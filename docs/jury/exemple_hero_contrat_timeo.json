@@ -1,0 +1,12 @@
+{ "id": "timeo", "prenom": "Timéo", "age": 8, "classe": "CE2", "niveau": "CE2",
+  "niveau_description": "Lit des phrases courtes seul, bute sur les mots longs, se fatigue après quelques lignes",
+  "apparence": "Cheveux bruns courts en épis, peau mate, petit pansement sur le nez, sweat à capuche vert, bandeau vert de ninja",
+  "signes_distinctifs": ["pansement sur le nez", "sweat à capuche vert", "bandeau vert de ninja"],
+  "caractere": "Drôle, courageux",
+  "proches": [
+    {"nom": "Mamie Lise", "role": "grand-mère, maître du dojo", "caractere": "sage et drôle"},
+    {"nom": "Romane", "role": "petite sœur, apprentie ninja", "caractere": "a parfois la bonne idée"},
+    {"nom": "Pistache", "role": "chat, compagnon chat-ninja", "caractere": "flaire les pièges"}
+  ],
+  "univers": "ninja", "style_graphique": "manga",
+  "co_lecteurs": [] }
