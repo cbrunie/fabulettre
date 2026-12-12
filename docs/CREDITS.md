@@ -31,4 +31,5 @@
 | @types/node, @types/react, @types/react-dom (DefinitelyTyped) | Outil de développement | MIT | Types de `web/` |
 | Noto Color Emoji (Google), ou les emoji du système | Pictos | SIL OFL 1.1 (selon la police de l'appareil) | Pictos des choix du formulaire, rendus par la police emoji de l'appareil ; aucune image embarquée |
 | Pictos SVG du formulaire et du backoffice (vignettes de style, portrait du héros, drapeau, damier) | Images SVG / CSS | MIT (créées par l'équipe) | `web/components/Pictos.tsx` ; aucune photo |
+| Illustrations du formulaire, de la vitrine et des lettres de démo (`web/public/img/form/`, `out/demo/`), générées à la main avec Gemini « Nano Banana » à partir des prompts de `scripts/tous_les_prompts.py` | Images PNG / WEBP générées par IA | Conditions de l'API Gemini (Google) ; prompts et personnages : MIT (créés par l'équipe) | Personnages inventés uniquement (héros de démo, enfant-modèle, bolide original sans marque), aucune photo, aucun texte dans l'image |
 | Skill taste-ui, adapté de taste-skill (Leonxlnx) | Guide de conception | MIT | Règles de mouvement, cartes, textes appliquées à `web/` |

@@ -72,7 +72,7 @@ def main() -> None:
 
     fiche = f"00_fiche_{a.heros}.png"
     fichiers[f"prompts/00_fiche_{a.heros}.txt"] = entete(f"Planche de référence de {h['prenom']} (À FAIRE EN PREMIER)",
-                                                         fiche, [], "1:1") + eq.rendre("art/fiche_heros.md", art, donnees=False)
+                                                         fiche, [], "16:9") + eq.rendre("art/fiche_heros.md", art, donnees=False)
     manifeste["images"].append({"fichier": fiche, "role": "fiche_heros"})
 
     fiches_proches = {}
@@ -80,7 +80,7 @@ def main() -> None:
         nom = f"0{i}_fiche_{slug(p['nom'])}.png"
         fiches_proches[p["nom"]] = nom
         fichiers[f"prompts/0{i}_fiche_{slug(p['nom'])}.txt"] = entete(f"Planche de référence : {p['nom']}", nom,
-                                                                      [], "1:1") + prompt_fiche_proche(p, art)
+                                                                      [], "16:9") + prompt_fiche_proche(p, art)
         manifeste["images"].append({"fichier": nom, "role": "fiche_proche", "nom": p["nom"]})
 
     for spec in a.chapitre:

@@ -24,7 +24,7 @@ import rendu  # noqa: E402
 
 EXT = {".png", ".jpg", ".jpeg", ".webp"}
 FORM = ROOT / "web" / "public" / "img" / "form"
-COTE_MAX = {"1:1": 512}  # vignettes affichées à 120-200 px : 512 px suffit (écrans 2x) ; le reste à 1200 px
+COTE_MAX = {"1:1": 512, "16:9": 1600}  # vignettes à 120-200 px : 512 px (écrans 2x) ; bannière vitrine 1600 px ; le reste 1200 px
 
 
 def cibles_formulaire() -> dict[str, tuple[str, str]]:
