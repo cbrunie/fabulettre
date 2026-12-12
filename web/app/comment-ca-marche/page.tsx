@@ -164,7 +164,7 @@ export default function CommentCaMarche() {
 
       <section className="vt-section vt-section--orange" aria-labelledby="ccm-fin">
         <div className="vt-wrap ccm-fin">
-          <h2 id="ccm-fin" className="titre titre--contour vt-h2">Sa première lettre pour 1 €</h2>
+          <h2 id="ccm-fin" className="titre titre--contour vt-h2">Sa première lettre pour 1 €</h2>
           <div className="vt-actions">
             <Link href={CTA.href} className="btn btn--jaune">{CTA.libelle}</Link>
             <Link href="/tarifs" className="vt-lien">Voir les tarifs</Link>
