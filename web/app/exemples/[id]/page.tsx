@@ -7,7 +7,7 @@ import { Apparition, CarteVivante } from "@/components/vitrine/Mouvement";
 import { CTA } from "@/components/vitrine/donnees";
 
 /** Lettres publiées dans /public/lettres/<id>/ (page A4 + illustrations). */
-const LETTRES: Record<string, { heros: string; titre: string; accroche: string; contexte: string; pages: number; pdf?: { href: string; nom: string; poids: string }; cases: { n: number; alt: string }[] }> = {
+const LETTRES: Record<string, { heros: string; titre: string; accroche: string; contexte: string; pages: number; pdf?: { href: string; nom: string; poids: string }; autre?: { href: string; libelle: string }; cases: { n: number; alt: string }[] }> = {
   "leo-ch4": {
     heros: "Léo",
     titre: "Le tunnel aux perles d'or",
@@ -16,6 +16,7 @@ const LETTRES: Record<string, { heros: string; titre: string; accroche: string; 
       "Léo, 6 ans, en CP. Chapitre 4 de sa saison médiévale. Il avait choisi de descendre par la trappe et trouvé la lettre précédente trop dure.",
     pages: 4,
     pdf: { href: "/lettres/leo-ch4/lettre-leo-ch4.pdf", nom: "Fabulettre-Leo-lettre-4.pdf", poids: "1,9 Mo" },
+    autre: { href: "/exemples/leo-ch4-opt2", libelle: "Et s'il avait choisi de prévenir la Reine ? Lire l'autre lettre" },
     cases: [
       { n: 1, alt: "Tom ouvre la trappe ; Léo regarde le trou noir d'un air méfiant" },
       { n: 3, alt: "Tom tombé en bas de l'escalier, son bouclier sur la tête comme un chapeau" },
@@ -23,6 +24,24 @@ const LETTRES: Record<string, { heros: string; titre: string; accroche: string; 
       { n: 6, alt: "Léo plié de rire pendant que Moustache gratte la terre" },
       { n: 8, alt: "Léo accroupi ramasse une route de perles d'or dans le tunnel" },
       { n: 10, alt: "Léo et Tom figés devant la petite porte ronde dont la poignée tourne" },
+    ],
+  },
+  "leo-ch4-opt2": {
+    heros: "Léo",
+    titre: "Le sourcil de la Reine",
+    accroche: "Un sourcil levé… et tout se tait.",
+    contexte:
+      "Le même chapitre 4, si Léo avait choisi l'autre chemin : prévenir la Reine avant de descendre. Même héros, même semaine, une autre lettre.",
+    pages: 4,
+    pdf: { href: "/lettres/leo-ch4-opt2/lettre-leo-ch4-option2.pdf", nom: "Fabulettre-Leo-lettre-4-reine.pdf", poids: "2 Mo" },
+    autre: { href: "/exemples/leo-ch4", libelle: "Et s'il était descendu par la trappe ? Lire l'autre lettre" },
+    cases: [
+      { n: 1, alt: "Léo retient Tom, les mains déjà sur l'anneau de la trappe ; Moustache dort dessus" },
+      { n: 2, alt: "Tom et Léo foncent vers la grande salle, Moustache reste assis" },
+      { n: 3, alt: "Tom glisse sur le sol ciré jusqu'au trône" },
+      { n: 6, alt: "La trappe grande ouverte : Moustache a disparu" },
+      { n: 7, alt: "La Reine ramasse une plume noire et blanche, Léo la regarde" },
+      { n: 10, alt: "Au fond de l'escalier, deux grands yeux jaunes s'allument" },
     ],
   },
 };
@@ -62,6 +81,11 @@ export default async function Lettre({ params }: { params: Promise<{ id: string 
         <div className="vt-wrap">
           <LettreCadre src={`/lettres/${id}/index.html`} titre={`Lettre de ${l.heros} : ${l.titre}`} pages={l.pages} pdf={l.pdf} />
           <p className="ex-lettre__note">La lettre telle qu&apos;elle s&apos;imprime : format A4, couleur, lisible en noir et blanc.</p>
+          {l.autre && (
+            <p className="ex-lettre__note">
+              <Link href={l.autre.href} className="vt-lien">{l.autre.libelle}</Link>
+            </p>
+          )}
         </div>
       </section>
 
