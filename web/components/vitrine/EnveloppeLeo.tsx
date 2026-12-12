@@ -7,7 +7,7 @@
  */
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { pointsEtoile } from "./Dessins";
 import { BoutonTelecharger } from "./BoutonTelecharger";
 
@@ -21,7 +21,10 @@ export function EnveloppeLeo() {
   const lettreY = useTransform(p, [0.28, 0.72], ["78%", "0%"]);
   const texte = useTransform(p, [0.6, 0.8], [0, 1]);
 
-  const anime = reduit === false;
+  // Décidé après l'hydratation : le serveur ne connaît pas prefers-reduced-motion,
+  // et React ne corrige pas une classe différente entre serveur et client.
+  const [anime, setAnime] = useState(false);
+  useEffect(() => setAnime(reduit !== true), [reduit]);
 
   return (
     <section ref={ref} className={`env${anime ? " env--anime" : ""}`} aria-labelledby="env-titre">
@@ -29,10 +32,11 @@ export function EnveloppeLeo() {
         <div className="vt-wrap env__grille">
           <div className="env__texte">
             <h2 id="env-titre" className="titre vt-h2">La lettre de Léo, chapitre 4</h2>
-            <p className="vt-lead">
+            <p className="vt-lead env__long">
               Léo a 6 ans et il est en CP. À la lettre d&apos;avant, il a choisi de descendre par la trappe, et il a
               coché « trop dur ». Cette semaine, les phrases sont plus courtes et ses répliques plus grandes.
             </p>
+            <p className="vt-lead env__court">Léo (6 ans, inventé) a choisi la trappe et coché « trop dur ». Voici sa lettre.</p>
             <p className="env__note">Léo est un personnage inventé, comme toute sa troupe.</p>
           </div>
 
@@ -46,11 +50,11 @@ export function EnveloppeLeo() {
             <div className="env__fente">
               <motion.div className="env__lettre" style={anime ? { y: lettreY } : undefined}>
                 <p className="env__accroche">Sous la trappe, quelqu&apos;un ronfle…</p>
-                <img src="/lettres/leo-ch4/ill-c4.webp" alt="" width={1024} height={1024} loading="lazy" decoding="async" />
                 <motion.div className="env__bulles" style={anime ? { opacity: texte } : undefined}>
                   <span className="env__recit">En bas, un long tunnel file sous le château…</span>
                   <span className="env__replique">Qui est là ?</span>
                 </motion.div>
+                <img src="/lettres/leo-ch4/ill-c4.webp" alt="" width={1024} height={1024} loading="lazy" decoding="async" />
               </motion.div>
             </div>
             <svg className="env__poche" viewBox="0 0 100 62" preserveAspectRatio="none">
@@ -61,6 +65,10 @@ export function EnveloppeLeo() {
               <span>LÉO</span>
               <span>CH. 4</span>
             </span>
+          </div>
+          <div className="vt-actions env__actions">
+            <BoutonTelecharger variante="btn--jaune" />
+            <Link href="/exemples/leo-ch4" className="vt-lien">Lire la lettre en ligne</Link>
           </div>
         </div>
       </div>

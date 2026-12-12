@@ -66,7 +66,7 @@ export default function Accueil() {
                 Lire la lettre de Léo <Fleche />
               </Link>
             </div>
-            <p className="acc-hero__prix">Saison de 12 lettres : 59 € par la poste, 29 € à imprimer.</p>
+            <p className="acc-hero__prix">Saison de 12 lettres : 59 € par la poste, 29 € à imprimer.</p>
           </div>
           <div className="acc-hero__visuel vt-pose">
             <VitrineImage
@@ -253,7 +253,7 @@ export default function Accueil() {
             <VitrineImage ids={["vitrine-famille", "vitrine-boite-aux-lettres"]} src="/lettres/leo-ch4/ill-c1.webp" alt="Léo, Tom et le chat Moustache devant la trappe ouverte" ratio="4:3" dessin="boite" fond="var(--jaune)" />
           </Apparition>
           <div className="acc-fin__texte">
-            <h2 className="titre titre--contour vt-h2 acc-fin__titre" id="acc-fin">Sa première lettre pour 1 €</h2>
+            <h2 className="titre titre--contour vt-h2 acc-fin__titre" id="acc-fin">Sa première lettre pour 1 €</h2>
             <p className="vt-lead">
               Cinq minutes ensemble pour créer son héros. La première lettre arrive, et vous décidez ensuite de
               continuer la saison.

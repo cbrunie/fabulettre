@@ -6,7 +6,7 @@
 @media (min-width: 960px) { .acc-hero__grille { grid-template-columns: 1.1fr 1fr; gap: var(--s-8); } }
 .acc-hero__texte { display: grid; gap: var(--s-5); justify-items: start; }
 .acc-hero__pastille { font-family: var(--font-titre); font-weight: 900; font-style: italic; font-stretch: 115%; text-transform: uppercase; font-size: .9375rem; background: var(--jaune); border: 3px solid var(--encre); border-radius: 999px; padding: 4px 14px; rotate: -3deg; }
-.acc-hero__titre { font-size: clamp(2.375rem, 5.6vw, 4.375rem); max-width: 15ch; text-wrap: balance; }
+.acc-hero__titre { font-size: clamp(2.125rem, 4.2vw, 3.625rem); max-width: 17ch; text-wrap: balance; }
 .acc-hero__lead { font-weight: 600; color: var(--encre); }
 .acc-hero__prix { font-weight: 600; background: var(--creme); border: 3px solid var(--encre); border-radius: 14px; padding: 6px 12px; font-size: .9375rem; }
 .acc-hero .vt-lien { color: var(--encre); }

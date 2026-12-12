@@ -144,7 +144,7 @@ export const OFFRES = [
     nom: "Saison papier",
     prix: 59,
     detail: "12 lettres envoyées par la poste, une par semaine pendant 3 mois.",
-    plus: ["La première lettre à 1 € pour essayer", "Enveloppe au nom de votre enfant", "Impression couleur, lisible en noir et blanc"],
+    plus: ["La première lettre à 1 € pour essayer", "Enveloppe au nom de votre enfant", "Impression couleur, lisible en noir et blanc"],
     principal: true,
   },
   {

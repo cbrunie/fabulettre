@@ -3,14 +3,15 @@
 
 .vt { --vt-max: 1160px; --vt-menu: 68px; display: block; overflow-x: clip; }
 .vt img { height: auto; }
-.vt-wrap { width: min(100% - 40px, var(--vt-max)); margin-inline: auto; }
-@media (min-width: 720px) { .vt-wrap { width: min(100% - 96px, var(--vt-max)); } }
+.vt-wrap { width: min(100% - 40px, 1160px); margin-inline: auto; }
+@media (min-width: 720px) { .vt-wrap { width: min(100% - 96px, 1160px); } }
 
 .vt-evitement { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--jaune); border: 3px solid var(--encre); border-radius: 999px; padding: 8px 16px; font-weight: 600; }
 .vt-evitement:focus { top: 12px; }
 
 /* ---------- Typo ---------- */
 .vt-h2 { font-size: clamp(2rem, 4.4vw, 3.25rem); color: var(--encre); max-width: 18ch; text-wrap: balance; }
+.vt-h2.titre--contour { color: var(--blanc); }
 .vt-h3 { font-family: var(--font-titre); font-weight: 900; font-style: italic; font-stretch: 110%; text-transform: uppercase; font-size: 1.375rem; line-height: 1.1; }
 .vt-lead { font-size: 1.1875rem; line-height: 1.55; max-width: 52ch; text-wrap: pretty; }
 .vt-tete { display: grid; gap: var(--s-4); margin-bottom: var(--s-7); }
@@ -122,12 +123,15 @@ a.vt-carte { cursor: pointer; }
 .env__note { font-size: .9375rem; }
 .env__actions { width: 100%; }
 .env__scene { --w: min(66vw, 270px); --eh: calc(var(--w) * .62); position: relative; width: var(--w); height: calc(var(--w) * 1.26); perspective: 1000px; }
+.env__court { display: none; }
 @media (max-width: 959px) {
-  .env--anime .env__texte .vt-lead { font-size: 1rem; }
-  .env--anime .env__note { display: none; }
+  .env--anime .env__long, .env--anime .env__note { display: none; }
+  .env--anime .env__court { display: block; font-size: 1rem; }
+  .env--anime .env__texte { gap: var(--s-2); }
+  .env--anime .env__texte .vt-h2 { font-size: 1.75rem; }
 }
-@media (max-height: 720px) and (max-width: 959px) { .env__scene { --w: min(56vw, 220px); } .env--anime .env__texte .vt-lead { display: none; } }
-@media (max-width: 959px) { .env--anime .env__grille { gap: var(--s-4); } .env--anime .vt-telecharger__info { display: none; } }
+@media (max-height: 720px) and (max-width: 959px) { .env__scene { --w: min(56vw, 220px); } .env--anime .env__court { display: none; } }
+@media (max-width: 959px) { .env--anime .env__grille { gap: var(--s-4); } }
 @media (min-width: 960px) {
   .env__grille { grid-template-columns: 1fr 1fr; grid-template-areas: "texte scene" "actions scene"; gap: var(--s-5) var(--s-8); align-content: center; }
   .env__texte { grid-area: texte; align-self: end; }
@@ -279,6 +283,8 @@ a.vt-carte { cursor: pointer; }
 .vt-entete--image .vt-wrap { align-items: center; }
 @media (min-width: 900px) { .vt-entete--image .vt-wrap { grid-template-columns: 1.2fr 1fr; column-gap: var(--s-8); } .vt-entete--image .vt-entete__img { grid-column: 2; grid-row: 1 / span 4; } }
 .vt-entete__img { width: min(100%, 460px); justify-self: center; rotate: 2deg; }
+.vt-entete--image .vt-entete__deco2 { display: none; }
+@media (min-width: 900px) { .vt-entete--image .vt-entete__deco1 { right: auto; left: 47%; top: 12%; width: 80px; } }
 @media (max-width: 899px) { .vt-entete--image .vt-entete__deco1 { display: none; } }
 
 /* ---------- Tarifs ---------- */
@@ -309,3 +315,4 @@ a.vt-carte { cursor: pointer; }
 .ct-cote { display: grid; gap: var(--s-5); }
 .ct-ligne { display: grid; gap: var(--s-5); }
 @media (min-width: 640px) { .ct-ligne { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 479px) { .vt-telecharger, .vt-telecharger__btn { width: 100%; } }

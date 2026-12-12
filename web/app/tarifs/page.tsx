@@ -8,7 +8,7 @@ import { CTA, OFFRES } from "@/components/vitrine/donnees";
 
 export const metadata: Metadata = {
   title: "Tarifs · Fabulettre",
-  description: "Saison de 12 lettres : 59 € par la poste, 29 € à imprimer à la maison. La première lettre à 1 € pour essayer.",
+  description: "Saison de 12 lettres : 59 € par la poste, 29 € à imprimer à la maison. La première lettre à 1 € pour essayer.",
 };
 
 function Coche() {
@@ -25,7 +25,7 @@ export default function Tarifs() {
     <Cadre>
       <EnTete
         titre="Une saison, trois formules"
-        lead="12 lettres sur 3 mois, une par semaine. La première lettre papier coûte 1 € : vous voyez la réaction de votre enfant avant de continuer."
+        lead="12 lettres sur 3 mois, une par semaine. La première lettre papier coûte 1 € : vous voyez la réaction de votre enfant avant de continuer."
         dessins={["etoile", "boite"]}
         image={{ src: "/lettres/leo-ch4/ill-c8.webp", alt: "Léo ramasse une route de perles d'or dans le tunnel, Tom croque son pain" }}
       />
@@ -61,7 +61,7 @@ export default function Tarifs() {
               </Apparition>
             ))}
           </ul>
-          <p className="tf-note">Prix TTC, envoi en France compris pour la saison papier. Soit 4,90 € la lettre papier.</p>
+          <p className="tf-note">Envoi compris pour la saison papier : 4,90 € la lettre.</p>
         </div>
       </section>
 
@@ -93,8 +93,8 @@ export default function Tarifs() {
           </div>
           <dl className="vt-questions">
             <div>
-              <dt>Comment marche la lettre à 1 € ?</dt>
-              <dd>Vous créez le héros, la première lettre papier arrive pour 1 €. Si votre enfant accroche, la saison continue au prix de la formule papier.</dd>
+              <dt>Comment marche la lettre à 1 € ?</dt>
+              <dd>Vous créez le héros, la première lettre papier arrive pour 1 €. Si votre enfant accroche, la saison continue au prix de la formule papier.</dd>
             </div>
             <div>
               <dt>Quelle différence entre papier et à imprimer ?</dt>
@@ -114,7 +114,7 @@ export default function Tarifs() {
 
       <section className="vt-section vt-section--orange" aria-labelledby="tf-fin">
         <div className="vt-wrap ccm-fin">
-          <h2 id="tf-fin" className="titre titre--contour vt-h2">Sa première lettre pour 1 €</h2>
+          <h2 id="tf-fin" className="titre titre--contour vt-h2">Sa première lettre pour 1 €</h2>
           <div className="vt-actions">
             <Link href={CTA.href} className="btn btn--jaune">{CTA.libelle}</Link>
             <Link href="/contact" className="vt-lien">Nous écrire</Link>
