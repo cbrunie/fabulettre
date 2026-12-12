@@ -1,0 +1,39 @@
+name: CI
+on:
+  push:
+    branches: [master]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Installer
+        run: |
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          if [ -f pyproject.toml ]; then pip install -e .; fi
+          pip install pytest
+      - name: Pipeline en mode mock
+        run: |
+          if [ -d src/fabulettre ] && [ -f data/situations/leo-ch4.json ]; then
+            PYTHONPATH=src python -m fabulettre generate --situation leo-ch4 --mock
+          else
+            echo "Pipeline pas encore prêt, étape ignorée"
+          fi
+      - name: Tests
+        run: |
+          if ls tests/*.py evals/*test*.py >/dev/null 2>&1; then PYTHONPATH=src python -m pytest -q; else echo "Aucun test"; fi
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Aucun secret dans le dépôt
+        run: |
+          if git grep -nIE "(sk-ant-[A-Za-z0-9_-]{10,}|AIza[0-9A-Za-z_-]{30,})" -- . ':!.github/workflows/ci.yml'; then
+            echo "Secret détecté" && exit 1; fi
+          test ! -f .env
