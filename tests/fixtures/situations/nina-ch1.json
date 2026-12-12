@@ -1,0 +1,40 @@
+{
+  "hero": {
+    "id": "nina",
+    "prenom": "Nina",
+    "age": 9,
+    "classe": "CM1",
+    "niveau": "CM1",
+    "niveau_description": "Lit seule des textes courts, bute sur les mots longs",
+    "apparence": "Cheveux roux mi-longs, bandana bleu, sac à dos trop grand",
+    "signes_distinctifs": [
+      "cheveux roux mi-longs",
+      "bandana bleu",
+      "sac à dos trop grand"
+    ],
+    "caractere": "Téméraire, bavarde, collectionne les cailloux",
+    "proches": [
+      {
+        "nom": "Malo",
+        "role": "petit frère"
+      },
+      {
+        "nom": "Mamie Rose",
+        "role": "mamie"
+      }
+    ],
+    "univers": "aventure",
+    "style_graphique": "bd_europeenne",
+    "co_lecteurs": []
+  },
+  "chapitre_numero": 1,
+  "chapitres_total": 12,
+  "memoire": null,
+  "options_proposees": [],
+  "choix": null,
+  "avis": null,
+  "reglages": {
+    "score_min": 80,
+    "iterations_max": 3
+  }
+}

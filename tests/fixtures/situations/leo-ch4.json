@@ -1,0 +1,80 @@
+{
+  "hero": {
+    "id": "leo",
+    "prenom": "Léo",
+    "age": 6,
+    "classe": "CP",
+    "niveau": "CP",
+    "niveau_description": "Déchiffre des mots simples, syllabe par syllabe",
+    "apparence": "Cheveux bruns bouclés, lunettes rondes rouges, une dent en moins",
+    "signes_distinctifs": [
+      "lunettes rondes rouges",
+      "dent en moins",
+      "cheveux bruns bouclés"
+    ],
+    "caractere": "Prudent, curieux, pose mille questions",
+    "proches": [
+      {
+        "nom": "Mme Dupuis",
+        "role": "maîtresse, la Reine Dupuis",
+        "caractere": "sévère mais juste"
+      },
+      {
+        "nom": "Tom",
+        "role": "copain, écuyer",
+        "caractere": "gourmand et pressé"
+      },
+      {
+        "nom": "Moustache",
+        "role": "chat",
+        "caractere": "malin et paresseux"
+      }
+    ],
+    "univers": "medieval",
+    "style_graphique": "bd_europeenne",
+    "co_lecteurs": [
+      "Tom"
+    ]
+  },
+  "chapitre_numero": 4,
+  "chapitres_total": 12,
+  "memoire": {
+    "resume": "Le chevalier Léo et son écuyer Tom ont découvert que la couronne de la Reine Dupuis a disparu. Le chat Moustache les a menés jusqu'à une trappe sous la tour du château.",
+    "faits_etablis": [
+      "La couronne de la Reine Dupuis a disparu"
+    ],
+    "personnages": [
+      {
+        "nom": "Moustache",
+        "caractere": "chat malin, guide",
+        "etat": "assis sur la trappe"
+      }
+    ],
+    "objets": [
+      "la couronne (disparue)"
+    ],
+    "lieux": [
+      "la tour du château"
+    ],
+    "fils_ouverts": [
+      "Qui a volé la couronne ?"
+    ],
+    "niveau_courant": {
+      "niveau": "CP",
+      "ajustement": 0
+    }
+  },
+  "options_proposees": [
+    "Descendre par la trappe",
+    "Prévenir la Reine d'abord"
+  ],
+  "choix": {
+    "type": "option",
+    "valeur": "Descendre par la trappe"
+  },
+  "avis": "trop_dur",
+  "reglages": {
+    "score_min": 80,
+    "iterations_max": 3
+  }
+}

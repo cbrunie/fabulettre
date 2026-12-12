@@ -1,0 +1,16 @@
+LICENSE
+README.md
+pyproject.toml
+src/fabulettre/__init__.py
+src/fabulettre/__main__.py
+src/fabulettre/agents.py
+src/fabulettre/cli.py
+src/fabulettre/llm.py
+src/fabulettre/mock.py
+src/fabulettre/pipeline.py
+src/fabulettre/schemas.py
+src/fabulettre.egg-info/PKG-INFO
+src/fabulettre.egg-info/SOURCES.txt
+src/fabulettre.egg-info/dependency_links.txt
+src/fabulettre.egg-info/requires.txt
+src/fabulettre.egg-info/top_level.txt

@@ -4,7 +4,7 @@ description: Vérifie qu'un livrable (lettre A4, illustration, backoffice, slide
 ---
 # Brand check
 
-1. Lire `brand/DA.md` (palette, typos, ton, règles d'illustration) et la feuille de référence du héros concerné (`brand/heroes/<prenom>.md`).
+1. Lire `brand/DA.md` (palette, typos, ton, règles d'illustration) et la feuille de référence du héros concerné (`brand/heros/<prenom>.md`).
 2. Contrôler le livrable :
    - les couleurs et les polices sont-elles celles des tokens ? Le contraste est-il suffisant à l'impression, y compris en noir et blanc ?
    - les répliques de l'enfant sont-elles dans la police dédiée, assez grandes pour son niveau ?
