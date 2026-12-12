@@ -1,0 +1,14 @@
+/* Tokens Fabulettre — source : brand/DA.md (v1). Polices : Google Fonts, licence OFL. */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Lexend:wght@400;600&family=Andika:wght@400;700&display=swap');
+:root {
+  --orange: #FF5F00; --jaune: #FCDB01; --creme: #FDF9B4; --turquoise: #18C8D0;
+  --encre: #04070A; --blanc: #FFFFFF; --gris-piste: #B5B2AA;
+  --font-titre: 'Archivo', sans-serif; /* weight 900, font-stretch 125%, italic, uppercase */
+  --font-recit: 'Lexend', sans-serif;
+  --font-enfant: 'Andika', sans-serif;
+  --contour: 5px solid var(--encre); --rayon: 28px;
+}
+.titre { font-family: var(--font-titre); font-weight: 900; font-stretch: 125%; font-style: italic; text-transform: uppercase; color: var(--blanc); -webkit-text-stroke: 2px var(--encre); paint-order: stroke fill; }
+.carte { border: var(--contour); border-radius: var(--rayon); background: var(--creme); }
+.replique-enfant { font-family: var(--font-enfant); font-size: 1.5em; background: var(--blanc); border: 3px solid var(--encre); border-left: 12px solid var(--turquoise); border-radius: 16px; padding: .4em .7em; }
+.damier { height: 18px; background: repeating-conic-gradient(var(--encre) 0 25%, var(--blanc) 0 50%) 0 0/18px 18px; }
