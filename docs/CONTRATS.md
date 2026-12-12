@@ -3,7 +3,7 @@
 Tous les agents respectent ces formats. Les modèles Python (pydantic) qui les implémentent vivent dans `src/fabulettre/schemas.py` (propriétaire : cto). Les noms de champs sont en français et en snake_case. Changer un contrat = nouvelle entrée dans `team/memory/decisions.md`.
 
 ## Stack
-Python 3.11+. Texte : Claude (API Anthropic). Images : Gemini « Nano Banana » (API Google AI Studio). Clés **uniquement** en variables d'environnement : `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`. Les noms de modèles et les tarifs sont configurables (`.env.example`). Mode `--mock` sans réseau.
+Python 3.11+. Texte : Claude (API Anthropic). Images : Gemini « Nano Banana » (API Google AI Studio). Clés **uniquement** en variables d'environnement : `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`. Les noms de modèles et les tarifs sont configurables (`.env.example`). Mode `--mock` sans réseau. CLI : `python -m fabulettre generate --situation <id> [--choix 1|2|"idée libre"] [--avis parfait] [--mock] [--score-min 80 --iterations-max 3]`.
 
 ## Fichiers de données (`data/`, propriétaire : head-of-story)
 - `data/heros/<id>.json` : **Hero**
@@ -80,7 +80,7 @@ Pour une situation du brief (chapitre > 1), la mémoire initiale est construite 
 Pour chaque niveau (`CP`, `CE1`, `CE2`, `CM1`, `CM2`) : `mots_par_phrase_max`, `mots_par_replique_enfant_max`, `part_enfant_pct`, `nb_mots_chapitre`, `taille_police_enfant_pt`, `nb_illustrations`, `graphemes_a_eviter`, `exemples`. L'avis « trop dur » applique les paramètres du niveau inférieur sur les points concernés, et « trop facile » ceux du niveau supérieur.
 
 ## Sorties sur disque
-`out/<histoire>/ch<n>/` : `chapter.json`, `iterations.json`, `ill-*.png`, `lettre.html` (mise en page, `src/layout/`).
+`out/<id-situation>/` (ex. `out/leo-ch4/`, `out/leo-ch4-option2/` ; suffixe slug si `--choix` est passé en ligne de commande) : `chapter.json`, `iterations.json`, `ill-*.png`, `lettre.html` (mise en page, `src/layout/`).
 
 ## Prompts
 Fichiers Markdown chargés par le pipeline, avec des variables `{{ nom }}` (Jinja2) :
