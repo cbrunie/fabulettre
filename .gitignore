@@ -10,3 +10,4 @@ out/
 .next/
 web/.next/
 web/node_modules/
+dist/
