@@ -56,7 +56,8 @@ Pour une situation du brief (chapitre > 1), la mémoire initiale est construite 
   "memoire": { ...Memoire mise à jour... },
   "evaluation": { "score": 84, "criteres": {"envie_de_lire": 22, "...": 0}, "remarques": [ ... ] },
   "generation": { "iterations": [ ... ], "iteration_retenue": 2, "statut": "pret_a_relire" | "a_arbitrer",
-                  "cout_eur": 0.42, "duree_s": 95, "appels_ia": 14 } }
+                  "cout_eur": 0.42, "cout_texte_eur": 0.25, "cout_images_eur": 0.17,
+                  "images_reutilisees": 5, "economie_cache_eur": 0.20, "duree_s": 95, "appels_ia": 14 } }
 ```
 
 ## Découpage BD (v2 : la lettre est une bande dessinée)
