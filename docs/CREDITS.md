@@ -33,3 +33,8 @@
 | Pictos SVG du formulaire et du backoffice (vignettes de style, portrait du héros, drapeau, damier) | Images SVG / CSS | MIT (créées par l'équipe) | `web/components/Pictos.tsx` ; aucune photo |
 | Illustrations du formulaire, de la vitrine et des lettres de démo (`web/public/img/form/`, `out/demo/`), générées à la main avec Gemini « Nano Banana » à partir des prompts de `scripts/tous_les_prompts.py` | Images PNG / WEBP générées par IA | Conditions de l'API Gemini (Google) ; prompts et personnages : MIT (créés par l'équipe) | Personnages inventés uniquement (héros de démo, enfant-modèle, bolide original sans marque), aucune photo, aucun texte dans l'image |
 | Skill taste-ui, adapté de taste-skill (Leonxlnx) | Guide de conception | MIT | Règles de mouvement, cartes, textes appliquées à `web/` |
+
+| Élément | Source | Licence |
+|---|---|---|
+| Motion (animations du site) | https://motion.dev | MIT |
+| appllama-app-design-skill (adapté dans `.claude/skills/appllama-ux/`) | https://github.com/Appllama/appllama-skills (commit 7682d2c) | MIT |
