@@ -17,6 +17,7 @@
   opacity: 0; transition: opacity 240ms var(--ease, cubic-bezier(.2,.8,.2,1));
 }
 .fk-illu__img[data-chargee] { opacity: 1; }
+.fk-illu--recadre { overflow: hidden; }
 .fk-illu__repli {
   position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden;
   border: 3px solid var(--encre, #04070A); border-radius: 18%;
@@ -126,3 +127,9 @@
   .fk-photo__ligne { gap: var(--s-3, 12px); }
   .fk-photo__bouton { padding: 0 var(--s-3, 12px); }
 }
+
+/* ---------- Télécharger la lettre ---------- */
+.fk-telecharger { display: inline-flex; flex-direction: column; align-items: center; gap: var(--s-2, 8px); width: 100%; }
+.fk-telecharger__retour { min-height: 32px; }
+.fk-telecharger__ok { display: inline-flex; align-items: center; gap: var(--s-2, 8px); font-weight: 700; font-size: 1rem; color: var(--encre, #04070A); }
+@media (min-width: 720px) { .fk-telecharger { width: auto; align-items: flex-start; } }

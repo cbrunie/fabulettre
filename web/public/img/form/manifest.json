@@ -658,5 +658,110 @@
     "fichier": "deco-tache-encre.webp",
     "alt": "Tache d'encre",
     "ratio": "1:1"
+  },
+  "perso-leo": {
+    "fichier": "/lettres/fiches/00_fiche_leo.webp",
+    "alt": "Léo, le héros d'une histoire Fabulettre, en tunique bleue et cape jaune, lunettes rondes rouges",
+    "ratio": "22:57",
+    "recadre": [
+      0.04,
+      0.23,
+      0.22,
+      0.57
+    ]
+  },
+  "perso-leo-montre": {
+    "fichier": "/lettres/fiches/00_fiche_leo.webp",
+    "alt": "Léo qui montre quelque chose du doigt, l'air malicieux",
+    "ratio": "25:57",
+    "recadre": [
+      0.73,
+      0.23,
+      0.25,
+      0.57
+    ]
+  },
+  "perso-tom": {
+    "fichier": "/lettres/fiches/02_fiche_tom.webp",
+    "alt": "Tom, le copain de Léo, qui salue avec son bouclier en bois",
+    "ratio": "32:50",
+    "recadre": [
+      0.66,
+      0.26,
+      0.32,
+      0.5
+    ]
+  },
+  "perso-mme-dupuis": {
+    "fichier": "/lettres/fiches/01_fiche_mme-dupuis.webp",
+    "alt": "Mme Dupuis, couronne dorée et robe violette, qui fait coucou",
+    "ratio": "28:60",
+    "recadre": [
+      0.7,
+      0.21,
+      0.28,
+      0.6
+    ]
+  },
+  "perso-moustache": {
+    "fichier": "/lettres/fiches/03_fiche_moustache.webp",
+    "alt": "Moustache, le chat roux tigré de l'histoire de Léo",
+    "ratio": "32:40",
+    "recadre": [
+      0.12,
+      0.08,
+      0.32,
+      0.4
+    ]
+  },
+  "scene-leo-1": {
+    "fichier": "/lettres/leo-ch4/ill-c1.webp",
+    "alt": "Case 1 de la lettre de Léo, chapitre 4",
+    "ratio": "7:4"
+  },
+  "scene-leo-2": {
+    "fichier": "/lettres/leo-ch4/ill-c2.webp",
+    "alt": "Case 2 de la lettre de Léo, chapitre 4",
+    "ratio": "7:4"
+  },
+  "scene-leo-3": {
+    "fichier": "/lettres/leo-ch4/ill-c3.webp",
+    "alt": "Case 3 de la lettre de Léo, chapitre 4",
+    "ratio": "7:4"
+  },
+  "scene-leo-4": {
+    "fichier": "/lettres/leo-ch4/ill-c4.webp",
+    "alt": "Case 4 de la lettre de Léo, chapitre 4",
+    "ratio": "7:4"
+  },
+  "scene-leo-5": {
+    "fichier": "/lettres/leo-ch4/ill-c5.webp",
+    "alt": "Case 5 de la lettre de Léo, chapitre 4",
+    "ratio": "7:4"
+  },
+  "scene-leo-6": {
+    "fichier": "/lettres/leo-ch4/ill-c6.webp",
+    "alt": "Case 6 de la lettre de Léo, chapitre 4",
+    "ratio": "7:4"
+  },
+  "scene-leo-7": {
+    "fichier": "/lettres/leo-ch4/ill-c7.webp",
+    "alt": "Case 7 de la lettre de Léo, chapitre 4",
+    "ratio": "7:4"
+  },
+  "scene-leo-8": {
+    "fichier": "/lettres/leo-ch4/ill-c8.webp",
+    "alt": "Case 8 de la lettre de Léo, chapitre 4",
+    "ratio": "7:4"
+  },
+  "scene-leo-9": {
+    "fichier": "/lettres/leo-ch4/ill-c9.webp",
+    "alt": "Case 9 de la lettre de Léo, chapitre 4",
+    "ratio": "7:4"
+  },
+  "scene-leo-10": {
+    "fichier": "/lettres/leo-ch4/ill-c10.webp",
+    "alt": "Case 10 de la lettre de Léo, chapitre 4",
+    "ratio": "7:4"
   }
 }
