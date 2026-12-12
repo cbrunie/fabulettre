@@ -27,7 +27,9 @@ Le **CEO** est l'agent principal (la session Claude avec qui les fondateurs parl
 | `creative-director` | DA, cohérence du héros, prompts du Dessinateur, mise en page A4 | `brand/`, `src/prompts/art/`, `src/layout/` |
 | `quality-lead` | Grille de score, Relecteur, évaluations, sécurité contenu 6-12 ans | `src/prompts/review/`, `evals/` |
 | `product-engineer` | Backoffice (bonus), CLI de démo, README | `src/backoffice/`, `README.md` |
-| `growth-cfo` | Modèle économique, coût par saison, pitch, script de démo de 4 min | `docs/pitch/`, `docs/business.md` |
+| `growth-cfo` | Modèle économique, coût par saison, récit du pitch, script de démo de 4 min, réponses au jury | `docs/pitch/*.md`, `docs/business.md` |
+| `presentation-designer` | Decks PowerPoint (démo jury, investisseurs), slides de résultats | `docs/pitch/deck/` |
+| `panel-lecteurs` | Enfants lecteurs simulés (CP, CE1, CM1) et parent : avis indépendant de la grille de score | `evals/panel/` |
 
 ### Mémoire de l'équipe
 - `team/memory/decisions.md` : journal des décisions (ADR courts). **Toujours le lire avant de proposer un changement d'architecture.**
@@ -37,7 +39,7 @@ Chaque agent relit son carnet en début de tâche et y ajoute ses apprentissages
 
 ### Skills de l'équipe (`.claude/skills/`)
 `/standup` point d'équipe · `/sprint` planifier et lancer un sprint · `/brand-check` conformité DA ·
-`/story-review` relecture enfant d'un chapitre · `/demo-prep` répétition de la démo · `/ship` commit et push propres.
+`/story-review` relecture enfant d'un chapitre · `/demo-prep` répétition de la démo · `/mock-jury` simulation du jury · `/ship` commit et push propres.
 
 ## Règles non négociables (issues du brief)
 - **Aucune donnée d'enfant réel.** Seulement les fiches fictives du brief ou des personnages inventés.
