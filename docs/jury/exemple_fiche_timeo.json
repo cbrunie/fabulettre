@@ -1,0 +1,28 @@
+{
+  "id_heros": "H-2026-0042",
+  "prenom": "Timéo",
+  "type_prenom": "prenom",
+  "age": 8,
+  "classe": "CE2",
+  "niveau_lecture": {"code": "N2", "description": "Lit des phrases courtes seul, bute sur les mots longs, se fatigue après quelques lignes"},
+  "apparence": {"cheveux": {"forme": "courts en épis", "couleur": "bruns"}, "teinte_peau": "mate", "signes_distinctifs": ["pansement sur le nez", "sweat à capuche vert"]},
+  "objet_fetiche": "un bandeau vert de ninja",
+  "caractere": ["drôle", "courageux"],
+  "univers": {"code": "ninja", "libelle": "Ninjas"},
+  "style_graphique": {"code": "manga", "libelle": "Manga"},
+  "compagnon": {"espece": "chat", "nom": "Pistache", "est_reel": true},
+  "proches": [
+    {"nom": "Mamie Lise", "role": "grand-mère", "place": "aide"},
+    {"nom": "Romane", "role": "petite sœur", "place": "rigolo"},
+    {"nom": "Papa", "role": "parent", "place": "surprise"}
+  ],
+  "mission": "retrouver le rouleau perdu du dojo",
+  "lecteurs": [
+    {"role": "héros", "age": 8, "niveau_code": "N2", "part": "répliques de Timéo"},
+    {"role": "parent", "age": null, "niveau_code": "adulte", "part": "narration"}
+  ],
+  "a_eviter": ["fins tristes", "monstres effrayants"],
+  "intensite": "aventure",
+  "prompt_reference_visuel": "An 8-year-old boy with short spiky brown hair, olive skin, a small bandage on his nose, green hoodie and a green ninja headband, big mischievous grin, always with a small orange cat; manga style, clean dynamic lines, expressive large eyes, same character design in every panel.",
+  "meta": {"canal": "papier", "date": "2026-12-12", "alerte_niveau": false}
+}
