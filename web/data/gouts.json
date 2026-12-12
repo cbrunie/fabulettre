@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "_doc": "Questionnaire de détection des goûts (décision « Formulaire d'inscription et détection des goûts »). Le parent remplit le formulaire, l'enfant répond à côté de lui : les questions sont donc tutoyées et adressées à l'enfant, le parent coche. Chaque choix donne des points (clé « axe.valeur »). Les règles de déduction sont en bas ; un prompt optionnel (src/prompts/story/gouts.md) affine le résultat avec la passion du moment. Le parent peut toujours corriger le résultat.",
+  "consigne_parent": "Lisez chaque question à votre enfant et cochez sa réponse, sans l'aider : il n'y a pas de bonne réponse. À la fin, nous vous proposons un univers, un style de dessin et un ton pour son histoire ; vous pourrez les changer.",
+  "axes": {
+    "univers": ["medieval", "espace", "ninja", "aventure", "vie_quotidienne"],
+    "style": ["bd_europeenne", "comic_us", "manga"],
+    "ton": ["humour", "frisson", "mystere", "tendresse"]
+  },
+  "questions": [
+    {
+      "id": "q1", "pour": "enfant",
+      "question": "Plutôt dragons ou fusées ?",
+      "choix": [
+        {"id": "dragons", "libelle": "Les dragons !", "points": {"univers.medieval": 3}},
+        {"id": "fusees", "libelle": "Les fusées !", "points": {"univers.espace": 3}},
+        {"id": "aucun", "libelle": "Ni l'un ni l'autre : mes copains et ma maison", "points": {"univers.vie_quotidienne": 3, "ton.tendresse": 1}}
+      ]
+    },
+    {
+      "id": "q2", "pour": "enfant",
+      "question": "Pour ta cachette secrète, tu choisis…",
+      "choix": [
+        {"id": "chateau", "libelle": "Un château fort avec un pont-levis", "points": {"univers.medieval": 2}},
+        {"id": "lune", "libelle": "Une base sur la Lune", "points": {"univers.espace": 2}},
+        {"id": "toits", "libelle": "Le toit d'un temple, la nuit, sans faire de bruit", "points": {"univers.ninja": 2, "ton.mystere": 1}},
+        {"id": "jungle", "libelle": "Une cabane perchée au fond de la jungle", "points": {"univers.aventure": 2}},
+        {"id": "cabane", "libelle": "Une cabane au fond du jardin", "points": {"univers.vie_quotidienne": 2, "ton.tendresse": 1}}
+      ]
+    },
+    {
+      "id": "q3", "pour": "enfant",
+      "question": "Ton héros préféré est plutôt…",
+      "choix": [
+        {"id": "drole", "libelle": "Drôle, il fait rire tout le monde", "points": {"ton.humour": 3}},
+        {"id": "courageux", "libelle": "Courageux, il n'a peur de rien", "points": {"ton.frisson": 2, "univers.aventure": 1}},
+        {"id": "malin", "libelle": "Malin, il trouve toujours la solution", "points": {"ton.mystere": 3}},
+        {"id": "gentil", "libelle": "Gentil, il aide tout le monde", "points": {"ton.tendresse": 3}}
+      ]
+    },
+    {
+      "id": "q4", "pour": "enfant",
+      "question": "Dans ton sac de voyage, tu mets…",
+      "choix": [
+        {"id": "epee", "libelle": "Une épée en bois et une cape", "points": {"univers.medieval": 2}},
+        {"id": "casque", "libelle": "Un casque d'astronaute", "points": {"univers.espace": 2}},
+        {"id": "bandeau", "libelle": "Un bandeau et des chaussons pour marcher sans bruit", "points": {"univers.ninja": 2}},
+        {"id": "boussole", "libelle": "Une boussole et une loupe", "points": {"univers.aventure": 2, "ton.mystere": 1}},
+        {"id": "doudou", "libelle": "Mon doudou et un gros goûter", "points": {"univers.vie_quotidienne": 2, "ton.humour": 1}}
+      ]
+    },
+    {
+      "id": "q5", "pour": "enfant",
+      "question": "Ton animal de compagnie rêvé, c'est…",
+      "choix": [
+        {"id": "mini_dragon", "libelle": "Un dragon minuscule qui éternue des étincelles", "points": {"univers.medieval": 2, "ton.humour": 1}},
+        {"id": "robot_chien", "libelle": "Un chien-robot qui fait bip", "points": {"univers.espace": 2, "ton.humour": 1}},
+        {"id": "renard", "libelle": "Un renard mystérieux qui apparaît la nuit", "points": {"univers.ninja": 2, "ton.mystere": 1}},
+        {"id": "perroquet", "libelle": "Un perroquet qui parle trop", "points": {"univers.aventure": 2, "ton.humour": 1}},
+        {"id": "chat", "libelle": "Mon chat (ou celui des voisins !)", "points": {"univers.vie_quotidienne": 2, "ton.tendresse": 1}}
+      ]
+    },
+    {
+      "id": "q6", "pour": "enfant",
+      "question": "Un monstre sous ton lit, c'est…",
+      "choix": [
+        {"id": "rigolo", "libelle": "Rigolo, je lui fais des chatouilles", "points": {"ton.humour": 2}, "frisson": 1},
+        {"id": "frisson", "libelle": "Un peu frissonnant, j'adore ça", "points": {"ton.frisson": 3}, "frisson": 2},
+        {"id": "enquete", "libelle": "Un mystère : je mène l'enquête", "points": {"ton.mystere": 2}, "frisson": 1},
+        {"id": "non_merci", "libelle": "Pas de monstre, merci !", "points": {"ton.tendresse": 2}, "frisson": 0}
+      ]
+    },
+    {
+      "id": "q7", "pour": "enfant",
+      "question": "Le dessin que tu préfères…",
+      "choix": [
+        {"id": "grands_yeux", "libelle": "Des héros aux grands yeux qui courent super vite", "points": {"style.manga": 3}},
+        {"id": "boum", "libelle": "Des couleurs qui claquent et des gros BOUM !", "points": {"style.comic_us": 3}},
+        {"id": "details", "libelle": "Un grand décor plein de détails à chercher", "points": {"style.bd_europeenne": 3}}
+      ]
+    },
+    {
+      "id": "q8", "pour": "enfant",
+      "question": "Dans une histoire, ce que tu préfères, c'est…",
+      "choix": [
+        {"id": "rire", "libelle": "Rire aux éclats", "points": {"ton.humour": 2}},
+        {"id": "trembler", "libelle": "Trembler un tout petit peu", "points": {"ton.frisson": 2}},
+        {"id": "deviner", "libelle": "Deviner qui a fait le coup", "points": {"ton.mystere": 2}},
+        {"id": "amis", "libelle": "Voir les copains s'entraider", "points": {"ton.tendresse": 2}}
+      ]
+    },
+    {
+      "id": "q9", "pour": "enfant",
+      "question": "Tu as un super-pouvoir pour une journée. Lequel ?",
+      "choix": [
+        {"id": "invisible", "libelle": "Devenir invisible", "points": {"univers.ninja": 2, "ton.mystere": 1, "style.manga": 1}},
+        {"id": "voler", "libelle": "Voler jusqu'aux étoiles", "points": {"univers.espace": 2, "style.comic_us": 1}},
+        {"id": "animaux", "libelle": "Parler aux animaux", "points": {"univers.aventure": 1, "univers.vie_quotidienne": 1, "ton.tendresse": 1}},
+        {"id": "force", "libelle": "Soulever un château", "points": {"univers.medieval": 2, "ton.humour": 1, "style.bd_europeenne": 1}}
+      ]
+    },
+    {
+      "id": "q10", "pour": "parent", "type": "texte_libre",
+      "question": "Une passion du moment, un mot qui le fait rire, un animal qu'il adore ? (facultatif)",
+      "aide": "Exemples : les volcans, le foot, les crêpes, son lapin. Nous le glisserons dans l'histoire. Ne mettez aucune information qui permette d'identifier votre enfant (nom de famille, école, adresse)."
+    }
+  ],
+  "regles": {
+    "calcul": "Additionner les points de chaque choix coché, par axe.",
+    "univers": "L'univers qui a le plus de points. Égalité : celui choisi à q1, puis celui de q2.",
+    "style": {
+      "regle": "Le style qui a le plus de points (q7 compte triple). Égalité ou aucun point : style par défaut de l'univers.",
+      "defaut_par_univers": {"medieval": "bd_europeenne", "espace": "comic_us", "ninja": "manga", "aventure": "bd_europeenne", "vie_quotidienne": "bd_europeenne"}
+    },
+    "ton": "Ton principal = l'axe ton qui a le plus de points ; ton secondaire = le suivant. Égalité : ordre humour, mystere, frisson, tendresse (l'humour est le meilleur moteur pour un lecteur réticent).",
+    "niveau_frisson": "Valeur « frisson » du choix coché à q6 (0, 1 ou 2). 0 : aucun méchant inquiétant, mystères doux. 1 : frisson léger désamorcé par l'humour. 2 : vrai suspense, toujours sans violence. Pour un enfant de CP, plafonné à 1.",
+    "interets": "Texte de q10, nettoyé (aucune donnée identifiante), transmis au Scénariste pour être glissé dans l'histoire.",
+    "sortie": {
+      "univers": "medieval | espace | ninja | aventure | vie_quotidienne",
+      "style_graphique": "bd_europeenne | comic_us | manga",
+      "ton": {"principal": "humour | frisson | mystere | tendresse", "secondaire": "…", "niveau_frisson": "0 | 1 | 2"},
+      "interets": ["…"],
+      "explication_parent": "Une phrase lisible par le parent, qu'il peut corriger."
+    }
+  },
+  "exemple": {
+    "reponses": {"q1": "dragons", "q2": "chateau", "q3": "malin", "q4": "epee", "q5": "chat", "q6": "rigolo", "q7": "details", "q8": "deviner", "q9": "force", "q10": "les chats et les devinettes"},
+    "resultat": {"univers": "medieval", "style_graphique": "bd_europeenne", "ton": {"principal": "mystere", "secondaire": "humour", "niveau_frisson": 1}, "interets": ["les chats", "les devinettes"], "explication_parent": "Votre enfant aime les dragons, les châteaux et deviner qui a fait le coup : nous lui proposons une enquête médiévale drôle, dessinée en BD européenne."}
+  }
+}

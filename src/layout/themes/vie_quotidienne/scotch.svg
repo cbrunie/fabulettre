@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 28">
+  <!-- Morceau de scotch (MIT, creative-director) : posé sur les cartouches et l'énigme -->
+  <path d="M3 4 L8 2 L12 5 L18 2 L24 4 L74 3 L77 6 L73 10 L78 14 L74 18 L77 23 L72 26 L20 25 L14 27 L8 24 L3 26 L5 20 L2 14 L5 8 Z" fill="#FCDB01" fill-opacity=".75" stroke="#04070A" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M14 9 H66 M14 15 H66 M14 21 H66" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="2"/>
+</svg>

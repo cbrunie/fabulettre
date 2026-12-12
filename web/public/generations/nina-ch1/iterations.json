@@ -1,0 +1,400 @@
+{
+  "iterations": [
+    {
+      "n": 1,
+      "score": 68,
+      "criteres": {
+        "envie_de_lire": 18,
+        "respect_du_choix": 12,
+        "continuite": 12,
+        "niveau_lecture": 7,
+        "adequation_age": 9,
+        "ressemblance_heros": 5,
+        "style_graphique": 5
+      },
+      "remarques": [
+        {
+          "critere": "niveau_lecture",
+          "agent_cible": "adaptateur",
+          "probleme": "Les répliques de l'enfant dépassent 5 mots et contiennent « mystérieusement ».",
+          "correction": "Répliques de 2 à 4 mots, mots simples à syllabes régulières."
+        },
+        {
+          "critere": "style_graphique",
+          "agent_cible": "dessinateur",
+          "probleme": "Case c1 : ombres trop dures, loin de la ligne claire.",
+          "correction": "Aplats clairs, contours noirs réguliers, fond pâle."
+        }
+      ],
+      "agents_relances": [
+        "adaptateur",
+        "dessinateur"
+      ],
+      "cout_eur": 0.5299,
+      "cout_texte_eur": 0.238,
+      "cout_images_eur": 0.2919,
+      "images_reutilisees": 0,
+      "economie_cache_eur": 0.0,
+      "duree_s": 0.29,
+      "appels_ia": 19,
+      "tokens": {
+        "entree": 85432,
+        "sortie": 13017
+      },
+      "images": 8
+    },
+    {
+      "n": 2,
+      "score": 78,
+      "criteres": {
+        "envie_de_lire": 20,
+        "respect_du_choix": 13,
+        "continuite": 13,
+        "niveau_lecture": 9,
+        "adequation_age": 9,
+        "ressemblance_heros": 7,
+        "style_graphique": 7
+      },
+      "remarques": [
+        {
+          "critere": "niveau_lecture",
+          "agent_cible": "adaptateur",
+          "probleme": "Encore deux phrases de plus de 8 mots dans la partie enfant.",
+          "correction": "Couper en deux phrases courtes."
+        }
+      ],
+      "agents_relances": [
+        "adaptateur"
+      ],
+      "cout_eur": 0.1292,
+      "cout_texte_eur": 0.0927,
+      "cout_images_eur": 0.0365,
+      "images_reutilisees": 6,
+      "economie_cache_eur": 0.216,
+      "duree_s": 0.07,
+      "appels_ia": 4,
+      "tokens": {
+        "entree": 29749,
+        "sortie": 2305
+      },
+      "images": 1
+    },
+    {
+      "n": 3,
+      "score": 84,
+      "criteres": {
+        "envie_de_lire": 22,
+        "respect_du_choix": 14,
+        "continuite": 13,
+        "niveau_lecture": 9,
+        "adequation_age": 10,
+        "ressemblance_heros": 8,
+        "style_graphique": 8
+      },
+      "remarques": [],
+      "agents_relances": [],
+      "cout_eur": 0.0737,
+      "cout_texte_eur": 0.0737,
+      "cout_images_eur": 0.0,
+      "images_reutilisees": 7,
+      "economie_cache_eur": 0.252,
+      "duree_s": 0.04,
+      "appels_ia": 2,
+      "tokens": {
+        "entree": 21717,
+        "sortie": 920
+      },
+      "images": 0
+    }
+  ],
+  "iteration_retenue": 3,
+  "statut": "pret_a_relire",
+  "reglages": {
+    "score_min": 80,
+    "iterations_max": 3
+  },
+  "planche_heros": "out/_heros/nina-reference.png",
+  "cout": {
+    "total_eur": 0.7786,
+    "texte_eur": 0.4139,
+    "images_eur": 0.3648
+  },
+  "cache_images": {
+    "reutilisees": 13,
+    "economie_eur": 0.468
+  },
+  "prompts_de_secours": [],
+  "appels": [
+    {
+      "agent": "dessinateur",
+      "modele": "mock-gemini-2.5-flash-image",
+      "type": "image",
+      "tokens_entree": 1358,
+      "tokens_sortie": 1290,
+      "images": 1,
+      "duree_s": 0.0,
+      "cout_eur": 0.03638
+    },
+    {
+      "agent": "scenariste",
+      "modele": "mock-claude-sonnet-5-5",
+      "type": "texte",
+      "tokens_entree": 2601,
+      "tokens_sortie": 386,
+      "images": 0,
+      "duree_s": 0.0,
+      "cout_eur": 0.01269
+    },
+    {
+      "agent": "redacteur",
+      "modele": "mock-claude-sonnet-5-5",
+      "type": "texte",
+      "tokens_entree": 5340,
+      "tokens_sortie": 889,
+      "images": 0,
+      "duree_s": 0.0,
+      "cout_eur": 0.0274
+    },
+    {
+      "agent": "adaptateur",
+      "modele": "mock-claude-sonnet-5-5",
+      "type": "texte",
+      "tokens_entree": 3224,
+      "tokens_sortie": 889,
+      "images": 0,
+      "duree_s": 0.0,
+      "cout_eur": 0.02147
+    },
+    {
+      "agent": "dessinateur",
+      "modele": "mock-gemini-2.5-flash-image",
+      "type": "image",
+      "tokens_entree": 1652,
+      "tokens_sortie": 1290,
+      "images": 1,
+      "duree_s": 0.0,
+      "cout_eur": 0.03646
+    },
+    {
+      "agent": "gardien_heros",
+      "modele": "mock-claude-sonnet-5-5",
+      "type": "texte",
+      "tokens_entree": 6150,
+      "tokens_sortie": 50,
+      "images": 0,
+      "duree_s": 0.0,
+      "cout_eur": 0.01792
+    },
+    {
+      "agent": "dessinateur",
+      "modele": "mock-gemini-2.5-flash-image",
+      "type": "image",
+      "tokens_entree": 1852,
+      "tokens_sortie": 1290,
+      "images": 1,
+      "duree_s": 0.0,
+      "cout_eur": 0.03652
+    },
+    {
+      "agent": "gardien_heros",
+      "modele": "mock-claude-sonnet-5-5",
+      "type": "texte",
+      "tokens_entree": 6083,
+      "tokens_sortie": 71,
+      "images": 0,
+      "duree_s": 0.0,
+      "cout_eur": 0.01803
+    },
+    {
+      "agent": "dessinateur",
+      "modele": "mock-gemini-2.5-flash-image",
+      "type": "image",
+      "tokens_entree": 1859,
+      "tokens_sortie": 1290,
+      "images": 1,
+      "duree_s": 0.0,
+      "cout_eur": 0.03652
+    },
+    {
+      "agent": "dessinateur",
+      "modele": "mock-gemini-2.5-flash-image",
+      "type": "image",
+      "tokens_entree": 1934,
+      "tokens_sortie": 1290,
+      "images": 1,
+      "duree_s": 0.0,
+      "cout_eur": 0.03654
+    },
+    {
+      "agent": "gardien_heros",
+      "modele": "mock-claude-sonnet-5-5",
+      "type": "texte",
+      "tokens_entree": 6165,
+      "tokens_sortie": 50,
+      "images": 0,
+      "duree_s": 0.0,
+      "cout_eur": 0.01796
+    },
+    {
+      "agent": "dessinateur",
+      "modele": "mock-gemini-2.5-flash-image",
+      "type": "image",
+      "tokens_entree": 1851,
+      "tokens_sortie": 1290,
+      "images": 1,
+      "duree_s": 0.0,
+      "cout_eur": 0.03652
+    },
+    {
+      "agent": "gardien_heros",
+      "modele": "mock-claude-sonnet-5-5",
+      "type": "texte",
+      "tokens_entree": 6080,
+      "tokens_sortie": 50,
+      "images": 0,
+      "duree_s": 0.0,
+      "cout_eur": 0.01772
+    },
+    {
+      "agent": "dessinateur",
+      "modele": "mock-gemini-2.5-flash-image",
+      "type": "image",
+      "tokens_entree": 1855,
+      "tokens_sortie": 1290,
+      "images": 1,
+      "duree_s": 0.0,
+      "cout_eur": 0.03652
+    },
+    {
+      "agent": "gardien_heros",
+      "modele": "mock-claude-sonnet-5-5",
+      "type": "texte",
+      "tokens_entree": 6090,
+      "tokens_sortie": 50,
+      "images": 0,
+      "duree_s": 0.0,
+      "cout_eur": 0.01775
+    },
+    {
+      "agent": "dessinateur",
+      "modele": "mock-gemini-2.5-flash-image",
+      "type": "image",
+      "tokens_entree": 962,
+      "tokens_sortie": 1290,
+      "images": 1,
+      "duree_s": 0.0,
+      "cout_eur": 0.03627
+    },
+    {
+      "agent": "dessinateur",
+      "modele": "mock-gemini-2.5-flash-image",
+      "type": "image",
+      "tokens_entree": 1941,
+      "tokens_sortie": 1290,
+      "images": 1,
+      "duree_s": 0.0,
+      "cout_eur": 0.03654
+    },
+    {
+      "agent": "gardien_heros",
+      "modele": "mock-claude-sonnet-5-5",
+      "type": "texte",
+      "tokens_entree": 5193,
+      "tokens_sortie": 50,
+      "images": 0,
+      "duree_s": 0.0,
+      "cout_eur": 0.01524
+    },
+    {
+      "agent": "gardien_heros",
+      "modele": "mock-claude-sonnet-5-5",
+      "type": "texte",
+      "tokens_entree": 6178,
+      "tokens_sortie": 50,
+      "images": 0,
+      "duree_s": 0.0,
+      "cout_eur": 0.018
+    },
+    {
+      "agent": "relecteur",
+      "modele": "mock-claude-sonnet-5-5",
+      "type": "texte",
+      "tokens_entree": 18422,
+      "tokens_sortie": 162,
+      "images": 0,
+      "duree_s": 0.0,
+      "cout_eur": 0.05385
+    },
+    {
+      "agent": "adaptateur",
+      "modele": "mock-claude-sonnet-5-5",
+      "type": "texte",
+      "tokens_entree": 3295,
+      "tokens_sortie": 865,
+      "images": 0,
+      "duree_s": 0.0,
+      "cout_eur": 0.02134
+    },
+    {
+      "agent": "dessinateur",
+      "modele": "mock-gemini-2.5-flash-image",
+      "type": "image",
+      "tokens_entree": 1703,
+      "tokens_sortie": 1290,
+      "images": 1,
+      "duree_s": 0.0,
+      "cout_eur": 0.03648
+    },
+    {
+      "agent": "gardien_heros",
+      "modele": "mock-claude-sonnet-5-5",
+      "type": "texte",
+      "tokens_entree": 6201,
+      "tokens_sortie": 50,
+      "images": 0,
+      "duree_s": 0.0,
+      "cout_eur": 0.01806
+    },
+    {
+      "agent": "relecteur",
+      "modele": "mock-claude-sonnet-5-5",
+      "type": "texte",
+      "tokens_entree": 18550,
+      "tokens_sortie": 100,
+      "images": 0,
+      "duree_s": 0.0,
+      "cout_eur": 0.05334
+    },
+    {
+      "agent": "adaptateur",
+      "modele": "mock-claude-sonnet-5-5",
+      "type": "texte",
+      "tokens_entree": 3235,
+      "tokens_sortie": 865,
+      "images": 0,
+      "duree_s": 0.0,
+      "cout_eur": 0.02117
+    },
+    {
+      "agent": "relecteur",
+      "modele": "mock-claude-sonnet-5-5",
+      "type": "texte",
+      "tokens_entree": 18482,
+      "tokens_sortie": 55,
+      "images": 0,
+      "duree_s": 0.0,
+      "cout_eur": 0.05252
+    },
+    {
+      "agent": "archiviste",
+      "modele": "mock-claude-sonnet-5-5",
+      "type": "texte",
+      "tokens_entree": 2861,
+      "tokens_sortie": 99,
+      "images": 0,
+      "duree_s": 0.0,
+      "cout_eur": 0.0094
+    }
+  ],
+  "mock": true
+}

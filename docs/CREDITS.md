@@ -5,10 +5,11 @@
 | _à compléter à chaque ajout_ | | | |
 | Archivo (Omnibus-Type) | Police | SIL OFL 1.1 | Titres |
 | Lexend (Bonnie Shaver-Troup, Thomas Jockin) | Police | SIL OFL 1.1 | Récit lu par le parent |
-| Andika (SIL International) | Police | SIL OFL 1.1 | Répliques lues par l'enfant |
+| Andika (SIL International) | Police | SIL OFL 1.1 | Répliques lues par l'enfant, bulles de BD de la lettre |
+| Archivo Black (Omnibus-Type) | Police | SIL OFL 1.1 | Onomatopées en lettrage BD, numéros et badges de la lettre (Google Fonts) |
 | Template Canva « Hackathon » (modèle EAHYE1VXih0) | Référence de DA | Licence Canva ; éléments de marque Mattel / Hot Wheels exclus | Inspiration de palette et de formes uniquement, aucun élément repris |
 | Jinja2 (Pallets) | Bibliothèque Python | BSD-3-Clause | Gabarits des prompts (chargés par `src/fabulettre/agents.py`) et de la lettre A4 (`src/layout/`) |
-| Playwright + Chromium (Microsoft, projet Chromium) | Outil de test | Apache 2.0 / BSD-3-Clause | Capture PNG et PDF de contrôle de la lettre A4 (non livré dans la lettre) |
+| Playwright + Chromium (Microsoft, projet Chromium) | Outil de test | Apache 2.0 / BSD-3-Clause | Capture PNG et PDF de contrôle de la lettre A4 (`src/layout/capture.mjs`, non livré dans la lettre) |
 | Pictos de la lettre (visages d'avis, badge étoile, damier) | Images SVG / CSS | MIT (créées par l'équipe) | Lettre A4, aucune image tierce |
 | Feuilles de référence des héros (`brand/heros/`) | Descriptions de personnages | MIT (créées par l'équipe, d'après les fiches fictives du brief) | Prompts d'illustration ; aucune photo d'enfant réel |
 | Claude (Anthropic), modèle `TEXT_MODEL` / `REVIEW_MODEL` (défaut `claude-sonnet-5-5`) | Modèle d'IA (API) | Conditions commerciales d'Anthropic | Scénariste, Rédacteur, Adaptateur, Archiviste, Relecteur, Gardien du héros (vision) |
@@ -21,3 +22,6 @@
 | pytest | Outil de test | MIT | Tests du pipeline (`tests/`) |
 | DejaVu Sans (police système, si présente) | Police | Licence Bitstream Vera / domaine public | Texte des images de remplacement du mode `--mock` uniquement, non distribuée |
 | taste-skill (Leonxlnx), références de design uniquement | Guide de design (skill) | MIT | `.claude/skills/taste-ui/` : exigence de goût des interfaces |
+| Éléments SVG des thèmes de lettre (`src/layout/themes/*/` : parchemin, blason, créneaux, HUD, écran de bord, planète, étoiles, coins de viseur, rouleau, seigaiha, emblème, carte au trésor, boussole, piste, cahier, lignes, scotch, crayon, gribouillis) | Images SVG | MIT (créées par l'équipe) | Décor des thèmes de la lettre BD, aucune image tierce |
+| Cases factices de démonstration (`src/layout/demo/`, générées par `generer_cases_factices.py` avec Pillow) | Images PNG | MIT (générées par l'équipe) | Aperçus de mise en page uniquement : aplats et silhouettes, aucune photo, aucun personnage de marque |
+| Skill taste-ui (adapté de taste-skill, Leonxlnx) | Références de goût UI | MIT | Checklist de la lettre BD (`.claude/skills/taste-ui/`) |

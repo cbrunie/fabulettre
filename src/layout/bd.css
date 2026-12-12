@@ -107,8 +107,8 @@ body {
 }
 .badge-txt small { font-family: var(--font-titre); font-weight: 900; font-size: 8pt; -webkit-text-stroke: 0; color: var(--encre); text-transform: uppercase; }
 .accroche {
-  align-self: flex-start; max-width: 86%; margin: 2.5mm 0 -6mm 7mm; position: relative; z-index: 6;
-  transform: rotate(-1.6deg);
+  align-self: flex-start; max-width: 88%; margin: 2.5mm 0 1.5mm 4mm; position: relative; z-index: 6;
+  transform: rotate(-1.4deg);
 }
 .accroche span {
   display: block; background: var(--accent-2); border: .9mm solid var(--encre); border-radius: 3mm;
@@ -177,7 +177,7 @@ body {
   margin: 0; align-self: flex-start; max-width: 100%;
   background: var(--cartouche-fond); color: var(--cartouche-encre);
   background-size: cover; background-position: center;
-  font-family: var(--font-recit); font-size: var(--taille-recit); line-height: 1.28;
+  font-family: var(--font-recit); font-size: calc(var(--taille-recit) * var(--reduc, 1)); line-height: 1.28;
   padding: 1.5mm 3mm 1.7mm;
 }
 .cartouche--haut { border-right: .8mm solid var(--encre); border-bottom: .8mm solid var(--encre); }
@@ -198,7 +198,7 @@ body {
   background: var(--blanc); border: var(--bb) solid var(--encre); border-radius: 1.6em;
   padding: 1.6mm 4.2mm 1.9mm; text-align: center;
   font-family: var(--font-enfant); line-height: 1.12; color: var(--encre);
-  font-size: max(calc(var(--taille-recit) + 2pt), calc(var(--taille-enfant) * .68));
+  font-size: calc(max(calc(var(--taille-recit) + 2pt), calc(var(--taille-enfant) * .68)) * var(--reduc, 1));
 }
 .bulle.cote-gauche { align-self: flex-start; margin-left: 2mm; }
 .bulle.cote-droite { align-self: flex-end; margin-right: 2mm; }
@@ -211,6 +211,9 @@ body {
   border-radius: 1.2mm; padding: .7mm 1.8mm .6mm;
 }
 .cote-droite > .repere { left: auto; right: 4mm; }
+/* queue vers le haut : le repère passe du côté opposé à la queue pour rester lisible */
+.q-haut-gauche > .repere { left: auto; right: 4mm; }
+.q-haut-droite > .repere { right: auto; left: 4mm; }
 .bulle--co > .repere, .repere--co { background: var(--blanc); color: var(--encre); }
 .repere--leg { position: static; transform: none; font-size: 8pt; }
 
@@ -229,10 +232,10 @@ body {
 .bulle--chuchote { border-style: dashed; font-style: italic; }
 .bulle--chuchote .queue .trait { stroke-dasharray: 3 2.5; }
 
-.bulle--cri { background: none; border: 0; padding: 0; border-radius: 0; }
+.bulle--cri { background: none; border: 0; padding: 0; border-radius: 0; width: max-content; max-width: 94%; }
 .cri-bord { display: block; background: var(--encre); clip-path: var(--cri-forme); padding: 1.3mm; }
 .bulle--heros .cri-bord, .bulle--co .cri-bord { padding: 1.8mm; }
-.cri-fond { display: block; background: var(--blanc); clip-path: var(--cri-forme); padding: 6.5mm 9mm; }
+.cri-fond { display: block; background: var(--blanc); clip-path: var(--cri-forme); padding: 6.5mm 12mm; }
 .bulle--cri .texte { display: block; text-transform: uppercase; }
 .bulle--cri .queue { display: none; }
 .bulle--cri > .repere { top: 1.5mm; z-index: 1; }
@@ -246,10 +249,13 @@ body {
   transform: rotate(-9deg);
 }
 .ono-long { font-size: 22pt; }
-.ono-bas-droite  { right: -2mm; bottom: 3mm; }
-.ono-bas-gauche  { left: -2mm; bottom: 3mm; transform: rotate(8deg); }
-.ono-haut-droite { right: -2mm; top: 4mm; transform: rotate(8deg); }
-.ono-haut-gauche { left: -2mm; top: 4mm; }
+.ono-bas-droite  { right: 2mm; bottom: 3mm; }
+.ono-bas-gauche  { left: 2mm; bottom: 3mm; transform: rotate(8deg); }
+.ono-haut-droite { right: 2mm; top: 4mm; transform: rotate(8deg); }
+.ono-haut-gauche { left: 2mm; top: 4mm; }
+.ono-milieu-droite { right: 2mm; top: 42%; transform: rotate(8deg); }
+.ono-milieu-gauche { left: 2mm; top: 42%; }
+.case--choc .ono-bas-droite { right: 7mm; bottom: 8%; }
 .ono-centre      { left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-9deg); }
 
 /* ---------------- Dernière page : choix, avis, énigme ---------------- */
@@ -257,8 +263,8 @@ body {
 .decor-choix { flex: 0 0 16mm; height: 16mm; background: var(--decor-choix) center / contain no-repeat; }
 .jeu-titre h2 {
   margin: 0; font-family: var(--font-titre); font-weight: 900; font-stretch: 112%; font-style: italic;
-  text-transform: uppercase; font-size: 22pt; line-height: 1; color: var(--blanc);
-  -webkit-text-stroke: 1mm var(--encre); paint-order: stroke fill; text-shadow: 1mm 1mm 0 var(--encre);
+  text-transform: uppercase; font-size: 23pt; line-height: 1; color: var(--encre);
+  letter-spacing: .01em; text-shadow: .9mm .9mm 0 var(--accent-2);
 }
 .consigne { margin: 1.5mm 0; font-size: 11pt; font-weight: 600; }
 .options { list-style: none; margin: 1mm 0 0; padding: 0 2mm 0 0; display: grid; gap: 3.2mm; }
@@ -277,14 +283,27 @@ body {
 .case-a-cocher { width: 14mm; height: 14mm; border: 1.1mm solid var(--encre); border-radius: 1.6mm; background: var(--blanc); justify-self: end; }
 .case-a-cocher.petite { width: 8mm; height: 8mm; border-width: .8mm; }
 
-.jeu-bas { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 58mm 1fr; gap: 6mm; margin: 5mm 0 0; align-items: stretch; }
-.avis { border: var(--trait) solid var(--encre); padding: 2.5mm 3mm; display: flex; flex-direction: column; justify-content: space-around; gap: 1.5mm; background: var(--blanc); }
+.jeu-bas {
+  flex: 1 1 auto; min-height: 0; display: grid; gap: 6mm 6mm; margin: 6mm 0 0;
+  grid-template-columns: 62mm 1fr; grid-template-rows: auto 1fr; align-items: stretch;
+}
+.avec-strip .jeu-bas { grid-template-rows: 1fr; }
+.case-dessin {
+  grid-column: 1 / -1; position: relative; min-height: 40mm;
+  border: var(--trait) solid var(--encre); background: var(--blanc);
+}
+.dessin-titre {
+  position: absolute; top: 0; left: 0; padding: 1.5mm 3mm 1.7mm; background: var(--cartouche-fond);
+  border-right: .8mm solid var(--encre); border-bottom: .8mm solid var(--encre);
+  font-family: var(--font-enfant); font-weight: 700; font-size: 14pt;
+}
+.avis { border: var(--trait) solid var(--encre); padding: 3mm 3.5mm; display: flex; flex-direction: column; justify-content: center; gap: 2.6mm; background: var(--blanc); }
 .avis .consigne { margin: 0 0 1mm; }
 .avis-choix { display: grid; grid-template-columns: 11mm 1fr 8mm; align-items: center; gap: 2mm; }
 .avis-choix svg { width: 11mm; height: 11mm; }
 .avis-choix .label { font-family: var(--font-enfant); font-weight: 700; font-size: 13pt; }
 .enigme {
-  position: relative; border: var(--trait) solid var(--encre); padding: 9mm 7mm 5mm 16mm;
+  position: relative; border: var(--trait) solid var(--encre); padding: 9mm 7mm 5mm 16mm; min-height: 62mm;
   background: var(--decor-enigme) center / 100% 100% no-repeat, var(--fond-enigme);
   display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 2mm;
 }
@@ -305,3 +324,9 @@ body {
 .avec-strip .options { gap: 2.4mm; }
 .avec-strip .option { min-height: 16mm; padding: 1.5mm 3mm; }
 .avec-strip .jeu-titre { margin-top: 3.5mm; }
+
+/* Case trop pleine (ajustée par le petit script de la lettre) : on resserre les bulles et on réduit
+   un peu le cartouche et les bulles d'adulte. Les bulles de l'enfant gardent la taille du niveau. */
+.case.serre .bulles { gap: 3.2mm; padding: 3.5mm 1.5mm 5.5mm; }
+.case.serre .bulle { max-width: 96%; padding-left: 3mm; padding-right: 3mm; }
+.case.serre .cri-fond { padding: 5mm 9mm; }

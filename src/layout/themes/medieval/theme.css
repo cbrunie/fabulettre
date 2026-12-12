@@ -26,4 +26,3 @@
 .theme-medieval .cartouche--haut { border-bottom-right-radius: 4mm; }
 .theme-medieval .cartouche--bas { border-top-left-radius: 4mm; }
 .theme-medieval .enigme { border: 0; background-color: transparent; padding: 11mm 14mm 9mm 18mm; }
-.theme-medieval .jeu-titre h2 { color: var(--jaune); }

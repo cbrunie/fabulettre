@@ -1,0 +1,90 @@
+/* Fabulettre web : tokens de brand/tokens.css (DA v1) + système commun au formulaire et au backoffice.
+   Une seule forme de bouton principal, un seul rayon de carte, une seule ombre « sticker ». */
+:root {
+  --orange: #FF5F00; --orange-fonce: #DB5200;
+  --jaune: #FCDB01; --creme: #FDF9B4; --turquoise: #18C8D0; --turquoise-fonce: #0E9EA5;
+  --encre: #04070A; --blanc: #FFFFFF; --gris-piste: #B5B2AA; --gris-clair: #ECEAE4;
+  --font-titre: 'Archivo', 'Arial Black', sans-serif;
+  --font-recit: 'Lexend', system-ui, sans-serif;
+  --font-enfant: 'Andika', 'Lexend', sans-serif;
+  --contour: 4px solid var(--encre);
+  --rayon: 24px; --rayon-s: 14px;
+  --ombre: 0 5px 0 var(--encre);
+  --ombre-s: 0 3px 0 var(--encre);
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+  --ease: cubic-bezier(.2,.8,.2,1);
+  --m-in: 150ms; --m-out: 120ms; --m-press: 90ms;
+  --damier: repeating-conic-gradient(var(--encre) 0 25%, var(--blanc) 0 50%) 0 0/16px 16px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: var(--font-recit); font-size: 17px; line-height: 1.5; color: var(--encre);
+  background: var(--creme); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+h1, h2, h3 { margin: 0; }
+p { margin: 0; }
+button, input, textarea, select { font: inherit; color: inherit; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Titres BD : Archivo très gras, élargi, italique, capitales. */
+.titre {
+  font-family: var(--font-titre); font-weight: 900; font-stretch: 125%; font-style: italic;
+  text-transform: uppercase; letter-spacing: -.01em; line-height: 1.02;
+}
+.titre--contour { color: var(--blanc); -webkit-text-stroke: 2px var(--encre); paint-order: stroke fill; text-shadow: 0 3px 0 var(--encre); }
+.damier { height: 16px; background: var(--damier); border-block: 3px solid var(--encre); }
+
+/* Focus visible partout, sans transition. */
+:focus-visible { outline: 3px solid var(--turquoise); outline-offset: 3px; }
+.fond-orange :focus-visible, .fond-turquoise :focus-visible { outline-color: var(--encre); }
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  min-height: 56px; padding: 0 var(--s-5); border: var(--contour); border-radius: 999px;
+  background: var(--orange); color: var(--blanc); box-shadow: var(--ombre);
+  font-family: var(--font-titre); font-weight: 900; font-stretch: 125%; font-style: italic;
+  text-transform: uppercase; font-size: 18px; letter-spacing: .01em; text-decoration: none;
+  cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: transform var(--m-out) var(--ease), background-color var(--m-out) var(--ease), box-shadow var(--m-out) var(--ease);
+}
+.btn:disabled { background: var(--gris-clair); color: #6d6a63; box-shadow: none; cursor: not-allowed; border-color: var(--gris-piste); }
+.btn--clair { background: var(--blanc); color: var(--encre); }
+.btn--jaune { background: var(--jaune); color: var(--encre); }
+.btn--petit { min-height: 44px; font-size: 15px; padding: 0 var(--s-4); box-shadow: var(--ombre-s); border-width: 3px; }
+.btn--large { width: 100%; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:not(:disabled):hover { transform: translateY(-1px); background: color-mix(in srgb, var(--orange) 86%, var(--encre)); transition-duration: var(--m-in); }
+  .btn--clair:not(:disabled):hover { background: color-mix(in srgb, var(--blanc) 86%, var(--encre)); }
+  .btn--jaune:not(:disabled):hover { background: color-mix(in srgb, var(--jaune) 86%, var(--encre)); }
+}
+.btn:not(:disabled):active { transform: translateY(2px) scale(.985); box-shadow: 0 1px 0 var(--encre); transition-duration: var(--m-press); }
+
+.lien {
+  background: none; border: 0; padding: var(--s-2) 0; cursor: pointer; font-weight: 600;
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px;
+}
+.lien:hover { text-decoration-color: var(--orange); }
+
+/* ---------- Pastilles et badges ---------- */
+.pastille {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px; border: 3px solid var(--encre);
+  border-radius: 999px; font-weight: 600; font-size: 14px; line-height: 1.3; background: var(--blanc); white-space: nowrap;
+}
+.etoile {
+  display: inline-grid; place-items: center; width: 64px; height: 64px; flex: none;
+  font-family: var(--font-titre); font-weight: 900; font-style: italic; font-size: 18px;
+  background: var(--jaune);
+  clip-path: polygon(50% 0%, 61% 14%, 79% 7%, 80% 25%, 98% 28%, 89% 44%, 100% 58%, 83% 66%, 86% 84%, 67% 82%, 57% 98%, 45% 85%, 27% 95%, 23% 77%, 5% 73%, 13% 56%, 0% 42%, 16% 32%, 12% 14%, 31% 15%);
+}
+.etoile-cadre { display: inline-grid; place-items: center; width: 70px; height: 70px; flex: none; background: var(--encre);
+  clip-path: polygon(50% 0%, 61% 14%, 79% 7%, 80% 25%, 98% 28%, 89% 44%, 100% 58%, 83% 66%, 86% 84%, 67% 82%, 57% 98%, 45% 85%, 27% 95%, 23% 77%, 5% 73%, 13% 56%, 0% 42%, 16% 32%, 12% 14%, 31% 15%); }
+
+.carte { border: var(--contour); border-radius: var(--rayon); background: var(--blanc); box-shadow: var(--ombre); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; animation-iteration-count: 1 !important; }
+}

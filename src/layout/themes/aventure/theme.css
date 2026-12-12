@@ -1,0 +1,24 @@
+/* Thème « aventure » : carte au trésor, boussole, piste en pointillés. Propriétaire : creative-director. Licence MIT.
+   Thème par défaut quand l'univers du héros n'a pas de dossier. */
+.theme-aventure {
+  --accent: var(--orange);
+  --accent-2: var(--jaune);
+  --accent-3: var(--turquoise);
+  --fond-case-vide: #FBEFC6;
+  --cartouche-fond: #FBEFC6;
+  --onomatopee: var(--orange);
+  --onomatopee-ombre: var(--encre);
+  --decor-entete: url("piste.svg");
+  --decor-choix: url("boussole.svg");
+  --decor-enigme: url("carte.svg");
+  --fond-enigme: var(--blanc);
+}
+.theme-aventure .page::after {
+  background:
+    repeating-linear-gradient(var(--orange) 0 3mm, transparent 3mm 5mm) 4mm 0 / .8mm 100% no-repeat,
+    repeating-linear-gradient(var(--orange) 0 3mm, transparent 3mm 5mm) calc(100% - 4mm) 0 / .8mm 100% no-repeat;
+}
+/* cartouche : étiquette de carton kraft légèrement penchée */
+.theme-aventure .cartouche { border-radius: 0 0 2.5mm 0; }
+.theme-aventure .cartouche--bas { border-radius: 2.5mm 0 0 0; }
+.theme-aventure .enigme { border: 0; background-color: transparent; padding: 12mm 12mm 9mm 18mm; }

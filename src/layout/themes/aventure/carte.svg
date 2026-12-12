@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="none">
+  <!-- Carte au trésor (MIT, creative-director) : fond de l'énigme du thème aventure -->
+  <path d="M8 12 L60 6 L110 14 L170 4 L230 12 L290 6 L350 14 L394 8 L388 70 L396 130 L386 190 L392 234 L330 228 L270 236 L200 228 L140 236 L80 228 L10 234 L16 170 L6 110 L14 60 Z" fill="#FBEFC6" stroke="#04070A" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M40 200 C90 170 70 120 130 110 S210 150 250 100 S330 60 352 46" fill="none" stroke="#FF5F00" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round" opacity=".55"/>
+  <path d="M340 36 l20 20 M360 36 l-20 20" stroke="#FF5F00" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+  <path d="M30 40 q10 -10 20 0 q10 -10 20 0" fill="none" stroke="#18C8D0" stroke-width="3" opacity=".6"/>
+  <path d="M320 200 l14 -24 14 24z M340 204 l10 -16 10 16z" fill="#B5B2AA" stroke="#04070A" stroke-width="2" opacity=".6"/>
+</svg>

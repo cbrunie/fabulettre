@@ -1,0 +1,58 @@
+{
+  "id": "leo",
+  "prenom": "Léo",
+  "age": 6,
+  "classe": "CP",
+  "niveau": "CP",
+  "niveau_description": "Déchiffre des mots simples, syllabe par syllabe",
+  "apparence": "Petit garçon de 6 ans, cheveux bruns bouclés en touffe désordonnée, lunettes rondes rouges à monture épaisse, une dent en moins (incisive du haut) visible quand il sourit. En chevalier : tunique bleu roi avec écusson jaune en tête de chat, petite cape jaune, épée en bois, pas de casque.",
+  "signes_distinctifs": [
+    "lunettes rondes rouges",
+    "dent en moins visible au sourire",
+    "cheveux bruns bouclés en touffe"
+  ],
+  "caractere": "Prudent, curieux, pose mille questions",
+  "proches": [
+    {
+      "nom": "Mme Dupuis",
+      "role": "maîtresse, devenue la Reine Dupuis dans l'histoire",
+      "caractere": "Sévère en apparence, toujours juste. Adore les devinettes et les mots bien prononcés. Ne crie jamais : elle lève un sourcil au-dessus de ses lunettes, et tout le château se tait. Rit très fort quand on la surprend.",
+      "apparence": "Femme d'une cinquantaine d'années, chignon gris, lunettes en demi-lune violettes, robe violette ; en reine, couronne dorée simple (celle qui a disparu).",
+      "signes_distinctifs": [
+        "chignon gris",
+        "lunettes en demi-lune violettes",
+        "robe violette"
+      ],
+      "niveau": null
+    },
+    {
+      "nom": "Tom",
+      "role": "copain, écuyer du chevalier Léo",
+      "caractere": "Gourmand et trop pressé : il fonce avant de réfléchir, le contraire de Léo. Toujours un quignon de pain dans la poche. Maladroit mais très courageux, il brandit son bouclier en bois dès qu'il a peur. Fidèle quoi qu'il arrive.",
+      "apparence": "Garçon de 6 ans, cheveux noirs raides coupés au bol, peau claire, grand sourire, tunique verte trop large, bouclier rond en bois.",
+      "signes_distinctifs": [
+        "cheveux noirs coupés au bol",
+        "tunique verte trop large",
+        "bouclier rond en bois"
+      ],
+      "niveau": "CP"
+    },
+    {
+      "nom": "Moustache",
+      "role": "chat de Léo",
+      "caractere": "Chat malin et paresseux. Guide seulement quand il en a envie, connaît tous les passages secrets du château. Miaule une fois pour oui, deux fois pour non. Déteste l'eau.",
+      "apparence": "Chat roux tigré, longues moustaches blanches très visibles, bout de la queue blanc, yeux verts malins.",
+      "signes_distinctifs": [
+        "longues moustaches blanches",
+        "bout de queue blanc",
+        "yeux verts"
+      ],
+      "niveau": null
+    }
+  ],
+  "univers": "medieval",
+  "style_graphique": "bd_europeenne",
+  "co_lecteurs": [
+    "Tom"
+  ]
+}

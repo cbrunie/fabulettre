@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Emblème rond (mon) avec vague (MIT, creative-director) : vignette de la page de choix ninja -->
+  <circle cx="50" cy="50" r="44" fill="#FF5F00" stroke="#04070A" stroke-width="5"/>
+  <circle cx="50" cy="50" r="32" fill="#FFFFFF" stroke="#04070A" stroke-width="4"/>
+  <path d="M24 60 q8 -18 26 -10 q-10 -14 6 -22 q16 6 12 22 q10 -4 10 10" fill="none" stroke="#18C8D0" stroke-width="7" stroke-linecap="round"/>
+  <path d="M24 60 q8 -18 26 -10 q-10 -14 6 -22 q16 6 12 22 q10 -4 10 10" fill="none" stroke="#04070A" stroke-width="2" stroke-linecap="round"/>
+</svg>

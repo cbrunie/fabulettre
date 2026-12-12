@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 40">
+  <!-- Piste d'explorateur en pointillés jusqu'au X (MIT, creative-director) : ornement d'en-tête aventure -->
+  <path d="M10 28 C60 6 100 34 150 18 S240 8 290 24 S350 30 370 16" fill="none" stroke="#FF5F00" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round"/>
+  <path d="M362 8 l16 16 M378 8 l-16 16" stroke="#04070A" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="12" cy="28" r="6" fill="#FCDB01" stroke="#04070A" stroke-width="2.5"/>
+  <path d="M190 6 l10 18 h-20z" fill="#18C8D0" stroke="#04070A" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

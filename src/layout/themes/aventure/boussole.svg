@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Boussole (MIT, creative-director) : vignette de la page de choix du thème aventure -->
+  <circle cx="50" cy="50" r="44" fill="#FCDB01" stroke="#04070A" stroke-width="5"/>
+  <circle cx="50" cy="50" r="34" fill="#FFFFFF" stroke="#04070A" stroke-width="3"/>
+  <path d="M50 18 L58 50 L50 82 L42 50 Z" fill="#FFFFFF" stroke="#04070A" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M50 18 L58 50 L42 50 Z" fill="#FF5F00" stroke="#04070A" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M18 50 L50 44 L82 50 L50 56 Z" fill="#18C8D0" stroke="#04070A" stroke-width="2.5" stroke-linejoin="round" opacity=".9"/>
+  <circle cx="50" cy="50" r="4" fill="#04070A"/>
+</svg>

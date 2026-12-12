@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Crayon (MIT, creative-director) : vignette de la page de choix vie quotidienne -->
+  <g transform="rotate(-40 50 50)" stroke="#04070A" stroke-width="4" stroke-linejoin="round">
+    <rect x="22" y="38" width="52" height="24" fill="#FCDB01"/>
+    <path d="M22 46 H74 M22 54 H74" stroke-width="2"/>
+    <path d="M74 38 L94 50 L74 62 Z" fill="#FDF9B4"/>
+    <path d="M88 46.5 L94 50 L88 53.5 Z" fill="#04070A"/>
+    <rect x="10" y="38" width="12" height="24" rx="3" fill="#FF5F00"/>
+  </g>
+</svg>
