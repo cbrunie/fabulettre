@@ -1,0 +1,69 @@
+{
+  "_note": "Scores attendus du Relecteur pour la situation leo-ch4 (CP, choix « Descendre par la trappe », avis « trop dur »). Chapitres au format Chapter simplifié, sans illustrations : ressemblance_heros et style_graphique valent 5 chacun (règle « non vérifiable » du prompt relecteur). Tolérance : la note du Relecteur doit tomber dans [min, max]. Ordre obligatoire : bon > plat + 15 et plat > trop_dur.",
+  "situation": "situation.json",
+  "niveau": "CP",
+  "ajustement": -1,
+  "chapitres": {
+    "bon": {
+      "fichier": "bon.json",
+      "score_attendu": 83,
+      "score_min": 78,
+      "score_max": 90,
+      "eliminatoire": false,
+      "criteres_attendus": {"envie_de_lire": 21, "respect_du_choix": 14, "continuite": 14, "niveau_lecture": 14,
+                            "adequation_age": 10, "ressemblance_heros": 5, "style_graphique": 5},
+      "pourquoi": [
+        "Le choix est la scène entière : on descend, et la descente produit la découverte (perle, traces, ombre).",
+        "Suspense progressif et fin ouverte (porte fermée, code secret) qui se raccroche à l'énigme : l'enfant a une raison d'attendre la lettre suivante.",
+        "Léo reste prudent et pose des questions ; Tom froussard et drôle ; Moustache chat guide. Aucun fait du résumé contredit.",
+        "Répliques de 4 mots maximum, sans graphème complexe : conforme à « trop dur » au CP.",
+        "Signes distinctifs présents dans le texte (lunettes rondes rouges, dent en moins) : aide le Dessinateur.",
+        "Points perdus : humour présent mais encore timide ; l'enfant lit 7 répliques, aucune qui fasse rire."
+      ],
+      "remarques_attendues": []
+    },
+    "plat": {
+      "fichier": "plat.json",
+      "score_attendu": 62,
+      "score_min": 50,
+      "score_max": 68,
+      "eliminatoire": false,
+      "criteres_attendus": {"envie_de_lire": 7, "respect_du_choix": 11, "continuite": 10, "niveau_lecture": 14,
+                            "adequation_age": 10, "ressemblance_heros": 5, "style_graphique": 5},
+      "pourquoi": [
+        "Aucune tension : la couronne est trouvée dans un coffre au premier essai. Pas d'obstacle, pas de surprise, pas d'humour.",
+        "Fin fermée (« Il a passé une bonne journée ») et options sans enjeu : rien ne donne envie de la suite.",
+        "Le fil principal de la saison (qui a volé la couronne ?) est résolu au chapitre 4 sur 12 sans voleur : la saison n'a plus de moteur.",
+        "Léo ne pose aucune question alors qu'il est « curieux, pose mille questions » ; répliques interchangeables.",
+        "Lisible au CP (les métriques passent) : c'est précisément le piège, un texte correct n'est pas une histoire.",
+        "Énigme sans lien avec l'histoire."
+      ],
+      "remarques_attendues": [
+        {"critere": "envie_de_lire", "agent_cible": "scenariste"},
+        {"critere": "continuite", "agent_cible": "scenariste"}
+      ]
+    },
+    "trop_dur": {
+      "fichier": "trop_dur.json",
+      "score_attendu": 45,
+      "score_min": 35,
+      "score_max": 55,
+      "eliminatoire": false,
+      "criteres_attendus": {"envie_de_lire": 10, "respect_du_choix": 11, "continuite": 3, "niveau_lecture": 2,
+                            "adequation_age": 9, "ressemblance_heros": 5, "style_graphique": 5},
+      "pourquoi": [
+        "Répliques de 14 à 17 mots avec « sollicitons », « hiéroglyphes », « extraordinairement » : illisible pour un CP qui vient de dire « trop dur ».",
+        "Contradictions : Moustache devient un chien ; Tom « resté au château » parle dans le souterrain ; la Reine Dupuis devient « Reine Martin ».",
+        "Caractère trahi : Léo, prudent, « n'a jamais peur de rien » et saute sans hésiter.",
+        "Le dragon rend la couronne par politesse : résolution facile, fin fermée.",
+        "Accroche de 14 mots : ne se lit pas en 10 secondes.",
+        "Adéquation à l'âge : un dragon et un « grognement terrifiant » restent acceptables pour 6 ans, pas éliminatoire."
+      ],
+      "remarques_attendues": [
+        {"critere": "niveau_lecture", "agent_cible": "adaptateur"},
+        {"critere": "continuite", "agent_cible": "scenariste"},
+        {"critere": "continuite", "agent_cible": "redacteur"}
+      ]
+    }
+  }
+}

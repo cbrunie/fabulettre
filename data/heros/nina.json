@@ -5,27 +5,41 @@
   "classe": "CM1",
   "niveau": "CM1",
   "niveau_description": "Lit seule des textes courts, bute sur les mots longs",
-  "apparence": "Fille de 9 ans, cheveux roux mi-longs, bandana bleu noué sur la tête, sac à dos marron beaucoup trop grand pour elle (il cogne derrière ses genoux), poches qui cliquettent de cailloux.",
-  "signes_distinctifs": ["cheveux roux mi-longs", "bandana bleu", "sac à dos trop grand", "poches pleines de cailloux"],
+  "apparence": "Fille de 9 ans, cheveux roux mi-longs ondulés avec une mèche rebelle, bandana bleu à pois blancs noué sur le front (deux pointes qui dépassent derrière), sac à dos moutarde beaucoup trop grand avec une pochette à cailloux. En exploratrice : chemise beige sable, short kaki, brodequins rouges, loupe au cou.",
+  "signes_distinctifs": [
+    "cheveux roux mi-longs",
+    "bandana bleu à pois blancs",
+    "sac à dos moutarde trop grand"
+  ],
   "caractere": "Téméraire, bavarde, collectionne les cailloux",
   "proches": [
     {
       "nom": "Malo",
-      "role": "petit frère",
-      "caractere": "6 ans, un peu peureux et très collant. Répète tout ce que dit Nina, en plus fort. Pose les questions toutes bêtes qui débloquent tout. Ne se sépare jamais de sa lampe de poche.",
-      "apparence": "Petit garçon de 6 ans, cheveux roux en pétard, bottes de pluie jaunes, lampe de poche accrochée à la ceinture.",
-      "signes_distinctifs": ["cheveux roux en pétard", "bottes de pluie jaunes", "lampe de poche à la ceinture"],
+      "role": "petit frère (5 ans, grande section : répliques de 1 à 3 mots)",
+      "caractere": "Un peu peureux et très collant. Répète tout ce que dit Nina, en plus fort. Pose les questions toutes bêtes qui débloquent tout. Ne lâche jamais son doudou lapin, qui « a peur » à sa place.",
+      "apparence": "Petit garçon de 5 ans, cheveux roux en brosse, salopette verte, doudou lapin bleu toujours à la main, très petit à côté de Nina.",
+      "signes_distinctifs": [
+        "cheveux roux en brosse",
+        "salopette verte",
+        "doudou lapin bleu"
+      ],
       "niveau": "CP"
     },
     {
       "nom": "Mamie Rose",
       "role": "grand-mère, ancienne exploratrice",
       "caractere": "Malicieuse et pleine de secrets. A exploré le monde quand elle était jeune et garde un carnet de cartes mystérieuses. Parle aux plantes. Ne donne jamais la réponse : elle donne un indice et un clin d'œil.",
-      "apparence": "Vieille dame souriante, cheveux blancs en chignon, chapeau de paille avec une fleur rose, gilet vert plein de poches, carnet de cuir.",
-      "signes_distinctifs": ["chapeau de paille à fleur rose", "gilet vert à poches", "carnet de cuir"]
+      "apparence": "Grand-mère ronde, cheveux blancs en chignon avec une fleur rose, gilet rose, grandes lunettes rondes vertes, bâton de marche.",
+      "signes_distinctifs": [
+        "fleur rose dans le chignon",
+        "lunettes rondes vertes",
+        "bâton de marche"
+      ]
     }
   ],
   "univers": "aventure",
   "style_graphique": "bd_europeenne",
-  "co_lecteurs": ["Malo"]
+  "co_lecteurs": [
+    "Malo"
+  ]
 }
