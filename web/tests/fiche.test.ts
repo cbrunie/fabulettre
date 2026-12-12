@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { construireFiche, EXEMPLE_TIMEO, ETAT_VIDE, niveauContrat, slug } from "../lib/fiche.ts";
+import { aDesReponses, construireFiche, EXEMPLE_TIMEO, ETAT_VIDE, intensiteApresQ6, niveauContrat, slug } from "../lib/fiche.ts";
 import type { GoutsData } from "../lib/gouts.ts";
 
 const gouts: GoutsData = JSON.parse(readFileSync(new URL("../data/gouts.json", import.meta.url), "utf-8"));
@@ -49,4 +49,17 @@ test("slug sans accents ni espaces", () => {
   assert.equal(slug("Timéo"), "timeo");
   assert.equal(slug("  Zoé-Lou "), "zoe-lou");
   assert.equal(slug("!!"), "heros");
+});
+
+test("q6 préremplit l'intensité tant que le parent ne l'a pas choisie, et ne l'écrase plus ensuite", () => {
+  assert.equal(intensiteApresQ6({ intensite: "aventure", intensite_choisie: false }, "non_merci"), "douce");
+  assert.equal(intensiteApresQ6({ intensite: "aventure", intensite_choisie: false }, "frisson"), "frissons");
+  assert.equal(intensiteApresQ6({ intensite: "douce", intensite_choisie: true }, "rigolo"), "douce");
+  assert.equal(intensiteApresQ6({ intensite: "douce", intensite_choisie: true }, "frisson"), "douce");
+});
+
+test("aDesReponses : vide au départ, vrai dès le prénom", () => {
+  assert.equal(aDesReponses(ETAT_VIDE), false);
+  assert.equal(aDesReponses({ ...ETAT_VIDE, prenom: "Zélie" }), true);
+  assert.equal(aDesReponses(EXEMPLE_TIMEO), true);
 });

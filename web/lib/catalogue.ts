@@ -37,14 +37,14 @@ export const CHEVEUX_FORMES: Option[] = [
   { id: "rases", libelle: "rasés" },
 ];
 export const CHEVEUX_COULEURS: (Option & { hex: string })[] = [
-  { id: "noirs", libelle: "noirs", hex: "#1c1a1a" },
+  { id: "noirs", libelle: "noirs", hex: "#3a2e2a" },
   { id: "bruns", libelle: "bruns", hex: "#5a3a22" },
   { id: "chatains", libelle: "châtains", hex: "#8a5a32" },
-  { id: "blonds", libelle: "blonds", hex: "#e8c25a" },
+  { id: "blonds", libelle: "blonds", hex: "#f2cf5b" },
   { id: "roux", libelle: "roux", hex: "#d4602a" },
 ];
 export const PEAUX: (Option & { hex: string })[] = [
-  { id: "tres_claire", libelle: "très claire", hex: "#f8dcc6" },
+  { id: "tres_claire", libelle: "très claire", hex: "#fbe3d0" },
   { id: "claire", libelle: "claire", hex: "#eec19c" },
   { id: "mate", libelle: "mate", hex: "#c68e5e" },
   { id: "foncee", libelle: "foncée", hex: "#8d5a3b" },

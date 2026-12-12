@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { euros, LIBELLE_AGENT, LIBELLE_CRITERE, LIBELLE_QUI, STATUTS, type Statut } from "@/lib/backoffice";
-import type { DetailGeneration, Remarque } from "@/lib/donnees";
+import type { DetailGeneration, HeroExporte, Remarque } from "@/lib/donnees";
+import { INTENSITES } from "@/lib/catalogue";
+import { LIBELLE_TON, type Ton } from "@/lib/gouts";
 import { useBackoffice } from "@/lib/useBackoffice";
 
 export default function Relecture({ d, histoireId, statutInitial, autres }: {
@@ -13,6 +15,7 @@ export default function Relecture({ d, histoireId, statutInitial, autres }: {
   const { etat, pret, decider } = useBackoffice();
   const [renvoi, setRenvoi] = useState(false);
   const [commentaire, setCommentaire] = useState("");
+  const [verifie, setVerifie] = useState(false);
   const zone = useRef<HTMLTextAreaElement>(null);
 
   const decision = etat.decisions[index.id];
@@ -92,6 +95,7 @@ export default function Relecture({ d, histoireId, statutInitial, autres }: {
         </article>
 
         <aside className="bo-panneau" aria-label="Score et décision">
+          <DemandeFamille hero={d.hero} />
           <div className="bo-panneau__score">
             <span className="etoile-cadre bo-grande-etoile"><span className={`etoile ${sousLeMin ? "etoile--blanche" : ""}`}>{ev?.score ?? "–"}</span></span>
             <div>
@@ -137,7 +141,13 @@ export default function Relecture({ d, histoireId, statutInitial, autres }: {
               </>
             ) : !renvoi ? (
               <>
-                <button type="button" className="btn btn--large" onClick={() => decider(index.id, histoireId, { decision: "validee" })}>Valider</button>
+                <label className="bo-verif">
+                  <input type="checkbox" checked={verifie} onChange={(e) => setVerifie(e.target.checked)} />
+                  <span>Aucun sujet à éviter présent dans la lettre (texte et images relus)</span>
+                </label>
+                <button type="button" className="btn btn--large" disabled={!verifie} aria-describedby={verifie ? undefined : "valider-aide"}
+                  onClick={() => decider(index.id, histoireId, { decision: "validee" })}>Valider</button>
+                {!verifie && <p id="valider-aide" className="bo-meta">Cochez la case ci-dessus pour pouvoir valider.</p>}
                 <button type="button" className="btn btn--large btn--clair" onClick={() => { setRenvoi(true); window.setTimeout(() => zone.current?.focus(), 0); }}>Renvoyer en génération</button>
               </>
             ) : (
@@ -156,5 +166,44 @@ export default function Relecture({ d, histoireId, statutInitial, autres }: {
         </aside>
       </div>
     </div>
+  );
+}
+
+const NR = "non renseigné";
+
+/** Ce que la famille a demandé dans le formulaire (hero.preferences), sujets à éviter et intensité en tête. */
+function DemandeFamille({ hero }: { hero: HeroExporte | null }) {
+  const p = hero?.preferences ?? null;
+  const intensite = p?.intensite ? INTENSITES.find((x) => x.id === p.intensite) : undefined;
+  const ton = p?.ton?.principal ? LIBELLE_TON[p.ton.principal as Ton] ?? p.ton.principal : null;
+  const ton2 = p?.ton?.secondaire ? LIBELLE_TON[p.ton.secondaire as Ton] ?? p.ton.secondaire : null;
+  const aEviter = p?.a_eviter;
+  return (
+    <section className="bo-famille" aria-labelledby="famille-titre">
+      <h2 id="famille-titre" className="bo-h3">Ce que la famille a demandé</h2>
+      {!p && <p className="bo-meta">Héros sans fiche famille (histoire du brief) : chaque champ est non renseigné.</p>}
+      <dl className="bo-famille__liste">
+        <div className="bo-famille__ligne bo-famille__ligne--cle">
+          <dt>Sujets à éviter</dt>
+          <dd>{aEviter == null ? NR : aEviter.length ? (
+            <span className="bo-famille__sujets">{aEviter.map((x) => <span key={x} className="pastille">{x}</span>)}</span>
+          ) : "aucun coché"}</dd>
+        </div>
+        <div className="bo-famille__ligne bo-famille__ligne--cle">
+          <dt>Intensité</dt>
+          <dd>{intensite ? `${intensite.libelle} : ${intensite.aide?.toLowerCase()}` : p?.intensite ?? NR}</dd>
+        </div>
+        <div className="bo-famille__ligne">
+          <dt>Niveau</dt>
+          <dd>{hero?.niveau ?? NR}{hero?.niveau_description ? ` · ${hero.niveau_description}` : ""}
+            {p?.alerte_niveau ? <strong className="bo-famille__alerte"> Alerte : la classe et la lecture ne collent pas, vérifier que le texte reste simple.</strong> : null}</dd>
+        </div>
+        <div className="bo-famille__ligne"><dt>Ton</dt><dd>{ton ? `${ton}${ton2 ? `, un peu de ${ton2.toLowerCase()}` : ""}` : NR}</dd></div>
+        <div className="bo-famille__ligne"><dt>Grand rêve</dt><dd>{p?.mission ?? NR}</dd></div>
+        <div className="bo-famille__ligne"><dt>Intérêts</dt><dd>{p?.interets?.length ? p.interets.join(", ") : NR}</dd></div>
+        <div className="bo-famille__ligne"><dt>Compagnon</dt><dd>{p?.compagnon ? `${p.compagnon.nom ?? ""}${p.compagnon.espece ? ` (${p.compagnon.espece})` : ""}` : NR}</dd></div>
+        <div className="bo-famille__ligne"><dt>Proches</dt><dd>{hero?.proches?.length ? hero.proches.map((x) => x.nom).join(", ") : NR}</dd></div>
+      </dl>
+    </section>
   );
 }

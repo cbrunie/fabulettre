@@ -49,6 +49,24 @@ export interface DetailGeneration {
   appels: Appel[];
   reglages: { score_min: number; iterations_max: number };
   etat: Record<string, unknown> | null;
+  /** hero.json exporté avec la génération ; `preferences` peut être absent ou null (héros du brief). */
+  hero: HeroExporte | null;
+}
+
+export interface Preferences {
+  ton?: { principal?: string; secondaire?: string; niveau_frisson?: number } | null;
+  interets?: string[] | null;
+  mission?: string | null;
+  compagnon?: { espece?: string; nom?: string } | null;
+  a_eviter?: string[] | null;
+  intensite?: string | null;
+  alerte_niveau?: boolean | null;
+  niveau_lecture_code?: string | null;
+}
+export interface HeroExporte {
+  prenom?: string; age?: number; classe?: string; niveau?: string; niveau_description?: string;
+  proches?: { nom: string; role?: string; caractere?: string }[];
+  preferences?: Preferences | null;
 }
 
 export function detail(id: string): DetailGeneration | null {
@@ -63,5 +81,6 @@ export function detail(id: string): DetailGeneration | null {
     appels: it.appels ?? [],
     reglages: it.reglages ?? { score_min: 80, iterations_max: 3 },
     etat: lire<Record<string, unknown> | null>(path.join(dossier, "etat.json"), null),
+    hero: lire<HeroExporte | null>(path.join(dossier, "hero.json"), null),
   };
 }
