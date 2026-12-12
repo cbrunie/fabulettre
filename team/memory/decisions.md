@@ -77,3 +77,11 @@ Format : `## AAAA-MM-JJ HHhMM — Titre` puis **Contexte / Décision / Conséque
 - [ ] Stack (proposition du CEO : Python pour le pipeline, page web légère pour le backoffice)
 - [x] **Formulaire interactif** → voir la décision « Formulaire d'inscription et détection des goûts ».
 - [ ] Nom définitif de la startup (provisoire : Fabulettre)
+
+## 2026-12-12 ~14h : Formulaire v2, consignes du fondateur
+- Code couleur : parent = bleu (fond #1E4FD8, texte blanc) ; enfant = orange (texte encre, jamais blanc) ; « ensemble » = crème. Le turquoise n'est plus la couleur du parent.
+- Aucun signe d'IA : pas d'emoji en guise d'illustration. Toutes les vignettes sont des images BD générées, lues via `web/public/img/form/manifest.json` (composant `<Illu id>` avec repli sobre).
+- Bolide mascotte original (sans marque), en 6 étapes qui évoluent avec la progression. Canon dans `brand/bolide.md`.
+- Photo du héros ou d'un proche : facultative, aperçu local seulement, jamais envoyée en démo, couverte par le consentement parental. En démo, uniquement des images inventées.
+- La fiche du héros est un portrait illustré généré.
+- Fin du parcours : pas de commande en ligne, la famille nous contacte. En démo, le bouton « Voir la première lettre s'écrire » rejoue la génération de timeo-ch1.
