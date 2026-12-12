@@ -1,12 +1,75 @@
-.acc { min-height: 100svh; display: flex; flex-direction: column; background: var(--orange); }
-.acc__corps { flex: 1; width: min(100% - 32px, 960px); margin: 0 auto; padding: var(--s-7) 0; display: flex; flex-direction: column; gap: var(--s-5); }
-.acc__marque { align-self: flex-start; font-family: var(--font-titre); font-weight: 900; font-style: italic; font-stretch: 125%; text-transform: uppercase; background: var(--jaune); border: 3px solid var(--encre); border-radius: 999px; padding: 2px 14px; rotate: -3deg; }
-.acc__titre { font-size: clamp(2.5rem, 8vw, 5.25rem); max-width: 14ch; }
-.acc__texte { color: var(--encre); font-size: 1.1875rem; font-weight: 600; max-width: 46ch; }
-.acc__cartes { display: grid; gap: var(--s-4); grid-template-columns: 1fr; margin-top: var(--s-4); }
-@media (min-width: 720px) { .acc__cartes { grid-template-columns: 1fr 1fr; } }
-.acc__carte { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-5); background: var(--creme); border: var(--contour); border-radius: var(--rayon); box-shadow: var(--ombre); text-decoration: none; transition: transform 120ms var(--ease); }
-.acc__carte--orange { background: var(--jaune); }
-.acc__carte-titre { font-family: var(--font-titre); font-weight: 900; font-style: italic; font-stretch: 125%; text-transform: uppercase; font-size: 1.75rem; line-height: 1.05; }
-@media (hover: hover) and (pointer: fine) { .acc__carte:hover { transform: translateY(-2px); transition-duration: 180ms; } }
-.acc__carte:active { transform: translateY(2px) scale(.985); }
+/* Accueil de la vitrine Fabulettre. Styles partagés : components/vitrine/vitrine.css. Licence MIT. */
+
+/* ---------- Promesse ---------- */
+.acc-hero { position: relative; background: var(--orange); padding-block: clamp(40px, 6vw, 88px) clamp(48px, 7vw, 96px); overflow: hidden; }
+.acc-hero__grille { position: relative; z-index: 1; display: grid; gap: var(--s-7); align-items: center; }
+@media (min-width: 960px) { .acc-hero__grille { grid-template-columns: 1.1fr 1fr; gap: var(--s-8); } }
+.acc-hero__texte { display: grid; gap: var(--s-5); justify-items: start; }
+.acc-hero__pastille { font-family: var(--font-titre); font-weight: 900; font-style: italic; font-stretch: 115%; text-transform: uppercase; font-size: .9375rem; background: var(--jaune); border: 3px solid var(--encre); border-radius: 999px; padding: 4px 14px; rotate: -3deg; }
+.acc-hero__titre { font-size: clamp(2.375rem, 5.6vw, 4.375rem); max-width: 15ch; text-wrap: balance; }
+.acc-hero__lead { font-weight: 600; color: var(--encre); }
+.acc-hero__prix { font-weight: 600; background: var(--creme); border: 3px solid var(--encre); border-radius: 14px; padding: 6px 12px; font-size: .9375rem; }
+.acc-hero .vt-lien { color: var(--encre); }
+.acc-hero :focus-visible { outline-color: var(--encre); }
+.acc-hero__visuel { width: min(100%, 560px); justify-self: center; }
+.acc-hero__img[data-etat="repli"], .acc-hero__img[data-etat="attente"] { border: 0; background: transparent; overflow: visible; border-radius: 0; }
+.acc-hero__deco1 { width: clamp(64px, 8vw, 110px); aspect-ratio: 1; left: 46%; top: 6%; rotate: 12deg; }
+.acc-hero__deco2 { width: clamp(70px, 9vw, 130px); aspect-ratio: 1; right: 3%; bottom: 4%; }
+@media (max-width: 959px) { .acc-hero__deco1 { left: auto; right: 12px; top: 12px; width: 56px; } .acc-hero__deco2 { display: none; } }
+
+/* Collage de repli : deux cases réelles de la lettre de Léo */
+.acc-collage { position: absolute; inset: 0; display: block; }
+.acc-collage__case { position: absolute; display: block; background: var(--blanc); border: var(--contour); border-radius: 18px; padding: 8px; box-shadow: var(--ombre); }
+.acc-collage__case img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+.acc-collage__case--1 { left: 0; top: 4%; width: 78%; aspect-ratio: 16 / 10; rotate: -4deg; }
+.acc-collage__case--2 { right: 0; bottom: 2%; width: 56%; aspect-ratio: 1; rotate: 5deg; }
+.acc-collage__bulle { position: absolute; left: 6%; bottom: 20%; font-family: var(--font-enfant); font-weight: 700; font-size: clamp(1.125rem, 2.4vw, 1.5rem); background: var(--blanc); border: 3px solid var(--encre); border-left: 12px solid var(--turquoise); border-radius: 14px; padding: 4px 14px; rotate: -3deg; box-shadow: var(--ombre-s); }
+.acc-collage__env { position: absolute; left: 40%; top: 46%; width: 26%; rotate: -10deg; filter: drop-shadow(0 4px 0 var(--encre)); }
+
+/* ---------- Étapes ---------- */
+.acc-suite { margin-top: var(--s-6); }
+
+/* ---------- Saison ---------- */
+.acc-saison { overflow: hidden; }
+.acc-saison__grille { display: grid; gap: var(--s-7); align-items: center; }
+@media (min-width: 960px) { .acc-saison__grille { grid-template-columns: 1fr 1.1fr; gap: var(--s-8); } }
+.acc-saison__texte { display: grid; gap: var(--s-5); }
+.acc-chiffres { list-style: none; padding: 0; margin: var(--s-3) 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+.acc-chiffres li { display: grid; gap: 2px; align-content: start; padding: var(--s-4); background: var(--blanc); border: 3px solid var(--encre); border-radius: 18px; box-shadow: var(--ombre-s); }
+.acc-chiffres__n { font-family: var(--font-titre); font-weight: 900; font-style: italic; font-stretch: 125%; font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1; color: var(--orange-fonce); font-variant-numeric: tabular-nums; -webkit-text-stroke: 1.5px var(--encre); paint-order: stroke fill; }
+.acc-chiffres li > span:last-child { font-weight: 600; font-size: .9375rem; line-height: 1.35; }
+.acc-saison__deco1 { width: clamp(70px, 9vw, 120px); aspect-ratio: 1; right: 4%; top: 6%; rotate: 10deg; }
+.acc-saison__deco2 { width: clamp(60px, 7vw, 96px); aspect-ratio: 1; left: 2%; bottom: 4%; }
+@media (max-width: 959px) { .acc-saison__deco1 { width: 60px; top: 10px; right: 10px; } .acc-saison__deco2 { display: none; } }
+
+/* ---------- Le héros lui ressemble ---------- */
+.acc-ressemble__grille { display: grid; gap: var(--s-7); align-items: center; }
+@media (min-width: 960px) { .acc-ressemble__grille { grid-template-columns: 1fr 1.15fr; gap: var(--s-8); } }
+.acc-ressemble__texte { display: grid; gap: var(--s-4); justify-items: start; }
+.acc-ressemble__images { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--s-4); align-items: end; }
+.acc-ressemble__fiche .vt-cadre { rotate: -2deg; }
+.acc-ressemble__case .vt-cadre { rotate: 3deg; margin-bottom: var(--s-6); }
+
+/* ---------- Parents ---------- */
+.acc-parents__grille { display: grid; gap: var(--s-7); align-items: start; }
+@media (min-width: 960px) { .acc-parents__grille { grid-template-columns: 1.15fr 1fr; gap: var(--s-8); } }
+.acc-promesses { list-style: none; padding: 0; margin: var(--s-6) 0 0; display: grid; gap: var(--s-5); }
+.acc-promesses li { display: grid; grid-template-columns: 56px 1fr; gap: var(--s-4); align-items: start; font-size: 1.0625rem; }
+.acc-promesses strong { color: var(--jaune); }
+.acc-promesses__ico { width: 56px; height: 56px; background: var(--blanc); border-radius: 16px; padding: 4px; }
+.acc-avis { margin: 0; display: grid; gap: var(--s-4); background: var(--creme); color: var(--encre); border: var(--contour); border-radius: var(--rayon); padding: var(--s-5); box-shadow: 0 5px 0 var(--jaune); }
+.acc-avis .vt-image { border-width: 3px; border-radius: 16px; }
+.acc-avis blockquote { margin: 0; }
+.acc-avis blockquote p { font-size: 1.25rem; line-height: 1.45; font-weight: 600; }
+.acc-avis figcaption { display: grid; gap: 2px; font-size: .9375rem; }
+.acc-avis figcaption span { color: #3d3b36; }
+
+/* ---------- Appel final ---------- */
+.acc-fin { overflow: hidden; }
+.acc-fin__grille { display: grid; gap: var(--s-7); align-items: center; }
+@media (min-width: 960px) { .acc-fin__grille { grid-template-columns: 1fr 1.1fr; gap: var(--s-8); } }
+.acc-fin__texte { display: grid; gap: var(--s-5); justify-items: start; }
+.acc-fin__texte .vt-lead { font-weight: 600; }
+.acc-fin :focus-visible { outline-color: var(--encre); }
+.acc-fin__deco { width: clamp(64px, 8vw, 110px); aspect-ratio: 1; right: 4%; top: 8%; rotate: 10deg; }
+@media (max-width: 959px) { .acc-fin__deco { width: 54px; top: 12px; right: 12px; } }
