@@ -11,6 +11,7 @@
 import { AnimatePresence, MotionConfig, motion, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { construireDeroule, ETAPES, ETAT_INITIAL, type Deroule, type DonneesGen, type EtapeId, type EtatLive } from "./scenario";
+import { TelechargerLettre } from "@/components/form-kit/Telecharger";
 import s from "./GenerationLive.module.css";
 
 export interface GenerationLiveProps {
@@ -217,8 +218,9 @@ function Plateau({ onFermer, prenom, source, lettre, vitesse }: Required<Omit<Ge
             <AnimatePresence mode="wait">
               {etat.fini || erreur ? (
                 <motion.div key="fin" className={s.actions} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ ...RESSORT, delay: 0.35 }}>
-                  <a className={`btn btn--large ${s.cta}`} href={`/lettres/${encodeURIComponent(lettre)}/index.html`} target="_blank" rel="noopener">
-                    Lire une vraie lettre
+                  <TelechargerLettre className={`btn btn--large ${s.cta}`} />
+                  <a className="btn btn--clair" href={`/lettres/${encodeURIComponent(lettre)}/index.html`} target="_blank" rel="noopener">
+                    Lire la lettre
                   </a>
                   {!erreur && <button type="button" className="lien" onClick={() => setLancement((n) => n + 1)}>Revoir</button>}
                   <button type="button" className="lien" onClick={onFermer}>Revenir à la carte du héros</button>

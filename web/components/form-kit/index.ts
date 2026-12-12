@@ -6,3 +6,4 @@ export { Bolide, BolideSvg, etapeDepuisProgression, ETAPES_BOLIDE } from "./Boli
 export type { BolideProps } from "./Bolide";
 export { PhotoReference, redimensionnerImage, PHOTO_COTE_MAX } from "./PhotoReference";
 export type { PhotoReferenceProps } from "./PhotoReference";
+export { TelechargerLettre, LETTRE_PDF, LETTRE_NOM } from "./Telecharger";
