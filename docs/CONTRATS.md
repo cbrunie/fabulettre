@@ -59,6 +59,23 @@ Pour une situation du brief (chapitre > 1), la mémoire initiale est construite 
                   "cout_eur": 0.42, "duree_s": 95, "appels_ia": 14 } }
 ```
 
+## Découpage BD (v2 : la lettre est une bande dessinée)
+Le Chapter contient un champ `planches`, qui est la **source principale** de la mise en page. Les `blocs` restent, déduits des planches dans l'ordre de lecture (pour les métriques et le Relecteur).
+```json
+"planches": [
+  { "page": 1, "gabarit": "ouverture" | "3-cases" | "4-cases" | "5-cases-strip" | "pleine-page" | "...",
+    "cases": [
+      { "id": "c1", "scene": "Ce qu'on voit (pour le Dessinateur)", "cadrage": "plan_large" | "plan_moyen" | "gros_plan" | "plongee" | "contre_plongee",
+        "personnages": ["Léo", "Tom"], "illustration_id": "ill-c1",
+        "cartouche": "Texte narratif lu par le parent (peut être vide)",
+        "bulles": [ {"personnage": "Léo", "voix": "enfant", "lecteur": "Léo", "type": "parole" | "pensee" | "cri" | "chuchote", "texte": "On y va ?"} ],
+        "onomatopee": "CRRIII" } ] } ]
+```
+Règles : **une illustration par case** ; **aucun texte dans les images** (le texte est posé par la mise en page avec nos polices, pour une orthographe exacte et une taille adaptée au niveau) ; l'onomatopée est un élément de mise en page. Le nombre de cases et la quantité de texte par case dépendent du niveau (`data/niveaux.json` : `cases_par_chapitre`, `mots_par_cartouche_max`).
+
+## Thèmes de lettre
+`src/layout/themes/<theme>/` (theme.css + variantes de gabarits). Le thème est choisi par l'univers (médiéval, espace, ninja, aventure, vie quotidienne…) ; le style de dessin vient de `style_graphique`. Ajouter un style de lettre = ajouter un dossier de thème, sans toucher au code.
+
 ## Evaluation (sortie du Relecteur, propriétaire du prompt : quality-lead)
 ```json
 { "score": 0-100,
