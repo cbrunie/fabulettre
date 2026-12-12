@@ -12,9 +12,14 @@ Format : `## AAAA-MM-JJ HHhMM — Titre` puis **Contexte / Décision / Conséque
 **Décision** : ajout de l'agent `panel-lecteurs` (avis indépendant, sans accès à la grille), de la skill `/mock-jury` et de l'agent `presentation-designer` (decks .pptx générés par script). Dans le pipeline produit, deux agents prévus pour le CTO : un **Archiviste** (mémoire de continuité : personnages, objets, faits établis, intrigues en cours) et un **Gardien du héros** (compare chaque illustration à la feuille de référence du héros, séparément du Relecteur).
 **Conséquences** : questions du jury suivies dans `docs/pitch/jury-questions.md` ; growth-cfo écrit le contenu, presentation-designer en fait les slides.
 
+## 2026-12-12 — Formulaire d'inscription et détection des goûts
+**Contexte** : les fondateurs veulent un formulaire interactif qui inscrit l'enfant et **détecte ses goûts**. Il n'existe nulle part, on le crée.
+**Décision** : un questionnaire rempli par le parent (l'enfant peut répondre à côté de lui). Il collecte la fiche héros (prénom fictif en démo, apparence, caractère, proches, niveau de lecture). Il pose ensuite des questions ludiques (« Plutôt dragons ou fusées ? », « Ton héros préféré est plutôt drôle ou courageux ? ») pour **déduire** l'univers, le style graphique et le ton, au lieu de les demander directement. Il produit le JSON d'entrée du chapitre 1. Le brief exclut toute interface sur écran pour l'enfant : le formulaire est présenté comme un outil du parent, et une version papier (fiche dans la lettre de bienvenue) reste possible.
+**Propriétaires** : product-engineer (formulaire), head-of-story (questions et règles goûts → univers et ton), creative-director (DA).
+
 ## À trancher par les fondateurs
 - [ ] DA : récupérer la charte du template Canva (lien fourni, mais canva.com n'est pas joignable depuis la session) → capture ou export à déposer dans `brand/`
-- [ ] Modèle de texte et modèle d'image (et les clés d'API correspondantes, hors dépôt)
+- [ ] Modèle de texte et modèle d'image. Recommandation du CEO : Claude pour le texte, Gemini (génération d'images avec image de référence) pour les illustrations. L'hôte googleapis.com est déjà autorisé par le réseau de l'environnement. (et les clés d'API correspondantes, hors dépôt)
 - [ ] Stack (proposition du CEO : Python pour le pipeline, page web légère pour le backoffice)
-- [ ] **Formulaire interactif** (demandé par les fondateurs) : préciser lequel — onboarding famille (fiche héros + univers + style) et/ou retour du choix après chaque lettre (option, idée libre, avis « trop facile / parfait / trop dur ») via QR code. Formulaire pour le parent, pas d'écran pour l'enfant (hors périmètre). Source à récupérer : existant (Canva, Google Forms, Tally ?) ou à créer. Propriétaire : product-engineer, avec la DA de creative-director.
+- [x] **Formulaire interactif** → voir la décision « Formulaire d'inscription et détection des goûts ».
 - [ ] Nom définitif de la startup (provisoire : Fabulettre)
