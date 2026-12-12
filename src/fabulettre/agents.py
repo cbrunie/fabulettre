@@ -101,7 +101,8 @@ AGENT_PAR_CRITERE = {"envie_de_lire": "scenariste", "respect_du_choix": "scenari
 
 
 # Variables équivalentes (le contrat et les prompts n'emploient pas toujours le même nom).
-ALIAS = [{"hero", "heros"}, {"niveau", "niveau_params"}]
+# `gouts` = hero["preferences"] : déjà présent dans le dict héros, inutile de le recopier en annexe.
+ALIAS = [{"hero", "heros", "gouts"}, {"niveau", "niveau_params"}]
 
 
 def _evals_metrics():

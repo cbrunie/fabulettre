@@ -17,7 +17,24 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 from .llm import Appel, Compteur, Config
-from .schemas import ChapterRequest
+from .schemas import ChapterRequest, Proche
+
+ANIMAUX = (r"\b(chat|chatte|chien|chienne|chiot|lapin|hamster|cochon d'inde|souris|perroquet|tortue|poisson|cheval"
+           r"|poney|renard|hibou|chouette|dragon|animal|compagnon)\b")
+PAIRS = r"\b(copain|copine|ami|amie|frère|frere|sœur|soeur|cousin|cousine|jumeau|jumelle)\b"
+FEMININ = r"\b(sœur|soeur|copine|amie|cousine|jumelle|mamie|grand-mère|maman|mère|tante|maîtresse|reine|fille)\b"
+DECORS = {  # décor du mock selon l'univers (Léo, medieval, reste identique)
+    "medieval": {"sol": "le sol de la tour", "nuit": "le château", "sous": "sous le château",
+                 "couloir": "couloir secret sous la tour", "objet": "son bouclier en bois"},
+    "ninja": {"sol": "le sol du dojo", "nuit": "le temple", "sous": "sous le temple",
+              "couloir": "couloir secret sous le dojo", "objet": "son bâton de bambou"},
+    "espace": {"sol": "le plancher de la soute", "nuit": "la station", "sous": "sous la soute",
+               "couloir": "couloir secret sous la soute", "objet": "sa lampe de casque"},
+    "aventure": {"sol": "le sol de la cabane", "nuit": "la jungle", "sous": "sous la cabane",
+                 "couloir": "couloir secret sous la cabane", "objet": "sa loupe"},
+    "vie_quotidienne": {"sol": "le plancher du grenier", "nuit": "la maison", "sous": "sous la maison",
+                        "couloir": "couloir secret sous le grenier", "objet": "sa lampe de poche"},
+}
 
 SCORES = [  # critères par passage du Relecteur (somme = score)
     {"envie_de_lire": 18, "respect_du_choix": 12, "continuite": 12, "niveau_lecture": 7,
@@ -67,8 +84,27 @@ class MockText:
     def h(self):
         return self.req.hero
 
-    def _ami(self, i: int, defaut: str) -> str:
-        return self.h.proches[i].nom if len(self.h.proches) > i else defaut
+    def _proche(self, motif: str, sauf: tuple = ()) -> Proche | None:
+        return next((pr for pr in self.h.proches if pr.nom not in sauf and re.search(motif, pr.role.lower())), None)
+
+    @property
+    def casting(self) -> dict:
+        """Distribue les rôles du mock d'après le RÔLE et le genre des proches, pas leur ordre dans la liste :
+        `ami` = copain, frère ou sœur (sinon un autre proche humain), `animal` = le compagnon."""
+        prefs = self.h.preferences or {}
+        bete = self._proche(ANIMAUX)
+        comp = prefs.get("compagnon") if isinstance(prefs.get("compagnon"), dict) else None
+        animal = bete.nom if bete else (comp or {}).get("nom") or "Moustache"
+        espece = (bete.role if bete else (comp or {}).get("espece") or "chat").lower()
+        humains = tuple(pr.nom for pr in self.h.proches if not re.search(ANIMAUX, pr.role.lower()))
+        ami = self._proche(PAIRS, sauf=(animal,)) or next((pr for pr in self.h.proches if pr.nom in humains), None)
+        ami_f = bool(ami and re.search(FEMININ, ami.role.lower()))
+        heros_f = prefs.get("accord") == "elle" or bool(re.match(r"\s*(petite\s+)?fille\b", self.h.apparence.lower()))
+        cri = ("miaule", "MIAOU") if "chat" in espece else ("aboie", "OUAF") if "chien" in espece else \
+            ("pousse un petit cri", "HOP")
+        return {"ami": ami.nom if ami else "Tom", "animal": animal,
+                "il": "elle" if heros_f else "il", "Il_ami": "Elle" if ami_f else "Il", "il_ami": "elle" if ami_f
+                else "il", "cri": cri[0], "onomatopee": cri[1], **DECORS.get(self.h.univers, DECORS["medieval"])}
 
     def _choix(self) -> str:
         if self.req.choix:
@@ -78,15 +114,18 @@ class MockText:
     # --- agents --------------------------------------------------------------
     def _cases(self):
         """Découpage commun au Scénariste et au Rédacteur : 7 cases, dont une sans le héros (gros plan)."""
-        p, ami, animal = self.h.prenom, self._ami(1, "Tom"), self._ami(2, "Moustache")
+        c = self.casting
+        p, ami, animal = self.h.prenom, c["ami"], c["animal"]
+        yeux = "ses yeux brillent derrière ses lunettes" if any("lunettes" in s for s in self.h.signes_distinctifs) \
+            else "ses yeux brillent"
         return [
-            ("c1", f"{p} et {ami} devant une trappe ouverte dans le sol de la tour, {animal} assis à côté",
+            ("c1", f"{p} et {ami} devant une trappe ouverte dans {c['sol']}, {animal} assis à côté",
              "plan_large", [p, ami, animal]),
             ("c2", f"{p} descend l'escalier de pierre, une petite lanterne à la main", "plan_moyen", [p]),
-            ("c3", f"{ami} suit {p} en tremblant, il serre son bouclier en bois", "plan_moyen", [p, ami]),
+            ("c3", f"{ami} suit {p} en tremblant, {c['il_ami']} serre {c['objet']}", "plan_moyen", [p, ami]),
             ("c4", f"Gros plan sur une clé dorée qui brille dans la poussière, la patte de {animal} posée dessus",
              "gros_plan", [animal]),
-            ("c5", f"{p} ramasse la clé, ses yeux brillent derrière ses lunettes", "gros_plan", [p]),
+            ("c5", f"{p} ramasse la clé, {yeux}", "gros_plan", [p]),
             ("c6", f"{p}, {ami} et {animal} découvrent une porte aux trois serrures au fond du couloir",
              "contre_plongee", [p, ami, animal]),
             ("c7", f"{animal} renifle des traces de pattes qui partent dans le noir, {p} les regarde",
@@ -94,10 +133,13 @@ class MockText:
         ]
 
     def scenariste(self, k):
-        p, ami, animal = self.h.prenom, self._ami(1, "Tom"), self._ami(2, "Moustache")
+        c = self.casting
+        p, ami, animal = self.h.prenom, c["ami"], c["animal"]
+        debut = (f"{p} choisit de {self._choix().lower()}." if self.req.choix
+                 else f"Premier chapitre : {p} découvre une trappe.")
         return {
             "titre": f"{p} et le passage secret",
-            "resume": f"{p} choisit de {self._choix().lower()}. Avec {ami} et {animal}, il trouve un indice.",
+            "resume": f"{debut} Avec {ami} et {animal}, {c['il']} trouve un indice.",
             "scenes": [{"id": f"s{i}", "scene": sc, "cadrage": cad, "personnages": pers}
                        for i, (_, sc, cad, pers) in enumerate(self._cases(), 1)],
             "options_suite": ["Ouvrir la porte avec la clé dorée", "Suivre les traces de pattes"],
@@ -108,7 +150,10 @@ class MockText:
     def _texte(self, court: bool):
         """Chapitre en planches. `court=False` : version du Rédacteur, trop dure pour le niveau ;
         `court=True` : version adaptée (répliques de 2 à 4 mots, graphèmes simples)."""
-        p, ami, animal = self.h.prenom, self._ami(1, "Tom"), self._ami(2, "Moustache")
+        c = self.casting
+        p, ami, animal = self.h.prenom, c["ami"], c["animal"]
+        # Au chapitre 1 il n'y a pas encore de choix : on ne fait pas dire « X a choisi ».
+        intro = f"{p} a choisi : {self._choix().lower()}. " if self.req.choix else ""
         lecteur = self.h.co_lecteurs[0] if self.h.co_lecteurs else None
 
         def b(qui, texte, typ="parole"):
@@ -116,15 +161,15 @@ class MockText:
                     "type": typ, "texte": texte}
 
         dialogues = {  # case -> (cartouche lu par le parent, bulles lues par l'enfant, onomatopée)
-            "c1": (f"{p} a choisi : {self._choix().lower()}. La nuit tombe sur le château, et la trappe grince.",
+            "c1": (f"{intro}La nuit tombe sur {c['nuit']}, et la trappe grince.",
                    [b(p, "On y va !" if court else
                       "On y va tout de suite, mystérieusement, sans faire le moindre bruit !")], "CRRIII"),
             "c2": ("L'escalier descend, descend, descend. Il fait de plus en plus sombre, et ça sent le vieux fromage.",
                    [b(p, "Tu as vu ?", "chuchote")], ""),
-            "c3": (f"{ami} avale sa dernière bouchée de pain. Il tremble un peu, mais il ne lâche pas son ami.",
+            "c3": (f"{ami} avale sa dernière bouchée de pain. {c['Il_ami']} tremble un peu, mais {c['il_ami']} ne lâche pas {p}.",
                    [b(ami, "Je te suis !")], ""),
-            "c4": (f"En bas, quelque chose brille dans la poussière. {animal} pose la patte dessus et miaule une fois.",
-                   [], "MIAOU"),
+            "c4": (f"En bas, quelque chose brille dans la poussière. {animal} pose la patte dessus et {c['cri']} une fois.",
+                   [], c["onomatopee"]),
             "c5": ("C'est une clé dorée, toute petite et toute chaude, comme si quelqu'un venait de la perdre.",
                    [b(p, "Une clé ! À qui ?" if court else "Une clé extraordinaire ! Mais à qui appartient-elle ?")],
                    ""),
@@ -141,7 +186,7 @@ class MockText:
                  for cid, sc, cad, pers in self._cases()]
         return {
             "titre": f"{p} et le passage secret",
-            "accroche": f"{p} a choisi : {self._choix()} !",
+            "accroche": f"{p} a choisi : {self._choix()} !" if self.req.choix else f"Une nouvelle aventure commence pour {p} !",
             "planches": [{"page": 1, "gabarit": "ouverture", "cases": cases[:3]},
                          {"page": 2, "gabarit": "4-cases", "cases": cases[3:]}],
             "options_suite": ["Ouvrir la porte avec la clé dorée", "Suivre les traces de pattes"],
@@ -176,12 +221,13 @@ class MockText:
         m = (self.req.memoire.model_dump() if self.req.memoire else
              {"resume": "", "faits_etablis": [], "personnages": [], "objets": [], "lieux": [], "fils_ouverts": [],
               "niveau_courant": {"niveau": self.h.niveau, "ajustement": 0}})
-        p = self.h.prenom
-        m["resume"] = (m["resume"] + f" Chapitre {self.req.chapitre_numero} : {p} a choisi de "
-                       f"{self._choix().lower()} et a trouvé une clé dorée devant une porte à trois serrures.").strip()
-        m["faits_etablis"].append(f"{p} possède une clé dorée trouvée sous le château")
+        p, c = self.h.prenom, self.casting
+        action = f"a choisi de {self._choix().lower()}" if self.req.choix else "a ouvert une trappe secrète"
+        m["resume"] = (m["resume"] + f" Chapitre {self.req.chapitre_numero} : {p} {action} et a trouvé "
+                       "une clé dorée devant une porte à trois serrures.").strip()
+        m["faits_etablis"].append(f"{p} possède une clé dorée trouvée {c['sous']}")
         m["objets"].append("clé dorée")
-        m["lieux"].append("couloir secret sous la tour")
+        m["lieux"].append(c["couloir"])
         m["fils_ouverts"].append("Que cache la porte aux trois serrures ?")
         return m
 

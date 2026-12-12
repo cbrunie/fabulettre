@@ -66,6 +66,11 @@ Format : `## AAAA-MM-JJ HHhMM — Titre` puis **Contexte / Décision / Conséque
 **Décision** : un questionnaire rempli par le parent (l'enfant peut répondre à côté de lui). Il collecte la fiche héros (prénom fictif en démo, apparence, caractère, proches, niveau de lecture). Il pose ensuite des questions ludiques (« Plutôt dragons ou fusées ? », « Ton héros préféré est plutôt drôle ou courageux ? ») pour **déduire** l'univers, le style graphique et le ton, au lieu de les demander directement. Il produit le JSON d'entrée du chapitre 1. Le brief exclut toute interface sur écran pour l'enfant : le formulaire est présenté comme un outil du parent, et une version papier (fiche dans la lettre de bienvenue) reste possible.
 **Propriétaires** : product-engineer (formulaire), head-of-story (questions et règles goûts → univers et ton), creative-director (DA).
 
+## 2026-12-12 — `hero.preferences` entre dans le contrat et dans les prompts
+**Contexte** : jury simulé (`docs/pitch/jury-formulaire.md`, constat 1) : les goûts et garde-fous du formulaire étaient supprimés par pydantic à l'entrée du pipeline.
+**Décision** : `Hero.preferences` devient un dict optionnel conservé tel quel (`docs/CONTRATS.md`). Le pipeline le passe aux prompts sous le nom `gouts`. `a_eviter` et `intensite` sont des interdits explicites pour le Scénariste et le Rédacteur ; pour le Relecteur, un sujet évité présent rend `adequation_age` éliminatoire.
+**Conséquences** : le backoffice peut afficher ces préférences (export web) ; le mock reste déterministe (il ne lit pas les goûts).
+
 ## À trancher par les fondateurs
 - [x] DA : extraite du template Canva via le connecteur (voir la décision DA v1)
 - [ ] Modèle de texte et modèle d'image. Recommandation du CEO : Claude pour le texte, Gemini (génération d'images avec image de référence) pour les illustrations. L'hôte googleapis.com est déjà autorisé par le réseau de l'environnement. (et les clés d'API correspondantes, hors dépôt)

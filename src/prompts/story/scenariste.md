@@ -12,7 +12,7 @@
     univers            str ; bible_univers str (contenu de data/univers/<univers>.md)
     remarques          list[{critere, agent_cible, probleme, correction}] du Relecteur pour le Scénariste ([] au premier passage)
     version_precedente dict : le plan précédent à corriger, ou None
-    gouts              (optionnel) dict issu du formulaire de goûts : ton, interets…
+    gouts              (optionnel) dict hero.preferences (formulaire) : ton, interets, mission, a_eviter, intensite…
   Sortie : un objet JSON (format en fin de fichier). Le pipeline lit `scenes` (les cases à dessiner : id, scene, cadrage, personnages), `options_suite` et `enigme`.
     Paramètres BD lus dans `niveau` : cases_par_chapitre, mots_par_cartouche_max, bulles_par_case_max.
 -#}
@@ -35,6 +35,12 @@ Ce qui compte, dans l'ordre :
 {% for p in hero.proches %}  - **{{ p.nom }}** ({{ p.role }}) : {{ p.caractere }}
 {% endfor %}- Co-lecteurs (autres enfants qui lisent leurs propres répliques) : {{ hero.co_lecteurs | join(", ") if hero.co_lecteurs else "aucun" }}
 {% if gouts %}- Goûts détectés à l'inscription : {{ gouts | tojson }}
+{% endif %}{% if gouts and (gouts.a_eviter or gouts.intensite) %}
+## Ce que la famille a demandé (interdits absolus)
+
+{% if gouts.a_eviter %}- **Sujets à ne jamais aborder**, ni dans l'intrigue, ni dans une réplique, ni par allusion : {{ gouts.a_eviter | join(", ") }}.
+{% endif %}{% if gouts.intensite %}- **Intensité maximale : {{ gouts.intensite }}**{% if gouts.intensite == "douce" %} : aucune peur, aucun danger réel, que de la surprise et de la tendresse.{% elif gouts.intensite == "aventure" %} : du suspense et un peu de frisson, jamais de peur forte.{% elif gouts.intensite == "frissons" %} : du frisson assumé, mais tout se termine en sécurité.{% endif %}
+{% endif %}Ces consignes passent avant l'envie de lire : un chapitre qui les enfreint est refusé.
 {% endif %}
 ## L'univers : {{ univers }}
 

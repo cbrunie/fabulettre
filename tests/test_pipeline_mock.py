@@ -268,3 +268,41 @@ def test_redacteur_recoit_l_exemple_de_reference(tmp_path):
             afficher=lambda *_: None)
     ref = (Path(__file__).parents[1] / "data" / "exemples" / "leo-ch4-reference.md").read_text(encoding="utf-8")
     assert ref.strip().splitlines()[0] in prompts["redacteur"]
+
+
+# --- Goûts du formulaire (hero.preferences) -----------------------------------
+def test_preferences_conservees_jusqu_a_hero_json(tmp_path):
+    req = charger("timeo-ch1")
+    assert req.hero.preferences["a_eviter"] == ["fins tristes", "monstres effrayants"]
+    _, _, dossier = lancer(req, tmp_path)
+    hero = json.loads((dossier / "hero.json").read_text(encoding="utf-8"))
+    assert hero["preferences"]["intensite"] == "aventure"
+    assert hero["preferences"]["compagnon"]["nom"] == "Pistache"
+
+
+def test_sujets_a_eviter_dans_les_prompts():
+    from fabulettre.pipeline import contexte
+    req = charger("timeo-ch1")
+    ctx, *_ = contexte(req)
+    assert ctx["gouts"]["a_eviter"] == ["fins tristes", "monstres effrayants"]
+    equipe = Equipe(MockText(req, Compteur()), MockImage(req, Compteur()))
+    for chemin, extra in [("story/scenariste.md", {"remarques": [], "version_precedente": None}),
+                          ("story/redacteur.md", {"plan": {"scenes": []}, "remarques": []})]:
+        texte = equipe.rendre(chemin, {**ctx, **extra})
+        assert "Sujets à ne jamais aborder" in texte and "monstres effrayants" in texte, chemin
+        assert "Intensité maximale : aventure" in texte, chemin
+    relecteur = equipe.rendre("review/relecteur.md", {**ctx, "chapitre": {}, "metriques": {}})
+    assert "demandé d'éviter : **fins tristes, monstres effrayants**" in relecteur
+    # Sans préférences, pas de bloc d'interdits (Léo).
+    ctx_leo, *_ = contexte(charger("leo-ch4"))
+    assert ctx_leo["gouts"] is None
+    assert "Sujets à ne jamais aborder" not in equipe.rendre("story/scenariste.md", ctx_leo)
+
+
+def test_mock_respecte_roles_et_genre_au_chapitre_1(tmp_path):
+    ch, _, dossier = lancer(charger("timeo-ch1"), tmp_path)
+    texte = (dossier / "chapter.json").read_text(encoding="utf-8")
+    assert "a choisi" not in texte  # pas de choix au chapitre 1
+    assert "Pistache pose la patte" in texte and "Papa pose la patte" not in texte
+    assert "Romane avale sa dernière bouchée de pain. Elle tremble" in texte
+    assert "château" not in texte  # univers ninja

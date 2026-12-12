@@ -174,7 +174,9 @@ def contexte(req: ChapterRequest) -> tuple[dict, dict, Memoire, int]:
            "chapitres_total": req.chapitres_total, "options_proposees": req.options_proposees,
            "choix": req.choix.model_dump() if req.choix else None, "avis": req.avis,
            "niveau_nom": nom, "niveau": params, "niveau_params": params, "niveau_base": base, "ajustement": ajustement,
-           "univers": hero.univers, "bible_univers": lire_texte(ROOT / "data" / "univers" / f"{hero.univers}.md")}
+           "univers": hero.univers, "bible_univers": lire_texte(ROOT / "data" / "univers" / f"{hero.univers}.md"),
+           # Formulaire de goûts : ton, intérêts, et surtout les interdits (a_eviter, intensite).
+           "gouts": hero.preferences or None}
     canon, section_proches = fiche_canon(hero.id)
     style_md = ROOT / "src" / "prompts" / "art" / "styles" / f"{hero.style_graphique}.md"
     art = {"heros": h, "hero": h, "fiche_heros": canon, "univers": hero.univers,
