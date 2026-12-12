@@ -1,0 +1,515 @@
+{
+  "titre": "Le sourcil de la Reine",
+  "accroche": "Un sourcil levé… et tout se tait.",
+  "planches": [
+    {
+      "page": 1,
+      "gabarit": "ouverture",
+      "cases": [
+        {
+          "id": "c1",
+          "scene": "Une salle de pierre claire sous la tour du château, éclairée par une torche au mur. Au centre, une trappe en bois fermée avec un anneau de fer. Moustache est couché en boule sur la trappe, yeux mi-clos, la queue qui bat. À gauche, Tom, à genoux, agrippe l'anneau à deux mains, son bouclier rond en bois sur le dos, grand sourire impatient. À droite, Léo, de face, tend le bras paume ouverte vers Tom pour l'arrêter, sourcils froncés derrière ses lunettes rondes rouges, boucles brunes en bataille.",
+          "cadrage": "plan_large",
+          "personnages": [
+            "Léo",
+            "Tom",
+            "Moustache"
+          ],
+          "illustration_id": "ill-c1",
+          "cartouche": "Tom a déjà les deux mains sur l'anneau. Mais Léo lève la main. Une trappe secrète sous le château ? Avant de descendre dans un trou noir, on prévient la Reine.",
+          "bulles": [
+            {
+              "personnage": "Léo",
+              "voix": "enfant",
+              "type": "cri",
+              "texte": "Pas si vite, Tom !",
+              "lecteur": "Léo"
+            },
+            {
+              "personnage": "Tom",
+              "voix": "enfant",
+              "type": "parole",
+              "texte": "Bon… On file !",
+              "lecteur": "Tom"
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c2",
+          "scene": "Un couloir du château aux murs de pierre clairs, avec des bannières violettes. Tom court devant à toutes jambes, bouclier rond en bois dans le dos, un quignon de pain qui s'échappe de sa poche. Léo court derrière lui, de face, une main qui retient ses lunettes rondes rouges, bouche ouverte qui montre sa dent en moins, cape jaune qui vole. Tout au fond du couloir, petit, Moustache est resté assis et les regarde partir d'un air paresseux.",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Léo",
+            "Tom",
+            "Moustache"
+          ],
+          "illustration_id": "ill-c2",
+          "cartouche": "Ils foncent vers la grande salle. Moustache, lui, reste assis sur la trappe. Courir ? Très peu pour lui.",
+          "bulles": [
+            {
+              "personnage": "Tom",
+              "voix": "enfant",
+              "type": "cri",
+              "texte": "Vite, vite !",
+              "lecteur": "Tom"
+            }
+          ],
+          "onomatopee": "TAP TAP TAP"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "gabarit": "choc",
+      "cases": [
+        {
+          "id": "c3",
+          "scene": "La grande salle du château vue d'en haut : un long sol de dalles cirées qui brillent. Tom glisse sur les fesses à toute vitesse vers le trône, bouclier en l'air, bouche en O. Au fond, la Reine Dupuis est assise sur son trône, tête nue sans couronne, chignon gris, lunettes en demi-lune violettes, robe violette, une plume d'écriture à la main. À l'entrée de la salle, Léo, de face, les deux mains sur les joues, lunettes rondes rouges.",
+          "cadrage": "plongee",
+          "personnages": [
+            "Léo",
+            "Tom",
+            "Reine Dupuis"
+          ],
+          "illustration_id": "ill-c3",
+          "cartouche": "Le sol de la grande salle est tout ciré. Tom glisse… glisse… et s'arrête pile aux pieds de la Reine.",
+          "bulles": [
+            {
+              "personnage": "Léo",
+              "voix": "enfant",
+              "type": "cri",
+              "texte": "Oh non, Tom !",
+              "lecteur": "Léo"
+            }
+          ],
+          "onomatopee": "ZIIIOUUU"
+        },
+        {
+          "id": "c4",
+          "scene": "Gros plan sur le visage de la Reine Dupuis : elle lève un seul sourcil très haut au-dessus de ses lunettes en demi-lune violettes, bouche pincée, chignon gris impeccable, tête nue sans couronne. Derrière elle, un peu flous, deux gardes figés comme des statues.",
+          "cadrage": "gros_plan",
+          "personnages": [
+            "Reine Dupuis"
+          ],
+          "illustration_id": "ill-c4",
+          "cartouche": "La Reine ne crie pas. La Reine ne crie jamais. Elle lève un sourcil. Et tout le château se tait. Même les mouches.",
+          "bulles": [],
+          "onomatopee": ""
+        },
+        {
+          "id": "c5",
+          "scene": "Devant le trône, Tom, encore assis par terre, tend son quignon de pain à la Reine avec un grand sourire. La Reine Dupuis, sur son trône, rit à gorge déployée, tête en arrière, une main sur le ventre, ses lunettes en demi-lune violettes de travers ; sa plume d'écriture s'envole. À côté, Léo, de face, bras tendu vers la porte, joues rouges, sourcils levés derrière ses lunettes rondes rouges.",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Léo",
+            "Tom",
+            "Reine Dupuis"
+          ],
+          "illustration_id": "ill-c5",
+          "cartouche": "Tom offre son pain à la Reine. Elle éclate d'un rire énorme ! Léo en profite et raconte tout : Moustache, la tour, la trappe.",
+          "bulles": [
+            {
+              "personnage": "Tom",
+              "voix": "enfant",
+              "type": "parole",
+              "texte": "Un bout ? C'est bon !",
+              "lecteur": "Tom"
+            },
+            {
+              "personnage": "Léo",
+              "voix": "enfant",
+              "type": "parole",
+              "texte": "Sous la tour, là !",
+              "lecteur": "Léo"
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c6",
+          "scene": "Sous la tour, la trappe en bois est grande ouverte : un carré noir au milieu du sol, l'escalier plonge dedans. Sur le bord, une petite touffe de poils roux, et plus de chat. Autour de la trappe, de face : Léo à gauche, bouche grande ouverte de stupeur qui montre sa dent en moins, lunettes rondes rouges de travers ; Tom au milieu, bouclier levé devant lui ; la Reine Dupuis à droite, robe violette relevée d'une main, l'autre main sur la bouche, tête nue sans couronne.",
+          "cadrage": "plan_large",
+          "personnages": [
+            "Léo",
+            "Tom",
+            "Reine Dupuis"
+          ],
+          "illustration_id": "ill-c6",
+          "cartouche": "« Une trappe que je ne connais pas ? Dans MON château ? » La Reine relève sa robe et court ! Mais sous la tour… la trappe est grande ouverte. Et Moustache a disparu.",
+          "bulles": [
+            {
+              "personnage": "Léo",
+              "voix": "enfant",
+              "type": "cri",
+              "texte": "Moustache ? Où es-tu ?",
+              "lecteur": "Léo"
+            }
+          ],
+          "onomatopee": ""
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "gabarit": "4-cases",
+      "cases": [
+        {
+          "id": "c7",
+          "scene": "Gros plan : la main de la Reine Dupuis tient une plume noire et blanche près de ses lunettes en demi-lune violettes ; elle l'examine, un sourcil levé, un sourire en coin. Juste à côté, Léo, de trois-quarts, regarde la plume de très près, sourcils levés, lunettes rondes rouges.",
+          "cadrage": "gros_plan",
+          "personnages": [
+            "Léo",
+            "Reine Dupuis"
+          ],
+          "illustration_id": "ill-c7",
+          "cartouche": "Sur la première marche, la Reine ramasse une plume noire et blanche. Elle sourit : « Une devinette ! J'adore les devinettes. »",
+          "bulles": [
+            {
+              "personnage": "Léo",
+              "voix": "enfant",
+              "type": "parole",
+              "texte": "C'est à qui ?",
+              "lecteur": "Léo"
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c8",
+          "scene": "Léo, à genoux au bord de la trappe ouverte, de face, tend une lanterne allumée au-dessus du trou, ses lunettes rondes rouges reflètent la flamme, sourcils levés, prudent. Derrière lui, Tom le tient fermement par la cape jaune. La Reine Dupuis, debout derrière eux, mains jointes, se penche pour voir.",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Léo",
+            "Tom",
+            "Reine Dupuis"
+          ],
+          "illustration_id": "ill-c8",
+          "cartouche": "Léo se penche avec la lanterne. Prudent, il ne descend pas. Pas encore. Tom le tient par la cape, au cas où.",
+          "bulles": [
+            {
+              "personnage": "Léo",
+              "voix": "enfant",
+              "type": "chuchote",
+              "texte": "Moustache ? Tu es là ?",
+              "lecteur": "Léo"
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c9",
+          "scene": "Au bord de la trappe, Léo et Tom, joue contre joue, tendent l'oreille vers le trou, yeux écarquillés ; Léo de face, lunettes rondes rouges, bouche entrouverte. La Reine Dupuis, debout derrière eux, a les deux sourcils levés.",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Léo",
+            "Tom",
+            "Reine Dupuis"
+          ],
+          "illustration_id": "ill-c9",
+          "cartouche": "D'en bas monte un petit miaou. Puis un deuxième. Deux miaous… Léo connaît le code de Moustache : deux fois, c'est NON. Non à quoi ?",
+          "bulles": [
+            {
+              "personnage": "Tom",
+              "voix": "enfant",
+              "type": "parole",
+              "texte": "Non ? C'est non ?",
+              "lecteur": "Tom"
+            }
+          ],
+          "onomatopee": "MIAOU… MIAOU"
+        },
+        {
+          "id": "c10",
+          "scene": "Vue depuis le bas de l'escalier sombre, vers le carré lumineux de la trappe tout en haut : penchés au bord, les visages de Léo (de face, lunettes rondes rouges, bouche ouverte), de Tom et de la Reine Dupuis. Au premier plan, dans l'ombre des marches, deux grands yeux ronds jaunes qui brillent, sans corps visible. Mystérieux, pas effrayant.",
+          "cadrage": "contre_plongee",
+          "personnages": [
+            "Léo",
+            "Tom",
+            "Reine Dupuis"
+          ],
+          "illustration_id": "ill-c10",
+          "cartouche": "Et là, tout en bas, deux yeux s'allument dans le noir. Deux grands yeux ronds… et jaunes. Or les yeux de Moustache sont verts.",
+          "bulles": [
+            {
+              "personnage": "Léo",
+              "voix": "enfant",
+              "type": "chuchote",
+              "texte": "Pas Moustache…",
+              "lecteur": "Léo"
+            }
+          ],
+          "onomatopee": ""
+        }
+      ]
+    }
+  ],
+  "options_suite": [
+    "Lancer le pain de Tom dans le trou",
+    "Descendre avec la Reine"
+  ],
+  "enigme": {
+    "type": "devinette",
+    "consigne": "La Reine adore les devinettes. Qui a ces yeux jaunes ? Lis les deux indices, puis remets les deux syllabes dans l'ordre.",
+    "contenu": "Indice 1 : je vole la nuit.\nIndice 2 : j'ai de grands yeux ronds et je fais « hou, hou ».\n\nLes syllabes :   BOU   ·   HI\n\nQui suis-je ?   _ _ _ _ _",
+    "solution": "HIBOU : un oiseau de nuit aux grands yeux jaunes. Mais que fait un hibou sous le château ?"
+  },
+  "memoire": {
+    "resume": "Chapitres 1 à 4. Au château de la Reine Dupuis, la couronne a disparu. Moustache a mené le chevalier Léo et son écuyer Tom à une trappe sous la tour. Au lieu de descendre, Léo a prévenu la Reine. Elle a ri, puis elle est venue. Mais la trappe était ouverte et Moustache avait disparu. La Reine a trouvé une plume noire et blanche. Moustache a miaulé deux fois (non) d'en bas, et deux yeux jaunes brillent dans le noir.",
+    "faits_etablis": [
+      "Léo est chevalier au château de la Reine Dupuis ; Tom est son écuyer",
+      "Moustache est le chat de Léo",
+      "La couronne de la Reine Dupuis a disparu",
+      "La Reine Dupuis sait maintenant qu'il existe une trappe sous la tour ; elle ne la connaissait pas",
+      "Le sol de la grande salle est ciré et très glissant",
+      "La Reine a éclaté de rire quand Tom lui a offert son pain",
+      "Pendant que Léo et Tom prévenaient la Reine, la trappe a été ouverte par quelqu'un, et Moustache est descendu",
+      "La Reine Dupuis garde une plume noire et blanche trouvée sur la première marche",
+      "Moustache a miaulé deux fois (non) depuis le bas de l'escalier",
+      "Deux grands yeux ronds et jaunes brillent en bas de l'escalier ; ce ne sont pas ceux de Moustache (verts)",
+      "Personne n'est encore descendu par la trappe, à part Moustache",
+      "Personne ne sait encore qui a pris la couronne"
+    ],
+    "personnages": [
+      {
+        "nom": "Léo",
+        "caractere": "chevalier prudent et curieux, pose mille questions",
+        "etat": "au bord de la trappe ouverte, lanterne à la main, inquiet pour Moustache"
+      },
+      {
+        "nom": "Tom",
+        "caractere": "écuyer gourmand et trop pressé, fonce sans réfléchir, courageux et fidèle",
+        "etat": "tient Léo par la cape au bord de la trappe"
+      },
+      {
+        "nom": "Moustache",
+        "caractere": "chat malin et paresseux, connaît les passages secrets, miaule une fois pour oui, deux fois pour non",
+        "etat": "quelque part en bas de l'escalier, a miaulé deux fois"
+      },
+      {
+        "nom": "Reine Dupuis",
+        "caractere": "sévère en apparence mais juste, adore les devinettes, lève un sourcil au lieu de crier, rit très fort quand on la surprend",
+        "etat": "au bord de la trappe avec Léo et Tom, la plume noire et blanche à la main"
+      }
+    ],
+    "objets": [
+      "la couronne dorée de la Reine (disparue)",
+      "l'épée en bois de Léo",
+      "le bouclier rond en bois de Tom",
+      "la lanterne de Léo",
+      "le quignon de pain de Tom",
+      "la plume noire et blanche (dans la main de la Reine)"
+    ],
+    "lieux": [
+      "le château de la Reine Dupuis",
+      "la tour du château",
+      "la trappe sous la tour (ouverte)",
+      "l'escalier sombre sous la trappe",
+      "la grande salle du château (sol ciré)",
+      "le couloir aux bannières violettes"
+    ],
+    "fils_ouverts": [
+      "Qui a pris la couronne de la Reine ?",
+      "Qui a ouvert la trappe pendant que Léo et Tom étaient chez la Reine ?",
+      "Où est Moustache, et pourquoi dit-il non ?",
+      "À qui sont les grands yeux jaunes ?",
+      "À qui est la plume noire et blanche ?",
+      "Où mène l'escalier sous la trappe ?"
+    ],
+    "niveau_courant": {
+      "niveau": "CP",
+      "ajustement": -1
+    }
+  },
+  "blocs": [
+    {
+      "voix": "parent",
+      "texte": "Tom a déjà les deux mains sur l'anneau. Mais Léo lève la main. Une trappe secrète sous le château ? Avant de descendre dans un trou noir, on prévient la Reine."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Léo",
+      "lecteur": "Léo",
+      "texte": "Pas si vite, Tom !"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Tom",
+      "lecteur": "Tom",
+      "texte": "Bon… On file !"
+    },
+    {
+      "voix": "parent",
+      "texte": "Ils foncent vers la grande salle. Moustache, lui, reste assis sur la trappe. Courir ? Très peu pour lui."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Tom",
+      "lecteur": "Tom",
+      "texte": "Vite, vite !"
+    },
+    {
+      "voix": "parent",
+      "texte": "Le sol de la grande salle est tout ciré. Tom glisse… glisse… et s'arrête pile aux pieds de la Reine."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Léo",
+      "lecteur": "Léo",
+      "texte": "Oh non, Tom !"
+    },
+    {
+      "voix": "parent",
+      "texte": "La Reine ne crie pas. La Reine ne crie jamais. Elle lève un sourcil. Et tout le château se tait. Même les mouches."
+    },
+    {
+      "voix": "parent",
+      "texte": "Tom offre son pain à la Reine. Elle éclate d'un rire énorme ! Léo en profite et raconte tout : Moustache, la tour, la trappe."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Tom",
+      "lecteur": "Tom",
+      "texte": "Un bout ? C'est bon !"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Léo",
+      "lecteur": "Léo",
+      "texte": "Sous la tour, là !"
+    },
+    {
+      "voix": "parent",
+      "texte": "« Une trappe que je ne connais pas ? Dans MON château ? » La Reine relève sa robe et court ! Mais sous la tour… la trappe est grande ouverte. Et Moustache a disparu."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Léo",
+      "lecteur": "Léo",
+      "texte": "Moustache ? Où es-tu ?"
+    },
+    {
+      "voix": "parent",
+      "texte": "Sur la première marche, la Reine ramasse une plume noire et blanche. Elle sourit : « Une devinette ! J'adore les devinettes. »"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Léo",
+      "lecteur": "Léo",
+      "texte": "C'est à qui ?"
+    },
+    {
+      "voix": "parent",
+      "texte": "Léo se penche avec la lanterne. Prudent, il ne descend pas. Pas encore. Tom le tient par la cape, au cas où."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Léo",
+      "lecteur": "Léo",
+      "texte": "Moustache ? Tu es là ?"
+    },
+    {
+      "voix": "parent",
+      "texte": "D'en bas monte un petit miaou. Puis un deuxième. Deux miaous… Léo connaît le code de Moustache : deux fois, c'est NON. Non à quoi ?"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Tom",
+      "lecteur": "Tom",
+      "texte": "Non ? C'est non ?"
+    },
+    {
+      "voix": "parent",
+      "texte": "Et là, tout en bas, deux yeux s'allument dans le noir. Deux grands yeux ronds… et jaunes. Or les yeux de Moustache sont verts."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Léo",
+      "lecteur": "Léo",
+      "texte": "Pas Moustache…"
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "ill-c1",
+      "scene": "Une salle de pierre claire sous la tour du château, éclairée par une torche au mur. Au centre, une trappe en bois fermée avec un anneau de fer. Moustache est couché en boule sur la trappe, yeux mi-clos, la queue qui bat. À gauche, Tom, à genoux, agrippe l'anneau à deux mains, son bouclier rond en bois sur le dos, grand sourire impatient. À droite, Léo, de face, tend le bras paume ouverte vers Tom pour l'arrêter, sourcils froncés derrière ses lunettes rondes rouges, boucles brunes en bataille.",
+      "prompt": "ART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\n` et `\n\nTOM (Léo's friend and squire): 6-year-old boy, straight black bowl-cut hair, fair skin, big smile, oversized green tunic, carries a round wooden shield.\nMOUSTACHE (Léo's cat): orange tabby cat, long very visible white whiskers, white tail tip, mischievous green eyes.\n\nCAMERA: plan large. FORMAT: 16:9 (paysage). Keep the haut part of the image calm and uncluttered (speech balloons are added there by the layout).\nSCENE (described in French, draw exactly this single moment):\nUne salle de pierre claire sous la tour du château, éclairée par une torche au mur. Au centre, une trappe en bois fermée avec un anneau de fer. Moustache est couché en boule sur la trappe, yeux mi-clos, la queue qui bat. À gauche, Tom, à genoux, agrippe l'anneau à deux mains, son bouclier rond en bois sur le dos, grand sourire impatient. À droite, Léo, de face, tend le bras paume ouverte vers Tom pour l'arrêter, sourcils froncés derrière ses lunettes rondes rouges, boucles brunes en bataille.\nRemember: no text, no letters, no speech balloons in the image.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c2",
+      "scene": "Un couloir du château aux murs de pierre clairs, avec des bannières violettes. Tom court devant à toutes jambes, bouclier rond en bois dans le dos, un quignon de pain qui s'échappe de sa poche. Léo court derrière lui, de face, une main qui retient ses lunettes rondes rouges, bouche ouverte qui montre sa dent en moins, cape jaune qui vole. Tout au fond du couloir, petit, Moustache est resté assis et les regarde partir d'un air paresseux.",
+      "prompt": "ART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\n` et `\n\nTOM (Léo's friend and squire): 6-year-old boy, straight black bowl-cut hair, fair skin, big smile, oversized green tunic, carries a round wooden shield.\nMOUSTACHE (Léo's cat): orange tabby cat, long very visible white whiskers, white tail tip, mischievous green eyes.\n\nCAMERA: plan moyen. FORMAT: 21:9 (paysage). Keep the haut part of the image calm and uncluttered (speech balloons are added there by the layout).\nSCENE (described in French, draw exactly this single moment):\nUn couloir du château aux murs de pierre clairs, avec des bannières violettes. Tom court devant à toutes jambes, bouclier rond en bois dans le dos, un quignon de pain qui s'échappe de sa poche. Léo court derrière lui, de face, une main qui retient ses lunettes rondes rouges, bouche ouverte qui montre sa dent en moins, cape jaune qui vole. Tout au fond du couloir, petit, Moustache est resté assis et les regarde partir d'un air paresseux.\nRemember: no text, no letters, no speech balloons in the image.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c3",
+      "scene": "La grande salle du château vue d'en haut : un long sol de dalles cirées qui brillent. Tom glisse sur les fesses à toute vitesse vers le trône, bouclier en l'air, bouche en O. Au fond, la Reine Dupuis est assise sur son trône, tête nue sans couronne, chignon gris, lunettes en demi-lune violettes, robe violette, une plume d'écriture à la main. À l'entrée de la salle, Léo, de face, les deux mains sur les joues, lunettes rondes rouges.",
+      "prompt": "ART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\n` et `\n\nTOM (Léo's friend and squire): 6-year-old boy, straight black bowl-cut hair, fair skin, big smile, oversized green tunic, carries a round wooden shield.\nQUEEN DUPUIS: woman in her fifties, grey hair in a bun, violet half-moon glasses, violet dress. Her simple golden crown has DISAPPEARED in this story: she wears NO crown.\n\nCAMERA: plongee. FORMAT: 1:1 (carre). Keep the haut part of the image calm and uncluttered (speech balloons are added there by the layout).\nSCENE (described in French, draw exactly this single moment):\nLa grande salle du château vue d'en haut : un long sol de dalles cirées qui brillent. Tom glisse sur les fesses à toute vitesse vers le trône, bouclier en l'air, bouche en O. Au fond, la Reine Dupuis est assise sur son trône, tête nue sans couronne, chignon gris, lunettes en demi-lune violettes, robe violette, une plume d'écriture à la main. À l'entrée de la salle, Léo, de face, les deux mains sur les joues, lunettes rondes rouges.\nRemember: no text, no letters, no speech balloons in the image.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c4",
+      "scene": "Gros plan sur le visage de la Reine Dupuis : elle lève un seul sourcil très haut au-dessus de ses lunettes en demi-lune violettes, bouche pincée, chignon gris impeccable, tête nue sans couronne. Derrière elle, un peu flous, deux gardes figés comme des statues.",
+      "prompt": "ART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\nQUEEN DUPUIS: woman in her fifties, grey hair in a bun, violet half-moon glasses, violet dress. Her simple golden crown has DISAPPEARED in this story: she wears NO crown.\n\nCAMERA: gros plan. FORMAT: 1:1 (carre). Keep the haut part of the image calm and uncluttered (speech balloons are added there by the layout).\nSCENE (described in French, draw exactly this single moment):\nGros plan sur le visage de la Reine Dupuis : elle lève un seul sourcil très haut au-dessus de ses lunettes en demi-lune violettes, bouche pincée, chignon gris impeccable, tête nue sans couronne. Derrière elle, un peu flous, deux gardes figés comme des statues.\nRemember: no text, no letters, no speech balloons in the image.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c5",
+      "scene": "Devant le trône, Tom, encore assis par terre, tend son quignon de pain à la Reine avec un grand sourire. La Reine Dupuis, sur son trône, rit à gorge déployée, tête en arrière, une main sur le ventre, ses lunettes en demi-lune violettes de travers ; sa plume d'écriture s'envole. À côté, Léo, de face, bras tendu vers la porte, joues rouges, sourcils levés derrière ses lunettes rondes rouges.",
+      "prompt": "ART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\n` et `\n\nTOM (Léo's friend and squire): 6-year-old boy, straight black bowl-cut hair, fair skin, big smile, oversized green tunic, carries a round wooden shield.\nQUEEN DUPUIS: woman in her fifties, grey hair in a bun, violet half-moon glasses, violet dress. Her simple golden crown has DISAPPEARED in this story: she wears NO crown.\n\nCAMERA: plan moyen. FORMAT: 1:1 (carre). Keep the haut part of the image calm and uncluttered (speech balloons are added there by the layout).\nSCENE (described in French, draw exactly this single moment):\nDevant le trône, Tom, encore assis par terre, tend son quignon de pain à la Reine avec un grand sourire. La Reine Dupuis, sur son trône, rit à gorge déployée, tête en arrière, une main sur le ventre, ses lunettes en demi-lune violettes de travers ; sa plume d'écriture s'envole. À côté, Léo, de face, bras tendu vers la porte, joues rouges, sourcils levés derrière ses lunettes rondes rouges.\nRemember: no text, no letters, no speech balloons in the image.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c6",
+      "scene": "Sous la tour, la trappe en bois est grande ouverte : un carré noir au milieu du sol, l'escalier plonge dedans. Sur le bord, une petite touffe de poils roux, et plus de chat. Autour de la trappe, de face : Léo à gauche, bouche grande ouverte de stupeur qui montre sa dent en moins, lunettes rondes rouges de travers ; Tom au milieu, bouclier levé devant lui ; la Reine Dupuis à droite, robe violette relevée d'une main, l'autre main sur la bouche, tête nue sans couronne.",
+      "prompt": "ART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\n` et `\n\nTOM (Léo's friend and squire): 6-year-old boy, straight black bowl-cut hair, fair skin, big smile, oversized green tunic, carries a round wooden shield.\nQUEEN DUPUIS: woman in her fifties, grey hair in a bun, violet half-moon glasses, violet dress. Her simple golden crown has DISAPPEARED in this story: she wears NO crown.\n\nCAMERA: plan large. FORMAT: 16:9 (paysage). Keep the haut part of the image calm and uncluttered (speech balloons are added there by the layout).\nSCENE (described in French, draw exactly this single moment):\nSous la tour, la trappe en bois est grande ouverte : un carré noir au milieu du sol, l'escalier plonge dedans. Sur le bord, une petite touffe de poils roux, et plus de chat. Autour de la trappe, de face : Léo à gauche, bouche grande ouverte de stupeur qui montre sa dent en moins, lunettes rondes rouges de travers ; Tom au milieu, bouclier levé devant lui ; la Reine Dupuis à droite, robe violette relevée d'une main, l'autre main sur la bouche, tête nue sans couronne.\nRemember: no text, no letters, no speech balloons in the image.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c7",
+      "scene": "Gros plan : la main de la Reine Dupuis tient une plume noire et blanche près de ses lunettes en demi-lune violettes ; elle l'examine, un sourcil levé, un sourire en coin. Juste à côté, Léo, de trois-quarts, regarde la plume de très près, sourcils levés, lunettes rondes rouges.",
+      "prompt": "ART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\n` et `\n\nQUEEN DUPUIS: woman in her fifties, grey hair in a bun, violet half-moon glasses, violet dress. Her simple golden crown has DISAPPEARED in this story: she wears NO crown.\n\nCAMERA: gros plan. FORMAT: 21:9 (paysage). Keep the haut part of the image calm and uncluttered (speech balloons are added there by the layout).\nSCENE (described in French, draw exactly this single moment):\nGros plan : la main de la Reine Dupuis tient une plume noire et blanche près de ses lunettes en demi-lune violettes ; elle l'examine, un sourcil levé, un sourire en coin. Juste à côté, Léo, de trois-quarts, regarde la plume de très près, sourcils levés, lunettes rondes rouges.\nRemember: no text, no letters, no speech balloons in the image.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c8",
+      "scene": "Léo, à genoux au bord de la trappe ouverte, de face, tend une lanterne allumée au-dessus du trou, ses lunettes rondes rouges reflètent la flamme, sourcils levés, prudent. Derrière lui, Tom le tient fermement par la cape jaune. La Reine Dupuis, debout derrière eux, mains jointes, se penche pour voir.",
+      "prompt": "ART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\n` et `\n\nTOM (Léo's friend and squire): 6-year-old boy, straight black bowl-cut hair, fair skin, big smile, oversized green tunic, carries a round wooden shield.\nQUEEN DUPUIS: woman in her fifties, grey hair in a bun, violet half-moon glasses, violet dress. Her simple golden crown has DISAPPEARED in this story: she wears NO crown.\n\nCAMERA: plan moyen. FORMAT: 1:1 (carre). Keep the haut part of the image calm and uncluttered (speech balloons are added there by the layout).\nSCENE (described in French, draw exactly this single moment):\nLéo, à genoux au bord de la trappe ouverte, de face, tend une lanterne allumée au-dessus du trou, ses lunettes rondes rouges reflètent la flamme, sourcils levés, prudent. Derrière lui, Tom le tient fermement par la cape jaune. La Reine Dupuis, debout derrière eux, mains jointes, se penche pour voir.\nRemember: no text, no letters, no speech balloons in the image.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c9",
+      "scene": "Au bord de la trappe, Léo et Tom, joue contre joue, tendent l'oreille vers le trou, yeux écarquillés ; Léo de face, lunettes rondes rouges, bouche entrouverte. La Reine Dupuis, debout derrière eux, a les deux sourcils levés.",
+      "prompt": "ART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\n` et `\n\nTOM (Léo's friend and squire): 6-year-old boy, straight black bowl-cut hair, fair skin, big smile, oversized green tunic, carries a round wooden shield.\nQUEEN DUPUIS: woman in her fifties, grey hair in a bun, violet half-moon glasses, violet dress. Her simple golden crown has DISAPPEARED in this story: she wears NO crown.\n\nCAMERA: plan moyen. FORMAT: 1:1 (carre). Keep the haut part of the image calm and uncluttered (speech balloons are added there by the layout).\nSCENE (described in French, draw exactly this single moment):\nAu bord de la trappe, Léo et Tom, joue contre joue, tendent l'oreille vers le trou, yeux écarquillés ; Léo de face, lunettes rondes rouges, bouche entrouverte. La Reine Dupuis, debout derrière eux, a les deux sourcils levés.\nRemember: no text, no letters, no speech balloons in the image.",
+      "fichier": ""
+    },
+    {
+      "id": "ill-c10",
+      "scene": "Vue depuis le bas de l'escalier sombre, vers le carré lumineux de la trappe tout en haut : penchés au bord, les visages de Léo (de face, lunettes rondes rouges, bouche ouverte), de Tom et de la Reine Dupuis. Au premier plan, dans l'ombre des marches, deux grands yeux ronds jaunes qui brillent, sans corps visible. Mystérieux, pas effrayant.",
+      "prompt": "ART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed as a comic panel 6 to 19 cm wide on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep faces and key objects 5% away from every edge (the image fills one comic panel; the layout adds a thick black panel border and may crop the edges slightly).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, ONE single comic panel (not a comic page): draw no panel border, no gutter, no speech balloon.\n\n` et `\n\nTOM (Léo's friend and squire): 6-year-old boy, straight black bowl-cut hair, fair skin, big smile, oversized green tunic, carries a round wooden shield.\nQUEEN DUPUIS: woman in her fifties, grey hair in a bun, violet half-moon glasses, violet dress. Her simple golden crown has DISAPPEARED in this story: she wears NO crown.\n\nCAMERA: contre plongee. FORMAT: 21:9 (paysage). Keep the haut part of the image calm and uncluttered (speech balloons are added there by the layout).\nSCENE (described in French, draw exactly this single moment):\nVue depuis le bas de l'escalier sombre, vers le carré lumineux de la trappe tout en haut : penchés au bord, les visages de Léo (de face, lunettes rondes rouges, bouche ouverte), de Tom et de la Reine Dupuis. Au premier plan, dans l'ombre des marches, deux grands yeux ronds jaunes qui brillent, sans corps visible. Mystérieux, pas effrayant.\nRemember: no text, no letters, no speech balloons in the image.",
+      "fichier": ""
+    }
+  ],
+  "evaluation": {
+    "score": 0,
+    "criteres": {},
+    "eliminatoire": false,
+    "remarques": [
+      {
+        "critere": "envie_de_lire",
+        "agent_cible": "redacteur",
+        "probleme": "Chapitre de démo écrit à la main par head-of-story, non noté par le Relecteur.",
+        "correction": ""
+      }
+    ]
+  },
+  "generation": {
+    "iterations": [],
+    "iteration_retenue": 1,
+    "statut": "pret_a_relire",
+    "cout_eur": 0.0,
+    "duree_s": 0,
+    "appels_ia": 0
+  }
+}
