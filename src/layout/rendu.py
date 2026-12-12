@@ -199,6 +199,7 @@ TEXTES_PAR_DEFAUT = {
     "retour": "Montre tes réponses à ton parent : il nous les envoie, et la lettre suivante arrive !",
     "legende_parent": "Le parent lit les cadres du récit.",
     "legende_enfant": "Toi, tu lis les bulles marquées",
+    "dessin": "Dessine ce qui va se passer.",
 }
 
 
@@ -219,8 +220,17 @@ def _resoudre_image(ill_id: str, illustrations: dict, sortie: Path, base: Path |
     return None
 
 
+def typo(texte: str) -> str:
+    """Typographie française : espace fine insécable avant ? ! ; et insécable avant : et dans « ».
+    Évite un « ? » seul en début de ligne dans une bulle."""
+    t = re.sub(r"\s+([?!;])", "\u202f\\1", str(texte or "").strip())
+    t = re.sub(r"\s+:", "\u00a0:", t)
+    t = t.replace("'", "\u2019")
+    return t.replace("« ", "«\u00a0").replace(" »", "\u00a0»")
+
+
 def _bulle(b: dict, heros: dict, i: int, zone: str) -> dict | None:
-    texte = str(b.get("texte") or "").strip()
+    texte = typo(b.get("texte"))
     if not texte:
         return None
     prenom = heros.get("prenom", "")
@@ -248,11 +258,14 @@ def _case(c: dict, k: int, heros: dict, illustrations: dict, sortie: Path, base:
     zone = zone if zone in ZONES else "haut"
     bulles = [x for x in (_bulle(b, heros, i, zone) for i, b in enumerate(c.get("bulles") or [])) if x]
     pos_cart = _slug(c.get("cartouche_position") or "haut")
-    pos_ono = _slug(c.get("onomatopee_position") or ("haut-droite" if zone.startswith("bas") else "bas-droite"))
+    defaut_ono = "bas-droite"
+    if bulles and zone.startswith("bas"):
+        defaut_ono = "haut-droite" if not c.get("cartouche") else "milieu-droite"
+    pos_ono = _slug(c.get("onomatopee_position") or defaut_ono)
     return {"id": cid, "illustration_id": ill_id, "scene": c.get("scene") or "",
             "cadrage": str(c.get("cadrage") or "").replace("_", " "),
             "src": _resoudre_image(ill_id, illustrations, sortie, base),
-            "cartouche": str(c.get("cartouche") or "").strip(), "cartouche_position": pos_cart,
+            "cartouche": typo(c.get("cartouche")), "cartouche_position": pos_cart,
             "bulles": bulles, "zone": zone, "onomatopee": str(c.get("onomatopee") or "").strip(),
             "onomatopee_position": pos_ono, "k": k}
 
@@ -279,8 +292,9 @@ def planches_depuis_blocs(chapter: dict) -> list[dict]:
         c.setdefault("illustration_id", f"sans-image-c{k}")
     if not cases:
         return []
-    planches = [{"page": 1, "gabarit": "ouverture", "cases": cases[:1]}]
-    reste = cases[1:]
+    n_une = min(3, max(1, len(cases) - 2))
+    planches = [{"page": 1, "gabarit": "ouverture", "cases": cases[:n_une]}]
+    reste = cases[n_une:]
     taille = 6 if len(reste) <= 6 else max(3, math.ceil(len(reste) / 2))
     for i in range(0, len(reste), taille):
         planches.append({"page": len(planches) + 1, "gabarit": "", "cases": reste[i:i + taille]})
@@ -374,6 +388,7 @@ def rendre_lettre(chapter: dict, heros: dict, sortie: Path, chapitre_numero=None
     plan = paginer(chapter, heros, sortie, Path(base).resolve() if base else None)
     env = Environment(loader=FileSystemLoader(ICI), autoescape=select_autoescape(["j2", "html"]),
                       trim_blocks=True, lstrip_blocks=True)
+    env.filters["typo"] = typo
     html = env.get_template("lettre_bd.html.j2").render(
         chapter=chapter, heros=heros, plan=plan, textes=textes, theme=nom_theme or "aucun",
         chapitre_numero=numero, chapitres_total=chapitres_total or chapter.get("chapitres_total"),

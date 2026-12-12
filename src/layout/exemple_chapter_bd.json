@@ -1,0 +1,360 @@
+{
+  "titre": "Le secret de la trappe",
+  "accroche": "Sous la tour, une petite lumière brille dans le noir…",
+  "chapitre_numero": 4,
+  "chapitres_total": 12,
+  "planches": [
+    {
+      "page": 1,
+      "gabarit": "ouverture",
+      "cases": [
+        {
+          "id": "c1",
+          "scene": "Sous la tour du château, Léo et Tom devant une trappe en bois ; Moustache est assis dessus, la queue qui bat.",
+          "cadrage": "plan_large",
+          "personnages": [
+            "Léo",
+            "Tom",
+            "Moustache"
+          ],
+          "illustration_id": "ill-c1",
+          "cartouche": "Sous la tour du château, Moustache est assis sur la trappe. Sa queue bat : tic, tac.",
+          "bulles": [
+            {
+              "personnage": "Tom",
+              "voix": "enfant",
+              "type": "cri",
+              "texte": "Vite, on ouvre !",
+              "lecteur": "Tom"
+            },
+            {
+              "personnage": "Léo",
+              "voix": "enfant",
+              "type": "parole",
+              "texte": "On y va ?",
+              "lecteur": "Léo"
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c2",
+          "scene": "Gros plan sur Léo qui réfléchit, un doigt sur le menton, ses lunettes rouges brillent.",
+          "cadrage": "gros_plan",
+          "personnages": [
+            "Léo"
+          ],
+          "illustration_id": "ill-c2",
+          "cartouche": "Léo réfléchit. Il pose toujours mille questions.",
+          "bulles": [
+            {
+              "personnage": "Léo",
+              "voix": "enfant",
+              "type": "pensee",
+              "texte": "Il y a un rat ?",
+              "lecteur": "Léo"
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c3",
+          "scene": "Tom tire l'anneau de fer, la trappe s'ouvre sur un escalier sombre ; Moustache saute dedans.",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Tom",
+            "Moustache"
+          ],
+          "illustration_id": "ill-c3",
+          "cartouche": "Tom tire l'anneau de fer.",
+          "bulles": [
+            {
+              "personnage": "Moustache",
+              "voix": "enfant",
+              "type": "parole",
+              "texte": "Miaou !",
+              "lecteur": "Léo"
+            }
+          ],
+          "onomatopee": "CRRIII"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "gabarit": "case-choc",
+      "cases": [
+        {
+          "id": "c4",
+          "scene": "Vue de haut : Léo et Tom descendent un escalier de pierre en colimaçon, une torche à la main.",
+          "cadrage": "plongee",
+          "personnages": [
+            "Léo",
+            "Tom"
+          ],
+          "illustration_id": "ill-c4",
+          "cartouche": "Marche après marche, les deux amis descendent dans le noir.",
+          "bulles": [
+            {
+              "personnage": "Tom",
+              "voix": "enfant",
+              "type": "chuchote",
+              "texte": "Je te suis…",
+              "lecteur": "Tom"
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c5",
+          "scene": "Une salle ronde sous la tour ; sur le sol, des traces de pas minuscules et une plume dorée.",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Léo",
+            "Tom"
+          ],
+          "illustration_id": "ill-c5",
+          "cartouche": "Au fond, une salle ronde. Sur le sol, des traces toutes petites.",
+          "bulles": [
+            {
+              "personnage": "Léo",
+              "voix": "enfant",
+              "type": "parole",
+              "texte": "Une plume !",
+              "lecteur": "Léo"
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c6",
+          "scene": "Gros plan sur Moustache qui renifle une plume dorée posée sur les dalles.",
+          "cadrage": "gros_plan",
+          "personnages": [
+            "Moustache"
+          ],
+          "illustration_id": "ill-c6",
+          "cartouche": "Moustache renifle la plume. Puis il file vers une petite porte bleue.",
+          "bulles": [],
+          "onomatopee": "SNIF !",
+          "zone_bulles": "bas"
+        },
+        {
+          "id": "c7",
+          "scene": "Léo et Tom collés contre une petite porte bleue ; derrière, quelqu'un chante.",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Léo",
+            "Tom"
+          ],
+          "illustration_id": "ill-c7",
+          "cartouche": "",
+          "bulles": [
+            {
+              "personnage": "Voix",
+              "voix": "parent",
+              "type": "chuchote",
+              "texte": "La la lère…"
+            },
+            {
+              "personnage": "Léo",
+              "voix": "enfant",
+              "type": "chuchote",
+              "texte": "Chut ! Tu as vu ?",
+              "lecteur": "Léo"
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c8",
+          "scene": "Vue à travers le trou de la serrure : une couronne dorée brille dans une petite chambre.",
+          "cadrage": "gros_plan",
+          "personnages": [
+            "Léo"
+          ],
+          "illustration_id": "ill-c8",
+          "cartouche": "Par le trou de la serrure, Léo voit briller quelque chose de rond et doré…",
+          "bulles": [
+            {
+              "personnage": "Léo",
+              "voix": "enfant",
+              "type": "cri",
+              "texte": "La couronne !",
+              "lecteur": "Léo"
+            }
+          ],
+          "onomatopee": "BLING"
+        }
+      ]
+    }
+  ],
+  "blocs": [
+    {
+      "voix": "parent",
+      "texte": "Sous la tour du château, Moustache est assis sur la trappe. Sa queue bat : tic, tac."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Tom",
+      "texte": "Vite, on ouvre !",
+      "lecteur": "Tom"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Léo",
+      "texte": "On y va ?",
+      "lecteur": "Léo"
+    },
+    {
+      "voix": "parent",
+      "texte": "Léo réfléchit. Il pose toujours mille questions."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Léo",
+      "texte": "Il y a un rat ?",
+      "lecteur": "Léo"
+    },
+    {
+      "voix": "parent",
+      "texte": "Tom tire l'anneau de fer."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Moustache",
+      "texte": "Miaou !",
+      "lecteur": "Léo"
+    },
+    {
+      "voix": "parent",
+      "texte": "Marche après marche, les deux amis descendent dans le noir."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Tom",
+      "texte": "Je te suis…",
+      "lecteur": "Tom"
+    },
+    {
+      "voix": "parent",
+      "texte": "Au fond, une salle ronde. Sur le sol, des traces toutes petites."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Léo",
+      "texte": "Une plume !",
+      "lecteur": "Léo"
+    },
+    {
+      "voix": "parent",
+      "texte": "Moustache renifle la plume. Puis il file vers une petite porte bleue."
+    },
+    {
+      "voix": "parent",
+      "personnage": "Voix",
+      "texte": "La la lère…"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Léo",
+      "texte": "Chut ! Tu as vu ?",
+      "lecteur": "Léo"
+    },
+    {
+      "voix": "parent",
+      "texte": "Par le trou de la serrure, Léo voit briller quelque chose de rond et doré…"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Léo",
+      "texte": "La couronne !",
+      "lecteur": "Léo"
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "ill-c1",
+      "scene": "Sous la tour du château, Léo et Tom devant une trappe en bois ; Moustache est assis dessus, la queue qui bat.",
+      "prompt": "",
+      "fichier": "src/layout/demo/medieval/ill-c1.png"
+    },
+    {
+      "id": "ill-c2",
+      "scene": "Gros plan sur Léo qui réfléchit, un doigt sur le menton, ses lunettes rouges brillent.",
+      "prompt": "",
+      "fichier": "src/layout/demo/medieval/ill-c2.png"
+    },
+    {
+      "id": "ill-c3",
+      "scene": "Tom tire l'anneau de fer, la trappe s'ouvre sur un escalier sombre ; Moustache saute dedans.",
+      "prompt": "",
+      "fichier": "src/layout/demo/medieval/ill-c3.png"
+    },
+    {
+      "id": "ill-c4",
+      "scene": "Vue de haut : Léo et Tom descendent un escalier de pierre en colimaçon, une torche à la main.",
+      "prompt": "",
+      "fichier": "src/layout/demo/medieval/ill-c4.png"
+    },
+    {
+      "id": "ill-c5",
+      "scene": "Une salle ronde sous la tour ; sur le sol, des traces de pas minuscules et une plume dorée.",
+      "prompt": "",
+      "fichier": "src/layout/demo/medieval/ill-c5.png"
+    },
+    {
+      "id": "ill-c6",
+      "scene": "Gros plan sur Moustache qui renifle une plume dorée posée sur les dalles.",
+      "prompt": "",
+      "fichier": "src/layout/demo/medieval/ill-c6.png"
+    },
+    {
+      "id": "ill-c7",
+      "scene": "Léo et Tom collés contre une petite porte bleue ; derrière, quelqu'un chante.",
+      "prompt": "",
+      "fichier": "src/layout/demo/medieval/ill-c7.png"
+    },
+    {
+      "id": "ill-c8",
+      "scene": "Vue à travers le trou de la serrure : une couronne dorée brille dans une petite chambre.",
+      "prompt": "",
+      "fichier": "src/layout/demo/medieval/ill-c8.png"
+    }
+  ],
+  "options_suite": [
+    "Ouvrir la porte bleue",
+    "Aller chercher la Reine"
+  ],
+  "enigme": {
+    "type": "code_secret",
+    "consigne": "Qui a trouvé la plume ? Change chaque chiffre en lettre : 1 = A, 2 = C, 3 = H, 4 = T.",
+    "contenu": "2 3 1 4",
+    "solution": "CHAT"
+  },
+  "memoire": {
+    "resume": "…",
+    "faits_etablis": [],
+    "personnages": [],
+    "objets": [],
+    "lieux": [],
+    "fils_ouverts": [],
+    "niveau_courant": {
+      "niveau": "CP",
+      "ajustement": 0
+    }
+  },
+  "evaluation": {
+    "score": 0,
+    "criteres": {},
+    "remarques": []
+  },
+  "generation": {
+    "iterations": [],
+    "iteration_retenue": 1,
+    "statut": "pret_a_relire",
+    "cout_eur": 0.0,
+    "duree_s": 0,
+    "appels_ia": 0
+  }
+}

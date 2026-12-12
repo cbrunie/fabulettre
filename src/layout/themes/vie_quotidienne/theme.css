@@ -1,0 +1,25 @@
+/* Thème « vie quotidienne » : cahier d'écolier, scotch, gribouillis. Propriétaire : creative-director. Licence MIT. */
+.theme-vie_quotidienne {
+  --accent: var(--turquoise);
+  --accent-2: var(--jaune);
+  --accent-3: var(--orange);
+  --fond-case-vide: #F2FBFB;
+  --cartouche-fond: url("lignes.svg") 0 0 / 7mm 4.2mm repeat, var(--blanc);
+  --onomatopee: var(--jaune);
+  --onomatopee-ombre: var(--turquoise);
+  --decor-entete: url("gribouillis.svg");
+  --decor-choix: url("crayon.svg");
+  --decor-enigme: url("cahier.svg");
+  --fond-enigme: var(--blanc);
+}
+.theme-vie_quotidienne .page::after {
+  background: linear-gradient(var(--orange), var(--orange)) 5mm 0 / .6mm 100% no-repeat;
+}
+.theme-vie_quotidienne .cartouche { background-size: 7mm 4.2mm; background-position: 0 0; position: relative; overflow: visible; }
+.theme-vie_quotidienne .cartouche--haut::after,
+.theme-vie_quotidienne .enigme::after {
+  content: ""; position: absolute; width: 14mm; height: 5mm; right: -5mm; bottom: -2.5mm; transform: rotate(-24deg);
+  background: url("scotch.svg") center / 100% 100% no-repeat;
+}
+.theme-vie_quotidienne .enigme::after { right: -4mm; top: -2mm; bottom: auto; transform: rotate(18deg); width: 22mm; height: 8mm; }
+.theme-vie_quotidienne .enigme { padding-left: 22mm; }

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="none">
+  <!-- Rouleau makimono (MIT, creative-director) : fond de l'énigme du thème ninja -->
+  <rect x="26" y="16" width="348" height="208" fill="#FFFDF0" stroke="#04070A" stroke-width="3"/>
+  <rect x="26" y="16" width="348" height="14" fill="#FF5F00" stroke="#04070A" stroke-width="2"/>
+  <rect x="26" y="210" width="348" height="14" fill="#FF5F00" stroke="#04070A" stroke-width="2"/>
+  <rect x="6" y="6" width="22" height="228" rx="8" fill="#B5B2AA" stroke="#04070A" stroke-width="3"/>
+  <rect x="372" y="6" width="22" height="228" rx="8" fill="#B5B2AA" stroke="#04070A" stroke-width="3"/>
+  <circle cx="17" cy="120" r="5" fill="#04070A"/><circle cx="383" cy="120" r="5" fill="#04070A"/>
+</svg>

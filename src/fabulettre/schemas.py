@@ -262,6 +262,21 @@ class ChapterText(BaseModel):
     def cases(self) -> list[Case]:
         return [c for pl in self.planches for c in pl.cases]
 
+    def sans_lecteur_heros(self, prenom: str) -> "ChapterText":
+        """evals/metrics.py reconnaît le héros aux répliques SANS `lecteur` : une bulle lue par le héros lui-même
+        (`"lecteur": "Léo"`) perd ce champ, sinon le héros compte 0 réplique. Les blocs sont redérivés."""
+        p = prenom.strip().lower()
+        for c in self.cases():
+            for b in c.bulles:
+                if b.lecteur and b.lecteur.strip().lower() == p:
+                    b.lecteur = None
+        for b in self.blocs:
+            if b.lecteur and b.lecteur.strip().lower() == p:
+                b.lecteur = None
+        if self.planches:
+            self.blocs = blocs_depuis_planches(self.planches)
+        return self
+
 
 class Chapter(BaseModel):
     titre: str

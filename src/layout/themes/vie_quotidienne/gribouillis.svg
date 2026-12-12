@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 40">
+  <!-- Gribouillis de marge : étoiles, cœur, spirale (MIT, creative-director) : en-tête vie quotidienne -->
+  <g fill="none" stroke="#04070A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M60 30 l5 -14 5 14 -13 -9 h16 z" fill="#FCDB01"/>
+    <path d="M130 20 c0 -6 8 -6 8 0 c0 -6 8 -6 8 0 c0 6 -8 10 -8 12 c0 -2 -8 -6 -8 -12z" fill="#FF5F00"/>
+    <path d="M200 20 m-2 0 a2 2 0 1 1 4 0 a5 5 0 1 1 -10 0 a8 8 0 1 1 16 0 a11 11 0 1 1 -22 0" stroke="#18C8D0" stroke-width="3"/>
+    <path d="M250 28 q10 -16 20 0 t20 0 t20 0" stroke="#18C8D0" stroke-width="3"/>
+    <path d="M340 30 l5 -14 5 14 -13 -9 h16 z" fill="#18C8D0"/>
+  </g>
+</svg>

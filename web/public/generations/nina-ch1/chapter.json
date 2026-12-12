@@ -1,0 +1,467 @@
+{
+  "titre": "Nina et le passage secret",
+  "accroche": "Nina a choisi : partir à l'aventure !",
+  "planches": [
+    {
+      "page": 1,
+      "gabarit": "ouverture",
+      "cases": [
+        {
+          "id": "c1",
+          "scene": "Nina et Mamie Rose devant une trappe ouverte dans le sol de la tour, Moustache assis à côté",
+          "cadrage": "plan_large",
+          "personnages": [
+            "Nina",
+            "Mamie Rose",
+            "Moustache"
+          ],
+          "illustration_id": "ill-c1",
+          "cartouche": "Nina a choisi : partir à l'aventure. La nuit tombe sur le château, et la trappe grince.",
+          "bulles": [
+            {
+              "personnage": "Nina",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "parole",
+              "texte": "On y va !"
+            }
+          ],
+          "onomatopee": "CRRIII"
+        },
+        {
+          "id": "c2",
+          "scene": "Nina descend l'escalier de pierre, une petite lanterne à la main",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Nina"
+          ],
+          "illustration_id": "ill-c2",
+          "cartouche": "L'escalier descend, descend, descend. Il fait de plus en plus sombre, et ça sent le vieux fromage.",
+          "bulles": [
+            {
+              "personnage": "Nina",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "chuchote",
+              "texte": "Tu as vu ?"
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c3",
+          "scene": "Mamie Rose suit Nina en tremblant, il serre son bouclier en bois",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Nina",
+            "Mamie Rose"
+          ],
+          "illustration_id": "ill-c3",
+          "cartouche": "Mamie Rose avale sa dernière bouchée de pain. Il tremble un peu, mais il ne lâche pas son ami.",
+          "bulles": [
+            {
+              "personnage": "Mamie Rose",
+              "voix": "enfant",
+              "lecteur": "Malo",
+              "type": "parole",
+              "texte": "Je te suis !"
+            }
+          ],
+          "onomatopee": ""
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "gabarit": "4-cases",
+      "cases": [
+        {
+          "id": "c4",
+          "scene": "Gros plan sur une clé dorée qui brille dans la poussière, la patte de Moustache posée dessus",
+          "cadrage": "gros_plan",
+          "personnages": [
+            "Moustache"
+          ],
+          "illustration_id": "ill-c4",
+          "cartouche": "En bas, quelque chose brille dans la poussière. Moustache pose la patte dessus et miaule une fois.",
+          "bulles": [],
+          "onomatopee": "MIAOU"
+        },
+        {
+          "id": "c5",
+          "scene": "Nina ramasse la clé, ses yeux brillent derrière ses lunettes",
+          "cadrage": "gros_plan",
+          "personnages": [
+            "Nina"
+          ],
+          "illustration_id": "ill-c5",
+          "cartouche": "C'est une clé dorée, toute petite et toute chaude, comme si quelqu'un venait de la perdre.",
+          "bulles": [
+            {
+              "personnage": "Nina",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "parole",
+              "texte": "Une clé ! À qui ?"
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c6",
+          "scene": "Nina, Mamie Rose et Moustache découvrent une porte aux trois serrures au fond du couloir",
+          "cadrage": "contre_plongee",
+          "personnages": [
+            "Nina",
+            "Mamie Rose",
+            "Moustache"
+          ],
+          "illustration_id": "ill-c6",
+          "cartouche": "Au fond du couloir, une porte attend. Elle a trois serrures et une drôle de poignée.",
+          "bulles": [
+            {
+              "personnage": "Nina",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "chuchote",
+              "texte": "Qui est là ?"
+            },
+            {
+              "personnage": "Voix derrière la porte",
+              "voix": "parent",
+              "lecteur": null,
+              "type": "cri",
+              "texte": "Qui ose descendre dans mon couloir à cette heure-ci ?"
+            },
+            {
+              "personnage": "Nina",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "parole",
+              "texte": "Pas si vite !"
+            }
+          ],
+          "onomatopee": "TOC TOC"
+        },
+        {
+          "id": "c7",
+          "scene": "Moustache renifle des traces de pattes qui partent dans le noir, Nina les regarde",
+          "cadrage": "plongee",
+          "personnages": [
+            "Nina",
+            "Moustache"
+          ],
+          "illustration_id": "ill-c7",
+          "cartouche": "Par terre, des traces de pattes filent dans le noir. Moustache les renifle, la queue en l'air.",
+          "bulles": [
+            {
+              "personnage": "Nina",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "chuchote",
+              "texte": "Chut, Moustache !"
+            }
+          ],
+          "onomatopee": ""
+        }
+      ]
+    }
+  ],
+  "blocs": [
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "Nina a choisi : partir à l'aventure. La nuit tombe sur le château, et la trappe grince."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Nina",
+      "lecteur": null,
+      "texte": "On y va !"
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "L'escalier descend, descend, descend. Il fait de plus en plus sombre, et ça sent le vieux fromage."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Nina",
+      "lecteur": null,
+      "texte": "Tu as vu ?"
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "Mamie Rose avale sa dernière bouchée de pain. Il tremble un peu, mais il ne lâche pas son ami."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Mamie Rose",
+      "lecteur": "Malo",
+      "texte": "Je te suis !"
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "En bas, quelque chose brille dans la poussière. Moustache pose la patte dessus et miaule une fois."
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "C'est une clé dorée, toute petite et toute chaude, comme si quelqu'un venait de la perdre."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Nina",
+      "lecteur": null,
+      "texte": "Une clé ! À qui ?"
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "Au fond du couloir, une porte attend. Elle a trois serrures et une drôle de poignée."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Nina",
+      "lecteur": null,
+      "texte": "Qui est là ?"
+    },
+    {
+      "voix": "parent",
+      "personnage": "Voix derrière la porte",
+      "lecteur": null,
+      "texte": "Qui ose descendre dans mon couloir à cette heure-ci ?"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Nina",
+      "lecteur": null,
+      "texte": "Pas si vite !"
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "Par terre, des traces de pattes filent dans le noir. Moustache les renifle, la queue en l'air."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Nina",
+      "lecteur": null,
+      "texte": "Chut, Moustache !"
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "ill-c1",
+      "scene": "Nina et Mamie Rose devant une trappe ouverte dans le sol de la tour, Moustache assis à côté",
+      "prompt": "Draw ONE illustration for a French children's illustrated story (readers aged 6 to 12). The hero is Nina, 9 years old.\n\nSCENE (ill-c1):\nNina et Mamie Rose devant une trappe ouverte dans le sol de la tour, Moustache assis à côté\nFraming: plan_large.\nUniverse: aventure. The setting must clearly belong to this universe.\n\nHERO REFERENCE — NINA (fixed for the whole season, never alter):\nA 9-year-old girl, about 6 heads tall, long legs, very fair skin (#F9D9C2) without freckles, big green eyes (#4E8A3E), upturned nose, mouth often open because she talks a lot.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Shoulder-length, slightly wavy COPPER-RED hair (#D2541B) with one rebellious lock on the left.\n2. A BLUE BANDANA (#1F6FD1, small white dots) tied as a headband on her forehead, knot at the back with two tips sticking out.\n3. An OVERSIZED BACKPACK, mustard yellow (#D9A21B) with a brown flap: it rises above her head and hangs below her bottom, straps too long, a little pebble pouch sewn on the side.\nOUTFIT (adventure universe): sand-beige explorer shirt with rolled-up sleeves and flap pockets, khaki shorts, white knee socks, red lace-up boots (#C8302B), a magnifying glass hanging from a cord around her neck.\nPERSONALITY IN POSE: daring and chatty, standing firm with one foot forward, pointing or climbing, often holding a pebble to examine it.\n\n\nOTHER CHARACTERS IN THIS SCENE (fixed designs, keep them identical to previous illustrations):\n- Mamie Rose: grand-mère ronde, cheveux blancs en chignon avec une fleur rose, gilet rose, grandes lunettes rondes vertes, bâton de marche.\nOnly these characters and Nina appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\n- Image 1 (/home/user/hackathon/out/_heros/nina-reference.png): planche de référence officielle du héros\nImage 1 is the official reference sheet of Nina: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed small (about 8 cm wide) on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep a 5% empty margin on every edge (the layout adds a rounded black-outlined frame around the image).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, single panel (not a comic page).\n\nCORRECTIONS FROM THE PREVIOUS ATTEMPT (it was rejected, these errors must not happen again):\n- Case c1 : ombres trop dures, loin de la ligne claire. → Aplats clairs, contours noirs réguliers, fond pâle.\n\nNON-NEGOTIABLE CHECKLIST (repeat of the distinctive features, verify each one before rendering):\n- Nina has: cheveux roux mi-longs, clearly visible.\n- Nina has: bandana bleu à pois blancs, clearly visible.\n- Nina has: sac à dos moutarde trop grand, clearly visible.\n- Nina's face is visible (front or three-quarter view) and looks 9 years old.\n- Same art style as the reference sheet and the previous illustrations of the season.\n- Absolutely no text, letters, numbers or speech bubbles in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed 8 cm wide in black and white: thick outlines, simple background, strong contrast.\n",
+      "fichier": "out/nina-ch1/ill-c1.png"
+    },
+    {
+      "id": "ill-c2",
+      "scene": "Nina descend l'escalier de pierre, une petite lanterne à la main",
+      "prompt": "EDIT the last attached image (/home/user/hackathon/out/nina-ch1/ill-c2-it1.png). It is an illustration of Nina that was rejected for the reasons below.\nKeep the composition, the background, the camera angle, the other characters and the style EXACTLY as they are. Change only what is needed to fix these points:\n- Signes manquants : cheveux roux mi-longs → cheveux roux mi-longs absent : le dessiner bien visible, comme sur la référence.\n\nUse attached image 1 (the hero reference sheet) as the ground truth for Nina's appearance.\nAfter the edit, Nina MUST show every distinctive feature:\n- cheveux roux mi-longs\n- bandana bleu à pois blancs\n- sac à dos moutarde trop grand\n\nHERO REFERENCE — NINA (fixed for the whole season, never alter):\nA 9-year-old girl, about 6 heads tall, long legs, very fair skin (#F9D9C2) without freckles, big green eyes (#4E8A3E), upturned nose, mouth often open because she talks a lot.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Shoulder-length, slightly wavy COPPER-RED hair (#D2541B) with one rebellious lock on the left.\n2. A BLUE BANDANA (#1F6FD1, small white dots) tied as a headband on her forehead, knot at the back with two tips sticking out.\n3. An OVERSIZED BACKPACK, mustard yellow (#D9A21B) with a brown flap: it rises above her head and hangs below her bottom, straps too long, a little pebble pouch sewn on the side.\nOUTFIT (adventure universe): sand-beige explorer shirt with rolled-up sleeves and flap pockets, khaki shorts, white knee socks, red lace-up boots (#C8302B), a magnifying glass hanging from a cord around her neck.\nPERSONALITY IN POSE: daring and chatty, standing firm with one foot forward, pointing or climbing, often holding a pebble to examine it.\n\nDo not add any text. Do not change the style.\n",
+      "fichier": "out/nina-ch1/ill-c2.png"
+    },
+    {
+      "id": "ill-c3",
+      "scene": "Mamie Rose suit Nina en tremblant, il serre son bouclier en bois",
+      "prompt": "Draw ONE illustration for a French children's illustrated story (readers aged 6 to 12). The hero is Nina, 9 years old.\n\nSCENE (ill-c3):\nMamie Rose suit Nina en tremblant, il serre son bouclier en bois\nFraming: plan_moyen.\nUniverse: aventure. The setting must clearly belong to this universe.\n\nHERO REFERENCE — NINA (fixed for the whole season, never alter):\nA 9-year-old girl, about 6 heads tall, long legs, very fair skin (#F9D9C2) without freckles, big green eyes (#4E8A3E), upturned nose, mouth often open because she talks a lot.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Shoulder-length, slightly wavy COPPER-RED hair (#D2541B) with one rebellious lock on the left.\n2. A BLUE BANDANA (#1F6FD1, small white dots) tied as a headband on her forehead, knot at the back with two tips sticking out.\n3. An OVERSIZED BACKPACK, mustard yellow (#D9A21B) with a brown flap: it rises above her head and hangs below her bottom, straps too long, a little pebble pouch sewn on the side.\nOUTFIT (adventure universe): sand-beige explorer shirt with rolled-up sleeves and flap pockets, khaki shorts, white knee socks, red lace-up boots (#C8302B), a magnifying glass hanging from a cord around her neck.\nPERSONALITY IN POSE: daring and chatty, standing firm with one foot forward, pointing or climbing, often holding a pebble to examine it.\n\n\nOTHER CHARACTERS IN THIS SCENE (fixed designs, keep them identical to previous illustrations):\n- Mamie Rose: grand-mère ronde, cheveux blancs en chignon avec une fleur rose, gilet rose, grandes lunettes rondes vertes, bâton de marche.\nOnly these characters and Nina appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\n- Image 1 (/home/user/hackathon/out/_heros/nina-reference.png): planche de référence officielle du héros\n- Image 2 (/home/user/hackathon/out/nina-ch1/ill-c1-it1.png): première case du chapitre (même style, mêmes décors)\nImage 1 is the official reference sheet of Nina: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed small (about 8 cm wide) on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep a 5% empty margin on every edge (the layout adds a rounded black-outlined frame around the image).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, single panel (not a comic page).\n\nNON-NEGOTIABLE CHECKLIST (repeat of the distinctive features, verify each one before rendering):\n- Nina has: cheveux roux mi-longs, clearly visible.\n- Nina has: bandana bleu à pois blancs, clearly visible.\n- Nina has: sac à dos moutarde trop grand, clearly visible.\n- Nina's face is visible (front or three-quarter view) and looks 9 years old.\n- Same art style as the reference sheet and the previous illustrations of the season.\n- Absolutely no text, letters, numbers or speech bubbles in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed 8 cm wide in black and white: thick outlines, simple background, strong contrast.\n",
+      "fichier": "out/nina-ch1/ill-c3.png"
+    },
+    {
+      "id": "ill-c4",
+      "scene": "Gros plan sur une clé dorée qui brille dans la poussière, la patte de Moustache posée dessus",
+      "prompt": "Draw ONE illustration for a French children's illustrated story (readers aged 6 to 12). The hero is Nina, 9 years old.\n\nSCENE (ill-c4):\nGros plan sur une clé dorée qui brille dans la poussière, la patte de Moustache posée dessus\nFraming: gros_plan.\nUniverse: aventure. The setting must clearly belong to this universe.\n\nHERO REFERENCE — NINA (fixed for the whole season, never alter):\nA 9-year-old girl, about 6 heads tall, long legs, very fair skin (#F9D9C2) without freckles, big green eyes (#4E8A3E), upturned nose, mouth often open because she talks a lot.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Shoulder-length, slightly wavy COPPER-RED hair (#D2541B) with one rebellious lock on the left.\n2. A BLUE BANDANA (#1F6FD1, small white dots) tied as a headband on her forehead, knot at the back with two tips sticking out.\n3. An OVERSIZED BACKPACK, mustard yellow (#D9A21B) with a brown flap: it rises above her head and hangs below her bottom, straps too long, a little pebble pouch sewn on the side.\nOUTFIT (adventure universe): sand-beige explorer shirt with rolled-up sleeves and flap pockets, khaki shorts, white knee socks, red lace-up boots (#C8302B), a magnifying glass hanging from a cord around her neck.\nPERSONALITY IN POSE: daring and chatty, standing firm with one foot forward, pointing or climbing, often holding a pebble to examine it.\n\n\nATTACHED REFERENCE IMAGES (in this order):\n- Image 1 (/home/user/hackathon/out/_heros/nina-reference.png): planche de référence officielle du héros\n- Image 2 (/home/user/hackathon/out/nina-ch1/ill-c1-it1.png): première case du chapitre (même style, mêmes décors)\nImage 1 is the official reference sheet of Nina: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed small (about 8 cm wide) on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep a 5% empty margin on every edge (the layout adds a rounded black-outlined frame around the image).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, single panel (not a comic page).\n\nNON-NEGOTIABLE CHECKLIST (repeat of the distinctive features, verify each one before rendering):\n- Nina has: cheveux roux mi-longs, clearly visible.\n- Nina has: bandana bleu à pois blancs, clearly visible.\n- Nina has: sac à dos moutarde trop grand, clearly visible.\n- Nina's face is visible (front or three-quarter view) and looks 9 years old.\n- Same art style as the reference sheet and the previous illustrations of the season.\n- Absolutely no text, letters, numbers or speech bubbles in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed 8 cm wide in black and white: thick outlines, simple background, strong contrast.\n",
+      "fichier": "out/nina-ch1/ill-c4.png"
+    },
+    {
+      "id": "ill-c5",
+      "scene": "Nina ramasse la clé, ses yeux brillent derrière ses lunettes",
+      "prompt": "Draw ONE illustration for a French children's illustrated story (readers aged 6 to 12). The hero is Nina, 9 years old.\n\nSCENE (ill-c5):\nNina ramasse la clé, ses yeux brillent derrière ses lunettes\nFraming: gros_plan.\nUniverse: aventure. The setting must clearly belong to this universe.\n\nHERO REFERENCE — NINA (fixed for the whole season, never alter):\nA 9-year-old girl, about 6 heads tall, long legs, very fair skin (#F9D9C2) without freckles, big green eyes (#4E8A3E), upturned nose, mouth often open because she talks a lot.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Shoulder-length, slightly wavy COPPER-RED hair (#D2541B) with one rebellious lock on the left.\n2. A BLUE BANDANA (#1F6FD1, small white dots) tied as a headband on her forehead, knot at the back with two tips sticking out.\n3. An OVERSIZED BACKPACK, mustard yellow (#D9A21B) with a brown flap: it rises above her head and hangs below her bottom, straps too long, a little pebble pouch sewn on the side.\nOUTFIT (adventure universe): sand-beige explorer shirt with rolled-up sleeves and flap pockets, khaki shorts, white knee socks, red lace-up boots (#C8302B), a magnifying glass hanging from a cord around her neck.\nPERSONALITY IN POSE: daring and chatty, standing firm with one foot forward, pointing or climbing, often holding a pebble to examine it.\n\n\nATTACHED REFERENCE IMAGES (in this order):\n- Image 1 (/home/user/hackathon/out/_heros/nina-reference.png): planche de référence officielle du héros\n- Image 2 (/home/user/hackathon/out/nina-ch1/ill-c1-it1.png): première case du chapitre (même style, mêmes décors)\nImage 1 is the official reference sheet of Nina: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed small (about 8 cm wide) on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep a 5% empty margin on every edge (the layout adds a rounded black-outlined frame around the image).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, single panel (not a comic page).\n\nNON-NEGOTIABLE CHECKLIST (repeat of the distinctive features, verify each one before rendering):\n- Nina has: cheveux roux mi-longs, clearly visible.\n- Nina has: bandana bleu à pois blancs, clearly visible.\n- Nina has: sac à dos moutarde trop grand, clearly visible.\n- Nina's face is visible (front or three-quarter view) and looks 9 years old.\n- Same art style as the reference sheet and the previous illustrations of the season.\n- Absolutely no text, letters, numbers or speech bubbles in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed 8 cm wide in black and white: thick outlines, simple background, strong contrast.\n",
+      "fichier": "out/nina-ch1/ill-c5.png"
+    },
+    {
+      "id": "ill-c6",
+      "scene": "Nina, Mamie Rose et Moustache découvrent une porte aux trois serrures au fond du couloir",
+      "prompt": "Draw ONE illustration for a French children's illustrated story (readers aged 6 to 12). The hero is Nina, 9 years old.\n\nSCENE (ill-c6):\nNina, Mamie Rose et Moustache découvrent une porte aux trois serrures au fond du couloir\nFraming: contre_plongee.\nUniverse: aventure. The setting must clearly belong to this universe.\n\nHERO REFERENCE — NINA (fixed for the whole season, never alter):\nA 9-year-old girl, about 6 heads tall, long legs, very fair skin (#F9D9C2) without freckles, big green eyes (#4E8A3E), upturned nose, mouth often open because she talks a lot.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Shoulder-length, slightly wavy COPPER-RED hair (#D2541B) with one rebellious lock on the left.\n2. A BLUE BANDANA (#1F6FD1, small white dots) tied as a headband on her forehead, knot at the back with two tips sticking out.\n3. An OVERSIZED BACKPACK, mustard yellow (#D9A21B) with a brown flap: it rises above her head and hangs below her bottom, straps too long, a little pebble pouch sewn on the side.\nOUTFIT (adventure universe): sand-beige explorer shirt with rolled-up sleeves and flap pockets, khaki shorts, white knee socks, red lace-up boots (#C8302B), a magnifying glass hanging from a cord around her neck.\nPERSONALITY IN POSE: daring and chatty, standing firm with one foot forward, pointing or climbing, often holding a pebble to examine it.\n\n\nOTHER CHARACTERS IN THIS SCENE (fixed designs, keep them identical to previous illustrations):\n- Mamie Rose: grand-mère ronde, cheveux blancs en chignon avec une fleur rose, gilet rose, grandes lunettes rondes vertes, bâton de marche.\nOnly these characters and Nina appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\n- Image 1 (/home/user/hackathon/out/_heros/nina-reference.png): planche de référence officielle du héros\n- Image 2 (/home/user/hackathon/out/nina-ch1/ill-c1-it1.png): première case du chapitre (même style, mêmes décors)\nImage 1 is the official reference sheet of Nina: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed small (about 8 cm wide) on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep a 5% empty margin on every edge (the layout adds a rounded black-outlined frame around the image).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, single panel (not a comic page).\n\nNON-NEGOTIABLE CHECKLIST (repeat of the distinctive features, verify each one before rendering):\n- Nina has: cheveux roux mi-longs, clearly visible.\n- Nina has: bandana bleu à pois blancs, clearly visible.\n- Nina has: sac à dos moutarde trop grand, clearly visible.\n- Nina's face is visible (front or three-quarter view) and looks 9 years old.\n- Same art style as the reference sheet and the previous illustrations of the season.\n- Absolutely no text, letters, numbers or speech bubbles in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed 8 cm wide in black and white: thick outlines, simple background, strong contrast.\n",
+      "fichier": "out/nina-ch1/ill-c6.png"
+    },
+    {
+      "id": "ill-c7",
+      "scene": "Moustache renifle des traces de pattes qui partent dans le noir, Nina les regarde",
+      "prompt": "Draw ONE illustration for a French children's illustrated story (readers aged 6 to 12). The hero is Nina, 9 years old.\n\nSCENE (ill-c7):\nMoustache renifle des traces de pattes qui partent dans le noir, Nina les regarde\nFraming: plongee.\nUniverse: aventure. The setting must clearly belong to this universe.\n\nHERO REFERENCE — NINA (fixed for the whole season, never alter):\nA 9-year-old girl, about 6 heads tall, long legs, very fair skin (#F9D9C2) without freckles, big green eyes (#4E8A3E), upturned nose, mouth often open because she talks a lot.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Shoulder-length, slightly wavy COPPER-RED hair (#D2541B) with one rebellious lock on the left.\n2. A BLUE BANDANA (#1F6FD1, small white dots) tied as a headband on her forehead, knot at the back with two tips sticking out.\n3. An OVERSIZED BACKPACK, mustard yellow (#D9A21B) with a brown flap: it rises above her head and hangs below her bottom, straps too long, a little pebble pouch sewn on the side.\nOUTFIT (adventure universe): sand-beige explorer shirt with rolled-up sleeves and flap pockets, khaki shorts, white knee socks, red lace-up boots (#C8302B), a magnifying glass hanging from a cord around her neck.\nPERSONALITY IN POSE: daring and chatty, standing firm with one foot forward, pointing or climbing, often holding a pebble to examine it.\n\n\nATTACHED REFERENCE IMAGES (in this order):\n- Image 1 (/home/user/hackathon/out/_heros/nina-reference.png): planche de référence officielle du héros\n- Image 2 (/home/user/hackathon/out/nina-ch1/ill-c1-it1.png): première case du chapitre (même style, mêmes décors)\nImage 1 is the official reference sheet of Nina: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed small (about 8 cm wide) on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep a 5% empty margin on every edge (the layout adds a rounded black-outlined frame around the image).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, single panel (not a comic page).\n\nNON-NEGOTIABLE CHECKLIST (repeat of the distinctive features, verify each one before rendering):\n- Nina has: cheveux roux mi-longs, clearly visible.\n- Nina has: bandana bleu à pois blancs, clearly visible.\n- Nina has: sac à dos moutarde trop grand, clearly visible.\n- Nina's face is visible (front or three-quarter view) and looks 9 years old.\n- Same art style as the reference sheet and the previous illustrations of the season.\n- Absolutely no text, letters, numbers or speech bubbles in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed 8 cm wide in black and white: thick outlines, simple background, strong contrast.\n",
+      "fichier": "out/nina-ch1/ill-c7.png"
+    }
+  ],
+  "options_suite": [
+    "Ouvrir la porte avec la clé dorée",
+    "Suivre les traces de pattes"
+  ],
+  "enigme": {
+    "type": "code_secret",
+    "consigne": "Remplace chaque chiffre par la lettre de l'alphabet.",
+    "contenu": "3 12 5",
+    "solution": "CLE"
+  },
+  "memoire": {
+    "resume": "Chapitre 1 : Nina a choisi de partir à l'aventure et a trouvé une clé dorée devant une porte à trois serrures.",
+    "faits_etablis": [
+      "Nina possède une clé dorée trouvée sous le château"
+    ],
+    "personnages": [],
+    "objets": [
+      "clé dorée"
+    ],
+    "lieux": [
+      "couloir secret sous la tour"
+    ],
+    "fils_ouverts": [
+      "Que cache la porte aux trois serrures ?"
+    ],
+    "niveau_courant": {
+      "niveau": "CM1",
+      "ajustement": 0
+    }
+  },
+  "evaluation": {
+    "score": 84,
+    "criteres": {
+      "envie_de_lire": 22,
+      "respect_du_choix": 14,
+      "continuite": 13,
+      "niveau_lecture": 9,
+      "adequation_age": 10,
+      "ressemblance_heros": 8,
+      "style_graphique": 8
+    },
+    "eliminatoire": false,
+    "remarques": []
+  },
+  "generation": {
+    "iterations": [
+      {
+        "n": 1,
+        "score": 68,
+        "criteres": {
+          "envie_de_lire": 18,
+          "respect_du_choix": 12,
+          "continuite": 12,
+          "niveau_lecture": 7,
+          "adequation_age": 9,
+          "ressemblance_heros": 5,
+          "style_graphique": 5
+        },
+        "remarques": [
+          {
+            "critere": "niveau_lecture",
+            "agent_cible": "adaptateur",
+            "probleme": "Les répliques de l'enfant dépassent 5 mots et contiennent « mystérieusement ».",
+            "correction": "Répliques de 2 à 4 mots, mots simples à syllabes régulières."
+          },
+          {
+            "critere": "style_graphique",
+            "agent_cible": "dessinateur",
+            "probleme": "Case c1 : ombres trop dures, loin de la ligne claire.",
+            "correction": "Aplats clairs, contours noirs réguliers, fond pâle."
+          }
+        ],
+        "agents_relances": [
+          "adaptateur",
+          "dessinateur"
+        ],
+        "cout_eur": 0.5299,
+        "cout_texte_eur": 0.238,
+        "cout_images_eur": 0.2919,
+        "images_reutilisees": 0,
+        "economie_cache_eur": 0.0,
+        "duree_s": 0.29,
+        "appels_ia": 19,
+        "tokens": {
+          "entree": 85432,
+          "sortie": 13017
+        },
+        "images": 8
+      },
+      {
+        "n": 2,
+        "score": 78,
+        "criteres": {
+          "envie_de_lire": 20,
+          "respect_du_choix": 13,
+          "continuite": 13,
+          "niveau_lecture": 9,
+          "adequation_age": 9,
+          "ressemblance_heros": 7,
+          "style_graphique": 7
+        },
+        "remarques": [
+          {
+            "critere": "niveau_lecture",
+            "agent_cible": "adaptateur",
+            "probleme": "Encore deux phrases de plus de 8 mots dans la partie enfant.",
+            "correction": "Couper en deux phrases courtes."
+          }
+        ],
+        "agents_relances": [
+          "adaptateur"
+        ],
+        "cout_eur": 0.1292,
+        "cout_texte_eur": 0.0927,
+        "cout_images_eur": 0.0365,
+        "images_reutilisees": 6,
+        "economie_cache_eur": 0.216,
+        "duree_s": 0.07,
+        "appels_ia": 4,
+        "tokens": {
+          "entree": 29749,
+          "sortie": 2305
+        },
+        "images": 1
+      },
+      {
+        "n": 3,
+        "score": 84,
+        "criteres": {
+          "envie_de_lire": 22,
+          "respect_du_choix": 14,
+          "continuite": 13,
+          "niveau_lecture": 9,
+          "adequation_age": 10,
+          "ressemblance_heros": 8,
+          "style_graphique": 8
+        },
+        "remarques": [],
+        "agents_relances": [],
+        "cout_eur": 0.0737,
+        "cout_texte_eur": 0.0737,
+        "cout_images_eur": 0.0,
+        "images_reutilisees": 7,
+        "economie_cache_eur": 0.252,
+        "duree_s": 0.04,
+        "appels_ia": 2,
+        "tokens": {
+          "entree": 21717,
+          "sortie": 920
+        },
+        "images": 0
+      }
+    ],
+    "iteration_retenue": 3,
+    "statut": "pret_a_relire",
+    "cout_eur": 0.7786,
+    "cout_texte_eur": 0.4139,
+    "cout_images_eur": 0.3648,
+    "duree_s": 0.43,
+    "appels_ia": 27
+  }
+}

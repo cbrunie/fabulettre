@@ -1,0 +1,332 @@
+/* Lettre A4 Fabulettre en planches de BD : cadre commun à tous les thèmes.
+   Inliné après brand/tokens.css et avant le thème (src/layout/themes/<theme>/theme.css), qui
+   surcharge les variables ci-dessous et, s'il le veut, n'importe quelle règle.
+   Règles fixes (ne pas surcharger dans un thème) : contours noirs, tailles de police du niveau,
+   repère « ★ prénom » des bulles de l'enfant, lisibilité en noir et blanc.
+   Propriétaire : creative-director. Licence MIT. */
+
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  /* --- variables de thème (valeurs par défaut = palette brand/DA.md) --- */
+  --accent: var(--orange);          /* titres, ombres portées, numéros */
+  --accent-2: var(--jaune);         /* accroche, pastilles, éclats */
+  --accent-3: var(--turquoise);     /* badges, repères secondaires */
+  --fond-page: var(--blanc);        /* fond de page (rester très clair : économie d'encre) */
+  --fond-case-vide: var(--creme);   /* case sans image */
+  --cartouche-fond: var(--creme);   /* couleur ou image (url) du cartouche */
+  --cartouche-encre: var(--encre);
+  --onomatopee: var(--jaune);       /* remplissage des onomatopées */
+  --onomatopee-ombre: var(--orange);
+  --titre-couleur: var(--accent);
+  --damier-a: var(--encre); --damier-b: var(--blanc);
+  --decor-entete: none;             /* url() : ornement d'en-tête (blason, boussole…) */
+  --decor-choix: none;              /* url() : vignette du titre de la page de choix */
+  --decor-enigme: none;             /* url() : fond du cadre de l'énigme (parchemin, carte…) */
+  --fond-enigme: var(--creme);
+  --motif: none;                    /* url() : motif discret du bandeau de légende */
+  /* --- géométrie commune --- */
+  --marge: 9mm;
+  --gouttiere: 3.6mm;
+  --trait: 1.1mm;                   /* contour des cases */
+  --taille-enfant: 20pt;            /* surchargées par le niveau dans le gabarit */
+  --taille-recit: 13pt;
+
+  background: #E9E7E1;              /* seulement à l'écran, autour des pages */
+  color: var(--encre);
+  font-family: var(--font-recit);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+
+/* ---------------- Page ---------------- */
+.page {
+  width: 210mm; height: 296.8mm; overflow: hidden;
+  margin: 8mm auto; padding: 0 var(--marge);
+  background: var(--fond-page);
+  display: flex; flex-direction: column;
+  position: relative;
+  box-shadow: 0 1mm 4mm rgba(0,0,0,.18);
+}
+.page > * { position: relative; z-index: 1; }
+.page::after {                      /* cadre de page du thème (coins, filets…) */
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+}
+@media print {
+  body { background: var(--blanc); }
+  .page { margin: 0; box-shadow: none; break-after: page; }
+  .page:last-child { break-after: auto; }
+}
+
+.damier {
+  flex: 0 0 4mm; margin: 0 calc(-1 * var(--marge));
+  background: repeating-conic-gradient(var(--damier-a) 0 25%, var(--damier-b) 0 50%) 0 0 / 4mm 4mm;
+}
+.entete {
+  flex: 0 0 11mm;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--font-titre); font-weight: 900; font-stretch: 125%;
+  text-transform: uppercase; font-size: 11pt; letter-spacing: .02em;
+}
+.marque { font-style: italic; }
+.marque b { color: var(--accent); }
+.decor-entete { flex: 1; align-self: stretch; margin: 1.5mm 6mm; background: var(--decor-entete) center / contain no-repeat; }
+.pastille-num {
+  border: .7mm solid var(--encre); border-radius: 99px;
+  padding: .8mm 4mm; background: var(--blanc); font-size: 10pt;
+  box-shadow: 1mm 1mm 0 var(--accent-3);
+}
+.pied {
+  flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center;
+  font-size: 8pt; margin: 2mm 0 1.6mm; color: #444;
+}
+.folio { font-family: var(--font-titre); font-weight: 900; }
+
+/* ---------------- Page 1 : la une ---------------- */
+.une { display: flex; align-items: center; gap: 4mm; margin-top: 1mm; }
+.une-titres { flex: 1; min-width: 0; }
+.surtitre { margin: 0; font-size: 13pt; font-weight: 600; }
+.nom-heros {
+  font-family: var(--font-titre); font-weight: 900; font-stretch: 125%; font-style: italic;
+  text-transform: uppercase; font-size: 30pt; line-height: 1; color: var(--titre-couleur);
+  -webkit-text-stroke: .9mm var(--encre); paint-order: stroke fill; margin-left: 1mm;
+}
+.titre-chapitre {
+  margin: 1mm 0 0; font-family: var(--font-titre); font-weight: 900; font-stretch: 112%; font-style: italic;
+  text-transform: uppercase; font-size: 31pt; line-height: .98; color: var(--encre);
+  text-shadow: 1.2mm 1.2mm 0 var(--accent-2);
+}
+.badge-num { flex: 0 0 31mm; height: 31mm; position: relative; }
+.badge-num svg { width: 100%; height: 100%; overflow: visible; }
+.badge-num .ombre { fill: var(--encre); }
+.badge-num .fond { fill: var(--accent-3); stroke: var(--encre); stroke-width: 5; stroke-linejoin: round; }
+.badge-txt {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: var(--font-onomatopee); font-size: 30pt; line-height: .9; color: var(--blanc);
+  -webkit-text-stroke: .8mm var(--encre); paint-order: stroke fill; transform: rotate(-8deg);
+}
+.badge-txt small { font-family: var(--font-titre); font-weight: 900; font-size: 8pt; -webkit-text-stroke: 0; color: var(--encre); text-transform: uppercase; }
+.accroche {
+  align-self: flex-start; max-width: 88%; margin: 2.5mm 0 1.5mm 4mm; position: relative; z-index: 6;
+  transform: rotate(-1.4deg);
+}
+.accroche span {
+  display: block; background: var(--accent-2); border: .9mm solid var(--encre); border-radius: 3mm;
+  padding: 2mm 5mm; font-size: 16pt; font-weight: 600; line-height: 1.2;
+  box-shadow: 1.3mm 1.3mm 0 var(--encre);
+}
+.legende {
+  flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 4mm;
+  margin-top: 3mm; padding: 1.6mm 3mm; font-size: 9.5pt;
+  border: .6mm solid var(--encre); border-radius: 2mm; background: var(--motif) center / auto 100%, var(--blanc);
+}
+.legende > span { display: flex; align-items: center; gap: 2mm; background: var(--blanc); padding: 0 1mm; }
+.mini-cartouche { display: inline-block; width: 8mm; height: 4.5mm; background: var(--cartouche-fond); border: .5mm solid var(--encre); }
+
+/* ---------------- Grilles de cases (gabarits) ---------------- */
+.grille { display: grid; gap: var(--gouttiere); flex: 1 1 auto; min-height: 0; margin-top: 1.5mm; }
+.slot-a { grid-area: a; } .slot-b { grid-area: b; } .slot-c { grid-area: c; }
+.slot-d { grid-area: d; } .slot-e { grid-area: e; } .slot-f { grid-area: f; }
+
+.grille--ouverture.n1 { grid-template-areas: "a"; }
+.grille--ouverture.n2 { grid-template-areas: "a" "b"; grid-template-rows: 1.7fr 1fr; }
+.grille--ouverture.n3 { grid-template-areas: "a a" "b c"; grid-template-rows: 1.45fr 1fr; grid-template-columns: 1fr 1fr; }
+.grille--pleine-page { grid-template-areas: "a"; }
+.grille--2-cases { grid-template-areas: "a" "b"; grid-template-rows: 1fr 1fr; }
+.grille--3-cases { grid-template-areas: "a a" "b c"; grid-template-rows: 1fr 1.15fr; grid-template-columns: 1fr 1fr; }
+.grille--4-cases { grid-template-areas: "a a" "b c" "d d"; grid-template-rows: .85fr 1.2fr .85fr; grid-template-columns: 1fr 1fr; }
+.grille--5-cases-strip { grid-template-areas: "a b" "c c" "d e"; grid-template-rows: 1fr .85fr 1fr; grid-template-columns: 1fr 1fr; }
+.grille--6-cases { grid-template-areas: "a b" "c d" "e f"; grid-template-columns: 1fr 1fr; }
+.grille--choc.n2 { grid-template-areas: "a" "b"; grid-template-rows: .8fr 1.4fr; }
+.grille--choc.n3 { grid-template-areas: "a b" "c c"; grid-template-rows: 1fr 1.35fr; grid-template-columns: 1fr 1fr; }
+.grille--choc.n4 { grid-template-areas: "a b c" "d d d"; grid-template-rows: 1fr 1.5fr; grid-template-columns: 1fr 1fr 1fr; }
+.grille--choc.n5 { grid-template-areas: "a b" "c d" "e e"; grid-template-rows: .82fr .82fr 1.3fr; grid-template-columns: 1fr 1fr; }
+.grille--strip-fin { flex: 0 0 60mm; }
+.grille--strip-fin.n1 { grid-template-areas: "a"; }
+.grille--strip-fin.n2 { grid-template-areas: "a b"; grid-template-columns: 1fr 1fr; }
+.grille--strip-fin.n3 { grid-template-areas: "a b c"; grid-template-columns: 1fr 1fr 1fr; }
+
+/* ---------------- Case ---------------- */
+.case { position: relative; min-width: 0; min-height: 0; isolation: isolate; }
+.case-cadre { position: absolute; inset: 0; background: var(--encre); padding: var(--trait); }
+.case-image { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--fond-case-vide); }
+.case-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.case--vide .case-image {
+  background: radial-gradient(circle, rgba(4,7,10,.16) 24%, transparent 26%) 0 0 / 2.6mm 2.6mm, var(--fond-case-vide);
+}
+.case-id { position: absolute; right: 2mm; bottom: 1.5mm; font-size: 7pt; color: rgba(4,7,10,.5); }
+
+/* Case du moment-choc : bords en diagonale, déborde de la grille, éclats derrière */
+.case--choc { margin: -1mm -5mm 0; }
+.case--choc .case-cadre,
+.case--choc .case-image { clip-path: polygon(0 8%, 100% 0, 100% 92%, 0 100%); }
+.case--choc .case-cadre { padding: calc(var(--trait) * 1.6); }
+.case--choc .case-texte { inset: 9% 4mm 9% 4mm; }
+.eclats {
+  position: absolute; inset: -9mm -2mm; z-index: -1;
+  background: repeating-conic-gradient(from 3deg at 50% 50%, var(--accent-2) 0 5deg, transparent 5deg 13deg);
+  -webkit-mask: radial-gradient(closest-side, transparent 55%, #000 56%, #000 92%, transparent 100%);
+          mask: radial-gradient(closest-side, transparent 55%, #000 56%, #000 92%, transparent 100%);
+}
+
+/* ---------------- Texte posé sur l'image ---------------- */
+.case-texte {
+  position: absolute; inset: var(--trait); display: flex; flex-direction: column; z-index: 2;
+}
+.cartouche {
+  margin: 0; align-self: flex-start; max-width: 100%;
+  background: var(--cartouche-fond); color: var(--cartouche-encre);
+  background-size: cover; background-position: center;
+  font-family: var(--font-recit); font-size: calc(var(--taille-recit) * var(--reduc, 1)); line-height: 1.28;
+  padding: 1.5mm 3mm 1.7mm;
+}
+.cartouche--haut { border-right: .8mm solid var(--encre); border-bottom: .8mm solid var(--encre); }
+.cartouche--bas { margin-top: auto; align-self: flex-end; border-left: .8mm solid var(--encre); border-top: .8mm solid var(--encre); }
+.bulles {
+  flex: 1 1 auto; display: flex; flex-direction: column; justify-content: flex-start;
+  gap: 5mm; padding: 5mm 3mm 8mm;
+}
+.zone-bas .bulles, .zone-bas-gauche .bulles, .zone-bas-droite .bulles { justify-content: flex-end; padding: 8mm 3mm 3mm; }
+.zone-gauche .bulles, .zone-droite .bulles { justify-content: center; }
+.zone-gauche .bulle, .zone-haut-gauche .bulle, .zone-bas-gauche .bulle { align-self: flex-start; max-width: 62%; }
+.zone-droite .bulle, .zone-haut-droite .bulle, .zone-bas-droite .bulle { align-self: flex-end; max-width: 62%; }
+
+/* ---------------- Bulles ---------------- */
+.bulle {
+  --bb: .75mm;
+  position: relative; max-width: 84%; width: fit-content;
+  background: var(--blanc); border: var(--bb) solid var(--encre); border-radius: 1.6em;
+  padding: 1.6mm 4.2mm 1.9mm; text-align: center;
+  font-family: var(--font-enfant); line-height: 1.12; color: var(--encre);
+  font-size: calc(max(calc(var(--taille-recit) + 2pt), calc(var(--taille-enfant) * .68)) * var(--reduc, 1));
+}
+.bulle.cote-gauche { align-self: flex-start; margin-left: 2mm; }
+.bulle.cote-droite { align-self: flex-end; margin-right: 2mm; }
+.bulle--heros, .bulle--co { --bb: 1.4mm; font-size: var(--taille-enfant); font-weight: 700; }
+.repere {
+  position: absolute; top: 0; left: 4mm; transform: translateY(-62%);
+  font-family: var(--font-titre); font-weight: 900; font-stretch: 112%; font-size: 7.5pt; line-height: 1;
+  text-transform: uppercase; letter-spacing: .03em; white-space: nowrap;
+  background: var(--encre); color: var(--blanc); border: .45mm solid var(--encre);
+  border-radius: 1.2mm; padding: .7mm 1.8mm .6mm;
+}
+.cote-droite > .repere { left: auto; right: 4mm; }
+/* queue vers le haut : le repère passe du côté opposé à la queue pour rester lisible */
+.q-haut-gauche > .repere { left: auto; right: 4mm; }
+.q-haut-droite > .repere { right: auto; left: 4mm; }
+.bulle--co > .repere, .repere--co { background: var(--blanc); color: var(--encre); }
+.repere--leg { position: static; transform: none; font-size: 8pt; }
+
+.queue { position: absolute; width: 6.5mm; height: 7.5mm; overflow: visible; }
+.queue .plein, .queue .rond { fill: var(--blanc); }
+.queue .trait, .queue .rond { fill-opacity: 1; stroke: var(--encre); stroke-width: var(--bb); stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.queue .trait { fill: none; }
+.queue--bas-gauche  { top: calc(100% - .4mm); left: 24%; }
+.queue--bas-droite  { top: calc(100% - .4mm); right: 24%; transform: scaleX(-1); }
+.queue--haut-gauche { bottom: calc(100% - .4mm); left: 24%; transform: scaleY(-1); }
+.queue--haut-droite { bottom: calc(100% - .4mm); right: 24%; transform: scale(-1, -1); }
+
+.bulle--pensee { border-radius: 50%; padding: 3mm 6mm; }
+.bulle--pensee .queue { width: 6mm; height: 9mm; top: calc(100% + .6mm); }
+.bulle--pensee .queue .rond { stroke-width: .6mm; }
+.bulle--chuchote { border-style: dashed; font-style: italic; }
+.bulle--chuchote .queue .trait { stroke-dasharray: 3 2.5; }
+
+.bulle--cri { background: none; border: 0; padding: 0; border-radius: 0; width: max-content; max-width: 94%; }
+.cri-bord { display: block; background: var(--encre); clip-path: var(--cri-forme); padding: 1.3mm; }
+.bulle--heros .cri-bord, .bulle--co .cri-bord { padding: 1.8mm; }
+.cri-fond { display: block; background: var(--blanc); clip-path: var(--cri-forme); padding: 6.5mm 12mm; }
+.bulle--cri .texte { display: block; text-transform: uppercase; }
+.bulle--cri .queue { display: none; }
+.bulle--cri > .repere { top: 1.5mm; z-index: 1; }
+
+/* ---------------- Onomatopées ---------------- */
+.onomatopee {
+  position: absolute; z-index: 5; white-space: nowrap;
+  font-family: var(--font-onomatopee); font-size: 30pt; line-height: 1; letter-spacing: .02em;
+  color: var(--onomatopee); -webkit-text-stroke: 1.1mm var(--encre); paint-order: stroke fill;
+  text-shadow: 1.1mm 1.1mm 0 var(--onomatopee-ombre);
+  transform: rotate(-9deg);
+}
+.ono-long { font-size: 22pt; }
+.ono-bas-droite  { right: 2mm; bottom: 3mm; }
+.ono-bas-gauche  { left: 2mm; bottom: 3mm; transform: rotate(8deg); }
+.ono-haut-droite { right: 2mm; top: 4mm; transform: rotate(8deg); }
+.ono-haut-gauche { left: 2mm; top: 4mm; }
+.ono-milieu-droite { right: 2mm; top: 42%; transform: rotate(8deg); }
+.ono-milieu-gauche { left: 2mm; top: 42%; }
+.case--choc .ono-bas-droite { right: 7mm; bottom: 8%; }
+.ono-centre      { left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-9deg); }
+
+/* ---------------- Dernière page : choix, avis, énigme ---------------- */
+.jeu-titre { display: flex; align-items: center; gap: 3mm; margin: 3mm 0 0; }
+.decor-choix { flex: 0 0 16mm; height: 16mm; background: var(--decor-choix) center / contain no-repeat; }
+.jeu-titre h2 {
+  margin: 0; font-family: var(--font-titre); font-weight: 900; font-stretch: 112%; font-style: italic;
+  text-transform: uppercase; font-size: 23pt; line-height: 1; color: var(--encre);
+  letter-spacing: .01em; text-shadow: .9mm .9mm 0 var(--accent-2);
+}
+.consigne { margin: 1.5mm 0; font-size: 11pt; font-weight: 600; }
+.options { list-style: none; margin: 1mm 0 0; padding: 0 2mm 0 0; display: grid; gap: 3.2mm; }
+.option {
+  display: grid; grid-template-columns: 12mm 1fr 15mm; align-items: center; gap: 3mm;
+  border: var(--trait) solid var(--encre); background: var(--blanc); padding: 2mm 3mm; min-height: 19mm;
+  box-shadow: 1.6mm 1.6mm 0 var(--accent);
+}
+.opt-num {
+  width: 12mm; height: 12mm; border-radius: 50%; border: .9mm solid var(--encre); background: var(--accent-2);
+  display: flex; align-items: center; justify-content: center; font-family: var(--font-onomatopee); font-size: 17pt;
+}
+.opt-texte { font-family: var(--font-enfant); font-weight: 700; font-size: min(var(--taille-enfant), 19pt); line-height: 1.15; }
+.option--idee .opt-texte { display: flex; align-items: flex-end; gap: 2mm; }
+.lignes { flex: 1; height: 8mm; border-bottom: .6mm dashed var(--encre); }
+.case-a-cocher { width: 14mm; height: 14mm; border: 1.1mm solid var(--encre); border-radius: 1.6mm; background: var(--blanc); justify-self: end; }
+.case-a-cocher.petite { width: 8mm; height: 8mm; border-width: .8mm; }
+
+.jeu-bas {
+  flex: 1 1 auto; min-height: 0; display: grid; gap: 6mm 6mm; margin: 6mm 0 0;
+  grid-template-columns: 62mm 1fr; grid-template-rows: auto 1fr; align-items: stretch;
+}
+.avec-strip .jeu-bas { grid-template-rows: 1fr; }
+.case-dessin {
+  grid-column: 1 / -1; position: relative; min-height: 40mm;
+  border: var(--trait) solid var(--encre); background: var(--blanc);
+}
+.dessin-titre {
+  position: absolute; top: 0; left: 0; padding: 1.5mm 3mm 1.7mm; background: var(--cartouche-fond);
+  border-right: .8mm solid var(--encre); border-bottom: .8mm solid var(--encre);
+  font-family: var(--font-enfant); font-weight: 700; font-size: 14pt;
+}
+.avis { border: var(--trait) solid var(--encre); padding: 3mm 3.5mm; display: flex; flex-direction: column; justify-content: center; gap: 2.6mm; background: var(--blanc); }
+.avis .consigne { margin: 0 0 1mm; }
+.avis-choix { display: grid; grid-template-columns: 11mm 1fr 8mm; align-items: center; gap: 2mm; }
+.avis-choix svg { width: 11mm; height: 11mm; }
+.avis-choix .label { font-family: var(--font-enfant); font-weight: 700; font-size: 13pt; }
+.enigme {
+  position: relative; border: var(--trait) solid var(--encre); padding: 9mm 7mm 5mm 16mm; min-height: 62mm;
+  background: var(--decor-enigme) center / 100% 100% no-repeat, var(--fond-enigme);
+  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 2mm;
+}
+.badge-enigme { position: absolute; top: -5mm; left: -5mm; width: 27mm; height: 27mm; z-index: 2; }
+.badge-enigme svg { width: 100%; height: 100%; overflow: visible; }
+.badge-enigme .ombre { fill: var(--encre); }
+.badge-enigme .fond { fill: var(--accent-3); stroke: var(--encre); stroke-width: 5; stroke-linejoin: round; }
+.badge-enigme span {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transform: rotate(-12deg);
+  font-family: var(--font-onomatopee); font-size: 10.5pt; color: var(--blanc); -webkit-text-stroke: .6mm var(--encre); paint-order: stroke fill;
+}
+.enigme-consigne { margin: 0; font-size: 12pt; line-height: 1.3; max-width: 110mm; }
+.enigme-contenu { margin: 1mm 0; font-family: var(--font-onomatopee); font-size: 26pt; letter-spacing: .25em; }
+.reponse-enigme { display: flex; gap: 3mm; }
+.reponse-enigme span { width: 11mm; height: 13mm; border: .8mm solid var(--encre); border-radius: 1.5mm; background: var(--blanc); }
+.retour { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 5mm; margin-top: 4mm; font-size: 10pt; }
+.code { flex: 0 0 auto; font-family: var(--font-titre); font-weight: 900; font-stretch: 125%; font-size: 12pt; border: .7mm solid var(--encre); border-radius: 99px; padding: 1mm 4mm; background: var(--blanc); box-shadow: 1mm 1mm 0 var(--accent-3); }
+.avec-strip .options { gap: 2.4mm; }
+.avec-strip .option { min-height: 16mm; padding: 1.5mm 3mm; }
+.avec-strip .jeu-titre { margin-top: 3.5mm; }
+
+/* Case trop pleine (ajustée par le petit script de la lettre) : on resserre les bulles et on réduit
+   un peu le cartouche et les bulles d'adulte. Les bulles de l'enfant gardent la taille du niveau. */
+.case.serre .bulles { gap: 3.2mm; padding: 3.5mm 1.5mm 5.5mm; }
+.case.serre .bulle { max-width: 96%; padding-left: 3mm; padding-right: 3mm; }
+.case.serre .cri-fond { padding: 5mm 9mm; }

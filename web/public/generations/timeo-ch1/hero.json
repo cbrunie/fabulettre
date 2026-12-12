@@ -1,0 +1,52 @@
+{
+  "id": "timeo",
+  "prenom": "Timéo",
+  "age": 8,
+  "classe": "CE2",
+  "niveau": "CE2",
+  "niveau_description": "Lit des phrases courtes seul, bute sur les mots longs, se fatigue après quelques lignes",
+  "apparence": "Garçon de 8 ans, cheveux bruns en épis, peau mate, pansement sur le nez, sweat à capuche",
+  "signes_distinctifs": [
+    "pansement sur le nez",
+    "sweat à capuche",
+    "cheveux bruns en épis"
+  ],
+  "caractere": "Drôle, courageux",
+  "proches": [
+    {
+      "nom": "Mamie Lise",
+      "role": "grand-mère",
+      "caractere": "aide le héros",
+      "apparence": "",
+      "signes_distinctifs": [],
+      "niveau": null
+    },
+    {
+      "nom": "Romane",
+      "role": "sœur",
+      "caractere": "personnage rigolo",
+      "apparence": "",
+      "signes_distinctifs": [],
+      "niveau": null
+    },
+    {
+      "nom": "Papa",
+      "role": "papa",
+      "caractere": "apparition surprise",
+      "apparence": "",
+      "signes_distinctifs": [],
+      "niveau": null
+    },
+    {
+      "nom": "Pistache",
+      "role": "chat, compagnon du héros",
+      "caractere": "flaire les pièges, adore les câlins",
+      "apparence": "",
+      "signes_distinctifs": [],
+      "niveau": null
+    }
+  ],
+  "univers": "ninja",
+  "style_graphique": "manga",
+  "co_lecteurs": []
+}

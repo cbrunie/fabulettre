@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="none">
+  <!-- Page de cahier à grands carreaux (MIT, creative-director) : fond de l'énigme vie quotidienne -->
+  <rect width="400" height="240" fill="#FFFFFF"/>
+  <g stroke="#C7EEF0" stroke-width="1"><path d="M0 24 H400 M0 48 H400 M0 72 H400 M0 96 H400 M0 120 H400 M0 144 H400 M0 168 H400 M0 192 H400 M0 216 H400"/></g>
+  <g stroke="#7FDDE2" stroke-width="2"><path d="M0 24 H400 M0 96 H400 M0 168 H400"/></g>
+  <path d="M48 0 V240" stroke="#FF5F00" stroke-width="2.5"/>
+  <g fill="#E9E7E1" stroke="#04070A" stroke-width="1.5"><circle cx="22" cy="40" r="7"/><circle cx="22" cy="120" r="7"/><circle cx="22" cy="200" r="7"/></g>
+</svg>

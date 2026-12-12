@@ -1,0 +1,36 @@
+/* Thème « espace » : HUD de cockpit, étoiles, planète. Propriétaire : creative-director. Licence MIT.
+   Le turquoise de la marque devient la couleur de l'écran de bord. */
+.theme-espace {
+  --accent: var(--turquoise);
+  --accent-2: var(--jaune);
+  --accent-3: var(--orange);
+  --titre-couleur: var(--turquoise);
+  --fond-case-vide: #E3F7F8;
+  --cartouche-fond: #E6F9FA;
+  --onomatopee: var(--turquoise);
+  --onomatopee-ombre: var(--encre);
+  --decor-entete: url("hud.svg");
+  --decor-choix: url("planete.svg");
+  --decor-enigme: url("ecran.svg");
+  --motif: url("etoiles.svg");
+  --fond-enigme: #F0FBFC;
+}
+/* cadre de page : coins de viseur */
+.theme-espace .page::after {
+  background:
+    url("coin-hg.svg") 2mm 6mm / 6mm 6mm no-repeat,
+    url("coin-hd.svg") calc(100% - 2mm) 6mm / 6mm 6mm no-repeat,
+    url("coin-bg.svg") 2mm calc(100% - 6mm) / 6mm 6mm no-repeat,
+    url("coin-bd.svg") calc(100% - 2mm) calc(100% - 6mm) / 6mm 6mm no-repeat;
+}
+/* cartouche : écran à coin coupé, filet turquoise */
+.theme-espace .cartouche {
+  border-left: 2.2mm solid var(--turquoise);
+  font-weight: 600; letter-spacing: .01em;
+}
+.theme-espace .cartouche--haut { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3.5mm), calc(100% - 3.5mm) 100%, 0 100%); }
+.theme-espace .cartouche--bas { clip-path: polygon(3.5mm 0, 100% 0, 100% 100%, 0 100%, 0 3.5mm); border-left: .8mm solid var(--encre); }
+.theme-espace .damier { --damier-b: #E3F7F8; }
+.theme-espace .jeu-titre h2 { text-shadow: .9mm .9mm 0 var(--turquoise); }
+.theme-espace .option { box-shadow: 1.6mm 1.6mm 0 var(--turquoise); }
+.theme-espace .enigme-contenu { color: var(--encre); }

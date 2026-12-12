@@ -1,0 +1,10 @@
+{
+  "nom": "Aventure",
+  "univers": ["aventure", "pirates", "jungle", "exploration", "tresor"],
+  "textes": {
+    "surtitre": "Les aventures de",
+    "titre_choix": "Où mène la piste ?",
+    "titre_enigme": "Trésor",
+    "retour": "Montre tes réponses à ton parent : il envoie la carte à l'expédition, et la lettre suivante arrive !"
+  }
+}

@@ -1,6 +1,7 @@
 /* Tokens Fabulettre — source : brand/DA.md (v1). Polices : Google Fonts, licence OFL. */
-@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Lexend:wght@400;600&family=Andika:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Lexend:wght@400;600&family=Andika:wght@400;700&family=Archivo+Black&display=swap');
 :root {
+  --font-onomatopee: 'Archivo Black', 'Archivo', sans-serif; /* lettrage BD des onomatopées */
   --orange: #FF5F00; --jaune: #FCDB01; --creme: #FDF9B4; --turquoise: #18C8D0;
   --encre: #04070A; --blanc: #FFFFFF; --gris-piste: #B5B2AA;
   --font-titre: 'Archivo', sans-serif; /* weight 900, font-stretch 125%, italic, uppercase */

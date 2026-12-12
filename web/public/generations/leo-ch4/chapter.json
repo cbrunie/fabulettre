@@ -1,0 +1,505 @@
+{
+  "titre": "Léo et le passage secret",
+  "accroche": "Léo a choisi : Descendre par la trappe !",
+  "planches": [
+    {
+      "page": 1,
+      "gabarit": "ouverture",
+      "cases": [
+        {
+          "id": "c1",
+          "scene": "Léo et Tom devant une trappe ouverte dans le sol de la tour, Moustache assis à côté",
+          "cadrage": "plan_large",
+          "personnages": [
+            "Léo",
+            "Tom",
+            "Moustache"
+          ],
+          "illustration_id": "ill-c1",
+          "cartouche": "Léo a choisi : descendre par la trappe. La nuit tombe sur le château, et la trappe grince.",
+          "bulles": [
+            {
+              "personnage": "Léo",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "parole",
+              "texte": "On y va !"
+            }
+          ],
+          "onomatopee": "CRRIII"
+        },
+        {
+          "id": "c2",
+          "scene": "Léo descend l'escalier de pierre, une petite lanterne à la main",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Léo"
+          ],
+          "illustration_id": "ill-c2",
+          "cartouche": "L'escalier descend, descend, descend. Il fait de plus en plus sombre, et ça sent le vieux fromage.",
+          "bulles": [
+            {
+              "personnage": "Léo",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "chuchote",
+              "texte": "Tu as vu ?"
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c3",
+          "scene": "Tom suit Léo en tremblant, il serre son bouclier en bois",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Léo",
+            "Tom"
+          ],
+          "illustration_id": "ill-c3",
+          "cartouche": "Tom avale sa dernière bouchée de pain. Il tremble un peu, mais il ne lâche pas son ami.",
+          "bulles": [
+            {
+              "personnage": "Tom",
+              "voix": "enfant",
+              "lecteur": "Tom",
+              "type": "parole",
+              "texte": "Je te suis !"
+            }
+          ],
+          "onomatopee": ""
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "gabarit": "4-cases",
+      "cases": [
+        {
+          "id": "c4",
+          "scene": "Gros plan sur une clé dorée qui brille dans la poussière, la patte de Moustache posée dessus",
+          "cadrage": "gros_plan",
+          "personnages": [
+            "Moustache"
+          ],
+          "illustration_id": "ill-c4",
+          "cartouche": "En bas, quelque chose brille dans la poussière. Moustache pose la patte dessus et miaule une fois.",
+          "bulles": [],
+          "onomatopee": "MIAOU"
+        },
+        {
+          "id": "c5",
+          "scene": "Léo ramasse la clé, ses yeux brillent derrière ses lunettes",
+          "cadrage": "gros_plan",
+          "personnages": [
+            "Léo"
+          ],
+          "illustration_id": "ill-c5",
+          "cartouche": "C'est une clé dorée, toute petite et toute chaude, comme si quelqu'un venait de la perdre.",
+          "bulles": [
+            {
+              "personnage": "Léo",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "parole",
+              "texte": "Une clé ! À qui ?"
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c6",
+          "scene": "Léo, Tom et Moustache découvrent une porte aux trois serrures au fond du couloir",
+          "cadrage": "contre_plongee",
+          "personnages": [
+            "Léo",
+            "Tom",
+            "Moustache"
+          ],
+          "illustration_id": "ill-c6",
+          "cartouche": "Au fond du couloir, une porte attend. Elle a trois serrures et une drôle de poignée.",
+          "bulles": [
+            {
+              "personnage": "Léo",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "chuchote",
+              "texte": "Qui est là ?"
+            },
+            {
+              "personnage": "Voix derrière la porte",
+              "voix": "parent",
+              "lecteur": null,
+              "type": "cri",
+              "texte": "Qui ose descendre dans mon couloir à cette heure-ci ?"
+            },
+            {
+              "personnage": "Léo",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "parole",
+              "texte": "Pas si vite !"
+            }
+          ],
+          "onomatopee": "TOC TOC"
+        },
+        {
+          "id": "c7",
+          "scene": "Moustache renifle des traces de pattes qui partent dans le noir, Léo les regarde",
+          "cadrage": "plongee",
+          "personnages": [
+            "Léo",
+            "Moustache"
+          ],
+          "illustration_id": "ill-c7",
+          "cartouche": "Par terre, des traces de pattes filent dans le noir. Moustache les renifle, la queue en l'air.",
+          "bulles": [
+            {
+              "personnage": "Léo",
+              "voix": "enfant",
+              "lecteur": null,
+              "type": "chuchote",
+              "texte": "Chut, Moustache !"
+            }
+          ],
+          "onomatopee": ""
+        }
+      ]
+    }
+  ],
+  "blocs": [
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "Léo a choisi : descendre par la trappe. La nuit tombe sur le château, et la trappe grince."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Léo",
+      "lecteur": null,
+      "texte": "On y va !"
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "L'escalier descend, descend, descend. Il fait de plus en plus sombre, et ça sent le vieux fromage."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Léo",
+      "lecteur": null,
+      "texte": "Tu as vu ?"
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "Tom avale sa dernière bouchée de pain. Il tremble un peu, mais il ne lâche pas son ami."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Tom",
+      "lecteur": "Tom",
+      "texte": "Je te suis !"
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "En bas, quelque chose brille dans la poussière. Moustache pose la patte dessus et miaule une fois."
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "C'est une clé dorée, toute petite et toute chaude, comme si quelqu'un venait de la perdre."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Léo",
+      "lecteur": null,
+      "texte": "Une clé ! À qui ?"
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "Au fond du couloir, une porte attend. Elle a trois serrures et une drôle de poignée."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Léo",
+      "lecteur": null,
+      "texte": "Qui est là ?"
+    },
+    {
+      "voix": "parent",
+      "personnage": "Voix derrière la porte",
+      "lecteur": null,
+      "texte": "Qui ose descendre dans mon couloir à cette heure-ci ?"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Léo",
+      "lecteur": null,
+      "texte": "Pas si vite !"
+    },
+    {
+      "voix": "parent",
+      "personnage": null,
+      "lecteur": null,
+      "texte": "Par terre, des traces de pattes filent dans le noir. Moustache les renifle, la queue en l'air."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Léo",
+      "lecteur": null,
+      "texte": "Chut, Moustache !"
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "ill-c1",
+      "scene": "Léo et Tom devant une trappe ouverte dans le sol de la tour, Moustache assis à côté",
+      "prompt": "Draw ONE illustration for a French children's illustrated story (readers aged 6 to 12). The hero is Léo, 6 years old.\n\nSCENE (ill-c1):\nLéo et Tom devant une trappe ouverte dans le sol de la tour, Moustache assis à côté\nFraming: plan_large.\nUniverse: medieval. The setting must clearly belong to this universe.\n\nHERO REFERENCE — LÉO (fixed for the whole season, never alter):\nA 6-year-old boy, about 5 heads tall, round cheeks, warm light-brown skin (#C68E5E), big dark-brown eyes, thick expressive eyebrows, small round nose.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Round RED glasses (#E0262B) with thick frames, always on his nose.\n2. One missing upper front tooth (his own left one), visible whenever he smiles or talks.\n3. Voluminous, messy, tightly curled CHOCOLATE-BROWN hair (#5A3A22), never straightened, never fully hidden.\nOUTFIT (medieval universe): long-sleeved royal-blue tunic (#2B5DB8) with a yellow (#FCDB01) cat-head emblem on the chest, short yellow cape, brown leather belt and boots (#7A4A26), a small WOODEN toy sword. No helmet.\nPERSONALITY IN POSE: cautious and curious, eyebrows raised, often asking a question, one hand on his belt.\n\n\nOTHER CHARACTERS IN THIS SCENE (fixed designs, keep them identical to previous illustrations):\n- Tom: 6 ans, cheveux noirs raides coupés au bol, peau claire, grand sourire, tunique verte trop large, porte un bouclier rond en bois.\n- Moustache: chat roux tigré, longues moustaches blanches très visibles, bout de la queue blanc, yeux verts malins.\nOnly these characters and Léo appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\n- Image 1 (/home/user/hackathon/out/_heros/leo-reference.png): planche de référence officielle du héros\nImage 1 is the official reference sheet of Léo: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed small (about 8 cm wide) on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep a 5% empty margin on every edge (the layout adds a rounded black-outlined frame around the image).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, single panel (not a comic page).\n\nCORRECTIONS FROM THE PREVIOUS ATTEMPT (it was rejected, these errors must not happen again):\n- Case c1 : ombres trop dures, loin de la ligne claire. → Aplats clairs, contours noirs réguliers, fond pâle.\n\nNON-NEGOTIABLE CHECKLIST (repeat of the distinctive features, verify each one before rendering):\n- Léo has: lunettes rondes rouges, clearly visible.\n- Léo has: dent en moins visible au sourire, clearly visible.\n- Léo has: cheveux bruns bouclés en touffe, clearly visible.\n- Léo's face is visible (front or three-quarter view) and looks 6 years old.\n- Same art style as the reference sheet and the previous illustrations of the season.\n- Absolutely no text, letters, numbers or speech bubbles in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed 8 cm wide in black and white: thick outlines, simple background, strong contrast.\n",
+      "fichier": "out/leo-ch4/ill-c1.png"
+    },
+    {
+      "id": "ill-c2",
+      "scene": "Léo descend l'escalier de pierre, une petite lanterne à la main",
+      "prompt": "EDIT the last attached image (/home/user/hackathon/out/leo-ch4/ill-c2-it1.png). It is an illustration of Léo that was rejected for the reasons below.\nKeep the composition, the background, the camera angle, the other characters and the style EXACTLY as they are. Change only what is needed to fix these points:\n- Signes manquants : lunettes rondes rouges → lunettes rondes rouges absent : le dessiner bien visible, comme sur la référence.\n\nUse attached image 1 (the hero reference sheet) as the ground truth for Léo's appearance.\nAfter the edit, Léo MUST show every distinctive feature:\n- lunettes rondes rouges\n- dent en moins visible au sourire\n- cheveux bruns bouclés en touffe\n\nHERO REFERENCE — LÉO (fixed for the whole season, never alter):\nA 6-year-old boy, about 5 heads tall, round cheeks, warm light-brown skin (#C68E5E), big dark-brown eyes, thick expressive eyebrows, small round nose.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Round RED glasses (#E0262B) with thick frames, always on his nose.\n2. One missing upper front tooth (his own left one), visible whenever he smiles or talks.\n3. Voluminous, messy, tightly curled CHOCOLATE-BROWN hair (#5A3A22), never straightened, never fully hidden.\nOUTFIT (medieval universe): long-sleeved royal-blue tunic (#2B5DB8) with a yellow (#FCDB01) cat-head emblem on the chest, short yellow cape, brown leather belt and boots (#7A4A26), a small WOODEN toy sword. No helmet.\nPERSONALITY IN POSE: cautious and curious, eyebrows raised, often asking a question, one hand on his belt.\n\nDo not add any text. Do not change the style.\n",
+      "fichier": "out/leo-ch4/ill-c2.png"
+    },
+    {
+      "id": "ill-c3",
+      "scene": "Tom suit Léo en tremblant, il serre son bouclier en bois",
+      "prompt": "Draw ONE illustration for a French children's illustrated story (readers aged 6 to 12). The hero is Léo, 6 years old.\n\nSCENE (ill-c3):\nTom suit Léo en tremblant, il serre son bouclier en bois\nFraming: plan_moyen.\nUniverse: medieval. The setting must clearly belong to this universe.\n\nHERO REFERENCE — LÉO (fixed for the whole season, never alter):\nA 6-year-old boy, about 5 heads tall, round cheeks, warm light-brown skin (#C68E5E), big dark-brown eyes, thick expressive eyebrows, small round nose.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Round RED glasses (#E0262B) with thick frames, always on his nose.\n2. One missing upper front tooth (his own left one), visible whenever he smiles or talks.\n3. Voluminous, messy, tightly curled CHOCOLATE-BROWN hair (#5A3A22), never straightened, never fully hidden.\nOUTFIT (medieval universe): long-sleeved royal-blue tunic (#2B5DB8) with a yellow (#FCDB01) cat-head emblem on the chest, short yellow cape, brown leather belt and boots (#7A4A26), a small WOODEN toy sword. No helmet.\nPERSONALITY IN POSE: cautious and curious, eyebrows raised, often asking a question, one hand on his belt.\n\n\nOTHER CHARACTERS IN THIS SCENE (fixed designs, keep them identical to previous illustrations):\n- Tom: 6 ans, cheveux noirs raides coupés au bol, peau claire, grand sourire, tunique verte trop large, porte un bouclier rond en bois.\nOnly these characters and Léo appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\n- Image 1 (/home/user/hackathon/out/_heros/leo-reference.png): planche de référence officielle du héros\n- Image 2 (/home/user/hackathon/out/leo-ch4/ill-c1-it1.png): première case du chapitre (même style, mêmes décors)\nImage 1 is the official reference sheet of Léo: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed small (about 8 cm wide) on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep a 5% empty margin on every edge (the layout adds a rounded black-outlined frame around the image).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, single panel (not a comic page).\n\nNON-NEGOTIABLE CHECKLIST (repeat of the distinctive features, verify each one before rendering):\n- Léo has: lunettes rondes rouges, clearly visible.\n- Léo has: dent en moins visible au sourire, clearly visible.\n- Léo has: cheveux bruns bouclés en touffe, clearly visible.\n- Léo's face is visible (front or three-quarter view) and looks 6 years old.\n- Same art style as the reference sheet and the previous illustrations of the season.\n- Absolutely no text, letters, numbers or speech bubbles in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed 8 cm wide in black and white: thick outlines, simple background, strong contrast.\n",
+      "fichier": "out/leo-ch4/ill-c3.png"
+    },
+    {
+      "id": "ill-c4",
+      "scene": "Gros plan sur une clé dorée qui brille dans la poussière, la patte de Moustache posée dessus",
+      "prompt": "Draw ONE illustration for a French children's illustrated story (readers aged 6 to 12). The hero is Léo, 6 years old.\n\nSCENE (ill-c4):\nGros plan sur une clé dorée qui brille dans la poussière, la patte de Moustache posée dessus\nFraming: gros_plan.\nUniverse: medieval. The setting must clearly belong to this universe.\n\nHERO REFERENCE — LÉO (fixed for the whole season, never alter):\nA 6-year-old boy, about 5 heads tall, round cheeks, warm light-brown skin (#C68E5E), big dark-brown eyes, thick expressive eyebrows, small round nose.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Round RED glasses (#E0262B) with thick frames, always on his nose.\n2. One missing upper front tooth (his own left one), visible whenever he smiles or talks.\n3. Voluminous, messy, tightly curled CHOCOLATE-BROWN hair (#5A3A22), never straightened, never fully hidden.\nOUTFIT (medieval universe): long-sleeved royal-blue tunic (#2B5DB8) with a yellow (#FCDB01) cat-head emblem on the chest, short yellow cape, brown leather belt and boots (#7A4A26), a small WOODEN toy sword. No helmet.\nPERSONALITY IN POSE: cautious and curious, eyebrows raised, often asking a question, one hand on his belt.\n\n\nOTHER CHARACTERS IN THIS SCENE (fixed designs, keep them identical to previous illustrations):\n- Moustache: chat roux tigré, longues moustaches blanches très visibles, bout de la queue blanc, yeux verts malins.\nOnly these characters and Léo appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\n- Image 1 (/home/user/hackathon/out/_heros/leo-reference.png): planche de référence officielle du héros\n- Image 2 (/home/user/hackathon/out/leo-ch4/ill-c1-it1.png): première case du chapitre (même style, mêmes décors)\nImage 1 is the official reference sheet of Léo: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed small (about 8 cm wide) on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep a 5% empty margin on every edge (the layout adds a rounded black-outlined frame around the image).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, single panel (not a comic page).\n\nNON-NEGOTIABLE CHECKLIST (repeat of the distinctive features, verify each one before rendering):\n- Léo has: lunettes rondes rouges, clearly visible.\n- Léo has: dent en moins visible au sourire, clearly visible.\n- Léo has: cheveux bruns bouclés en touffe, clearly visible.\n- Léo's face is visible (front or three-quarter view) and looks 6 years old.\n- Same art style as the reference sheet and the previous illustrations of the season.\n- Absolutely no text, letters, numbers or speech bubbles in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed 8 cm wide in black and white: thick outlines, simple background, strong contrast.\n",
+      "fichier": "out/leo-ch4/ill-c4.png"
+    },
+    {
+      "id": "ill-c5",
+      "scene": "Léo ramasse la clé, ses yeux brillent derrière ses lunettes",
+      "prompt": "Draw ONE illustration for a French children's illustrated story (readers aged 6 to 12). The hero is Léo, 6 years old.\n\nSCENE (ill-c5):\nLéo ramasse la clé, ses yeux brillent derrière ses lunettes\nFraming: gros_plan.\nUniverse: medieval. The setting must clearly belong to this universe.\n\nHERO REFERENCE — LÉO (fixed for the whole season, never alter):\nA 6-year-old boy, about 5 heads tall, round cheeks, warm light-brown skin (#C68E5E), big dark-brown eyes, thick expressive eyebrows, small round nose.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Round RED glasses (#E0262B) with thick frames, always on his nose.\n2. One missing upper front tooth (his own left one), visible whenever he smiles or talks.\n3. Voluminous, messy, tightly curled CHOCOLATE-BROWN hair (#5A3A22), never straightened, never fully hidden.\nOUTFIT (medieval universe): long-sleeved royal-blue tunic (#2B5DB8) with a yellow (#FCDB01) cat-head emblem on the chest, short yellow cape, brown leather belt and boots (#7A4A26), a small WOODEN toy sword. No helmet.\nPERSONALITY IN POSE: cautious and curious, eyebrows raised, often asking a question, one hand on his belt.\n\n\nATTACHED REFERENCE IMAGES (in this order):\n- Image 1 (/home/user/hackathon/out/_heros/leo-reference.png): planche de référence officielle du héros\n- Image 2 (/home/user/hackathon/out/leo-ch4/ill-c1-it1.png): première case du chapitre (même style, mêmes décors)\nImage 1 is the official reference sheet of Léo: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed small (about 8 cm wide) on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep a 5% empty margin on every edge (the layout adds a rounded black-outlined frame around the image).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, single panel (not a comic page).\n\nNON-NEGOTIABLE CHECKLIST (repeat of the distinctive features, verify each one before rendering):\n- Léo has: lunettes rondes rouges, clearly visible.\n- Léo has: dent en moins visible au sourire, clearly visible.\n- Léo has: cheveux bruns bouclés en touffe, clearly visible.\n- Léo's face is visible (front or three-quarter view) and looks 6 years old.\n- Same art style as the reference sheet and the previous illustrations of the season.\n- Absolutely no text, letters, numbers or speech bubbles in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed 8 cm wide in black and white: thick outlines, simple background, strong contrast.\n",
+      "fichier": "out/leo-ch4/ill-c5.png"
+    },
+    {
+      "id": "ill-c6",
+      "scene": "Léo, Tom et Moustache découvrent une porte aux trois serrures au fond du couloir",
+      "prompt": "Draw ONE illustration for a French children's illustrated story (readers aged 6 to 12). The hero is Léo, 6 years old.\n\nSCENE (ill-c6):\nLéo, Tom et Moustache découvrent une porte aux trois serrures au fond du couloir\nFraming: contre_plongee.\nUniverse: medieval. The setting must clearly belong to this universe.\n\nHERO REFERENCE — LÉO (fixed for the whole season, never alter):\nA 6-year-old boy, about 5 heads tall, round cheeks, warm light-brown skin (#C68E5E), big dark-brown eyes, thick expressive eyebrows, small round nose.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Round RED glasses (#E0262B) with thick frames, always on his nose.\n2. One missing upper front tooth (his own left one), visible whenever he smiles or talks.\n3. Voluminous, messy, tightly curled CHOCOLATE-BROWN hair (#5A3A22), never straightened, never fully hidden.\nOUTFIT (medieval universe): long-sleeved royal-blue tunic (#2B5DB8) with a yellow (#FCDB01) cat-head emblem on the chest, short yellow cape, brown leather belt and boots (#7A4A26), a small WOODEN toy sword. No helmet.\nPERSONALITY IN POSE: cautious and curious, eyebrows raised, often asking a question, one hand on his belt.\n\n\nOTHER CHARACTERS IN THIS SCENE (fixed designs, keep them identical to previous illustrations):\n- Tom: 6 ans, cheveux noirs raides coupés au bol, peau claire, grand sourire, tunique verte trop large, porte un bouclier rond en bois.\n- Moustache: chat roux tigré, longues moustaches blanches très visibles, bout de la queue blanc, yeux verts malins.\nOnly these characters and Léo appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\n- Image 1 (/home/user/hackathon/out/_heros/leo-reference.png): planche de référence officielle du héros\n- Image 2 (/home/user/hackathon/out/leo-ch4/ill-c1-it1.png): première case du chapitre (même style, mêmes décors)\nImage 1 is the official reference sheet of Léo: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed small (about 8 cm wide) on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep a 5% empty margin on every edge (the layout adds a rounded black-outlined frame around the image).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, single panel (not a comic page).\n\nNON-NEGOTIABLE CHECKLIST (repeat of the distinctive features, verify each one before rendering):\n- Léo has: lunettes rondes rouges, clearly visible.\n- Léo has: dent en moins visible au sourire, clearly visible.\n- Léo has: cheveux bruns bouclés en touffe, clearly visible.\n- Léo's face is visible (front or three-quarter view) and looks 6 years old.\n- Same art style as the reference sheet and the previous illustrations of the season.\n- Absolutely no text, letters, numbers or speech bubbles in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed 8 cm wide in black and white: thick outlines, simple background, strong contrast.\n",
+      "fichier": "out/leo-ch4/ill-c6.png"
+    },
+    {
+      "id": "ill-c7",
+      "scene": "Moustache renifle des traces de pattes qui partent dans le noir, Léo les regarde",
+      "prompt": "Draw ONE illustration for a French children's illustrated story (readers aged 6 to 12). The hero is Léo, 6 years old.\n\nSCENE (ill-c7):\nMoustache renifle des traces de pattes qui partent dans le noir, Léo les regarde\nFraming: plongee.\nUniverse: medieval. The setting must clearly belong to this universe.\n\nHERO REFERENCE — LÉO (fixed for the whole season, never alter):\nA 6-year-old boy, about 5 heads tall, round cheeks, warm light-brown skin (#C68E5E), big dark-brown eyes, thick expressive eyebrows, small round nose.\nDISTINCTIVE FEATURES (must be visible in every image):\n1. Round RED glasses (#E0262B) with thick frames, always on his nose.\n2. One missing upper front tooth (his own left one), visible whenever he smiles or talks.\n3. Voluminous, messy, tightly curled CHOCOLATE-BROWN hair (#5A3A22), never straightened, never fully hidden.\nOUTFIT (medieval universe): long-sleeved royal-blue tunic (#2B5DB8) with a yellow (#FCDB01) cat-head emblem on the chest, short yellow cape, brown leather belt and boots (#7A4A26), a small WOODEN toy sword. No helmet.\nPERSONALITY IN POSE: cautious and curious, eyebrows raised, often asking a question, one hand on his belt.\n\n\nOTHER CHARACTERS IN THIS SCENE (fixed designs, keep them identical to previous illustrations):\n- Moustache: chat roux tigré, longues moustaches blanches très visibles, bout de la queue blanc, yeux verts malins.\nOnly these characters and Léo appear (plus background extras only if the scene requires it).\n\nATTACHED REFERENCE IMAGES (in this order):\n- Image 1 (/home/user/hackathon/out/_heros/leo-reference.png): planche de référence officielle du héros\n- Image 2 (/home/user/hackathon/out/leo-ch4/ill-c1-it1.png): première case du chapitre (même style, mêmes décors)\nImage 1 is the official reference sheet of Léo: copy the face, hairstyle, colors, proportions and outfit exactly from it. Do not copy its neutral background or its pose.\nIf an image contradicts the written hero reference, the WRITTEN reference wins.\n\nART STYLE — EUROPEAN COMIC (BD franco-belge, \"ligne claire\"), fixed for the whole season:\n- Line: clean, uniform black ink line of constant medium-thick weight, closed outlines, no sketchy strokes, no hatching on faces.\n- Characters: round, friendly proportions (big head, expressive eyes drawn as simple ovals with a dot, small nose), clear readable gestures, in the spirit of classic Franco-Belgian children's albums (generic style, do not imitate any specific artist or existing character).\n- Color: flat, bright, slightly warm colors inside the lines, like gouache on paper; one flat shade per area plus at most one simple cel-shadow tone; no gradients, no airbrush, no photo textures.\n- Shading: minimal, a single soft shadow under characters and objects; light coming from the top left.\n- Backgrounds: detailed enough to set the place (castle stones, forest, cave) but drawn with the same clean line and paler colors than the characters, so the characters pop.\n- Framing: medium or wide shot at child eye level, horizon visible, readable depth with 2 or 3 planes.\n- Avoid: manga eyes, superhero muscles, heavy black shadows, 3D render look, photorealism, painterly brush strokes, dark or gloomy palettes.\n\nFABULETTRE FRAME (common to every style, never changes during the season):\n- NO TEXT of any kind in the image: no letters, words, numbers, speech bubbles, captions, signs, logos or watermarks. Sound effects are drawn as shapes only (stars, bursts), never as letters.\n- Content suitable for a 6-year-old: no blood, no injury shown, no weapons used against someone, no scary monster faces, no real brands, no real people. Danger is suggested by mystery and suspense, never by violence. Villains are funny or mysterious, not frightening.\n- Print legibility: the image will be printed small (about 8 cm wide) on a home printer, possibly in BLACK AND WHITE. Use thick dark outlines, strong value contrast between the characters and the background, large simple shapes, at most 3 or 4 characters, an uncluttered background. The hero must be recognizable in grayscale through silhouette and distinctive features, not through color alone.\n- Composition: one clear action, readable in 2 seconds. The hero occupies at least one third of the image height, face clearly visible (front or three-quarter view, never from behind), placed slightly off-center. Keep a 5% empty margin on every edge (the layout adds a rounded black-outlined frame around the image).\n- Light, ink-saving backgrounds: avoid large flat areas of dark or saturated color; prefer light skies, pale walls, white space.\n- Fabulettre accent colors may appear in props and details: orange #FF5F00, yellow #FCDB01, turquoise #18C8D0.\n- Format: landscape 4:3 unless told otherwise, single panel (not a comic page).\n\nNON-NEGOTIABLE CHECKLIST (repeat of the distinctive features, verify each one before rendering):\n- Léo has: lunettes rondes rouges, clearly visible.\n- Léo has: dent en moins visible au sourire, clearly visible.\n- Léo has: cheveux bruns bouclés en touffe, clearly visible.\n- Léo's face is visible (front or three-quarter view) and looks 6 years old.\n- Same art style as the reference sheet and the previous illustrations of the season.\n- Absolutely no text, letters, numbers or speech bubbles in the image.\n- Friendly content for a 6-year-old: no violence, no blood, nothing frightening.\n- Readable when printed 8 cm wide in black and white: thick outlines, simple background, strong contrast.\n",
+      "fichier": "out/leo-ch4/ill-c7.png"
+    }
+  ],
+  "options_suite": [
+    "Ouvrir la porte avec la clé dorée",
+    "Suivre les traces de pattes"
+  ],
+  "enigme": {
+    "type": "code_secret",
+    "consigne": "Remplace chaque chiffre par la lettre de l'alphabet.",
+    "contenu": "3 12 5",
+    "solution": "CLE"
+  },
+  "memoire": {
+    "resume": "Chapitres 1 à 3. Au château de la Reine Dupuis, le chevalier Léo et son écuyer Tom ont découvert que la couronne de la Reine a disparu. Le chat Moustache les a menés jusqu'à une trappe cachée sous la tour du château. Ils sont devant la trappe, encore fermée. Chapitre 4 : Léo a choisi de descendre par la trappe et a trouvé une clé dorée devant une porte à trois serrures.",
+    "faits_etablis": [
+      "Léo est chevalier au château de la Reine Dupuis ; Tom est son écuyer",
+      "Moustache est le chat de Léo",
+      "La couronne de la Reine Dupuis a disparu",
+      "Moustache a mené Léo et Tom jusqu'à une trappe sous la tour du château",
+      "Léo et Tom n'ont pas encore ouvert la trappe",
+      "La Reine Dupuis ne sait pas encore que Léo et Tom ont trouvé la trappe",
+      "Personne ne sait encore qui a pris la couronne",
+      "Léo possède une clé dorée trouvée sous le château"
+    ],
+    "personnages": [
+      {
+        "nom": "Léo",
+        "caractere": "chevalier prudent et curieux, pose mille questions",
+        "etat": "devant la trappe, hésite et réfléchit"
+      },
+      {
+        "nom": "Tom",
+        "caractere": "écuyer gourmand et trop pressé, fonce sans réfléchir, courageux et fidèle",
+        "etat": "devant la trappe, impatient de l'ouvrir"
+      },
+      {
+        "nom": "Moustache",
+        "caractere": "chat malin et paresseux, connaît les passages secrets, miaule une fois pour oui, deux fois pour non",
+        "etat": "assis sur la trappe, la queue qui bat"
+      },
+      {
+        "nom": "Reine Dupuis",
+        "caractere": "sévère en apparence mais juste, adore les devinettes, lève un sourcil au lieu de crier",
+        "etat": "dans la grande salle du château, inquiète pour sa couronne"
+      }
+    ],
+    "objets": [
+      "la couronne dorée de la Reine (disparue)",
+      "l'épée en bois de Léo",
+      "le bouclier rond en bois de Tom",
+      "clé dorée"
+    ],
+    "lieux": [
+      "le château de la Reine Dupuis",
+      "la tour du château",
+      "la trappe sous la tour (fermée)",
+      "la grande salle du château",
+      "couloir secret sous la tour"
+    ],
+    "fils_ouverts": [
+      "Qui a pris la couronne de la Reine ?",
+      "Où mène la trappe sous la tour ?",
+      "Comment Moustache connaît-il cette trappe ?",
+      "Que cache la porte aux trois serrures ?"
+    ],
+    "niveau_courant": {
+      "niveau": "CP",
+      "ajustement": -1
+    }
+  },
+  "evaluation": {
+    "score": 88,
+    "criteres": {
+      "envie_de_lire": 22,
+      "respect_du_choix": 14,
+      "continuite": 13,
+      "niveau_lecture": 13,
+      "adequation_age": 10,
+      "ressemblance_heros": 8,
+      "style_graphique": 8
+    },
+    "eliminatoire": false,
+    "remarques": []
+  },
+  "generation": {
+    "iterations": [
+      {
+        "n": 1,
+        "score": 66,
+        "criteres": {
+          "envie_de_lire": 18,
+          "respect_du_choix": 12,
+          "continuite": 12,
+          "niveau_lecture": 5,
+          "adequation_age": 9,
+          "ressemblance_heros": 5,
+          "style_graphique": 5
+        },
+        "remarques": [
+          {
+            "critere": "niveau_lecture",
+            "agent_cible": "adaptateur",
+            "probleme": "Les répliques de l'enfant dépassent 5 mots et contiennent « mystérieusement ».",
+            "correction": "Répliques de 2 à 4 mots, mots simples à syllabes régulières."
+          },
+          {
+            "critere": "style_graphique",
+            "agent_cible": "dessinateur",
+            "probleme": "Case c1 : ombres trop dures, loin de la ligne claire.",
+            "correction": "Aplats clairs, contours noirs réguliers, fond pâle."
+          }
+        ],
+        "agents_relances": [
+          "adaptateur",
+          "dessinateur"
+        ],
+        "cout_eur": 0.5355,
+        "cout_texte_eur": 0.2436,
+        "cout_images_eur": 0.2919,
+        "images_reutilisees": 0,
+        "economie_cache_eur": 0.0,
+        "duree_s": 1.7,
+        "appels_ia": 19,
+        "tokens": {
+          "entree": 87407,
+          "sortie": 12988
+        },
+        "images": 8
+      },
+      {
+        "n": 2,
+        "score": 79,
+        "criteres": {
+          "envie_de_lire": 20,
+          "respect_du_choix": 13,
+          "continuite": 13,
+          "niveau_lecture": 10,
+          "adequation_age": 9,
+          "ressemblance_heros": 7,
+          "style_graphique": 7
+        },
+        "remarques": [
+          {
+            "critere": "niveau_lecture",
+            "agent_cible": "adaptateur",
+            "probleme": "Encore deux phrases de plus de 8 mots dans la partie enfant.",
+            "correction": "Couper en deux phrases courtes."
+          }
+        ],
+        "agents_relances": [
+          "adaptateur"
+        ],
+        "cout_eur": 0.1322,
+        "cout_texte_eur": 0.0957,
+        "cout_images_eur": 0.0365,
+        "images_reutilisees": 6,
+        "economie_cache_eur": 0.216,
+        "duree_s": 0.67,
+        "appels_ia": 4,
+        "tokens": {
+          "entree": 30868,
+          "sortie": 2291
+        },
+        "images": 1
+      },
+      {
+        "n": 3,
+        "score": 88,
+        "criteres": {
+          "envie_de_lire": 22,
+          "respect_du_choix": 14,
+          "continuite": 13,
+          "niveau_lecture": 13,
+          "adequation_age": 10,
+          "ressemblance_heros": 8,
+          "style_graphique": 8
+        },
+        "remarques": [],
+        "agents_relances": [],
+        "cout_eur": 0.0767,
+        "cout_texte_eur": 0.0767,
+        "cout_images_eur": 0.0,
+        "images_reutilisees": 7,
+        "economie_cache_eur": 0.252,
+        "duree_s": 0.44,
+        "appels_ia": 2,
+        "tokens": {
+          "entree": 22877,
+          "sortie": 903
+        },
+        "images": 0
+      }
+    ],
+    "iteration_retenue": 3,
+    "statut": "pret_a_relire",
+    "cout_eur": 0.7611,
+    "cout_texte_eur": 0.4327,
+    "cout_images_eur": 0.3283,
+    "duree_s": 3.04,
+    "appels_ia": 26
+  }
+}

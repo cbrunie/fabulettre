@@ -1,0 +1,26 @@
+/* Thème « ninja » : rouleau makimono, vagues seigaiha, emblème rond. Propriétaire : creative-director. Licence MIT. */
+.theme-ninja {
+  --accent: var(--orange);
+  --accent-2: var(--jaune);
+  --accent-3: var(--turquoise);
+  --fond-case-vide: #EEF9FA;
+  --cartouche-fond: #FFFDF0;
+  --onomatopee: var(--blanc);
+  --onomatopee-ombre: var(--orange);
+  --decor-entete: url("frise.svg");
+  --decor-choix: url("mon.svg");
+  --decor-enigme: url("rouleau.svg");
+  --motif: url("seigaiha.svg");
+  --fond-enigme: var(--blanc);
+}
+.theme-ninja .page::after {
+  background:
+    linear-gradient(var(--orange), var(--orange)) 3.5mm 0 / 1.6mm 100% no-repeat,
+    linear-gradient(var(--orange), var(--orange)) calc(100% - 3.5mm) 0 / 1.6mm 100% no-repeat;
+}
+.theme-ninja .legende { background: url("seigaiha.svg") 0 0 / 7mm 7mm repeat, var(--blanc); }
+/* cartouche : bande de rouleau, liseré orange à gauche */
+.theme-ninja .cartouche { border-left: 2.2mm solid var(--orange); }
+.theme-ninja .cartouche--bas { border-left: 2.2mm solid var(--orange); }
+.theme-ninja .enigme { border: 0; background-color: transparent; padding: 12mm 14mm 10mm 20mm; }
+.theme-ninja .onomatopee { font-style: italic; }

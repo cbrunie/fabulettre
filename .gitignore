@@ -7,3 +7,7 @@ node_modules/
 out/
 .pytest_cache/
 *.egg-info/
+.next/
+web/.next/
+web/node_modules/
+dist/

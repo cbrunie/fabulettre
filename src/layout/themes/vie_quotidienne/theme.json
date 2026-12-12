@@ -1,0 +1,10 @@
+{
+  "nom": "Vie quotidienne",
+  "univers": ["vie_quotidienne", "quotidien", "ecole", "maison", "famille"],
+  "textes": {
+    "surtitre": "Les aventures de",
+    "titre_choix": "Et demain, on fait quoi ?",
+    "titre_enigme": "Devinette",
+    "retour": "Montre tes réponses à ton parent : il nous les envoie, et la lettre suivante arrive dans ta boîte !"
+  }
+}

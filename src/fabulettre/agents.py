@@ -249,15 +249,19 @@ class Equipe:
                           {**ctx, "remarques": remarques, "version_precedente": precedent})
 
     def redacteur(self, ctx: dict, plan: dict, remarques: list, precedent: ChapterText | None) -> ChapterText:
-        return self._json("redacteur", "story/redacteur.md",
-                          {**ctx, "plan": plan, "remarques": remarques,
-                           "version_precedente": precedent.model_dump() if precedent else None},
-                          modele=ChapterText)
+        # exemple_reference : l'étalon de qualité de head-of-story (data/exemples/leo-ch4-reference.md).
+        texte = self._json("redacteur", "story/redacteur.md",
+                           {**ctx, "plan": plan, "remarques": remarques,
+                            "exemple_reference": lire_texte(DATA / "exemples" / "leo-ch4-reference.md"),
+                            "version_precedente": precedent.model_dump() if precedent else None},
+                           modele=ChapterText)
+        return texte.sans_lecteur_heros(ctx["hero"]["prenom"])
 
     def adaptateur(self, ctx: dict, chapitre: ChapterText, remarques: list) -> ChapterText:
-        return self._json("adaptateur", "story/adaptateur.md",
-                          {**ctx, "chapitre": chapitre.model_dump(), "remarques": remarques},
-                          modele=ChapterText)
+        texte = self._json("adaptateur", "story/adaptateur.md",
+                           {**ctx, "chapitre": chapitre.model_dump(), "remarques": remarques},
+                           modele=ChapterText)
+        return texte.sans_lecteur_heros(ctx["hero"]["prenom"])
 
     def archiviste(self, ctx: dict, chapitre: ChapterText) -> Memoire:
         return self._json("archiviste", "story/archiviste.md",

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30">
+  <!-- Coin de viseur HUD (MIT, creative-director) : cadre de page du thème espace -->
+  <g transform="rotate(270 15 15)"><path d="M3 27 V3 H27" fill="none" stroke="#18C8D0" stroke-width="4" stroke-linecap="square"/><circle cx="11" cy="11" r="2.5" fill="#04070A"/></g>
+</svg>

@@ -1,0 +1,10 @@
+{
+  "nom": "Médiéval",
+  "univers": ["medieval", "moyen_age", "chevaliers", "chateau"],
+  "textes": {
+    "surtitre": "Les aventures du chevalier",
+    "titre_choix": "Quelle sera ta quête ?",
+    "titre_enigme": "Énigme",
+    "retour": "Montre tes réponses à ton parent : il les envoie au château, et la lettre suivante arrive !"
+  }
+}

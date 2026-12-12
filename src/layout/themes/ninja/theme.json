@@ -1,0 +1,10 @@
+{
+  "nom": "Ninja",
+  "univers": ["ninja", "japon", "samourai", "dojo"],
+  "textes": {
+    "surtitre": "Les aventures du ninja",
+    "titre_choix": "Quel chemin, petit ninja ?",
+    "titre_enigme": "Secret",
+    "retour": "Montre tes réponses à ton parent : il envoie le rouleau au dojo, et la lettre suivante arrive !"
+  }
+}

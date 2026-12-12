@@ -2,6 +2,30 @@
 
 Format : `## AAAA-MM-JJ HHhMM — Titre` puis **Contexte / Décision / Conséquences**. Les plus récentes en haut.
 
+## 2026-12-12 — Formulaire d'inscription et backoffice web (product-engineer, issues #11 et #12)
+**Contexte** : les fondateurs veulent un formulaire fluide, construit à partir des personas (`docs/jury/dossier-jury.md`), et le backoffice. Déploiement Vercel depuis `web/`.
+**Décision** :
+- Stack : Next.js 16 (App Router) + TypeScript dans `web/`, CSS maison avec les tokens de `brand/`, aucune base de données ni lib UI. Le formulaire tourne côté client (localStorage) ; le backoffice lit des JSON statiques exportés par `scripts/export_web.py` depuis `out/`.
+- **Fusion QCM jury (12 questions) + goûts (10 questions) en 17 écrans, environ 4 min 50** : on garde du QCM le prénom, l'âge, le niveau (N1-N4), l'apparence (cheveux et signes), le caractère en 2 traits, le compagnon, le grand rêve, les proches et les sujets à éviter ; des goûts, q1, q2, q4, q6, q7 et q10. **Coupés** : q3 (doublon du caractère : drôle, courageux, malin, gentil gardent leurs points), q8 (doublon du ton, déjà mesuré par le caractère et le monstre) et q9 (le super-pouvoir, doublon de l'univers), ainsi que la question « avec qui tu vas lire » (remplacée par une case « lit aussi ses répliques » sur un frère, une sœur ou un copain) et l'objet fétiche (fondu dans les signes distinctifs). q5 (animal rêvé) devient le compagnon du QCM.
+- Points ajoutés pour les questions du QCM : `CARACTERE_POINTS` et `MISSION_POINTS` dans `web/lib/gouts.ts`. Les règles de `data/gouts.json` sont appliquées telles quelles (q7 triple, départage par q1 puis q2, ordre humour > mystère > frisson > tendresse). Niveau de frisson : celui de q6, plafonné par l'intensité choisie par le parent et à 1 en CP.
+- Niveau du contrat : la classe, sauf si le niveau de lecture est plus bas (N1 → CE1 au plus, N2 → CE2, N3 → CM1) : on prend le plus bas et on lève `alerte_niveau`, selon la règle du dossier jury.
+- Pas de genre demandé ; un « Il / Elle » facultatif sert à accorder le texte.
+- Sortie : une ChapterRequest du chapitre 1 conforme au contrat (validée par pydantic, génération mock réussie avec Timéo). Les données que le contrat n'a pas encore (ton, frisson, intérêts, grand rêve, compagnon, sujets à éviter, intensité) vont dans `hero.preferences`, **ignoré par le pipeline**.
+- Backoffice : une génération terminée fait passer une histoire « Lettre à générer » en « Lettre à relire ». Valider → « Lettre à envoyer » ; renvoyer → « Lettre à générer » avec le commentaire. Les décisions restent dans le navigateur.
+**Conséquences** : le CTO doit décider s'il ajoute `preferences` au contrat Hero (surtout `a_eviter`, une question de sécurité). « Renvoyer en génération » ne relance pas encore le pipeline. `web/public/generations/` est à réexporter avant chaque déploiement.
+
+## 2026-12-12 — Pipeline v2 (cto, issue #18) : une image par case, cache de scènes, coûts séparés
+**Contexte** : la lettre devient une BD (décision ci-dessous, section « Découpage BD » de `docs/CONTRATS.md`).
+**Décision** :
+- `Chapter.planches[].cases[]` (Case, Bulle) est la source principale. Les `blocs` en sont dérivés dans l'ordre de lecture (cartouche, puis bulles de chaque case). L'ancien format (blocs seuls) est converti en planches, une case par récit du parent. Les cases sont numérotées `c1..cN`, avec `illustration_id = ill-<case>`.
+- `cases_par_chapitre` et `mots_par_cartouche_max` sont lus dans `data/niveaux.json`. En leur absence, on prend des valeurs par défaut dans `agents.DEFAUTS_BD` (6 à 8 cases). Garde-fou de coût : au plus `cases_par_chapitre` + 2 images.
+- **Dessinateur** : une image par case. La 1re case est dessinée d'abord et sert d'ancre de style (référence n°2, la planche du héros restant la n°1). Les autres cases sont dessinées en parallèle (`IMAGE_CONCURRENCY`, 4 par défaut). Le Gardien contrôle chaque case où le héros apparaît, et seules les cases refusées sont corrigées (`image_a_corriger`).
+- **Cache d'images** : la clé est un hachage de scène + cadrage + personnages + style + héros. Une relance qui ne vise que le texte ne redessine rien. Les scènes des cases sont figées après l'Adaptateur, et le Relecteur peut viser des cases précises (`c3`). Chaque itération logge `images_reutilisees` et `economie_cache_eur`.
+- **Coûts** : `cout_texte_eur` (texte et vision : agents, Gardien, Relecteur) et `cout_images_eur` sont comptés séparément, dans chaque Iteration, dans Generation, dans `iterations.json` (`cout`, `cache_images`) et dans `etat.json`. Ce sont des ajouts compatibles au contrat Iteration et Generation.
+- `normaliser_evaluation` borne `niveau_lecture` à `metriques.plafond_niveau_lecture`. Les métriques reçoivent `noms_autorises` (prénom du héros et noms des proches).
+- Les bulles dont `lecteur` est égal au prénom du héros perdent ce champ, parce que `metrics.py` compte le héros aux répliques sans `lecteur`. Le Rédacteur reçoit `exemple_reference` (`data/exemples/leo-ch4-reference.md`).
+**Conséquences** : mock leo-ch4 : 7 cases, 66 → 79 → 88, 0,76 €, dont 9 images (0,33 €), et 13 images reprises du cache (environ 0,47 € évités). L'Adaptateur ne doit pas modifier le découpage : s'il le fait, ses changements de scène sont ignorés pour les cases de même id.
+
 ## 2026-12-12 — Pipeline v1 (cto) : architecture de la boucle
 **Contexte** : sprint 1, squelette Python du workflow (`src/fabulettre/`), mode `--mock` obligatoire.
 **Décision** :

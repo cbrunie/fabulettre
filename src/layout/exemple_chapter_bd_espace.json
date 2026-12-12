@@ -1,0 +1,373 @@
+{
+  "titre": "Les traces bleues",
+  "accroche": "Dans le sable, des traces brillent. Elles sont bleues…",
+  "chapitre_numero": 7,
+  "chapitres_total": 12,
+  "planches": [
+    {
+      "page": 1,
+      "gabarit": "ouverture",
+      "cases": [
+        {
+          "id": "c1",
+          "scene": "Sur une planète couverte de sable, Inès et Lina devant le vieux vaisseau vide de Papi Jo.",
+          "cadrage": "plan_large",
+          "personnages": [
+            "Inès",
+            "Lina"
+          ],
+          "illustration_id": "ill-c1",
+          "cartouche": "Sur la planète de sable, le vieux vaisseau de Papi Jo est toujours vide.",
+          "bulles": [
+            {
+              "personnage": "Lina",
+              "voix": "enfant",
+              "type": "parole",
+              "texte": "Il est parti à pied, c'est sûr.",
+              "lecteur": "Lina"
+            },
+            {
+              "personnage": "Inès",
+              "voix": "enfant",
+              "type": "cri",
+              "texte": "Papi Jo, on arrive !",
+              "lecteur": "Inès"
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c2",
+          "scene": "Gros plan sur Inès qui tient le message à moitié effacé de Papi Jo, sourcils froncés.",
+          "cadrage": "gros_plan",
+          "personnages": [
+            "Inès"
+          ],
+          "illustration_id": "ill-c2",
+          "cartouche": "Inès relit le message : « … les … bleues. »",
+          "bulles": [
+            {
+              "personnage": "Inès",
+              "voix": "enfant",
+              "type": "pensee",
+              "texte": "Bleues… les quoi ?",
+              "lecteur": "Inès"
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c3",
+          "scene": "Lina allume sa lampe : des traces de pas bleues et lumineuses apparaissent dans le sable.",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Inès",
+            "Lina"
+          ],
+          "illustration_id": "ill-c3",
+          "cartouche": "Lina allume sa lampe.",
+          "bulles": [
+            {
+              "personnage": "Inès",
+              "voix": "enfant",
+              "type": "parole",
+              "texte": "Des traces bleues !",
+              "lecteur": "Inès"
+            }
+          ],
+          "onomatopee": "BZZIT"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "gabarit": "case-choc",
+      "cases": [
+        {
+          "id": "c4",
+          "scene": "Vue de haut : les deux sœurs suivent les traces bleues entre de hautes dunes.",
+          "cadrage": "plongee",
+          "personnages": [
+            "Inès",
+            "Lina"
+          ],
+          "illustration_id": "ill-c4",
+          "cartouche": "Les deux sœurs suivent les traces entre les dunes. Le sable chante : ouuuh.",
+          "bulles": [
+            {
+              "personnage": "Lina",
+              "voix": "enfant",
+              "type": "chuchote",
+              "texte": "Reste près de moi.",
+              "lecteur": "Lina"
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c5",
+          "scene": "Derrière une dune, un petit robot rouillé à moitié enfoui clignote.",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Inès",
+            "Lina"
+          ],
+          "illustration_id": "ill-c5",
+          "cartouche": "Derrière une dune, un petit robot rouillé clignote.",
+          "bulles": [
+            {
+              "personnage": "Inès",
+              "voix": "enfant",
+              "type": "parole",
+              "texte": "Un robot ! Il est à qui ?",
+              "lecteur": "Inès"
+            }
+          ],
+          "onomatopee": "BIP BIP"
+        },
+        {
+          "id": "c6",
+          "scene": "Gros plan sur la pince du robot qui tient une crêpe dorée.",
+          "cadrage": "gros_plan",
+          "personnages": [],
+          "illustration_id": "ill-c6",
+          "cartouche": "Dans sa pince, le robot tient… une crêpe.",
+          "bulles": [
+            {
+              "personnage": "Lina",
+              "voix": "enfant",
+              "type": "parole",
+              "texte": "C'est le robot de Papi Jo !",
+              "lecteur": "Lina"
+            }
+          ],
+          "onomatopee": "",
+          "zone_bulles": "bas"
+        },
+        {
+          "id": "c7",
+          "scene": "Inès appuie sur le gros bouton rond du robot, Lina regarde par-dessus son épaule.",
+          "cadrage": "plan_moyen",
+          "personnages": [
+            "Inès",
+            "Lina"
+          ],
+          "illustration_id": "ill-c7",
+          "cartouche": "",
+          "bulles": [
+            {
+              "personnage": "Robot",
+              "voix": "parent",
+              "type": "parole",
+              "texte": "Bip… Message pour mes chéries…"
+            },
+            {
+              "personnage": "Inès",
+              "voix": "enfant",
+              "type": "chuchote",
+              "texte": "Chut, il parle !",
+              "lecteur": "Inès"
+            }
+          ],
+          "onomatopee": ""
+        },
+        {
+          "id": "c8",
+          "scene": "Une lumière bleue jaillit du robot : un petit Papi Jo en hologramme flotte au-dessus et fait coucou.",
+          "cadrage": "contre_plongee",
+          "personnages": [
+            "Inès",
+            "Lina",
+            "Papi Jo"
+          ],
+          "illustration_id": "ill-c8",
+          "cartouche": "Une lumière bleue jaillit du robot. Au-dessus, un tout petit Papi Jo flotte dans l'air.",
+          "bulles": [
+            {
+              "personnage": "Inès",
+              "voix": "enfant",
+              "type": "cri",
+              "texte": "Papi Jo !",
+              "lecteur": "Inès"
+            }
+          ],
+          "onomatopee": "ZIOUUU"
+        }
+      ]
+    }
+  ],
+  "blocs": [
+    {
+      "voix": "parent",
+      "texte": "Sur la planète de sable, le vieux vaisseau de Papi Jo est toujours vide."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Lina",
+      "texte": "Il est parti à pied, c'est sûr.",
+      "lecteur": "Lina"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Inès",
+      "texte": "Papi Jo, on arrive !",
+      "lecteur": "Inès"
+    },
+    {
+      "voix": "parent",
+      "texte": "Inès relit le message : « … les … bleues. »"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Inès",
+      "texte": "Bleues… les quoi ?",
+      "lecteur": "Inès"
+    },
+    {
+      "voix": "parent",
+      "texte": "Lina allume sa lampe."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Inès",
+      "texte": "Des traces bleues !",
+      "lecteur": "Inès"
+    },
+    {
+      "voix": "parent",
+      "texte": "Les deux sœurs suivent les traces entre les dunes. Le sable chante : ouuuh."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Lina",
+      "texte": "Reste près de moi.",
+      "lecteur": "Lina"
+    },
+    {
+      "voix": "parent",
+      "texte": "Derrière une dune, un petit robot rouillé clignote."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Inès",
+      "texte": "Un robot ! Il est à qui ?",
+      "lecteur": "Inès"
+    },
+    {
+      "voix": "parent",
+      "texte": "Dans sa pince, le robot tient… une crêpe."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Lina",
+      "texte": "C'est le robot de Papi Jo !",
+      "lecteur": "Lina"
+    },
+    {
+      "voix": "parent",
+      "personnage": "Robot",
+      "texte": "Bip… Message pour mes chéries…"
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Inès",
+      "texte": "Chut, il parle !",
+      "lecteur": "Inès"
+    },
+    {
+      "voix": "parent",
+      "texte": "Une lumière bleue jaillit du robot. Au-dessus, un tout petit Papi Jo flotte dans l'air."
+    },
+    {
+      "voix": "enfant",
+      "personnage": "Inès",
+      "texte": "Papi Jo !",
+      "lecteur": "Inès"
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "ill-c1",
+      "scene": "Sur une planète couverte de sable, Inès et Lina devant le vieux vaisseau vide de Papi Jo.",
+      "prompt": "",
+      "fichier": "src/layout/demo/espace/ill-c1.png"
+    },
+    {
+      "id": "ill-c2",
+      "scene": "Gros plan sur Inès qui tient le message à moitié effacé de Papi Jo, sourcils froncés.",
+      "prompt": "",
+      "fichier": "src/layout/demo/espace/ill-c2.png"
+    },
+    {
+      "id": "ill-c3",
+      "scene": "Lina allume sa lampe : des traces de pas bleues et lumineuses apparaissent dans le sable.",
+      "prompt": "",
+      "fichier": "src/layout/demo/espace/ill-c3.png"
+    },
+    {
+      "id": "ill-c4",
+      "scene": "Vue de haut : les deux sœurs suivent les traces bleues entre de hautes dunes.",
+      "prompt": "",
+      "fichier": "src/layout/demo/espace/ill-c4.png"
+    },
+    {
+      "id": "ill-c5",
+      "scene": "Derrière une dune, un petit robot rouillé à moitié enfoui clignote.",
+      "prompt": "",
+      "fichier": "src/layout/demo/espace/ill-c5.png"
+    },
+    {
+      "id": "ill-c6",
+      "scene": "Gros plan sur la pince du robot qui tient une crêpe dorée.",
+      "prompt": "",
+      "fichier": "src/layout/demo/espace/ill-c6.png"
+    },
+    {
+      "id": "ill-c7",
+      "scene": "Inès appuie sur le gros bouton rond du robot, Lina regarde par-dessus son épaule.",
+      "prompt": "",
+      "fichier": "src/layout/demo/espace/ill-c7.png"
+    },
+    {
+      "id": "ill-c8",
+      "scene": "Une lumière bleue jaillit du robot : un petit Papi Jo en hologramme flotte au-dessus et fait coucou.",
+      "prompt": "",
+      "fichier": "src/layout/demo/espace/ill-c8.png"
+    }
+  ],
+  "options_suite": [
+    "Écouter tout le message de Papi Jo",
+    "Suivre le robot dans les dunes"
+  ],
+  "enigme": {
+    "type": "code_secret",
+    "consigne": "Où est Papi Jo ? Change chaque chiffre en lettre : 1 = U, 2 = L, 3 = N, 4 = E.",
+    "contenu": "2 1 3 4",
+    "solution": "LUNE"
+  },
+  "memoire": {
+    "resume": "…",
+    "faits_etablis": [],
+    "personnages": [],
+    "objets": [],
+    "lieux": [],
+    "fils_ouverts": [],
+    "niveau_courant": {
+      "niveau": "CE1",
+      "ajustement": 0
+    }
+  },
+  "evaluation": {
+    "score": 0,
+    "criteres": {},
+    "remarques": []
+  },
+  "generation": {
+    "iterations": [],
+    "iteration_retenue": 1,
+    "statut": "pret_a_relire",
+    "cout_eur": 0.0,
+    "duree_s": 0,
+    "appels_ia": 0
+  }
+}

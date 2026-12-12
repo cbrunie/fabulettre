@@ -28,7 +28,7 @@
 {%- endmacro -%}
 
 {%- macro bulle(b) -%}
-<div class="bulle bulle--{{ b.type }} bulle--{{ b.role }} cote-{{ b.cote }}">
+<div class="bulle bulle--{{ b.type }} bulle--{{ b.role }} cote-{{ b.cote }} q-{{ b.queue }}">
   {%- if b.role != "adulte" %}<span class="repere">★ {{ b.lecteur }}</span>{% endif %}
   {%- if b.type == "cri" %}
   <span class="cri-bord"><span class="cri-fond"><span class="texte">{{ b.texte }}</span></span></span>
@@ -92,7 +92,7 @@
   <div class="une">
     <div class="une-titres">
       <p class="surtitre">{{ textes.surtitre }} <span class="nom-heros">{{ prenom }}</span></p>
-      <h1 class="titre-chapitre">{{ chapter.titre }}</h1>
+      <h1 class="titre-chapitre">{{ chapter.titre | typo }}</h1>
     </div>
     <div class="badge-num">
       <svg viewBox="0 0 200 200" aria-hidden="true">
@@ -102,7 +102,7 @@
       <span class="badge-txt"><small>Chapitre</small>{{ chapitre_numero }}</span>
     </div>
   </div>
-  <p class="accroche"><span>{{ chapter.accroche }}</span></p>
+  <p class="accroche"><span>{{ chapter.accroche | typo }}</span></p>
   <div class="grille grille--ouverture n{{ plan.couverture | length }}">
     {%- for c in plan.couverture %}{{ case(c) }}{% endfor %}
   </div>
@@ -132,11 +132,11 @@
     {%- for c in plan.strip_fin.cases %}{{ case(c) }}{% endfor %}
   </div>
   {%- endif %}
-  <div class="jeu-titre"><span class="decor-choix" aria-hidden="true"></span><h2>{{ textes.titre_choix }}</h2></div>
+  <div class="jeu-titre"><span class="decor-choix" aria-hidden="true"></span><h2>{{ textes.titre_choix | typo }}</h2></div>
   <p class="consigne">{{ textes.consigne_choix }}</p>
   <ol class="options">
   {%- for opt in chapter.options_suite or [] %}
-    <li class="option"><span class="opt-num">{{ loop.index }}</span><span class="opt-texte">{{ opt }}</span><span class="case-a-cocher"></span></li>
+    <li class="option"><span class="opt-num">{{ loop.index }}</span><span class="opt-texte">{{ opt | typo }}</span><span class="case-a-cocher"></span></li>
   {%- endfor %}
     <li class="option option--idee"><span class="opt-num">?</span><span class="opt-texte">{{ textes.mon_idee }}<span class="lignes"></span></span><span class="case-a-cocher"></span></li>
   </ol>
@@ -167,20 +167,48 @@
         </svg>
         <span>{{ textes.titre_enigme }}</span>
       </div>
-      <p class="enigme-consigne">{{ chapter.enigme.consigne }}</p>
+      <p class="enigme-consigne">{{ chapter.enigme.consigne | typo }}</p>
       <p class="enigme-contenu">{{ chapter.enigme.contenu }}</p>
       {%- if chapter.enigme.solution %}
       <div class="reponse-enigme">{% for _ in chapter.enigme.solution | replace(" ", "") %}<span></span>{% endfor %}</div>
       {%- endif %}
     </div>
     {%- endif %}
+    {%- if not plan.strip_fin %}
+    <div class="case-dessin">
+      <span class="dessin-titre">{{ textes.dessin | typo }}</span>
+    </div>
+    {%- endif %}
   </div>
 
   <div class="retour">
-    <span>{{ textes.retour }}</span>
+    <span>{{ textes.retour | typo }}</span>
     <span class="code">{{ code_lettre }}</span>
   </div>
   {{ pied(total_pages, total_pages) }}
 </section>
+<script>
+/* Ajustement des cases trop pleines (à l'écran comme à l'impression). La lettre reste lisible sans script. */
+(function () {
+  function deborde(c) {
+    var r = c.getBoundingClientRect();
+    return Array.prototype.some.call(c.querySelectorAll('.bulle, .cartouche'), function (e) {
+      var q = e.getBoundingClientRect();
+      return q.bottom > r.bottom + 1 || q.top < r.top - 1 || q.right > r.right + 1 || q.left < r.left - 1;
+    });
+  }
+  function ajuster() {
+    document.querySelectorAll('.case').forEach(function (c) {
+      for (var k = 0; k < 4 && deborde(c); k++) {
+        c.classList.add('serre');
+        c.style.setProperty('--reduc', (1 - 0.06 * (k + 1)).toFixed(2));
+      }
+      if (deborde(c)) c.setAttribute('data-deborde', 'oui');
+    });
+    document.documentElement.setAttribute('data-ajuste', 'oui');
+  }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(ajuster);
+})();
+</script>
 </body>
 </html>

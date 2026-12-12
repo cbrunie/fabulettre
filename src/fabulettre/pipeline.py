@@ -241,7 +241,7 @@ def generer(req: ChapterRequest, equipe: Equipe, compteur: Compteur, dossier: Pa
         ills, rapport, reprises = illustrer(equipe, ctx, art, cases, [r for r in remarques if r.agent_cible ==
                                             "dessinateur"], forcer, cache, dossier, n, fiche, afficher)
         afficher(f"      Dessinateur : {len(cases)} cases, {len(cases) - reprises} dessinée(s), {reprises} reprise(s) "
-                 f"du cache (économie ≈ {reprises * cout_image:.3f} €) ; Gardien : {len(rapport)} case(s) vérifiée(s)")
+                 f"du cache (économie ≈ {reprises * cout_image:.3f} €) ; {len(rapport)} verdict(s) du Gardien")
         etape("relecteur", n)
         evaluation = equipe.relecteur(ctx, plan, adapte, ills, rapport, n, reg.score_min,
                                       [r.model_dump() for r in remarques])

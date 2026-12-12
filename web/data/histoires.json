@@ -1,0 +1,128 @@
+{
+  "_doc": "Les 10 histoires en cours au 12 décembre 2026 (docs/BRIEF.md, jeu de données fictif). Le backoffice y rattache les générations exportées dans public/generations/ (même hero_id et même chapitre). Statuts : a_generer, a_relire, a_envoyer, attente_choix, a_relancer, en_pause, terminee.",
+  "date_reference": "2026-12-12",
+  "histoires": [
+    {
+      "id": "nina",
+      "prenom": "Nina",
+      "univers": "aventure",
+      "chapitre": 1,
+      "chapitres_total": 12,
+      "statut": "a_generer",
+      "derniere_lettre": null,
+      "relances": 0,
+      "histoires_terminees": 0,
+      "style_graphique": "bd_europeenne",
+      "age": 9,
+      "classe": "CM1"
+    },
+    {
+      "id": "leo",
+      "prenom": "Léo",
+      "univers": "medieval",
+      "chapitre": 4,
+      "chapitres_total": 12,
+      "statut": "a_generer",
+      "derniere_lettre": "2026-12-05",
+      "relances": 0,
+      "histoires_terminees": 0,
+      "style_graphique": "bd_europeenne",
+      "age": 6,
+      "classe": "CP"
+    },
+    {
+      "id": "ines",
+      "prenom": "Inès",
+      "univers": "espace",
+      "chapitre": 7,
+      "chapitres_total": 12,
+      "statut": "a_generer",
+      "derniere_lettre": "2026-12-04",
+      "relances": 0,
+      "histoires_terminees": 1,
+      "style_graphique": "comic_us",
+      "age": 7,
+      "classe": "CE1"
+    },
+    {
+      "id": "sacha",
+      "prenom": "Sacha",
+      "univers": "ninja",
+      "chapitre": 2,
+      "chapitres_total": 12,
+      "statut": "a_generer",
+      "derniere_lettre": "2026-12-05",
+      "relances": 0,
+      "histoires_terminees": 0,
+      "style_graphique": "manga",
+      "age": 7,
+      "classe": "CE1"
+    },
+    {
+      "id": "lou",
+      "prenom": "Lou",
+      "univers": "medieval",
+      "chapitre": 9,
+      "chapitres_total": 12,
+      "statut": "a_relire",
+      "derniere_lettre": "2026-12-04",
+      "relances": 0,
+      "histoires_terminees": 1
+    },
+    {
+      "id": "adam",
+      "prenom": "Adam",
+      "univers": "espace",
+      "chapitre": 1,
+      "chapitres_total": 12,
+      "statut": "a_envoyer",
+      "derniere_lettre": null,
+      "relances": 0,
+      "histoires_terminees": 0
+    },
+    {
+      "id": "hugo",
+      "prenom": "Hugo",
+      "univers": "aventure",
+      "chapitre": 3,
+      "chapitres_total": 12,
+      "statut": "attente_choix",
+      "derniere_lettre": "2026-12-09",
+      "relances": 0,
+      "histoires_terminees": 0
+    },
+    {
+      "id": "jade",
+      "prenom": "Jade",
+      "univers": "ninja",
+      "chapitre": 6,
+      "chapitres_total": 12,
+      "statut": "a_relancer",
+      "derniere_lettre": "2026-11-30",
+      "relances": 0,
+      "histoires_terminees": 0
+    },
+    {
+      "id": "noe",
+      "prenom": "Noé",
+      "univers": "vie_quotidienne",
+      "chapitre": 5,
+      "chapitres_total": 12,
+      "statut": "en_pause",
+      "derniere_lettre": "2026-11-07",
+      "relances": 3,
+      "histoires_terminees": 0
+    },
+    {
+      "id": "maya",
+      "prenom": "Maya",
+      "univers": "aventure",
+      "chapitre": 12,
+      "chapitres_total": 12,
+      "statut": "terminee",
+      "derniere_lettre": "2026-12-02",
+      "relances": 0,
+      "histoires_terminees": 2
+    }
+  ]
+}
