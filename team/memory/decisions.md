@@ -11,4 +11,5 @@ Format : `## AAAA-MM-JJ HHhMM — Titre` puis **Contexte / Décision / Conséque
 - [ ] DA : récupérer la charte du template Canva (lien fourni, mais canva.com n'est pas joignable depuis la session) → capture ou export à déposer dans `brand/`
 - [ ] Modèle de texte et modèle d'image (et les clés d'API correspondantes, hors dépôt)
 - [ ] Stack (proposition du CEO : Python pour le pipeline, page web légère pour le backoffice)
+- [ ] **Formulaire interactif** (demandé par les fondateurs) : préciser lequel — onboarding famille (fiche héros + univers + style) et/ou retour du choix après chaque lettre (option, idée libre, avis « trop facile / parfait / trop dur ») via QR code. Formulaire pour le parent, pas d'écran pour l'enfant (hors périmètre). Source à récupérer : existant (Canva, Google Forms, Tally ?) ou à créer. Propriétaire : product-engineer, avec la DA de creative-director.
 - [ ] Nom définitif de la startup (provisoire : Fabulettre)
