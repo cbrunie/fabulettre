@@ -1,0 +1,27 @@
+{
+  "titre": "Le chapitre quatre",
+  "accroche": "Léo descend par la trappe.",
+  "blocs": [
+    {"voix": "parent", "texte": "Léo et Tom ouvrent la trappe. Il y a une échelle. Ils descendent l'échelle avec Moustache."},
+    {"voix": "enfant", "personnage": "Léo", "texte": "On descend."},
+    {"voix": "parent", "texte": "En bas, il y a un couloir. Le couloir est long. Il fait un peu sombre. Léo et Tom marchent dans le couloir."},
+    {"voix": "enfant", "personnage": "Léo", "texte": "Il fait sombre."},
+    {"voix": "parent", "texte": "Au bout du couloir, il y a une salle. Dans la salle, il y a un coffre. Léo ouvre le coffre. Dans le coffre, il y a la couronne de la Reine."},
+    {"voix": "enfant", "personnage": "Léo", "texte": "La couronne !"},
+    {"voix": "parent", "texte": "Léo prend la couronne. Tom est content. Moustache est content aussi. Ils remontent l'échelle et vont voir la Reine Dupuis."},
+    {"voix": "enfant", "personnage": "Léo", "texte": "Voici la couronne."},
+    {"voix": "parent", "texte": "La Reine est très contente. Elle dit merci à Léo et à Tom. Elle met sa couronne sur sa tête. Tout le monde est content dans le château."},
+    {"voix": "enfant", "personnage": "Léo", "texte": "De rien."},
+    {"voix": "parent", "texte": "Le soir, Léo rentre chez lui. Il a passé une bonne journée."}
+  ],
+  "options_suite": [
+    "Aller se promener",
+    "Rester au château"
+  ],
+  "enigme": {
+    "type": "labyrinthe",
+    "consigne": "Trouve le chemin.",
+    "contenu": "Un labyrinthe simple de 3 couloirs.",
+    "solution": "Le chemin du milieu."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "titre": "La perle dans le noir",
+  "accroche": "Sous la trappe, quelque chose brille !",
+  "blocs": [
+    {"voix": "parent", "texte": "Crac ! La trappe s'ouvre en grinçant. Une vieille échelle descend dans le noir. Moustache renifle le trou, la queue en l'air."},
+    {"voix": "enfant", "personnage": "Léo", "texte": "On descend ?"},
+    {"voix": "parent", "texte": "Moustache ne répond pas. Hop ! Il saute dans le trou. Tom devient tout blanc. « Après toi, chevalier », chuchote-t-il."},
+    {"voix": "enfant", "personnage": "Léo", "texte": "Bon. Moi, je descends."},
+    {"voix": "parent", "texte": "Léo pose un pied, puis l'autre. L'échelle tremble. En bas, il fait froid et ça sent le vieux fromage. Ses lunettes rondes rouges sont pleines de buée. Il les essuie sur sa cape."},
+    {"voix": "enfant", "personnage": "Léo", "texte": "Tom, tu as vu ?"},
+    {"voix": "parent", "texte": "Par terre, une petite perle brille. Tom la ramasse. C'est une perle de la couronne de la Reine Dupuis ! À côté, il y a des traces. Des toutes petites traces, avec une longue ligne au milieu, comme une queue."},
+    {"voix": "enfant", "personnage": "Léo", "texte": "C'est qui ? Un loup ?"},
+    {"voix": "parent", "texte": "« Un loup avec des pattes si petites ? » rit Tom. Léo rit aussi, et l'air siffle par le trou de sa dent. Fiiiou ! Moustache dresse les oreilles. Au bout du tunnel, quelque chose bouge."},
+    {"voix": "enfant", "personnage": "Léo", "texte": "Chut ! Ça bouge !"},
+    {"voix": "parent", "texte": "Une ombre file le long du mur. Elle tire un sac. Dans le sac, quelque chose fait cling, cling, comme de l'or. L'ombre s'arrête devant une porte ronde. La porte s'ouvre, l'ombre passe… et clac ! La porte se referme."},
+    {"voix": "enfant", "personnage": "Léo", "texte": "La couronne est là ?"},
+    {"voix": "parent", "texte": "Moustache gratte la porte. Sur le bois, quelqu'un a gravé trois petits dessins. C'est un code secret ! Tom serre la perle dans sa main. « Léo, tu sais lire les codes, toi ? »"},
+    {"voix": "enfant", "personnage": "Léo", "texte": "Moi, je vais trouver !"}
+  ],
+  "options_suite": [
+    "Trouver le mot secret et ouvrir la porte",
+    "Suivre les petites traces dans l'autre tunnel"
+  ],
+  "enigme": {
+    "type": "code_secret",
+    "consigne": "Aide Léo à ouvrir la porte ! Garde la première lettre de chaque dessin.",
+    "contenu": "Dessin 1 : une rose. Dessin 2 : un arbre. Dessin 3 : une tour.",
+    "solution": "RAT"
+  }
+}

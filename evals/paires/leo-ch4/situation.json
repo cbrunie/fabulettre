@@ -1,0 +1,40 @@
+{
+  "_note": "Copie figée pour les évaluations (ne pas modifier sans recalibrer). La référence produit est data/situations/leo-ch4.json (head-of-story).",
+  "hero": {
+    "id": "leo", "prenom": "Léo", "age": 6, "classe": "CP", "niveau": "CP",
+    "niveau_description": "Déchiffre des mots simples, syllabe par syllabe",
+    "apparence": "Cheveux bruns bouclés, lunettes rondes rouges, une dent en moins",
+    "signes_distinctifs": ["lunettes rondes rouges", "dent en moins", "cheveux bruns bouclés"],
+    "caractere": "Prudent, curieux, pose mille questions",
+    "proches": [
+      {"nom": "Mme Dupuis", "role": "maîtresse, devenue la Reine Dupuis", "caractere": "bienveillante, un peu solennelle"},
+      {"nom": "Tom", "role": "copain, écuyer", "caractere": "loyal, un peu froussard, drôle"},
+      {"nom": "Moustache", "role": "chat", "caractere": "chat malin, guide"}
+    ],
+    "univers": "medieval", "style_graphique": "bd_europeenne", "co_lecteurs": []
+  },
+  "chapitre_numero": 4,
+  "chapitres_total": 12,
+  "memoire": {
+    "resume": "Le chevalier Léo et son écuyer Tom ont découvert que la couronne de la Reine Dupuis a disparu. Le chat Moustache les a menés jusqu'à une trappe sous la tour du château.",
+    "faits_etablis": [
+      "La couronne de la Reine Dupuis a disparu",
+      "Léo est chevalier, Tom est son écuyer",
+      "Moustache est un chat qui guide Léo et Tom",
+      "Une trappe se trouve sous la tour du château"
+    ],
+    "personnages": [
+      {"nom": "Tom", "caractere": "écuyer loyal, un peu froussard", "etat": "avec Léo devant la trappe"},
+      {"nom": "Moustache", "caractere": "chat malin, guide", "etat": "devant la trappe"},
+      {"nom": "Reine Dupuis", "caractere": "bienveillante", "etat": "au château, ne sait pas encore pour la trappe"}
+    ],
+    "objets": ["la couronne (disparue)", "la trappe"],
+    "lieux": ["le château", "la tour", "la trappe sous la tour"],
+    "fils_ouverts": ["Qui a volé la couronne ?", "Où mène la trappe ?"],
+    "niveau_courant": {"niveau": "CP", "ajustement": -1}
+  },
+  "options_proposees": ["Descendre par la trappe", "Prévenir la Reine d'abord"],
+  "choix": {"type": "option", "valeur": "Descendre par la trappe"},
+  "avis": "trop_dur",
+  "reglages": {"score_min": 80, "iterations_max": 3}
+}

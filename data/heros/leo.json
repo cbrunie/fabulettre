@@ -1,0 +1,38 @@
+{
+  "id": "leo",
+  "prenom": "Léo",
+  "age": 6,
+  "classe": "CP",
+  "niveau": "CP",
+  "niveau_description": "Déchiffre des mots simples, syllabe par syllabe",
+  "apparence": "Petit garçon de 6 ans, cheveux bruns bouclés, lunettes rondes rouges, une dent en moins (incisive du haut) qui se voit quand il sourit. En chevalier : tunique bleue à étoile jaune, épée en bois à la ceinture.",
+  "signes_distinctifs": ["lunettes rondes rouges", "dent en moins visible au sourire", "cheveux bruns bouclés", "tunique bleue à étoile jaune"],
+  "caractere": "Prudent, curieux, pose mille questions",
+  "proches": [
+    {
+      "nom": "Mme Dupuis",
+      "role": "maîtresse, devenue la Reine Dupuis dans l'histoire",
+      "caractere": "Sévère en apparence, toujours juste. Adore les devinettes et les mots bien prononcés. Ne crie jamais : elle hausse un sourcil, et tout le château se tait. Rit très fort quand on la surprend.",
+      "apparence": "Grande dame, chignon gris argent, robe violette à col blanc, un crayon toujours glissé dans le chignon (même sans couronne).",
+      "signes_distinctifs": ["chignon gris avec un crayon planté dedans", "robe violette à col blanc", "sourcil levé"]
+    },
+    {
+      "nom": "Tom",
+      "role": "copain, écuyer du chevalier Léo",
+      "caractere": "Gourmand et trop pressé : il fonce avant de réfléchir, le contraire de Léo. Toujours un quignon de pain dans la poche. Maladroit mais très courageux, et fidèle quoi qu'il arrive.",
+      "apparence": "Garçon de 6 ans, cheveux noirs en brosse, joues rondes, tunique d'écuyer marron trop grande, casque en fer cabossé qui lui tombe sur les yeux.",
+      "signes_distinctifs": ["casque cabossé trop grand", "cheveux noirs en brosse", "quignon de pain qui dépasse de la poche"],
+      "niveau": "CP"
+    },
+    {
+      "nom": "Moustache",
+      "role": "chat de Léo",
+      "caractere": "Chat malin et paresseux. Guide seulement quand il en a envie, connaît tous les passages secrets du château. Miaule une fois pour oui, deux fois pour non. Déteste l'eau.",
+      "apparence": "Chat roux tigré, dodu, une oreille pliée, très longues moustaches blanches, bout de queue blanc.",
+      "signes_distinctifs": ["oreille gauche pliée", "longues moustaches blanches", "bout de queue blanc"]
+    }
+  ],
+  "univers": "medieval",
+  "style_graphique": "bd_europeenne",
+  "co_lecteurs": ["Tom"]
+}

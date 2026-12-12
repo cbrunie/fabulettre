@@ -1,0 +1,25 @@
+{
+  "titre": "Les mystérieuses profondeurs du souterrain oublié",
+  "accroche": "Sans la moindre hésitation, le courageux chevalier Léo s'engouffra dans l'obscurité inquiétante du souterrain.",
+  "blocs": [
+    {"voix": "parent", "texte": "Sans la moindre hésitation, Léo, qui n'avait jamais peur de rien, souleva la lourde trappe et sauta directement dans l'obscurité, tandis que son fidèle chien Moustache aboyait joyeusement derrière lui."},
+    {"voix": "enfant", "personnage": "Léo", "texte": "Suivez-moi, compagnons ! Nous allons explorer ces profondeurs mystérieuses et retrouver le précieux trésor de notre reine bien-aimée !"},
+    {"voix": "parent", "texte": "Tom était resté au château pour garder les écuries. Le souterrain s'étendait interminablement, éclairé par d'étranges champignons phosphorescents qui projetaient des ombres vacillantes sur les parois humides et suintantes."},
+    {"voix": "enfant", "personnage": "Léo", "texte": "Regardez ces inscriptions gravées dans la pierre, elles ressemblent à d'anciens hiéroglyphes magiques !"},
+    {"voix": "parent", "texte": "« Elles indiquent certainement le chemin vers la salle du trésor », répondit Tom en examinant attentivement les symboles énigmatiques. Ils poursuivirent leur progression dans un silence pesant."},
+    {"voix": "enfant", "personnage": "Léo", "texte": "J'entends un bruit étrange, comme un grognement extraordinairement terrifiant qui provient de l'extrémité du tunnel !"},
+    {"voix": "parent", "texte": "Soudain, une gigantesque silhouette surgit devant eux. C'était un dragon gardien, aux écailles scintillantes, qui protégeait la couronne de la Reine Martin depuis des siècles."},
+    {"voix": "enfant", "personnage": "Léo", "texte": "Majestueux dragon, nous sollicitons respectueusement votre permission pour récupérer la couronne royale."},
+    {"voix": "parent", "texte": "Le dragon, impressionné par la politesse du jeune chevalier, accepta immédiatement de leur restituer la couronne. Léo remonta triomphalement au château, où toute la cour l'acclama."}
+  ],
+  "options_suite": [
+    "Organiser une gigantesque célébration au château",
+    "Interroger le dragon sur l'origine de la malédiction ancestrale"
+  ],
+  "enigme": {
+    "type": "code_secret",
+    "consigne": "Déchiffre le message codé en remplaçant chaque chiffre par la lettre correspondante de l'alphabet.",
+    "contenu": "4-18-1-7-15-14 7-1-18-4-9-5-14",
+    "solution": "DRAGON GARDIEN"
+  }
+}

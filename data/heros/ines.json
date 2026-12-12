@@ -1,0 +1,31 @@
+{
+  "id": "ines",
+  "prenom": "Inès",
+  "age": 7,
+  "classe": "CE1",
+  "niveau": "CE1",
+  "niveau_description": "Lit des phrases courtes, lentement",
+  "apparence": "Fille de 7 ans, longs cheveux noirs en une tresse épaisse, taches de rousseur sur le nez et les joues, salopette jaune (portée par-dessus sa combinaison de capitaine), badge en étoile sur la poitrine.",
+  "signes_distinctifs": ["longue tresse noire", "taches de rousseur", "salopette jaune", "badge en étoile de capitaine"],
+  "caractere": "Fonceuse, drôle, déteste perdre",
+  "proches": [
+    {
+      "nom": "Lina",
+      "role": "grande sœur, copilote du vaisseau",
+      "caractere": "Calme, précise, fan de cartes des étoiles. Lève les yeux au ciel quand Inès fonce, mais la suit toujours. Les deux sœurs se disputent pour savoir qui pilote, puis se réconcilient en riant. Dit « Statistiquement… » avant chaque conseil.",
+      "apparence": "Fille de 11 ans, cheveux noirs coupés au carré, mêmes taches de rousseur qu'Inès, combinaison bleue de copilote, casque audio autour du cou, tablette de cartes sous le bras.",
+      "signes_distinctifs": ["carré noir", "casque audio autour du cou", "combinaison bleue"],
+      "niveau": "CM2"
+    },
+    {
+      "nom": "Papi Jo",
+      "role": "grand-père, ancien pilote de l'espace",
+      "caractere": "Farceur et distrait, inventeur de machines bizarres qui marchent presque. Raconte des histoires incroyables (souvent vraies). Laisse des messages codés à ses petites-filles. Adore les crêpes.",
+      "apparence": "Vieil homme mince, barbe blanche en broussaille, bonnet orange, grosses lunettes d'aviateur relevées sur le front, combinaison verte rapiécée.",
+      "signes_distinctifs": ["bonnet orange", "lunettes d'aviateur sur le front", "barbe blanche en broussaille"]
+    }
+  ],
+  "univers": "espace",
+  "style_graphique": "comic_us",
+  "co_lecteurs": ["Lina"]
+}

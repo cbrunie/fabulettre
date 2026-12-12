@@ -1,0 +1,31 @@
+{
+  "id": "nina",
+  "prenom": "Nina",
+  "age": 9,
+  "classe": "CM1",
+  "niveau": "CM1",
+  "niveau_description": "Lit seule des textes courts, bute sur les mots longs",
+  "apparence": "Fille de 9 ans, cheveux roux mi-longs, bandana bleu noué sur la tête, sac à dos marron beaucoup trop grand pour elle (il cogne derrière ses genoux), poches qui cliquettent de cailloux.",
+  "signes_distinctifs": ["cheveux roux mi-longs", "bandana bleu", "sac à dos trop grand", "poches pleines de cailloux"],
+  "caractere": "Téméraire, bavarde, collectionne les cailloux",
+  "proches": [
+    {
+      "nom": "Malo",
+      "role": "petit frère",
+      "caractere": "6 ans, un peu peureux et très collant. Répète tout ce que dit Nina, en plus fort. Pose les questions toutes bêtes qui débloquent tout. Ne se sépare jamais de sa lampe de poche.",
+      "apparence": "Petit garçon de 6 ans, cheveux roux en pétard, bottes de pluie jaunes, lampe de poche accrochée à la ceinture.",
+      "signes_distinctifs": ["cheveux roux en pétard", "bottes de pluie jaunes", "lampe de poche à la ceinture"],
+      "niveau": "CP"
+    },
+    {
+      "nom": "Mamie Rose",
+      "role": "grand-mère, ancienne exploratrice",
+      "caractere": "Malicieuse et pleine de secrets. A exploré le monde quand elle était jeune et garde un carnet de cartes mystérieuses. Parle aux plantes. Ne donne jamais la réponse : elle donne un indice et un clin d'œil.",
+      "apparence": "Vieille dame souriante, cheveux blancs en chignon, chapeau de paille avec une fleur rose, gilet vert plein de poches, carnet de cuir.",
+      "signes_distinctifs": ["chapeau de paille à fleur rose", "gilet vert à poches", "carnet de cuir"]
+    }
+  ],
+  "univers": "aventure",
+  "style_graphique": "bd_europeenne",
+  "co_lecteurs": ["Malo"]
+}
