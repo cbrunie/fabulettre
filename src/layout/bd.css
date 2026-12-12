@@ -285,7 +285,7 @@ body {
 
 .jeu-bas {
   flex: 1 1 auto; min-height: 0; display: grid; gap: 6mm 6mm; margin: 6mm 0 0;
-  grid-template-columns: 62mm 1fr; grid-template-rows: auto 1fr; align-items: stretch;
+  grid-template-columns: 62mm minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: stretch;
 }
 .avec-strip .jeu-bas { grid-template-rows: 1fr; }
 .case-dessin {
@@ -303,7 +303,7 @@ body {
 .avis-choix svg { width: 11mm; height: 11mm; }
 .avis-choix .label { font-family: var(--font-enfant); font-weight: 700; font-size: 13pt; }
 .enigme {
-  position: relative; border: var(--trait) solid var(--encre); padding: 9mm 7mm 5mm 16mm; min-height: 62mm;
+  position: relative; border: var(--trait) solid var(--encre); padding: 9mm 7mm 5mm 16mm; min-height: 62mm; min-width: 0; overflow: hidden;
   background: var(--decor-enigme) center / 100% 100% no-repeat, var(--fond-enigme);
   display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 2mm;
 }
@@ -316,8 +316,8 @@ body {
   font-family: var(--font-onomatopee); font-size: 10.5pt; color: var(--blanc); -webkit-text-stroke: .6mm var(--encre); paint-order: stroke fill;
 }
 .enigme-consigne { margin: 0; font-size: 12pt; line-height: 1.3; max-width: 110mm; }
-.enigme-contenu { margin: 1mm 0; font-family: var(--font-onomatopee); font-size: 26pt; letter-spacing: .25em; }
-.reponse-enigme { display: flex; gap: 3mm; }
+.enigme-contenu { margin: 1mm 0; font-family: var(--font-onomatopee); font-size: 18pt; letter-spacing: .15em; white-space: pre-line; line-height: 1.25; }
+.reponse-enigme { display: flex; flex-wrap: wrap; justify-content: center; gap: 3mm; }
 .reponse-enigme span { width: 11mm; height: 13mm; border: .8mm solid var(--encre); border-radius: 1.5mm; background: var(--blanc); }
 .retour { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 5mm; margin-top: 4mm; font-size: 10pt; }
 .code { flex: 0 0 auto; font-family: var(--font-titre); font-weight: 900; font-stretch: 125%; font-size: 12pt; border: .7mm solid var(--encre); border-radius: 99px; padding: 1mm 4mm; background: var(--blanc); box-shadow: 1mm 1mm 0 var(--accent-3); }

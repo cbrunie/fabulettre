@@ -254,7 +254,7 @@
   "enigme": {
     "type": "code_secret",
     "consigne": "Léo a trouvé une plume noire et blanche. À qui est-elle ? Remplace chaque signe par sa lettre pour le savoir.",
-    "contenu": "▲ = P     ★ = I     ● = E\n\nLe mot secret :   ▲   ★   ●\n\n_ _ _",
+    "contenu": "▲ = P    ★ = I    ● = E\n▲  ★  ●",
     "solution": "PIE : la pie, un oiseau noir et blanc qui adore tout ce qui brille."
   },
   "memoire": {
