@@ -11,3 +11,8 @@ out/
 web/.next/
 web/node_modules/
 dist/
+.DS_Store
+
+# Les PNG sources sont dans Git LFS. Le site utilise les WebP de web/public/.
+/images.zip
+/images_v2*.zip

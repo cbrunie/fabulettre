@@ -59,8 +59,6 @@ Temps estimés pour un parent sur mobile avec son enfant (lecture de la question
 Le parcours complet est rejoué par un script Playwright (accueil, chaque question, carte, fin, génération en direct à 6, 12 et 23 s, téléchargement du PDF vérifié). Aucun mot technique dans le texte visible (« mock », « pipeline », « agent », « IA », « JSON », « modèle »).
 
 ## Reste à faire
-- Générer les images du manifeste qui manquent encore (toutes les entrées en `.webp` de `public/img/form/`) : en attendant, le repli dessiné s'affiche et le navigateur note un 404 par image.
-- Le tableau du backoffice affiche encore un emoji par univers (`EMOJI_UNIVERS`) : le remplacer par `<Illu>`.
 - Chronométrer deux inscriptions réelles (jury, correction n°8) : les temps ci-dessus restent des estimations.
 - Écrans « enfant » adressés au parent (« Demandez à Timéo… », jury P1), images lisibles pour un CP (panel n°9), option ninja dès q1 (head-of-story).
 - Parcours « J'offre ».

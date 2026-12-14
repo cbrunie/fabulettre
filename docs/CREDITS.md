@@ -17,7 +17,7 @@
 | anthropic (SDK Python) | Bibliothèque Python | MIT | Client texte (`src/fabulettre/llm.py`) |
 | httpx (Encode) | Bibliothèque Python | BSD-3-Clause | Client REST Gemini |
 | pydantic | Bibliothèque Python | MIT | Contrats de données (`src/fabulettre/schemas.py`) |
-| Pillow | Bibliothèque Python | MIT-CMU (HPND) | Images de remplacement du mode `--mock` |
+| Pillow | Bibliothèque Python | MIT-CMU (HPND) | Images de remplacement du mode `--mock` et compression WebP des illustrations avec `scripts/demo_import.py` |
 | python-dotenv | Bibliothèque Python | BSD-3-Clause | Lecture d'un `.env` local (jamais versionné) |
 | pytest | Outil de test | MIT | Tests du pipeline (`tests/`) |
 | DejaVu Sans (police système, si présente) | Police | Licence Bitstream Vera / domaine public | Texte des images de remplacement du mode `--mock` uniquement, non distribuée |
@@ -29,7 +29,9 @@
 | React 19.3 et React DOM (Meta) | Bibliothèque JavaScript | MIT | Interface de `web/` |
 | TypeScript 5.9 (Microsoft) | Outil de développement | Apache 2.0 | Typage de `web/` |
 | @types/node, @types/react, @types/react-dom (DefinitelyTyped) | Outil de développement | MIT | Types de `web/` |
-| Noto Color Emoji (Google), ou les emoji du système | Pictos | SIL OFL 1.1 (selon la police de l'appareil) | Pictos des choix du formulaire, rendus par la police emoji de l'appareil ; aucune image embarquée |
+| Fichiers WOFF2 latins distribués par Fontsource | Polices du site et des lettres imprimables | SIL OFL 1.1, [licences jointes](../web/public/fonts/) | Archivo, Lexend, Andika et Archivo Black en local |
+| Git LFS | Outil de versionnement | MIT | Originaux PNG de `images/` et `images_v2/` |
+| Pictogramme « Son frère » | WebP issu du dessin `personnage` de [dessins.tsx](../web/components/form-kit/dessins.tsx) | MIT, dessin de l’équipe | Vignette provisoire en attendant l’illustration dédiée |
 | Pictos SVG du formulaire et du backoffice (vignettes de style, portrait du héros, drapeau, damier) | Images SVG / CSS | MIT (créées par l'équipe) | `web/components/Pictos.tsx` ; aucune photo |
 | Illustrations du formulaire, de la vitrine et des lettres de démo (`web/public/img/form/`, `web/public/lettres/`, `out/demo/`), générées à la main avec Gemini « Nano Banana » à partir des prompts de `scripts/tous_les_prompts.py` | Images PNG / WEBP générées par IA | Conditions de l'API Gemini (Google) ; prompts et personnages : MIT (créés par l'équipe) | Personnages inventés uniquement (héros de démo, enfant-modèle, bolide original sans marque), aucune photo, aucun texte dans l'image |
 | [Captures du README](captures/) | Captures PNG de Fabulettre avec Playwright et Chromium | Interface sous licence MIT, polices et illustrations selon les conditions indiquées dans ce tableau | Niveau de lecture, choix de l’univers et carte de Timéo, atelier de création de la lettre et suivi du chapitre de Léo |

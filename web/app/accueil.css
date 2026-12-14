@@ -12,7 +12,8 @@
 .acc-hero .vt-lien { color: var(--encre); }
 .acc-hero :focus-visible { outline-color: var(--encre); }
 .acc-hero__visuel { width: min(100%, 560px); justify-self: center; }
-.acc-hero__img[data-etat="repli"], .acc-hero__img[data-etat="attente"] { border: 0; background: transparent; overflow: visible; border-radius: 0; }
+.acc-hero__img img { object-position: 70% center; }
+.acc-hero__img[data-etat="repli"] { border: 0; background: transparent; overflow: visible; border-radius: 0; }
 .acc-hero__deco1 { width: clamp(64px, 8vw, 110px); aspect-ratio: 1; left: 46%; top: 6%; rotate: 12deg; }
 .acc-hero__deco2 { width: clamp(70px, 9vw, 130px); aspect-ratio: 1; right: 3%; bottom: 4%; }
 @media (max-width: 959px) { .acc-hero__deco1 { left: auto; right: 12px; top: 12px; width: 56px; } .acc-hero__deco2 { display: none; } }

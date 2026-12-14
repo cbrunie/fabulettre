@@ -3,40 +3,11 @@
  * Illustration de la vitrine, fluide (elle prend la largeur de son parent).
  * Cherche chaque identifiant dans /img/form/manifest.json, dans l'ordre, puis une source directe,
  * et sinon affiche le repli : un dessin SVG maison sur un aplat de la DA. Jamais d'emoji.
- * Pendant la lecture du manifeste, la boîte garde son ratio et reste unie (pas d'image cassée).
  * Licence MIT.
  */
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
+import { illustration } from "@/lib/illustrations";
 import { Dessin, type NomDessin } from "./Dessins";
-
-type Entree = { fichier: string; alt?: string; ratio?: string };
-type Manifeste = Record<string, Entree>;
-
-const DOSSIER = "/img/form/";
-let promesse: Promise<Manifeste | null> | null = null;
-let lu: Manifeste | null | undefined;
-
-function manifeste(): Promise<Manifeste | null> {
-  if (!promesse) {
-    promesse = fetch(`${DOSSIER}manifest.json`)
-      .then((r) => (r.ok ? (r.json() as Promise<Manifeste>) : null))
-      .catch(() => null)
-      .then((m) => (lu = m && typeof m === "object" ? m : null));
-  }
-  return promesse;
-}
-
-type Candidat = { src: string; alt?: string };
-
-function candidats(m: Manifeste | null | undefined, ids: string[], src?: string): Candidat[] {
-  const liste: Candidat[] = [];
-  for (const id of ids) {
-    const e = m?.[id];
-    if (e?.fichier) liste.push({ src: `${DOSSIER}${e.fichier}`, alt: e.alt });
-  }
-  if (src) liste.push({ src });
-  return liste;
-}
 
 export type VitrineImageProps = {
   /** Identifiants du manifeste, essayés dans l'ordre. */
@@ -68,45 +39,32 @@ export function VitrineImage({
   prioritaire,
   className,
 }: VitrineImageProps) {
-  const cle = ids.join("|");
-  const [liste, setListe] = useState<Candidat[] | null>(() => (lu === undefined ? null : candidats(lu, ids, src)));
-  const [rang, setRang] = useState(0);
-
-  useEffect(() => {
-    let vivant = true;
-    manifeste().then((m) => {
-      if (vivant) {
-        setListe(candidats(m, cle ? cle.split("|") : [], src));
-        setRang(0);
-      }
-    });
-    return () => {
-      vivant = false;
-    };
-  }, [cle, src]);
+  const [erreurs, setErreurs] = useState<string[]>([]);
+  const entree = ids.map(illustration).find((e) => e && !erreurs.includes(e.src));
+  const courant = entree?.src ?? (src && !erreurs.includes(src) ? src : null);
 
   const [l, h] = ratio.split(":").map(Number);
   const style = { aspectRatio: `${l || 4} / ${h || 3}`, "--vt-fond": fond } as CSSProperties;
-  const courant = liste?.[rang];
 
   return (
-    <span className={`vt-image${className ? ` ${className}` : ""}`} style={style} data-etat={liste === null ? "attente" : courant ? "image" : "repli"}>
+    <span className={`vt-image${className ? ` ${className}` : ""}`} style={style} data-etat={courant ? "image" : "repli"}>
       {courant ? (
         <img
-          key={courant.src}
-          src={courant.src}
-          alt={alt || courant.alt || ""}
+          key={courant}
+          src={courant}
+          alt={alt && (entree?.alt || alt)}
           loading={prioritaire ? "eager" : "lazy"}
+          fetchPriority={prioritaire ? "high" : "auto"}
           decoding="async"
-          onError={() => setRang((r) => r + 1)}
+          onError={() => setErreurs((liste) => [...liste, courant])}
         />
-      ) : liste !== null ? (
+      ) : (
         repli ?? (
           <span className="vt-image__repli" role={alt ? "img" : undefined} aria-label={alt || undefined}>
             <Dessin nom={dessin} className="vt-image__dessin" />
           </span>
         )
-      ) : null}
+      )}
     </span>
   );
 }

@@ -6,7 +6,9 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node --test tests/static.test.ts",
     "build": "next build",
+    "build:static": "NEXT_PUBLIC_EXPORT_STATIQUE=1 npm run build",
     "start": "next start",
     "test": "node --test tests/*.test.ts",
     "captures": "node scripts/captures.mjs"

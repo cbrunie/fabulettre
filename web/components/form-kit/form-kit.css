@@ -14,9 +14,7 @@
 }
 .fk-illu__img {
   width: 100%; height: 100%; object-fit: contain; display: block;
-  opacity: 0; transition: opacity 240ms var(--ease, cubic-bezier(.2,.8,.2,1));
 }
-.fk-illu__img[data-chargee] { opacity: 1; }
 .fk-illu--recadre { overflow: hidden; }
 .fk-illu__repli {
   position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden;
@@ -47,6 +45,7 @@
 .fk-bolide__voiture { position: relative; width: var(--fk-bolide); height: 100%; }
 .fk-bolide__saut { display: block; width: 100%; height: 100%; }
 .fk-bolide__saut .fk-illu { width: 100%; height: 100%; transform: scaleX(-1); } /* dessiné nez à gauche, il roule vers la droite */
+.fk-bolide__saut .fk-illu__img { background: white; border: 2px solid var(--encre); border-radius: 14px; }
 .fk-bolide__svg { width: 100%; height: 100%; display: block; overflow: visible; }
 
 .fk-bolide__piste {
@@ -116,7 +115,7 @@
 
 /* ---------- Mouvement réduit : rien ne bouge, tout reste lisible. ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .fk-illu__img, .fk-photo__bouton { transition: none !important; }
+  .fk-photo__bouton { transition: none !important; }
   .fk-illu__repli, .fk-illu > .fk-bolide__svg, .fk-photo__img { animation: none !important; }
   .fk-bolide__eclats { display: none; }
   .fk-photo__bouton:active { transform: none; }
