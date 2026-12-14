@@ -71,8 +71,8 @@ export default function Accueil() {
           <div className="acc-hero__visuel vt-pose">
             <VitrineImage
               ids={["vitrine-hero"]}
-              alt="Un enfant ouvre une enveloppe et découvre une bande dessinée dont il est le héros"
-              ratio="1:1"
+              alt="Léo, Inès et Nina bondissent hors d’une enveloppe ouverte."
+              ratio="4:3"
               repli={<CollageLeo />}
               prioritaire
               className="acc-hero__img"

@@ -10,7 +10,7 @@ import { Avatar } from "@/components/Pictos";
 
 export const metadata: Metadata = {
   title: "Exemples de lettres · Fabulettre",
-  description: "La lettre illustrée de Léo, chevalier de 6 ans, et les héros des prochaines lettres.",
+  description: "Six lettres illustrées à lire et à imprimer avec Léo, Nina, Inès, Sacha et Timéo.",
 };
 
 const DESSIN_UNIVERS: Record<string, "couronne" | "fusee" | "ninja" | "boussole"> = {
@@ -26,7 +26,7 @@ export default function Exemples() {
     <Cadre>
       <EnTete
         titre="Des lettres, des héros"
-        lead="Tous les enfants présentés ici sont des personnages inventés. Léo a déjà sa lettre illustrée ; les autres arrivent."
+        lead="Deux chemins pour Léo et quatre autres aventures à lire à deux voix. Tous les enfants présentés ici sont des personnages inventés."
         dessins={["plume", "enveloppe"]}
         image={{ src: "/lettres/fiches/02_fiche_tom.webp", alt: "Tom, le copain de Léo, dessiné sous quatre angles" }}
       />
@@ -80,16 +80,16 @@ export default function Exemples() {
         </div>
       </section>
 
-      <section className="vt-section vt-section--blanc" aria-labelledby="ex-bientot">
+      <section className="vt-section vt-section--blanc" aria-labelledby="ex-autres">
         <div className="vt-wrap">
           <div className="vt-tete">
-            <h2 id="ex-bientot" className="titre vt-h2">Les prochains héros</h2>
-            <p className="vt-lead">Quatre autres enfants inventés, quatre univers. Leurs lettres sont en préparation.</p>
+            <h2 id="ex-autres" className="titre vt-h2">Quatre autres aventures</h2>
+            <p className="vt-lead">Choisissez un héros pour lire sa lettre ou l’imprimer.</p>
           </div>
           <ul className="vt-heros">
             {autres.map((h, i) => (
               <Apparition as="li" key={h.id} delai={i * 0.07}>
-                <CarteVivante className="vt-carte vt-heros__carte">
+                <CarteLien href={`/exemples/${h.lettre}`} className="vt-carte vt-heros__carte" aria-label={`Lire la lettre de ${h.prenom}`}>
                   <VitrineImage
                     ids={[`heros-${h.id}`]}
                     alt={`${h.prenom}, ${h.age}`}
@@ -105,12 +105,12 @@ export default function Exemples() {
                     }
                   />
                   <div className="vt-heros__corps">
-                    <span className="vt-badge vt-badge--bientot">Bientôt</span>
                     <h3 className="vt-h3">{h.prenom}</h3>
                     <p className="vt-heros__meta">{h.age} · {h.univers}</p>
                     <p>{h.resume}</p>
+                    <span className="vt-badge vt-badge--vraie">Lire la lettre →</span>
                   </div>
-                </CarteVivante>
+                </CarteLien>
               </Apparition>
             ))}
           </ul>

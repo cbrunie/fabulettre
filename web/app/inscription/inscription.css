@@ -68,6 +68,12 @@
 .ins-groupe { border: 0; margin: 0; padding: 0; min-width: 0; }
 
 /* ---------- Champs ---------- */
+.ins-prenom { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.ins-prenom .fk-illu, .ins-relais__scene .fk-illu, .ins-resultat__illu .fk-illu {
+  border: 3px solid var(--encre); border-radius: var(--rayon-s); overflow: hidden; box-shadow: var(--ombre-s);
+  aspect-ratio: 4 / 3; height: auto;
+}
+.ins-prenom .fk-illu { max-width: 32%; }
 .ins-champ {
   width: 100%; min-height: 56px; padding: 0 var(--s-4); background: var(--blanc);
   border: var(--contour); border-radius: var(--rayon-s); font-size: 1.125rem;
@@ -103,13 +109,15 @@
 @media (hover: hover) and (pointer: fine) { .ins-pastille:hover .ins-pastille__rond { translate: 0 -2px; } }
 
 /* ---------- Âges ---------- */
-.ins-ages { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-3); }
+.ins-ages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3); }
 .ins-age {
-  position: relative; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 6px 2px; font-size: .875rem; white-space: nowrap;
   background: var(--blanc); border: var(--contour); border-radius: var(--rayon); box-shadow: var(--ombre); cursor: pointer;
   font-weight: 600; transition: transform var(--m-out) var(--ease), background-color var(--m-out) var(--ease);
 }
-.ins-age__n { font-family: var(--font-titre); font-weight: 900; font-style: italic; font-stretch: 125%; font-size: 2.125rem; line-height: 1; }
+.ins-age .fk-illu { height: auto; aspect-ratio: 1; mix-blend-mode: multiply; }
+.ins-age__n { font-family: var(--font-titre); font-weight: 900; font-style: italic; font-size: 1.5rem; line-height: 1; }
 .ins-age[aria-checked="true"] { background: var(--jaune); }
 @media (hover: hover) and (pointer: fine) { .ins-age:hover { translate: 0 -2px; } }
 .ins-age:active { translate: 0 2px; box-shadow: 0 1px 0 var(--encre); }
@@ -154,7 +162,7 @@
 .ins-cartes--compactes .ins-carte { min-height: 64px; padding: var(--s-2) var(--s-3); font-size: 0.9375rem; gap: var(--s-2); }
 .ins-cartes--compactes .ins-touche, .ins-cartes--liste .ins-touche { display: none; }
 .ins-carte--vignette { background: var(--jaune); flex-direction: row; }
-.ins-vignette { width: 132px; flex: none; height: auto; }
+.ins-carte .ins-vignette { width: min(36%, 108px); height: auto; aspect-ratio: 1; border-radius: var(--rayon-s); overflow: hidden; }
 
 /* ---------- Barre d'action collée en bas sur mobile ---------- */
 /* La barre mesure environ 96 px : on réserve cette place pour que rien ne reste caché dessous
@@ -241,7 +249,7 @@ html { scroll-padding-bottom: 104px; }
 @media (hover: hover) and (pointer: fine) { .deduit__changer:hover { transform: translateY(-1px); } }
 .deduit__changer:active { transform: translateY(1px) scale(.985); box-shadow: 0 1px 0 var(--encre); }
 .deduit__choix { grid-area: c; display: flex; flex-wrap: wrap; gap: 6px; }
-.carte-id__vignette { width: 84px; height: auto; display: block; }
+.deduit__visuel .fk-illu__img { border-radius: var(--rayon-s); }
 .carte-id__equipe { padding: var(--s-3) var(--s-4) var(--s-4); background: var(--creme); border-top: 4px solid var(--encre); display: flex; flex-direction: column; gap: var(--s-2); }
 .carte-id__compagnon { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: center; }
 .carte-id__compagnon .ins-champ { flex: 1 1 100%; }
@@ -283,7 +291,7 @@ html { scroll-padding-bottom: 104px; }
   .ins-cartes:not(.ins-cartes--petites):not(.ins-cartes--duo):not(.ins-cartes--liste):not(.ins-cartes--styles) { grid-template-columns: 1fr 1fr; }
   .ins-cartes--styles { grid-template-columns: repeat(3, 1fr); }
   .ins-carte--vignette { flex-direction: column; text-align: center; }
-  .ins-vignette { width: 100%; }
+  .ins-carte .ins-vignette { width: 100%; }
   .ins-ages { grid-template-columns: repeat(7, 1fr); }
   .ins-barre { position: static; background: none !important; margin: var(--s-3) 0 0; padding: 0; }
   .ins-ecran:has(.ins-barre) { padding-bottom: var(--s-7); }
@@ -315,7 +323,7 @@ html { scroll-padding-bottom: 104px; }
 .ins-carte__illu { flex: none; }
 .ins-carte__illu .fk-illu__repli, .ins-carte__illu .fk-illu__img { border-radius: 16px; }
 .ins-cartes--duo .ins-carte__illu { width: 96px; height: 96px; }
-.ins-puce__illu .fk-illu__repli { border-width: 2px; border-radius: 50%; }
+.ins-puce__illu .fk-illu__repli, .ins-puce__illu .fk-illu__img { border-width: 2px; border-radius: 50%; }
 .ins-puce--ajout { padding-left: 6px; }
 .ins-proche__illu { flex: none; }
 
@@ -334,6 +342,7 @@ html { scroll-padding-bottom: 104px; }
 
 /* ---------- Relais ---------- */
 .ins-relais__scene { display: flex; align-items: flex-end; gap: var(--s-3); }
+.ins-relais__scene .fk-illu { max-width: 53vw; }
 .ins-relais__avatar { display: block; width: 120px; height: 128px; border-radius: 50%; overflow: hidden; border: 4px solid var(--encre); background: var(--creme); box-shadow: var(--ombre); }
 .ins-relais__svg { width: 100%; height: 100%; display: block; padding: 6px 4px 0; }
 
@@ -350,7 +359,7 @@ html { scroll-padding-bottom: 104px; }
 
 /* ---------- Fin ---------- */
 .ins-resultat__illu { display: block; align-self: center; width: min(100%, 300px); }
-.ins-resultat__illu .fk-illu { width: 100%; height: auto; aspect-ratio: 3 / 2; }
+.ins-resultat__illu .fk-illu { width: 100%; }
 .ins-rejeu { display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-4); background: var(--creme); border: 3px solid var(--encre); border-radius: var(--rayon-s); }
 .ins-rejeu__titre { align-self: flex-start; font-family: var(--font-titre); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: .875rem; background: var(--jaune); border: 3px solid var(--encre); border-radius: 999px; padding: 1px 12px; rotate: -2deg; }
 .ins-rejeu__cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-2); }

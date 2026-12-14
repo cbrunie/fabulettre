@@ -7,7 +7,7 @@ import {
   type LigneHistoire, type Qui, type Statut,
 } from "@/lib/backoffice";
 import { useBackoffice } from "@/lib/useBackoffice";
-import { EMOJI_UNIVERS } from "@/lib/catalogue";
+import { Illu } from "@/components/form-kit/Illu";
 
 export default function TableauHistoires({ lignes }: { lignes: LigneHistoire[] }) {
   const { etat, pret, changerStatut, reinitialiser } = useBackoffice();
@@ -77,7 +77,7 @@ export default function TableauHistoires({ lignes }: { lignes: LigneHistoire[] }
                   {h.classe && <span className="bo-meta">{h.age} ans · {h.classe}</span>}
                   {h.nouvelle && <span className="bo-tag">nouvelle inscription</span>}
                 </th>
-                <td data-label="Univers"><span aria-hidden="true">{EMOJI_UNIVERS[h.univers] ?? "📖"} </span>{LIBELLE_UNIVERS_BO[h.univers] ?? h.univers}</td>
+                <td data-label="Univers"><Illu id={`univers-${h.univers}`} taille={32} decoratif /> {LIBELLE_UNIVERS_BO[h.univers] ?? h.univers}</td>
                 <td data-label="Chapitre">
                   <span className="bo-chap"><strong>{h.chapitre}</strong>/{h.chapitres_total}</span>
                   <span className="bo-chap__piste" aria-hidden="true"><span style={{ width: `${(h.chapitre / h.chapitres_total) * 100}%` }} /></span>

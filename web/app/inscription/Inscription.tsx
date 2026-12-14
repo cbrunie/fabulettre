@@ -226,7 +226,10 @@ export default function Inscription() {
 
               {etape.id === "prenom" && (
                 <form className="ins-pile" onSubmit={(ev) => { ev.preventDefault(); if (etat.prenom.trim()) suivant(); }}>
-                  <Q>Comment s&apos;appelle le héros ?</Q>
+                  <div className="ins-prenom">
+                    <Q>Comment s&apos;appelle le héros ?</Q>
+                    <Illu id="accueil-hero" taille={124} decoratif />
+                  </div>
                   <p className="ins-aide">Son prénom, un surnom ou un nom inventé. Rien d&apos;autre : ni nom de famille, ni école.</p>
                   <label className="sr-only" htmlFor="prenom">Prénom du héros</label>
                   <input id="prenom" className="ins-champ ins-champ--grand" value={etat.prenom} maxLength={24} autoComplete="off" autoCapitalize="words" spellCheck={false}
@@ -247,7 +250,8 @@ export default function Inscription() {
                       <motion.button key={a} type="button" role="radio" aria-checked={etat.age === a} className="ins-age"
                         whileTap={{ scale: 0.95 }} transition={SNAP}
                         onClick={() => { vibrer(); maj({ age: a, classe: CLASSE_PAR_AGE[a], niveau_code: etat.niveau_code ?? null }); avancerBientot(); }}>
-                        <span className="ins-age__n">{a}</span><span>ans</span>
+                        <Illu id={`age-${a}`} taille={60} decoratif />
+                        <span><span className="ins-age__n">{a}</span> ans</span>
                         <AnimatePresence>{etat.age === a && <Coche key="c" className="ins-coche" />}</AnimatePresence>
                       </motion.button>
                     ))}
@@ -279,7 +283,8 @@ export default function Inscription() {
                       <Avatar forme={etat.cheveux_forme} couleur={etat.cheveux_couleur} peau={etat.peau} signes={etat.signes} className="ins-apercu__svg" />
                     </motion.div>
                   </div>
-                  <Puces legende="Forme" options={CHEVEUX_FORMES} valeur={etat.cheveux_forme} onChoix={(v) => maj({ cheveux_forme: v })} />
+                  <Puces legende="Forme" options={CHEVEUX_FORMES.map((c) => ({ ...c, illu: `cheveux-${c.id}` }))}
+                    valeur={etat.cheveux_forme} onChoix={(v) => maj({ cheveux_forme: v })} />
                   <Pastilles legende="Couleur" options={CHEVEUX_COULEURS} valeur={etat.cheveux_couleur} onChoix={(v) => maj({ cheveux_couleur: v })} />
                   <Pastilles legende="Peau (facultatif)" options={PEAUX} valeur={etat.peau} onChoix={(v) => maj({ peau: etat.peau === v ? null : v })} />
                   <div className="ins-groupe">
@@ -311,7 +316,7 @@ export default function Inscription() {
                     <span className="ins-relais__avatar">
                       <Avatar forme={etat.cheveux_forme} couleur={etat.cheveux_couleur} peau={etat.peau} signes={etat.signes} className="ins-relais__svg" />
                     </span>
-                    <span className="ins-relais__bolide"><Illu id="bolide-1" taille={150} ratio="3:2" decoratif repli={<BolideSvg etape={1} />} /></span>
+                    <Illu id="relais-hero" taille={200} decoratif repli={<BolideSvg etape={1} />} />
                   </motion.div>
                   <Q className="titre titre--contour ins-relais__titre">À toi de jouer, {etat.prenom.trim() || "héros"} !</Q>
                   <p className="ins-relais__texte">9 questions pour inventer ton histoire. Il n&apos;y a pas de bonne réponse.</p>
@@ -336,11 +341,13 @@ export default function Inscription() {
                   <div className="ins-cartes ins-cartes--styles" role="radiogroup" aria-label="Style de dessin">
                     {questionGouts("q7")?.choix?.map((c, k) => {
                       const actif = etat.gouts.q7 === c.id;
+                      const style = STYLES.find((s) => c.points[`style.${s}`]);
                       return (
                         <motion.button key={c.id} type="button" role="radio" aria-checked={actif} className="ins-carte ins-carte--vignette"
                           whileTap={{ scale: 0.97 }} transition={SNAP}
                           onClick={() => { vibrer(); majGouts({ q7: c.id }); avancerBientot(); }}>
-                          <VignetteStyle style={c.id} className="ins-vignette" />
+                          <Illu id={`style-${style}`} taille={156} className="ins-vignette" decoratif
+                            repli={<VignetteStyle style={c.id} />} />
                           <span className="ins-carte__libelle">{fr(c.libelle)}</span>
                           <kbd className="ins-touche" aria-hidden="true">{k + 1}</kbd>
                           <AnimatePresence>{actif && <Coche key="c" className="ins-coche" />}</AnimatePresence>
@@ -662,15 +669,15 @@ function Fin({ etat, maj, fiche, cree, setCree, recommencer, corriger, photo, de
         <dl className="carte-id__deduits">
           <Deduit nom="Univers" visuel={<Illu id={`univers-${fiche.univers}`} taille={64} decoratif />} valeur={LIBELLE_UNIVERS[fiche.univers]}
             pourquoi={pourquoi(g.raisons.univers, !!etat.corrections.univers)} ouvert={ouvert === "univers"} onOuvrir={() => setOuvert(ouvert === "univers" ? null : "univers")}
-            choix={UNIVERS.map((u) => ({ id: u, libelle: LIBELLE_UNIVERS[u] }))} actuel={fiche.univers}
+            choix={UNIVERS.map((u) => ({ id: u, libelle: LIBELLE_UNIVERS[u], illu: `univers-${u}` }))} actuel={fiche.univers}
             onChoix={(v) => corrige({ univers: v as Univers })} onQuestion={() => corriger("q1")} />
-          <Deduit nom="Dessin" visuel={<VignetteStyle style={fiche.style_graphique} className="carte-id__vignette" />} valeur={LIBELLE_STYLE[fiche.style_graphique]}
+          <Deduit nom="Dessin" visuel={<Illu id={`style-${fiche.style_graphique}`} taille={64} decoratif repli={<VignetteStyle style={fiche.style_graphique} />} />} valeur={LIBELLE_STYLE[fiche.style_graphique]}
             pourquoi={pourquoi(g.raisons.style, !!etat.corrections.style_graphique)} ouvert={ouvert === "style"} onOuvrir={() => setOuvert(ouvert === "style" ? null : "style")}
-            choix={STYLES.map((s) => ({ id: s, libelle: LIBELLE_STYLE[s] }))} actuel={fiche.style_graphique}
+            choix={STYLES.map((s) => ({ id: s, libelle: LIBELLE_STYLE[s], illu: `style-${s}` }))} actuel={fiche.style_graphique}
             onChoix={(v) => corrige({ style_graphique: v as Style })} onQuestion={() => corriger("q7")} />
           <Deduit nom="Ton" visuel={<Illu id={`ton-${fiche.ton}`} taille={64} decoratif />} valeur={`${LIBELLE_TON[fiche.ton]}${!etat.corrections.ton ? `, un peu de ${LIBELLE_TON[g.ton.secondaire].toLowerCase()}` : ""}`}
             pourquoi={pourquoi(g.raisons.ton, !!etat.corrections.ton)} ouvert={ouvert === "ton"} onOuvrir={() => setOuvert(ouvert === "ton" ? null : "ton")}
-            choix={TONS.map((t) => ({ id: t, libelle: LIBELLE_TON[t] }))} actuel={fiche.ton}
+            choix={TONS.map((t) => ({ id: t, libelle: LIBELLE_TON[t], illu: `ton-${t}` }))} actuel={fiche.ton}
             onChoix={(v) => corrige({ ton: v as Ton })} onQuestion={() => corriger("q6")} />
         </dl>
 
@@ -715,7 +722,7 @@ function Fin({ etat, maj, fiche, cree, setCree, recommencer, corriger, photo, de
           <motion.section key="resultat" className="ins-resultat" aria-labelledby="resultat-titre"
             initial={{ opacity: 0, y: 30, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={POP}>
             <motion.span className="ins-resultat__illu" initial={{ x: -60, rotate: -6 }} animate={{ x: 0, rotate: 0 }} transition={{ ...POP, delay: 0.15 }}>
-              <Illu id="fin-hero" taille={300} ratio="3:2" libelle="Le bolide de héros complet, prêt à partir" repli={<BolideSvg etape={6} />} />
+              <Illu id="fin-hero" taille={300} ratio="4:3" libelle="Le bolide de héros complet, prêt à partir" repli={<BolideSvg etape={6} />} />
             </motion.span>
             <h2 id="resultat-titre" className="titre ins-resultat__titre" ref={resultatRef} tabIndex={-1}>Votre héros est prêt&nbsp;!</h2>
             <p className="ins-resultat__promesse">Pour recevoir la première lettre de {prenom}, écrivez-nous.</p>
@@ -753,7 +760,7 @@ function Fin({ etat, maj, fiche, cree, setCree, recommencer, corriger, photo, de
 
 function Deduit({ nom, visuel, valeur, pourquoi, ouvert, onOuvrir, choix, actuel, onChoix, onQuestion }: {
   nom: string; visuel?: React.ReactNode; valeur: string; pourquoi: string; ouvert: boolean; onOuvrir: () => void;
-  choix: Option[]; actuel: string; onChoix: (v: string) => void; onQuestion: () => void;
+  choix: OptionIllu[]; actuel: string; onChoix: (v: string) => void; onQuestion: () => void;
 }) {
   return (
     <motion.div className={`deduit${ouvert ? " deduit--ouvert" : ""}`} variants={PIECE}>
@@ -771,6 +778,7 @@ function Deduit({ nom, visuel, valeur, pourquoi, ouvert, onOuvrir, choix, actuel
           <span className="deduit__choix" role="radiogroup" aria-label={`Choisir : ${nom}`}>
             {choix.map((c) => (
               <button key={c.id} type="button" role="radio" aria-checked={c.id === actuel} className="ins-puce" onClick={() => onChoix(c.id)}>
+                {c.illu && <Illu id={c.illu} taille={28} decoratif className="ins-puce__illu" />}
                 {c.id === actuel && <CocheMini />}{c.libelle}
               </button>
             ))}
@@ -879,7 +887,7 @@ function flechesRadio(ev: React.KeyboardEvent<HTMLElement>, ids: string[], valeu
   boutons[n]?.focus();
 }
 
-function Puces({ legende, options, valeur, onChoix }: { legende: string; options: Option[]; valeur: string | null | undefined; onChoix: (v: string) => void }) {
+function Puces({ legende, options, valeur, onChoix }: { legende: string; options: OptionIllu[]; valeur: string | null | undefined; onChoix: (v: string) => void }) {
   return (
     <fieldset className="ins-groupe">
       <legend className="ins-label">{legende}</legend>
@@ -887,7 +895,10 @@ function Puces({ legende, options, valeur, onChoix }: { legende: string; options
         {options.map((o, k) => (
           <motion.button key={o.id} type="button" role="radio" aria-checked={valeur === o.id} className="ins-puce" onClick={() => { vibrer(); onChoix(o.id); }}
             whileTap={{ scale: 0.95 }} transition={SNAP}
-            tabIndex={valeur ? (valeur === o.id ? 0 : -1) : k === 0 ? 0 : -1}>{valeur === o.id && <CocheMini />}{o.libelle}</motion.button>
+            tabIndex={valeur ? (valeur === o.id ? 0 : -1) : k === 0 ? 0 : -1}>
+            {o.illu && <Illu id={o.illu} taille={32} decoratif className="ins-puce__illu" />}
+            {valeur === o.id && <CocheMini />}{o.libelle}
+          </motion.button>
         ))}
       </div>
     </fieldset>

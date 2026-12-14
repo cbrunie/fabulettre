@@ -5,6 +5,10 @@ import { Cadre } from "@/components/vitrine/Cadre";
 import { LettreCadre } from "@/components/vitrine/LettreCadre";
 import { Apparition, CarteVivante } from "@/components/vitrine/Mouvement";
 import { CTA } from "@/components/vitrine/donnees";
+import nina from "@/public/lettres/nina-ch1/chapter.json";
+import ines from "@/public/lettres/ines-ch7/chapter.json";
+import sacha from "@/public/lettres/sacha-ch2/chapter.json";
+import timeo from "@/public/lettres/timeo-ch1/chapter.json";
 
 /** Lettres publiées dans /public/lettres/<id>/ (page A4 + illustrations). */
 const LETTRES: Record<string, { heros: string; titre: string; accroche: string; contexte: string; pages: number; pdf?: { href: string; nom: string; poids: string }; autre?: { href: string; libelle: string }; cases: { n: number; alt: string }[] }> = {
@@ -42,6 +46,42 @@ const LETTRES: Record<string, { heros: string; titre: string; accroche: string; 
       { n: 6, alt: "La trappe grande ouverte : Moustache a disparu" },
       { n: 7, alt: "La Reine ramasse une plume noire et blanche, Léo la regarde" },
       { n: 10, alt: "Au fond de l'escalier, deux grands yeux jaunes s'allument" },
+    ],
+  },
+  "nina-ch1": {
+    heros: "Nina", titre: nina.titre, accroche: nina.accroche, pages: 4,
+    contexte: "Nina, 9 ans, CM1. Au chapitre 1, une malle oubliée au grenier entraîne Nina et son petit frère Malo dans la serre de Mamie Rose.",
+    cases: [
+      { n: 1, alt: "Nina monte à l’échelle dans le grenier pendant que Malo la retient" },
+      { n: 6, alt: "Nina et Malo courent sous la pluie vers la serre" },
+      { n: 9, alt: "Malo montre à Nina une trappe dans le sol de la serre" },
+    ],
+  },
+  "ines-ch7": {
+    heros: "Inès", titre: ines.titre, accroche: ines.accroche, pages: 4,
+    contexte: "Inès, 7 ans, CE1. Au chapitre 7, Inès et Lina fouillent le vaisseau de Papi Jo. Que fait ce vieux robot dans le placard ?",
+    cases: [
+      { n: 1, alt: "Inès découvre un petit robot en cuivre dans un placard du vaisseau" },
+      { n: 4, alt: "Inès rit devant Lina qui a une crêpe sur la tête" },
+      { n: 6, alt: "Le robot projette une image bleue de Papi Jo devant Inès et Lina" },
+    ],
+  },
+  "sacha-ch2": {
+    heros: "Sacha", titre: sacha.titre, accroche: sacha.accroche, pages: 4,
+    contexte: "Sacha, 7 ans, CE1. Au chapitre 2, Sacha et Zoé ouvrent un mystérieux rouleau dans le dojo. Le parchemin est tout blanc.",
+    cases: [
+      { n: 1, alt: "Zoé tend le rouleau à Sacha à la lueur d’une lanterne" },
+      { n: 4, alt: "Sacha rattrape le parchemin qui s’envole sous les yeux de Biscuit" },
+      { n: 10, alt: "Sacha et Zoé suivent Biscuit dans le jardin de pierres au clair de lune" },
+    ],
+  },
+  "timeo-ch1": {
+    heros: "Timéo", titre: timeo.titre, accroche: timeo.accroche, pages: 4,
+    contexte: "Timéo, 8 ans, CE2. Au chapitre 1, un voleur s’en prend à la collection de cartes de Timéo. Avec son chat Pistache, il suit sa piste sur les toits.",
+    cases: [
+      { n: 1, alt: "Timéo et son chat Pistache observent le village depuis un toit" },
+      { n: 3, alt: "Timéo et Pistache inspectent l’album de cartes sur le tatami" },
+      { n: 9, alt: "Timéo et Pistache sautent ensemble au-dessus du fil à grelots" },
     ],
   },
 };

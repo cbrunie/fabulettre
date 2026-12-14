@@ -167,10 +167,9 @@ a.vt-carte { cursor: pointer; }
 @media (min-width: 1040px) { .vt-heros { grid-template-columns: repeat(4, 1fr); } }
 .vt-heros__carte { height: 100%; padding: 0; overflow: hidden; gap: 0; }
 .vt-heros__carte .vt-image { border: 0; border-bottom: var(--contour); border-radius: 0; }
-.vt-heros__corps { padding: var(--s-4) var(--s-5) var(--s-5); display: grid; gap: var(--s-2); }
+.vt-heros__corps { padding: var(--s-4) var(--s-5) var(--s-5); flex: 1; display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--s-2); }
 .vt-heros__meta { font-size: .9375rem; font-weight: 600; }
 .vt-badge { display: inline-flex; align-items: center; gap: 6px; justify-self: start; padding: 3px 12px; border: 3px solid var(--encre); border-radius: 999px; font-weight: 600; font-size: .875rem; background: var(--creme); }
-.vt-badge--bientot { background: var(--gris-clair); }
 .vt-badge--vraie { background: var(--jaune); }
 
 /* ---------- Questions (toutes ouvertes) ---------- */

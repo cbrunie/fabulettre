@@ -21,6 +21,8 @@ export default function SuiviGeneration({ d }: { d: DetailGeneration }) {
 
   // Rafraîchit l'état toutes les 2 s : en local, l'API lit out/<id>/etat.json pendant que le pipeline tourne.
   useEffect(() => {
+    // L'export inclut déjà l'état de la génération dans la page.
+    if (process.env.NEXT_PUBLIC_EXPORT_STATIQUE === "1") return;
     let actif = true;
     const tirer = async () => {
       for (const url of [`/api/etat/${index.id}`, `/generations/${index.id}/etat.json`]) {

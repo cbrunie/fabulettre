@@ -6,6 +6,29 @@ on:
 permissions:
   contents: read
 jobs:
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      # L'export doit fonctionner même sans télécharger les PNG sources dans Git LFS.
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:static
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fabulettre-static
+          path: web/out/
+          if-no-files-found: error
   tests:
     runs-on: ubuntu-latest
     steps:

@@ -615,6 +615,10 @@ def verifier_ids(L: list[dict]) -> list[str]:
 def ecrire_manifeste_web(L: list[dict], chemin: Path = MANIFESTE_WEB, ext: str = EXT_WEB) -> dict:
     """web/public/img/form/manifest.json : { "<id>": { "fichier", "alt", "ratio" } }, lu par <Illu id> du site."""
     web = {i["id"]: {"fichier": i["fichier_png"][:-4] + ext, "alt": i["alt"], "ratio": i["ratio"]} for i in L}
+    # Les poses et les scènes de Léo réutilisent des images déjà livrées avec les lettres.
+    if chemin.is_file():
+        ancien = json.loads(chemin.read_text("utf-8"))
+        web.update({k: v for k, v in ancien.items() if k not in web and v["fichier"].startswith("/lettres/")})
     chemin.parent.mkdir(parents=True, exist_ok=True)
     chemin.write_text(json.dumps(web, ensure_ascii=False, indent=2) + "\n", "utf-8")
     return web

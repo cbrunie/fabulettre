@@ -1,9 +1,10 @@
 # Fabulettre web : inscription et backoffice
 
-Next.js 16 (App Router) + TypeScript, sans base de données ni lib UI : CSS maison avec les tokens de `brand/tokens.css`. Trois dépendances d'exécution (`next`, `react`, `react-dom`).
+Next.js 16 (App Router), React, TypeScript et Motion. Le site utilise les styles de `brand/tokens.css` et les fichiers de `public/`.
 
 | Page | Pour qui | Ce qu'elle fait |
 |---|---|---|
+| `/exemples` | La famille | Six lettres à lire et à imprimer, dont les deux suites au choix de Léo. |
 | `/inscription` | Le parent, avec l'enfant à côté | Crée le héros en 5 minutes au plus, déduit univers, style et ton, et produit la **ChapterRequest du chapitre 1** (`docs/CONTRATS.md`), téléchargeable et copiable. Tout reste dans le navigateur (localStorage). |
 | `/backoffice` | Le gestionnaire | Les 10 histoires du brief et celles générées : statut et **ce qu'elle attend, de qui**, filtres par statut ou par acteur. |
 | `/backoffice/generation/<id>` | Le gestionnaire | Agent actif, itération, courbe du score, remarques du Relecteur par agent, coût texte et images, cache. Se rafraîchit toutes les 2 s. |
@@ -19,6 +20,35 @@ npm test               # tests de la déduction des goûts et de la fiche (node 
 npm run build && npm start   # version de production
 ```
 Node 22.18 ou plus (les tests s'appuient sur l'exécution native du TypeScript).
+
+## Livrer le site statique
+
+Depuis `web/`, après `npm ci`, lancez les commandes suivantes.
+
+```bash
+npm test
+npm run build:static
+python3 -m http.server 3000 --bind 127.0.0.1 --directory out
+```
+
+Ouvrez [la démo](http://127.0.0.1:3000/), puis copiez le **contenu** de `web/out/` à la racine d’un hébergement HTTP qui sert les fichiers `index.html`. La CI fournit ce même dossier dans l’archive `fabulettre-static`. Les pages, les scripts, les polices, les lettres et les images sont inclus. Les chemins commencent à la racine du site, donc le double-clic sur un fichier HTML ne suffit pas.
+
+Le suivi de génération affiche l’état enregistré au moment de l’export. La commande habituelle `npm run build && npm start` conserve le suivi en direct du pipeline local via `/api/etat/`.
+
+## Ajouter des illustrations
+
+Les originaux de `images/` et `images_v2/` sont suivis par Git LFS. Le site utilise directement les WebP de `web/public/` et se construit même si les originaux n’ont pas été téléchargés. Pour mettre à jour le lot v2, installez les [dépendances Python du projet](../README.md#lancer-en-local), puis lancez depuis la racine du dépôt les commandes suivantes.
+
+```bash
+git lfs pull --include="images_v2/*.png"
+python scripts/demo_import.py --site images_v2
+cd web
+npm test
+```
+
+L’import associe les noms de fichiers au [manifeste](public/img/form/manifest.json) et aux chapitres de `data/demo/` nommés `<héros>-ch<numéro>`. Il garde les décors déjà détourés et les deux lettres de Léo avec leurs PDF. Il accepte aussi un dossier contenant uniquement les images modifiées. Versionnez ensemble les PNG concernés et les fichiers produits sous `web/public/`. Les archives ZIP et `web/out/` restent hors du dépôt.
+
+La vignette « Son frère » reprend provisoirement le pictogramme du formulaire. L’import de `images_v2/proche-frere.png` remplacera le WebP au même emplacement.
 
 ## Brancher les sorties du pipeline
 Le backoffice lit des JSON statiques. Après une génération :

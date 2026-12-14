@@ -142,8 +142,3 @@ export const INTENSITES: Option[] = [
   { id: "aventure", libelle: "Aventure", aide: "Du suspense, jamais de peur" },
   { id: "frissons", libelle: "Frissons légers", aide: "Un vrai suspense, sans violence" },
 ];
-
-/** Emoji des univers : encore lus par le tableau du backoffice (à remplacer par des dessins). */
-export const EMOJI_UNIVERS: Record<string, string> = {
-  medieval: "🏰", espace: "🚀", ninja: "🥷", aventure: "🧭", vie_quotidienne: "🏡",
-};

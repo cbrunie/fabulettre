@@ -1,38 +1,13 @@
 "use client";
 /**
  * <Illu id="univers-ninja" taille={120} libelle="Ninja" />
- * Vignette BD lue dans /img/form/manifest.json (format { "<id>": { fichier, alt, ratio } }).
- * Le manifeste est chargé une seule fois par onglet (cache de module). La boîte garde sa taille
- * pendant le chargement (pas de saut de mise en page). Sans manifeste ou sans image : un dessin SVG
- * de dessins.tsx (trait encre, aplats DA), ou le `repli` fourni. Jamais d'emoji.
+ * La vignette réserve sa place dès le HTML initial. En cas d'erreur, dessin SVG ou repli fourni.
  * Licence MIT.
  */
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
+import { illustration } from "@/lib/illustrations";
 import { DessinSvg, dessinPour, fondDe, FOND_HEX } from "./dessins";
 import "./form-kit.css";
-
-/**
- * `fichier` : nom dans /img/form/, ou chemin absolu (« /lettres/fiches/00_fiche_leo.webp ») pour une image déjà publiée.
- * `recadre` : [x, y, largeur, hauteur] en fractions de l'image source, pour montrer une seule pose d'une planche.
- */
-export type EntreeManifeste = { fichier: string; alt?: string; ratio?: string; recadre?: [number, number, number, number] };
-export type Manifeste = Record<string, EntreeManifeste>;
-
-const DOSSIER = "/img/form/";
-let manifestePromesse: Promise<Manifeste | null> | null = null;
-/** undefined tant que le manifeste n'est pas lu ; ensuite le manifeste ou null. */
-let manifesteLu: Manifeste | null | undefined;
-
-/** Charge le manifeste une fois (cache de module). Renvoie null s'il manque ou s'il est illisible. */
-export function chargerManifeste(): Promise<Manifeste | null> {
-  if (!manifestePromesse) {
-    manifestePromesse = fetch(`${DOSSIER}manifest.json`, { cache: "force-cache" })
-      .then((r) => (r.ok ? (r.json() as Promise<Manifeste>) : null))
-      .catch(() => null)
-      .then((m) => (manifesteLu = m && typeof m === "object" ? m : null));
-  }
-  return manifestePromesse;
-}
 
 /** "4:3" -> 0.75 (hauteur / largeur). Par défaut carré. */
 export function rapport(ratio?: string): number {
@@ -64,8 +39,6 @@ export function ReplIllu({ id, libelle }: { id: string; libelle?: string }) {
   );
 }
 
-type Etat = "attente" | "image" | "repli";
-
 export type IlluProps = {
   /** Clé du manifeste, ex. "univers-ninja". */
   id: string;
@@ -73,7 +46,7 @@ export type IlluProps = {
   taille?: number;
   /** Libellé lisible : sert d'alt de secours et d'initiale du repli. */
   libelle?: string;
-  /** Ratio à réserver avant lecture du manifeste (ex. "4:3"). Par défaut "1:1". */
+  /** Ratio de repli (ex. "4:3"). Par défaut "1:1". */
   ratio?: string;
   /** Repli personnalisé (ex. le bolide SVG) à la place du repli par défaut. */
   repli?: ReactNode;
@@ -85,41 +58,11 @@ export type IlluProps = {
 };
 
 export function Illu({ id, taille = 120, libelle, ratio, repli, decoratif, prioritaire, className }: IlluProps) {
-  // Manifeste déjà lu (remontage côté client) : on affiche tout de suite, sans image vide.
-  const [entree, setEntree] = useState<EntreeManifeste | null>(() => manifesteLu?.[id] ?? null);
-  const [etat, setEtat] = useState<Etat>(() =>
-    manifesteLu === undefined ? "attente" : manifesteLu?.[id]?.fichier ? "image" : "repli",
-  );
-  const [chargeeSrc, setChargeeSrc] = useState<string | null>(null);
-  const img = useRef<HTMLImageElement>(null);
-
-  useEffect(() => {
-    let vivant = true;
-    chargerManifeste().then((m) => {
-      if (!vivant) return;
-      const e = m?.[id];
-      if (e?.fichier) {
-        setEntree(e);
-        setEtat("image");
-      } else {
-        setEntree(null);
-        setEtat("repli");
-      }
-    });
-    return () => {
-      vivant = false;
-    };
-  }, [id]);
-
-  // Image déjà en cache avant l'hydratation : onLoad ne viendra pas.
-  useEffect(() => {
-    const el = img.current;
-    if (etat === "image" && el?.complete && el.naturalWidth > 0) setChargeeSrc(el.getAttribute("src"));
-  }, [etat, entree]);
-
+  const entree = illustration(id);
+  const [erreur, setErreur] = useState<string | null>(null);
+  const etat = entree && entree.src !== erreur ? "image" : "repli";
   const h = rapport(entree?.ratio ?? ratio);
   const style = { "--fk-l": `${taille}px`, "--fk-h": `${Math.round(taille * h)}px` } as CSSProperties;
-  const src = entree ? (entree.fichier.startsWith("/") ? entree.fichier : `${DOSSIER}${entree.fichier}`) : "";
   const r = entree?.recadre;
   const styleImg: CSSProperties | undefined = r
     ? { position: "absolute", left: 0, top: 0, width: `${100 / r[2]}%`, height: `${100 / r[3]}%`, maxWidth: "none", objectFit: "fill",
@@ -137,19 +80,16 @@ export function Illu({ id, taille = 120, libelle, ratio, repli, decoratif, prior
     >
       {etat === "image" && entree && (
         <img
-          ref={img}
           className="fk-illu__img"
           style={styleImg}
-          key={src}
-          src={src}
+          key={entree.src}
+          src={entree.src}
           alt={alt}
           width={taille}
           height={Math.round(taille * h)}
           loading={prioritaire ? "eager" : "lazy"}
           decoding="async"
-          data-chargee={chargeeSrc === src ? "" : undefined}
-          onLoad={() => setChargeeSrc(src)}
-          onError={() => setEtat("repli")}
+          onError={() => setErreur(entree.src)}
         />
       )}
       {etat === "repli" && (repli ?? <ReplIllu id={id} libelle={libelle} />)}

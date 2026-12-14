@@ -75,7 +75,7 @@ export type Heros = {
   univers: string;
   style: string;
   resume: string;
-  lettre?: string;
+  lettre: string;
   image?: string;
   /** Portrait dessiné de repli (components/Pictos.tsx, Avatar), d'après la fiche du brief. */
   avatar?: { forme: string; couleur: string; peau: string; signes: string[] };
@@ -99,6 +99,7 @@ export const HEROS: Heros[] = [
     univers: "Aventure",
     style: "BD européenne",
     resume: "Nina, son petit frère Malo et sa mamie Rose partent pour leur première expédition.",
+    lettre: "nina-ch1",
     avatar: { forme: "longs", couleur: "roux", peau: "claire", signes: ["bandeau", "sac"] },
   },
   {
@@ -108,6 +109,7 @@ export const HEROS: Heros[] = [
     univers: "Espace",
     style: "Comic US",
     resume: "La capitaine Inès et sa copilote Lina retrouvent le vieux vaisseau de Papi Jo, vide.",
+    lettre: "ines-ch7",
     avatar: { forme: "tresses", couleur: "noirs", peau: "mate", signes: ["taches"] },
   },
   {
@@ -117,6 +119,7 @@ export const HEROS: Heros[] = [
     univers: "Ninja",
     style: "Manga",
     resume: "Le jeune ninja Sacha, sa copine Zoé et son chien Biscuit protègent un rouleau secret.",
+    lettre: "sacha-ch2",
     avatar: { forme: "courts", couleur: "blonds", peau: "tres_claire", signes: ["capuche", "pansement"] },
   },
   {
@@ -126,6 +129,7 @@ export const HEROS: Heros[] = [
     univers: "Ninja",
     style: "Manga",
     resume: "Timéo, ninja en sweat orange, commence sa toute première saison.",
+    lettre: "timeo-ch1",
     avatar: { forme: "en_epis", couleur: "bruns", peau: "mate", signes: ["pansement"] },
   },
 ];

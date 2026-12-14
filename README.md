@@ -82,6 +82,12 @@ npm run dev
 
 Ouvrez [le site](http://localhost:3000), [le formulaire de démo](http://localhost:3000/inscription?demo) ou [le backoffice](http://localhost:3000/backoffice).
 
+### Livrer une copie statique
+
+Depuis `web/`, lancez `npm test` puis `npm run build:static`. Publiez le contenu de `web/out/` à la racine du serveur HTTP. La CI fournit aussi l’archive `fabulettre-static`. Les six lettres, les illustrations WebP et les polices sont incluses. Le suivi du backoffice affiche la dernière génération enregistrée.
+
+Les PNG d’origine sont dans Git LFS. Seule la mise à jour des illustrations nécessite ces fichiers. Voir [l’import et la vérification du livrable](web/README.md#livrer-le-site-statique).
+
 ### Générer une lettre sans clé API
 
 Ouvrez un terminal à la racine du dépôt. Le générateur nécessite Python 3.11 ou plus récent.
