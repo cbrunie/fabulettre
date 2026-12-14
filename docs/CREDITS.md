@@ -35,7 +35,7 @@
 | [Captures du README](captures/) | Captures PNG de Fabulettre avec Playwright et Chromium | Interface sous licence MIT, polices et illustrations selon les conditions indiquées dans ce tableau | Choix de Timéo sur mobile et suivi de la génération simulée de Léo |
 | [Logo de Fabulettre](readme/fabulettre.svg) et [carte du hackathon](readme/hypersphere.svg) | SVG originaux | MIT | En-tête du README inspiré de la disposition de [Fast Anything](https://github.com/EL4CTEO/fast-anything), avec l’enveloppe de [la vitrine](../web/components/vitrine/Logo.tsx) |
 | [Nina au grenier](readme/nina.webp) et [Inès dans le vaisseau](readme/ines.webp) | Illustrations des lettres de démonstration au format WebP | Mêmes conditions que les illustrations des lettres ci-dessus | Chapitre 1 de Nina, case 1 et chapitre 7 d’Inès, case 6 |
-| Avatars des contributeurs | Photos ou icônes de profil hébergées par GitHub | Droits des auteurs respectifs | Liens vers les profils des membres de l’équipe |
+| Avatars GitHub et [initiale de Madxence](readme/madxence.svg) | Images de profil hébergées par GitHub et monogramme SVG dessiné pour le README | Droits des auteurs respectifs pour les avatars, MIT pour le monogramme | Liens vers les profils GitHub et LinkedIn de l’équipe |
 | Skill taste-ui, adapté de taste-skill (Leonxlnx) | Guide de conception | MIT | Règles de mouvement, cartes, textes appliquées à `web/` |
 
 | Élément | Source | Licence |

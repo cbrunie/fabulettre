@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-labelledby="titre">
+  <title id="titre">Madxence</title>
+  <rect width="64" height="64" fill="#fcdb01"/>
+  <g transform="translate(15 14) skewX(-11)" stroke="#090c10" stroke-width="2.5" stroke-linejoin="round">
+    <path id="m" d="M0 33V0h13l8 17 8-17h13v33H31V17l-7 16h-7l-6-16v16Z" fill="#090c10" transform="translate(2 3)"/>
+    <path d="M0 33V0h13l8 17 8-17h13v33H31V17l-7 16h-7l-6-16v16Z" fill="white"/>
+  </g>
+</svg>

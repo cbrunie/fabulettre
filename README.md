@@ -101,15 +101,17 @@ Ouvrez `out/leo-ch4/lettre.html`. Le mode `--mock` utilise du texte et des image
 ## Contributeurs
 
 <p align="center">
-  <a href="https://github.com/aymaneprojects"><img src="https://avatars.githubusercontent.com/u/181950936?s=128" width="64" height="64" alt="@aymaneprojects"></a>
-  <a href="https://github.com/cbrunie"><img src="https://avatars.githubusercontent.com/u/32908034?s=128" width="64" height="64" alt="@cbrunie"></a>
-  <a href="https://github.com/enzogogo6-hub"><img src="https://avatars.githubusercontent.com/u/363978984?s=128" width="64" height="64" alt="@enzogogo6-hub"></a>
-  <a href="https://github.com/yousseframiyahyaoui-png"><img src="https://avatars.githubusercontent.com/u/281266438?s=128" width="64" height="64" alt="@yousseframiyahyaoui-png"></a>
+  <a href="https://github.com/aymaneprojects"><img src="https://avatars.githubusercontent.com/u/181950936?s=128" width="54" height="54" alt="@aymaneprojects"></a>
+  <a href="https://github.com/cbrunie"><img src="https://avatars.githubusercontent.com/u/32908034?s=128" width="54" height="54" alt="@cbrunie"></a>
+  <a href="https://github.com/enzogogo6-hub"><img src="https://avatars.githubusercontent.com/u/363978984?s=128" width="54" height="54" alt="@enzogogo6-hub"></a>
+  <a href="https://www.linkedin.com/in/madxence/"><img src="docs/readme/madxence.svg" width="54" height="54" alt="Madxence sur LinkedIn"></a>
+  <a href="https://github.com/yousseframiyahyaoui-png"><img src="https://avatars.githubusercontent.com/u/281266438?s=128" width="54" height="54" alt="@yousseframiyahyaoui-png"></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/aymaneprojects">@aymaneprojects</a> ·
   <a href="https://github.com/cbrunie">@cbrunie</a> ·
   <a href="https://github.com/enzogogo6-hub">@enzogogo6-hub</a> ·
+  <a href="https://www.linkedin.com/in/madxence/">Madxence (LinkedIn)</a> ·
   <a href="https://github.com/yousseframiyahyaoui-png">@yousseframiyahyaoui-png</a>
 </p>
