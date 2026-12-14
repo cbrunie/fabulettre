@@ -1,0 +1,12 @@
+{
+  "c1": {"zones": [[28, 47, 5], [74, 45, 5], [54, 74, 3]], "bulles": [{"gauche": 3, "haut": 6, "largeur": 38, "taille": 31, "queue": "bas-droite"}], "focus": [50, 30], "reference": 718, "format": 1.8066},
+  "c2": {"zones": [[58, 48, 7], [76, 46, 5]], "bulles": [{"gauche": 3, "haut": 7, "largeur": 43, "taille": 29, "queue": "bas-droite"}, {"droite": 3, "bas": 5, "largeur": 39, "taille": 27, "queue": "haut-gauche"}], "focus": [50, 38], "reference": 718, "format": 2.9537},
+  "c3": {"zones": [[28, 61, 5], [74, 46, 5], [56, 74, 3]], "bulles": [{"gauche": 35, "haut": 6, "largeur": 37, "taille": 26, "queue": "bas-droite", "pointe": 12}, {"gauche": 2, "haut": 22, "largeur": 26, "taille": 23, "queue": "bas-droite"}], "focus": [50, 54], "reference": 718, "bruit": "bas-droite", "format": 3.0031},
+  "c4": {"zones": [[42, 61, 6], [64, 71, 5]], "bulles": [{"gauche": 4, "haut": 8, "largeur": 81, "taille": 30, "queue": "bas-droite", "pointe": 33}], "focus": [50, 64], "reference": 350, "bruit": "bas-gauche", "format": 1.2485},
+  "c5": {"zones": [[36, 55, 10], [64, 55, 10]], "bulles": [{"gauche": 3, "haut": 6, "largeur": 94, "taille": 27, "queue": "bas-gauche"}], "focus": [50, 0], "reference": 350, "format": 1.1636},
+  "c6": {"zones": [[41, 41, 6], [62, 63, 5], [51, 80, 3]], "bulles": [], "focus": [50, 69], "reference": 718, "format": 3.0029},
+  "c7": {"zones": [[57, 56, 9], [35, 62, 3]], "bulles": [{"gauche": 2, "haut": 7, "largeur": 39, "taille": 26, "queue": "bas-droite"}], "focus": [50, 53], "reference": 718, "format": 3.0031},
+  "c8": {"zones": [[30, 50, 6], [66, 61, 6], [46, 84, 5]], "bulles": [{"droite": 6, "haut": 7, "largeur": 83, "taille": 29, "queue": "bas-droite", "pointe": 48}], "focus": [50, 56], "reference": 350, "format": 1.2485},
+  "c9": {"zones": [[21, 49, 6], [79, 50, 6], [47, 57, 3]], "bulles": [{"gauche": 2, "haut": 6, "largeur": 50, "taille": 21, "queue": "bas-gauche"}, {"droite": 3, "haut": 8, "largeur": 44, "taille": 19, "queue": "bas-droite"}], "focus": [50, 55], "reference": 350, "format": 1.3469},
+  "c10": {"zones": [[40, 50, 5], [54, 47, 5], [76, 57, 3]], "bulles": [{"gauche": 26, "haut": 8, "largeur": 36, "taille": 29, "queue": "bas-droite"}], "focus": [50, 44], "reference": 718, "format": 3.0029}
+}

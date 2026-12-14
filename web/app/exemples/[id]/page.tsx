@@ -37,7 +37,7 @@ const LETTRES: Record<string, { heros: string; titre: string; accroche: string; 
     contexte:
       "Le même chapitre 4, si Léo avait choisi l'autre chemin : prévenir la Reine avant de descendre. Même héros, même semaine, une autre lettre.",
     pages: 4,
-    pdf: { href: "/lettres/leo-ch4-opt2/lettre-leo-ch4-option2.pdf", nom: "Fabulettre-Leo-lettre-4-reine.pdf", poids: "2,1 Mo" },
+    pdf: { href: "/lettres/leo-ch4-opt2/lettre-leo-ch4-option2.pdf", nom: "Fabulettre-Leo-lettre-4-reine.pdf", poids: "2,3 Mo" },
     autre: { href: "/exemples/leo-ch4", libelle: "Et s'il était descendu par la trappe ? Lire l'autre lettre" },
     cases: [
       { n: 1, alt: "Léo retient Tom, les mains déjà sur l'anneau de la trappe ; Moustache dort dessus" },

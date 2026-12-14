@@ -1,0 +1,12 @@
+{
+  "c1": {"zones": [[30, 51, 5], [79, 37, 5], [53, 74, 3]], "bulles": [{"gauche": 30, "haut": 5, "largeur": 42, "taille": 27, "queue": "bas-droite"}, {"gauche": 4, "bas": 4, "largeur": 45, "taille": 26, "queue": "haut-droite"}], "focus": [50, 15], "reference": 718, "format": 1.8066},
+  "c2": {"zones": [[34, 50, 5], [61, 48, 5], [90, 64, 3]], "bulles": [{"gauche": 3, "haut": 6, "largeur": 44, "taille": 26, "queue": "bas-droite"}], "focus": [50, 41], "reference": 718, "bruit": "bas-gauche", "format": 2.9537},
+  "c3": {"zones": [[23, 62, 6], [58, 61, 6], [77, 42, 4]], "bulles": [{"gauche": 4, "haut": 6, "largeur": 92, "taille": 21, "queue": "bas-droite"}], "focus": [36, 2], "reference": 227, "format": 0.8232},
+  "c4": {"zones": [[47, 56, 9]], "bulles": [], "focus": [50, 10], "reference": 227, "format": 0.8232},
+  "c5": {"zones": [[21, 69, 6], [74, 58, 6], [44, 47, 5]], "bulles": [{"gauche": 3, "haut": 6, "largeur": 94, "taille": 19, "queue": "bas-gauche"}, {"droite": 3, "bas": 4, "largeur": 94, "taille": 19, "queue": "haut-droite"}], "focus": [50, 20], "reference": 227, "format": 0.8891},
+  "c6": {"zones": [[26, 49, 5], [63, 46, 4], [79, 40, 4]], "bulles": [{"gauche": 3, "haut": 6, "largeur": 57, "taille": 28, "queue": "bas-droite"}], "focus": [50, 4], "reference": 746, "format": 1.4485},
+  "c7": {"zones": [[34, 62, 7], [67, 61, 7], [49, 57, 3]], "bulles": [{"droite": 3, "haut": 7, "largeur": 42, "taille": 26, "queue": "bas-gauche"}], "focus": [50, 50], "reference": 718, "lignes": [0.92, 0.96, 1.16], "format": 3.0449},
+  "c8": {"zones": [[39, 51, 6], [52, 56, 6], [64, 35, 5]], "bulles": [{"gauche": 3, "haut": 6, "largeur": 56, "taille": 22, "queue": "bas-droite"}], "focus": [50, 19], "reference": 350, "format": 1.6811},
+  "c9": {"zones": [[38, 65, 6], [54, 66, 6], [66, 48, 5]], "bulles": [{"gauche": 3, "haut": 6, "largeur": 92, "taille": 21, "queue": "bas-droite", "pointe": 40}], "focus": [50, 65], "reference": 350, "bruit": "bas-gauche", "format": 1.6811},
+  "c10": {"zones": [[45, 43, 5], [56, 49, 4], [64, 38, 4], [29, 90, 4]], "bulles": [{"gauche": 2, "haut": 9, "largeur": 36, "taille": 26, "queue": "bas-droite"}], "focus": [50, 94], "reference": 718, "format": 2.2834}
+}

@@ -17,29 +17,60 @@
 -#}
 {%- set prenom = heros.prenom -%}
 
+{%- macro position(p) -%}
+  {%- for cle, prop in [('gauche','left'), ('droite','right'), ('haut','top'), ('bas','bottom'), ('largeur','max-width')] -%}
+    {%- if cle in p %}{{ prop }}:{{ p[cle] }}%;{% endif -%}
+  {%- endfor -%}
+  {%- if p.taille %}--corps:{{ p.taille }};{% endif -%}
+  {%- if p.pointe %}--pointe:{{ p.pointe }}%;{% endif -%}
+{%- endmacro -%}
+
+{%- macro lignes(cases) -%}
+  {%- if cases and cases[0].lettrage.lignes %} style="grid-template-rows:{{ cases[0].lettrage.lignes | join('fr ') }}fr"{% endif -%}
+{%- endmacro -%}
+
+{%- macro queue(b) -%}
+<svg class="queue queue--{{ b.queue }}" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">
+{%- if b.type == "pensee" %}
+  <circle class="rond" cx="14" cy="12" r="9"/><circle class="rond" cx="7" cy="31" r="5.5"/>
+{%- else %}
+  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/>
+{%- endif %}
+</svg>
+{%- endmacro -%}
+
 {%- macro bulle(b) -%}
-<div class="bulle bulle--{{ b.type }} bulle--{{ b.role }} cote-{{ b.cote }}{% if b.queue %} avec-queue{% endif %}">
+<div class="bulle bulle--{{ b.type }} bulle--{{ b.role }} cote-{{ b.cote }} q-{{ b.queue }}"
+  {%- if b.position %} style="{{ position(b.position) }}"{% endif %}>
   {%- if b.role != "adulte" %}<span class="repere">★ {{ b.lecteur }}</span>{% endif %}
+  {%- if b.type == "cri" %}
+  <span class="cri-bord"><span class="cri-fond"><span class="texte">{{ b.texte }}</span></span></span>
+  {%- else %}
   <span class="texte">{{ b.texte }}</span>
+  {%- endif %}
+  {%- if b.queue != "aucune" %}{{ queue(b) }}{% endif %}
 </div>
 {%- endmacro -%}
 
 {%- macro case(c) -%}
-<div class="case slot-{{ c.slot }} o-{{ c.orientation }}{% if c.choc %} case--choc{% endif %}{% if not c.src %} case--vide{% endif %}" data-id="{{ c.id }}" data-format="{{ c.format }}">
-  <div class="case-cadre"><div class="case-image">
-    {%- if c.src %}
-    <img src="{{ c.src }}" alt="{{ c.scene }}">
-    {%- else %}
-    <span class="case-id" title="{{ c.scene }}">{{ c.id }}</span>
-    {%- endif %}
-    {%- if c.onomatopee %}<span class="onomatopee ono-{{ c.onomatopee_position }}{% if c.onomatopee | length > 7 %} ono-long{% endif %}">{{ c.onomatopee }}</span>{% endif %}
-  </div></div>
-  <div class="case-texte zone-{{ c.zone }}">
-    {%- if c.cartouche and c.cartouche_position != "bas" %}<p class="cartouche cartouche--haut">{{ c.cartouche }}</p>{% endif %}
-    {%- if c.bulles %}<div class="bulles">
-      {%- for b in c.bulles %}{{ bulle(b) }}{% endfor %}
-    </div>{% endif %}
-    {%- if c.cartouche and c.cartouche_position == "bas" %}<p class="cartouche cartouche--bas">{{ c.cartouche }}</p>{% endif %}
+{%- set l = c.lettrage -%}
+<div class="case slot-{{ c.slot }} o-{{ c.orientation }}{% if c.choc %} case--choc{% endif %}{% if not c.src %} case--vide{% endif %}{% if l %} case--lettree{% if l.reference > 500 %} case--large{% endif %}{% endif %}" data-id="{{ c.id }}" data-format="{{ c.format }}">
+  {%- if c.choc %}<div class="eclats" aria-hidden="true"></div>{% endif %}
+  <div class="case-cadre">
+    {%- if c.cartouche %}<p class="cartouche cartouche--{{ c.cartouche_position }}">{{ c.cartouche }}</p>{% endif %}
+    <div class="case-image"{% if l %} style="--format:{{ l.format or 1.4 }};--ref:{{ l.reference or 348 }};--focus:{{ (l.focus or [50, 25]) | join('% ') }}%"{% endif %}>
+      {%- if c.src %}
+      <img src="{{ c.src }}" alt="{{ c.scene }}">
+      {%- else %}
+      <span class="case-id" title="{{ c.scene }}">{{ c.id }}</span>
+      {%- endif %}
+      <div class="case-texte zone-{{ c.zone }}">
+        <div class="bulles">
+          {%- for b in c.bulles %}{{ bulle(b) }}{% endfor %}
+        </div>
+      </div>
+      {%- if c.onomatopee %}<span class="onomatopee ono-{{ c.onomatopee_position }}{% if c.onomatopee | length > 7 %} ono-long{% endif %}">{{ c.onomatopee }}</span>{% endif %}
+    </div>
   </div>
 </div>
 {%- endmacro -%}
@@ -88,7 +119,7 @@
     </div>
   </div>
   <p class="accroche"><span>{{ chapter.accroche | typo }}</span></p>
-  <div class="grille grille--ouverture n{{ plan.couverture | length }}">
+  <div class="grille grille--ouverture n{{ plan.couverture | length }}"{{ lignes(plan.couverture) }}>
     {%- for c in plan.couverture %}{{ case(c) }}{% endfor %}
   </div>
   <div class="legende">
@@ -102,7 +133,7 @@
 {%- for p in plan.pages %}
 <section class="page page-planche">
   {{ entete() }}
-  <div class="grille grille--{{ p.gabarit }} n{{ p.cases | length }}{% if p.duo %} grille--duo{% endif %}">
+  <div class="grille grille--{{ p.gabarit }} n{{ p.cases | length }}"{{ lignes(p.cases) }}>
     {%- for c in p.cases %}{{ case(c) }}{% endfor %}
   </div>
   {{ pied(loop.index + 1, total_pages) }}

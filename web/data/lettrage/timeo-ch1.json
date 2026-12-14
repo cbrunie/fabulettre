@@ -1,0 +1,14 @@
+{
+  "c1": {"zones": [[60, 41, 4], [78, 55, 4]], "bulles": [{"gauche": 3, "haut": 8, "largeur": 46, "taille": 23, "queue": "bas-droite"}], "focus": [50, 30], "reference": 718, "format": 2.2093},
+  "c2": {"zones": [[28, 54, 5], [70, 42, 4]], "bulles": [{"gauche": 3, "haut": 6, "largeur": 93, "taille": 18, "queue": "bas-gauche"}], "focus": [50, 0], "reference": 350, "format": 1.394},
+  "c3": {"zones": [[50, 32, 8], [71, 74, 5], [49, 83, 5]], "bulles": [{"gauche": 2, "haut": 7, "largeur": 39, "taille": 16, "queue": "bas-droite"}], "focus": [50, 62], "reference": 350, "format": 1.6412},
+  "c4": {"zones": [[30, 41, 6], [75, 53, 6], [57, 68, 4]], "bulles": [{"gauche": 2, "haut": 5, "largeur": 49, "taille": 17, "queue": "bas-droite"}, {"droite": 2, "haut": 6, "largeur": 42, "taille": 20, "queue": "bas-droite", "pointe": 42}], "focus": [50, 36], "reference": 718, "lignes": [0.95, 1.06, 1.03], "format": 2.8221},
+  "c5": {"zones": [[63, 55, 8], [39, 76, 6]], "bulles": [{"gauche": 3, "haut": 6, "largeur": 93, "taille": 19, "queue": "bas-droite"}], "focus": [50, 58], "reference": 350, "format": 1.4956},
+  "c6": {"zones": [[32, 51, 6], [50, 58, 7], [68, 61, 7]], "bulles": [{"gauche": 3, "haut": 5, "largeur": 94, "taille": 18, "queue": "bas-gauche"}, {"droite": 2, "bas": 3, "largeur": 88, "taille": 18, "queue": "haut-droite", "pointe": 13}], "focus": [50, 57], "reference": 350, "format": 1.6271},
+  "c7": {"zones": [[38, 43, 5], [68, 36, 4], [29, 89, 3]], "bulles": [{"gauche": 2, "haut": 6, "largeur": 30, "taille": 19, "queue": "bas-droite", "pointe": 19}], "focus": [22, 87], "reference": 718, "format": 2.5586},
+  "c8": {"zones": [[70, 33, 5], [34, 64, 5]], "bulles": [{"gauche": 3, "haut": 7, "largeur": 60, "taille": 20, "queue": "bas-droite"}], "focus": [50, 0], "reference": 350, "format": 1.7682},
+  "c9": {"zones": [[55, 44, 5], [38, 67, 4], [45, 90, 3]], "bulles": [{"gauche": 3, "haut": 6, "largeur": 93, "taille": 20, "queue": "bas-droite"}], "focus": [50, 72], "reference": 350, "format": 1.4848},
+  "c10": {"zones": [[37, 45, 6], [65, 52, 6], [32, 77, 5]], "bulles": [{"gauche": 3, "haut": 4, "largeur": 91, "taille": 17, "queue": "bas-droite"}, {"droite": 2, "bas": 3, "largeur": 58, "taille": 17, "queue": "haut-gauche", "pointe": 12}], "focus": [50, 20], "reference": 350, "format": 1.4847},
+  "c11": {"zones": [[62, 54, 5], [74, 63, 4], [85, 76, 4], [16, 56, 3]], "bulles": [{"gauche": 3, "haut": 6, "largeur": 92, "taille": 20, "queue": "bas-droite"}], "focus": [50, 10], "reference": 350, "format": 1.6142},
+  "c12": {"zones": [[65, 49, 5], [83, 61, 4], [10, 43, 4], [76, 70, 3]], "bulles": [{"droite": 3, "haut": 7, "largeur": 57, "taille": 21, "queue": "bas-gauche", "pointe": 32}], "focus": [50, 48], "reference": 746, "format": 2.7172}
+}

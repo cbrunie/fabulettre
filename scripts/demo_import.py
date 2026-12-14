@@ -75,6 +75,14 @@ def rendre_site(cible: Path, chapitre: dict) -> None:
     """Même gabarit pour un nouvel import et les lettres déjà publiées, y compris les deux Léo."""
     nom, numero = cible.name.split("-ch", 1)
     heros = json.loads((ROOT / "data" / "heros" / f"{nom}.json").read_text("utf-8"))
+    # Les repères dépendent de la composition de chaque dessin. Ils restent hors du récit.
+    fichier = ROOT / "web" / "data" / "lettrage" / f"{cible.name}.json"
+    if fichier.exists():
+        reperes = json.loads(fichier.read_text("utf-8"))
+        chapitre = {**chapitre, "planches": [
+            {**p, "cases": [{**c, "lettrage": reperes[c["id"]]} for c in p["cases"]]}
+            for p in chapitre["planches"]
+        ]}
     sortie = cible / "index.html"
     html = rendu.rendre_lettre(chapitre, heros, sortie, int(numero.split("-")[0]), 12, base=cible, pages_max=4)
     html = re.sub(r"@import url\('https://fonts\.googleapis\.com/[^']+'\);", "@import url('../../fonts/fonts.css');", html)

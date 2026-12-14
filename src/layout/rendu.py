@@ -227,14 +227,16 @@ def _bulle(b: dict, heros: dict, i: int, zone: str) -> dict | None:
     personnage = b.get("personnage") or ""
     lecteur = b.get("lecteur") or (personnage if personnage in co else prenom) if voix == "enfant" else None
     role = "heros" if voix == "enfant" and lecteur == prenom else ("co" if voix == "enfant" else "adulte")
+    vertical = "haut" if zone.startswith("bas") else "bas"
     cote = "gauche" if i % 2 == 0 else "droite"
     if zone.endswith("droite"):
         cote = "droite"
     elif zone.endswith("gauche"):
         cote = "gauche"
+    queue = _slug(b.get("queue") or f"{vertical}-{cote}")
     return {"texte": texte, "personnage": personnage, "lecteur": lecteur, "role": role,
             "type": TYPES_BULLE.get(_slug(b.get("type") or "parole"), "parole"),
-            "cote": cote, "queue": b.get("queue") != "aucune"}
+            "cote": cote, "queue": queue}
 
 
 def _case(c: dict, k: int, heros: dict, illustrations: dict, sortie: Path, base: Path | None) -> dict:
@@ -243,6 +245,14 @@ def _case(c: dict, k: int, heros: dict, illustrations: dict, sortie: Path, base:
     zone = _slug(c.get("zone_bulles") or c.get("zone_libre") or "haut")
     zone = zone if zone in ZONES else "haut"
     bulles = [x for x in (_bulle(b, heros, i, zone) for i, b in enumerate(c.get("bulles") or [])) if x]
+    lettrage = c.get("lettrage") or {}
+    if lettrage:
+        placements = lettrage.get("bulles", [])
+        if len(placements) != len(bulles):
+            raise ValueError(f"{cid} : {len(bulles)} bulles mais {len(placements)} positions")
+        for b, placement in zip(bulles, placements):
+            b["position"] = placement
+            b["queue"] = placement.get("queue", b["queue"])
     pos_cart = _slug(c.get("cartouche_position") or "haut")
     defaut_ono = "bas-droite"
     if bulles and zone.startswith("bas"):
@@ -253,7 +263,7 @@ def _case(c: dict, k: int, heros: dict, illustrations: dict, sortie: Path, base:
             "src": _resoudre_image(ill_id, illustrations, sortie, base),
             "cartouche": typo(c.get("cartouche")), "cartouche_position": pos_cart,
             "bulles": bulles, "zone": zone, "onomatopee": str(c.get("onomatopee") or "").strip(),
-            "onomatopee_position": pos_ono, "k": k}
+            "onomatopee_position": lettrage.get("bruit", pos_ono), "lettrage": lettrage, "k": k}
 
 
 def planches_depuis_blocs(chapter: dict) -> list[dict]:
@@ -333,10 +343,6 @@ def paginer(chapter: dict, heros: dict, sortie: Path, base: Path | None, pages_m
     _formats(couverture, "ouverture")
     for p in pages:
         _formats(p["cases"], p["gabarit"])
-        # Deux cases carrées peuvent partager une rangée si les répliques sont brèves.
-        p["duo"] = p["gabarit"] == "4-cases" and all(
-            sum(len(b["texte"]) for b in c["bulles"]) <= 40 for c in p["cases"]
-        )
     if strip_fin:
         _formats(strip_fin["cases"], "strip-fin")
     return {"couverture": couverture, "pages": pages, "strip_fin": strip_fin}
