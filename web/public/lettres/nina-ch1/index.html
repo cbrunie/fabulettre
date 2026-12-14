@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fabulettre · Nina · Le carnet secret de Mamie Rose</title>
 <style>
 /* Tokens Fabulettre — source : brand/DA.md (v1). Polices : Google Fonts, licence OFL. */
@@ -31,6 +32,7 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 body {
+  display: flow-root;
   /* --- variables de thème (valeurs par défaut = palette brand/DA.md) --- */
   --accent: var(--orange);          /* titres, ombres portées, numéros */
   --accent-2: var(--jaune);         /* accroche, pastilles, éclats */
@@ -50,7 +52,7 @@ body {
   --motif: none;                    /* url() : motif discret du bandeau de légende */
   /* --- géométrie commune --- */
   --marge: 9mm;
-  --gouttiere: 3.6mm;
+  --gouttiere: 2.8mm;
   --trait: 1.1mm;                   /* contour des cases */
   --taille-enfant: 20pt;            /* surchargées par le niveau dans le gabarit */
   --taille-recit: 13pt;
@@ -78,6 +80,9 @@ body {
   body { background: var(--blanc); }
   .page { margin: 0; box-shadow: none; break-after: page; }
   .page:last-child { break-after: auto; }
+  /* Éviter les milliers de points vectoriels de la trame à l'impression. */
+  .case .bulles { background: var(--blanc); }
+  .case .case-image { background: var(--cartouche-fond); }
 }
 
 .damier {
@@ -145,140 +150,120 @@ body {
 .legende > span { display: flex; align-items: center; gap: 2mm; background: var(--blanc); padding: 0 1mm; }
 .mini-cartouche { display: inline-block; width: 8mm; height: 4.5mm; background: var(--cartouche-fond); border: .5mm solid var(--encre); }
 
-/* ---------------- Grilles de cases (gabarits) ---------------- */
-.grille { display: grid; gap: var(--gouttiere); flex: 1 1 auto; min-height: 0; margin-top: 1.5mm; }
-.slot-a { grid-area: a; } .slot-b { grid-area: b; } .slot-c { grid-area: c; }
-.slot-d { grid-area: d; } .slot-e { grid-area: e; } .slot-f { grid-area: f; }
+/* Le récit et le dialogue occupent leurs propres cellules. Chaque rangée prend
+   au minimum la hauteur de son texte. L'image se cale dans l'espace disponible. */
+.grille {
+  flex: 1 1 0; min-height: 0; margin-top: 1.5mm;
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: var(--gouttiere);
+}
+.grille--strip-fin { flex: none; min-height: 60mm; grid-auto-rows: auto; }
+.case {
+  --image: 48%; --ratio: 1.7778;
+  display: grid; grid-template-columns: var(--image) minmax(0, 1fr);
+  border: var(--trait) solid var(--encre); background: var(--blanc); min-width: 0;
+}
+.case:nth-child(even) { grid-template-columns: minmax(0, 1fr) var(--image); }
+.case.o-carre { --image: 34%; --ratio: 1; }
+.case.o-portrait { --image: 34%; --ratio: .75; }
+.case[data-format="4:3"] { --ratio: 1.3333; }
+.case--choc { box-shadow: 1mm 1mm 0 var(--accent-2); }
+.grille--ouverture.n2 .case { --image: 66%; }
+.grille--ouverture.n2 .case:has(.bulle:nth-child(2)) { --image: 57%; }
+.grille--ouverture.n2 .case:has(.bulle:nth-child(3)) { --image: 51%; }
+.grille--ouverture.n3 .case:not(.slot-a) { --image: 41%; }
+.grille.n4:not(.grille--duo) .case.o-paysage { --image: 44%; }
+.grille.n4:not(.grille--duo) .case.o-paysage:has(.bulle:nth-child(2)) { --image: 37%; }
+.grille.n5 .case, .grille.n6 .case { --image: 30%; }
+.grille.n5 { gap: 2.4mm; }
+.grille.n5 .case--choc { --image: 35%; }
+.grille.n5 .case--choc:has(.bulle:nth-child(2)) { --image: 32%; }
+.grille.n5 .case:not(:has(.bulle)) { --image: 25%; min-height: 29mm; }
 
-.grille--ouverture.n1 { grid-template-areas: "a"; }
-.grille--ouverture.n2 { grid-template-areas: "a" "b"; grid-template-rows: 1.7fr 1fr; }
-.grille--ouverture.n3 { grid-template-areas: "a a" "b c"; grid-template-rows: 1.45fr 1fr; grid-template-columns: 1fr 1fr; }
-.grille--pleine-page { grid-template-areas: "a"; }
-.grille--2-cases { grid-template-areas: "a" "b"; grid-template-rows: 1fr 1fr; }
-.grille--3-cases { grid-template-areas: "a a" "b c"; grid-template-rows: 1fr 1.15fr; grid-template-columns: 1fr 1fr; }
-.grille--4-cases { grid-template-areas: "a a" "b c" "d d"; grid-template-rows: .85fr 1.2fr .85fr; grid-template-columns: 1fr 1fr; }
-.grille--5-cases-strip { grid-template-areas: "a b" "c c" "d e"; grid-template-rows: 1fr .85fr 1fr; grid-template-columns: 1fr 1fr; }
-.grille--6-cases { grid-template-areas: "a b" "c d" "e f"; grid-template-columns: 1fr 1fr; }
-.grille--choc.n2 { grid-template-areas: "a" "b"; grid-template-rows: .8fr 1.4fr; }
-.grille--choc.n3 { grid-template-areas: "a b" "c c"; grid-template-rows: 1fr 1.35fr; grid-template-columns: 1fr 1fr; }
-.grille--choc.n4 { grid-template-areas: "a b c" "d d d"; grid-template-rows: 1fr 1.5fr; grid-template-columns: 1fr 1fr 1fr; }
-.grille--choc.n5 { grid-template-areas: "a b" "c d" "e e"; grid-template-rows: .82fr .82fr 1.3fr; grid-template-columns: 1fr 1fr; }
-.grille--strip-fin { flex: 0 0 60mm; }
-.grille--strip-fin.n1 { grid-template-areas: "a"; }
-.grille--strip-fin.n2 { grid-template-areas: "a b"; grid-template-columns: 1fr 1fr; }
-.grille--strip-fin.n3 { grid-template-areas: "a b c"; grid-template-columns: 1fr 1fr 1fr; }
+/* Dans les grandes cases et les conversations à trois voix, le récit prend toute la largeur. */
+:is(.grille--ouverture.n2 .case, .case:has(.bulle:nth-child(3))) {
+  grid-template-rows: auto 1fr;
+}
+:is(.grille--ouverture.n2 .case, .case:has(.bulle:nth-child(3))) .case-texte { display: contents; }
+:is(.grille--ouverture.n2 .case, .case:has(.bulle:nth-child(3))) .cartouche { grid-area: 1 / 1 / 2 / -1; }
+.grille--ouverture.n2 .bulle { align-self: center; }
 
-/* ---------------- Case ---------------- */
-.case { position: relative; min-width: 0; min-height: 0; isolation: isolate; }
-.case-cadre { position: absolute; inset: 0; background: var(--encre); padding: var(--trait); }
-.case-image { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--fond-case-vide); }
-.case-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
-.case--vide .case-image {
-  background: radial-gradient(circle, rgba(4,7,10,.16) 24%, transparent 26%) 0 0 / 2.6mm 2.6mm, var(--fond-case-vide);
+/* Planches aux dialogues courts, avec deux cases côte à côte au centre. */
+.grille--duo { grid-template-columns: repeat(2, minmax(0,1fr)); grid-template-rows: 1fr 2fr 1fr; }
+.grille--duo .case.o-paysage { grid-column: span 2; --image: 54%; }
+.grille--duo .case.o-carre { grid-template-columns: 100%; grid-template-rows: auto 1fr auto; }
+.grille--duo .case.o-carre .case-texte { display: contents; }
+.grille--duo .case.o-carre .cartouche { grid-row: 1; }
+.grille--duo .case.o-carre .case-cadre { order: 0; border: 0; }
+.grille--duo .case.o-carre .bulles { border-top: .65mm solid; }
+
+/* Le cadre limite le recadrage des dessins quand une réplique occupe plusieurs lignes. */
+.case-cadre { position: relative; min-width: 0; border-right: .8mm solid var(--encre); }
+.case:nth-child(even) .case-cadre { order: 1; border-width: 0 0 0 .8mm; border-style: solid; }
+.case-image {
+  position: absolute; inset: 0; container-type: size;
+  background: radial-gradient(circle, #04070a30 18%, transparent 21%) 0 0 / 2mm 2mm, var(--cartouche-fond);
+}
+.case-image img {
+  position: absolute; inset: 0; margin: auto;
+  width: min(100%, calc(119cqh * var(--ratio))); height: min(100%, calc(119cqw / var(--ratio)));
+  object-fit: cover; object-position: 50% 42%;
 }
 .case-id { position: absolute; right: 2mm; bottom: 1.5mm; font-size: 7pt; color: rgba(4,7,10,.5); }
-
-/* Case du moment-choc : bords en diagonale, déborde de la grille, éclats derrière */
-.case--choc { margin: -1mm -5mm 0; }
-.case--choc .case-cadre,
-.case--choc .case-image { clip-path: polygon(0 8%, 100% 0, 100% 92%, 0 100%); }
-.case--choc .case-cadre { padding: calc(var(--trait) * 1.6); }
-.case--choc .case-texte { inset: 9% 4mm 9% 4mm; }
-.eclats {
-  position: absolute; inset: -9mm -2mm; z-index: -1;
-  background: repeating-conic-gradient(from 3deg at 50% 50%, var(--accent-2) 0 5deg, transparent 5deg 13deg);
-  -webkit-mask: radial-gradient(closest-side, transparent 55%, #000 56%, #000 92%, transparent 100%);
-          mask: radial-gradient(closest-side, transparent 55%, #000 56%, #000 92%, transparent 100%);
-}
-
-/* ---------------- Texte posé sur l'image ---------------- */
-.case-texte {
-  position: absolute; inset: var(--trait); display: flex; flex-direction: column; z-index: 2;
-}
+.case-texte { min-width: 0; display: flex; flex-direction: column; }
 .cartouche {
-  margin: 0; align-self: flex-start; max-width: 100%;
-  background: var(--cartouche-fond); color: var(--cartouche-encre);
-  background-size: cover; background-position: center;
-  font-family: var(--font-recit); font-size: calc(var(--taille-recit) * var(--reduc, 1)); line-height: 1.28;
-  padding: 1.5mm 3mm 1.7mm;
+  margin: 0; background: var(--cartouche-fond); color: var(--cartouche-encre);
+  font-family: var(--font-recit); font-size: var(--taille-recit); line-height: 1.18;
+  padding: 1.4mm 2.4mm; overflow-wrap: anywhere;
 }
-.cartouche--haut { border-right: .8mm solid var(--encre); border-bottom: .8mm solid var(--encre); }
-.cartouche--bas { margin-top: auto; align-self: flex-end; border-left: .8mm solid var(--encre); border-top: .8mm solid var(--encre); }
+.cartouche--haut { border-bottom: .65mm solid var(--encre); }
+.cartouche--bas { border-top: .65mm solid var(--encre); }
+.cartouche:only-child { flex: 1; display: grid; align-content: center; border: 0; }
 .bulles {
-  flex: 1 1 auto; display: flex; flex-direction: column; justify-content: flex-start;
-  gap: 5mm; padding: 5mm 3mm 8mm;
+  flex: 1; display: flex; flex-direction: column; justify-content: center;
+  background: radial-gradient(circle, #04070a23 19%, transparent 21%) 0 0 / 2mm 2mm, #fffefa;
+  gap: 2.9mm; padding: 3.2mm 3.5mm 1.6mm;
 }
-.zone-bas .bulles, .zone-bas-gauche .bulles, .zone-bas-droite .bulles { justify-content: flex-end; padding: 8mm 3mm 3mm; }
-.zone-gauche .bulles, .zone-droite .bulles { justify-content: center; }
-.zone-gauche .bulle, .zone-haut-gauche .bulle, .zone-bas-gauche .bulle { align-self: flex-start; max-width: 62%; }
-.zone-droite .bulle, .zone-haut-droite .bulle, .zone-bas-droite .bulle { align-self: flex-end; max-width: 62%; }
-
-/* ---------------- Bulles ---------------- */
 .bulle {
-  --bb: .75mm;
-  position: relative; max-width: 84%; width: fit-content;
-  background: var(--blanc); border: var(--bb) solid var(--encre); border-radius: 1.6em;
-  padding: 1.6mm 4.2mm 1.9mm; text-align: center;
-  font-family: var(--font-enfant); line-height: 1.12; color: var(--encre);
-  font-size: calc(max(calc(var(--taille-recit) + 2pt), calc(var(--taille-enfant) * .68)) * var(--reduc, 1));
+  --bb: .6mm; position: relative; max-width: 100%; width: fit-content;
+  background: var(--blanc); border: var(--bb) solid var(--encre); border-radius: 4.5mm;
+  padding: 1.1mm 2mm; text-align: center;
+  font-family: var(--font-enfant); line-height: 1.1; color: var(--encre);
+  font-size: calc(var(--taille-recit) + 2pt); text-wrap: balance; overflow-wrap: anywhere;
 }
-.bulle.cote-gauche { align-self: flex-start; margin-left: 2mm; }
-.bulle.cote-droite { align-self: flex-end; margin-right: 2mm; }
-.bulle--heros, .bulle--co { --bb: 1.4mm; font-size: var(--taille-enfant); font-weight: 700; }
+.bulle.cote-gauche { align-self: flex-start; }
+.bulle.cote-droite { align-self: flex-end; }
+.bulle--heros, .bulle--co { --bb: 1mm; font-size: var(--taille-enfant); font-weight: 700; }
 .repere {
-  position: absolute; top: 0; left: 4mm; transform: translateY(-62%);
+  position: absolute; top: 0; left: 3mm; transform: translateY(-70%);
   font-family: var(--font-titre); font-weight: 900; font-stretch: 112%; font-size: 7.5pt; line-height: 1;
   text-transform: uppercase; letter-spacing: .03em; white-space: nowrap;
   background: var(--encre); color: var(--blanc); border: .45mm solid var(--encre);
-  border-radius: 1.2mm; padding: .7mm 1.8mm .6mm;
+  border-radius: 1.2mm; padding: .5mm 1.6mm;
 }
-.cote-droite > .repere { left: auto; right: 4mm; }
-/* queue vers le haut : le repère passe du côté opposé à la queue pour rester lisible */
-.q-haut-gauche > .repere { left: auto; right: 4mm; }
-.q-haut-droite > .repere { right: auto; left: 4mm; }
+.cote-droite > .repere { left: auto; right: 3mm; }
 .bulle--co > .repere, .repere--co { background: var(--blanc); color: var(--encre); }
 .repere--leg { position: static; transform: none; font-size: 8pt; }
-
-.queue { position: absolute; width: 6.5mm; height: 7.5mm; overflow: visible; }
-.queue .plein, .queue .rond { fill: var(--blanc); }
-.queue .trait, .queue .rond { fill-opacity: 1; stroke: var(--encre); stroke-width: var(--bb); stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.queue .trait { fill: none; }
-.queue--bas-gauche  { top: calc(100% - .4mm); left: 24%; }
-.queue--bas-droite  { top: calc(100% - .4mm); right: 24%; transform: scaleX(-1); }
-.queue--haut-gauche { bottom: calc(100% - .4mm); left: 24%; transform: scaleY(-1); }
-.queue--haut-droite { bottom: calc(100% - .4mm); right: 24%; transform: scale(-1, -1); }
-
-.bulle--pensee { border-radius: 50%; padding: 3mm 6mm; }
-.bulle--pensee .queue { width: 6mm; height: 9mm; top: calc(100% + .6mm); }
-.bulle--pensee .queue .rond { stroke-width: .6mm; }
+.bulle--pensee { border-radius: 8mm; }
 .bulle--chuchote { border-style: dashed; font-style: italic; }
-.bulle--chuchote .queue .trait { stroke-dasharray: 3 2.5; }
-
-.bulle--cri { background: none; border: 0; padding: 0; border-radius: 0; width: max-content; max-width: 94%; }
-.cri-bord { display: block; background: var(--encre); clip-path: var(--cri-forme); padding: 1.3mm; }
-.bulle--heros .cri-bord, .bulle--co .cri-bord { padding: 1.8mm; }
-.cri-fond { display: block; background: var(--blanc); clip-path: var(--cri-forme); padding: 6.5mm 12mm; }
-.bulle--cri .texte { display: block; text-transform: uppercase; }
-.bulle--cri .queue { display: none; }
-.bulle--cri > .repere { top: 1.5mm; z-index: 1; }
-
-/* ---------------- Onomatopées ---------------- */
-.onomatopee {
-  position: absolute; z-index: 5; white-space: nowrap;
-  font-family: var(--font-onomatopee); font-size: 30pt; line-height: 1; letter-spacing: .02em;
-  color: var(--onomatopee); -webkit-text-stroke: 1.1mm var(--encre); paint-order: stroke fill;
-  text-shadow: 1.1mm 1.1mm 0 var(--onomatopee-ombre);
-  transform: rotate(-9deg);
+.bulle--cri { border-radius: 1.8mm; box-shadow: 1mm 1mm 0 var(--accent-2); font-weight: 700; }
+.bulle--parole.avec-queue::after, .bulle--chuchote.avec-queue::after {
+  content: ""; position: absolute; top: 50%; left: 0;
+  width: 3mm; height: 3mm; background: var(--blanc);
+  border-left: var(--bb) solid; border-bottom: var(--bb) solid;
+  transform: translate(-55%,-50%) rotate(35deg);
 }
-.ono-long { font-size: 22pt; }
-.ono-bas-droite  { right: 2mm; bottom: 3mm; }
-.ono-bas-gauche  { left: 2mm; bottom: 3mm; transform: rotate(8deg); }
-.ono-haut-droite { right: 2mm; top: 4mm; transform: rotate(8deg); }
-.ono-haut-gauche { left: 2mm; top: 4mm; }
-.ono-milieu-droite { right: 2mm; top: 42%; transform: rotate(8deg); }
-.ono-milieu-gauche { left: 2mm; top: 42%; }
-.case--choc .ono-bas-droite { right: 7mm; bottom: 8%; }
-.ono-centre      { left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-9deg); }
+.case:nth-child(even) .avec-queue::after { left: 100%; transform: translate(-45%,-50%) rotate(-145deg); }
+.grille--duo .case.o-carre .bulle::after { display: none; }
+
+.onomatopee {
+  position: absolute; right: 3%; bottom: 5%; max-width: 94%; transform: rotate(-5deg);
+  font-family: var(--font-onomatopee); font-size: 19pt; line-height: 1; letter-spacing: .02em;
+  color: var(--onomatopee); -webkit-text-stroke: .85mm var(--encre); paint-order: stroke fill;
+  text-shadow: .9mm .9mm 0 var(--onomatopee-ombre); overflow-wrap: anywhere; text-align: right;
+}
+.ono-long { font-size: 16pt; }
+.ono-haut-droite, .ono-haut-gauche { top: 5%; bottom: auto; }
+.ono-bas-gauche, .ono-haut-gauche { left: 3%; right: auto; }
 
 /* ---------------- Dernière page : choix, avis, énigme ---------------- */
 .jeu-titre { display: flex; align-items: center; gap: 3mm; margin: 3mm 0 0; }
@@ -306,8 +291,8 @@ body {
 .case-a-cocher.petite { width: 8mm; height: 8mm; border-width: .8mm; }
 
 .jeu-bas {
-  flex: 1 1 auto; min-height: 0; display: grid; gap: 6mm 6mm; margin: 6mm 0 0;
-  grid-template-columns: 62mm minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: stretch;
+  flex: 1 1 auto; min-height: 0; display: grid; gap: 5mm; margin: 6mm 0 0;
+  grid-template-columns: 57mm minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: stretch;
 }
 .avec-strip .jeu-bas { grid-template-rows: 1fr; }
 .case-dessin {
@@ -325,33 +310,71 @@ body {
 .avis-choix svg { width: 11mm; height: 11mm; }
 .avis-choix .label { font-family: var(--font-enfant); font-weight: 700; font-size: 13pt; }
 .enigme {
-  position: relative; border: var(--trait) solid var(--encre); padding: 9mm 7mm 5mm 16mm; min-height: 62mm; min-width: 0; overflow: hidden;
+  position: relative; border: var(--trait) solid var(--encre); padding: 19mm 13mm 14mm; min-height: 62mm; min-width: 0;
   background: var(--decor-enigme) center / 100% 100% no-repeat, var(--fond-enigme);
   display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 2mm;
 }
-.badge-enigme { position: absolute; top: -5mm; left: -5mm; width: 27mm; height: 27mm; z-index: 2; }
+.badge-enigme { position: absolute; top: -4mm; left: -2mm; width: 21mm; height: 21mm; z-index: 2; }
 .badge-enigme svg { width: 100%; height: 100%; overflow: visible; }
 .badge-enigme .ombre { fill: var(--encre); }
 .badge-enigme .fond { fill: var(--accent-3); stroke: var(--encre); stroke-width: 5; stroke-linejoin: round; }
 .badge-enigme span {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transform: rotate(-12deg);
-  font-family: var(--font-onomatopee); font-size: 10.5pt; color: var(--blanc); -webkit-text-stroke: .6mm var(--encre); paint-order: stroke fill;
+  font-family: var(--font-onomatopee); font-size: 9pt; color: var(--blanc); -webkit-text-stroke: .6mm var(--encre); paint-order: stroke fill;
 }
-.enigme-consigne { margin: 0; font-size: 12pt; line-height: 1.3; max-width: 110mm; }
-.enigme-contenu { margin: 1mm 0; font-family: var(--font-onomatopee); font-size: 18pt; letter-spacing: .15em; white-space: pre-line; line-height: 1.25; }
-.reponse-enigme { display: flex; flex-wrap: wrap; justify-content: center; gap: 3mm; }
-.reponse-enigme span { width: 11mm; height: 13mm; border: .8mm solid var(--encre); border-radius: 1.5mm; background: var(--blanc); }
+.enigme-consigne { margin: 0; font-size: 11pt; line-height: 1.24; max-width: 110mm; }
+.enigme-contenu { margin: 1mm 0; font-family: var(--font-onomatopee); font-size: 13pt; letter-spacing: .02em; white-space: pre-line; line-height: 1.21; text-wrap: balance; }
+.acrostiche { text-align: left; }
+.reponse-enigme { display: flex; flex-wrap: wrap; justify-content: center; gap: 2mm; }
+.reponse-enigme span { width: 9mm; height: 10mm; border: .8mm solid var(--encre); border-radius: 1.5mm; background: var(--blanc); }
 .retour { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 5mm; margin-top: 4mm; font-size: 10pt; }
 .code { flex: 0 0 auto; font-family: var(--font-titre); font-weight: 900; font-stretch: 125%; font-size: 12pt; border: .7mm solid var(--encre); border-radius: 99px; padding: 1mm 4mm; background: var(--blanc); box-shadow: 1mm 1mm 0 var(--accent-3); }
 .avec-strip .options { gap: 2.4mm; }
 .avec-strip .option { min-height: 16mm; padding: 1.5mm 3mm; }
 .avec-strip .jeu-titre { margin-top: 3.5mm; }
 
-/* Case trop pleine (ajustée par le petit script de la lettre) : on resserre les bulles et on réduit
-   un peu le cartouche et les bulles d'adulte. Les bulles de l'enfant gardent la taille du niveau. */
-.case.serre .bulles { gap: 3.2mm; padding: 3.5mm 1.5mm 5.5mm; }
-.case.serre .bulle { max-width: 96%; padding-left: 3mm; padding-right: 3mm; }
-.case.serre .cri-fond { padding: 5mm 9mm; }
+/* Sur petit écran, dérouler les cases à taille de lecture. L'impression reste en A4. */
+@media screen and (max-width: 793px) {
+  body { --marge: clamp(21px, 6.5vw, 26px); -webkit-text-size-adjust: 100%; }
+  .page { width: 100%; height: auto; margin: 0 auto 16px; }
+  .page:last-child { margin-bottom: 0; }
+  .entete { font-size: 10pt; }
+  .pastille-num { padding: .8mm 2mm; font-size: 8pt; }
+  .decor-entete { margin-inline: 2mm; }
+  .une { gap: 1mm; }
+  .surtitre { font-size: 11pt; }
+  .nom-heros { display: block; font-size: 23pt; margin: 1mm 0; }
+  .titre-chapitre { font-size: clamp(19px, 6vw, 35px); line-height: 1.08; text-shadow: 2px 2px 0 var(--accent-2); overflow-wrap: anywhere; }
+  .badge-num { flex-basis: 18vw; height: 18vw; max-width: 94px; max-height: 94px; }
+  .badge-txt { font-size: 17pt; }
+  .badge-txt small { font-size: 5pt; }
+  .accroche { margin: 4mm 0; max-width: 98%; }
+  .accroche span { font-size: 12pt; padding: 2mm 3mm; }
+  .legende, .legende > span, .retour { flex-wrap: wrap; gap: 2mm; }
+  .legende { font-size: 10pt; }
+  .page .grille { display: flex; flex-direction: column; flex: none; gap: 5mm; }
+  .page .grille .case { display: flex; flex-direction: column; }
+  .page .grille .case .case-texte { display: contents; }
+  .page .grille .case .case-cadre { order: 0; border: 0; }
+  .case-image { position: relative; container-type: normal; }
+  .case-image img { position: static; display: block; width: 100%; height: auto; }
+  .case--vide .case-image { min-height: 40mm; }
+  .case .cartouche--haut { order: -1; }
+  .case .bulles { border-top: .65mm solid; padding-block: 5mm 3mm; gap: 4mm; }
+  .case .bulle { font-size: 13pt; padding: 2.2mm 3mm; }
+  .case .bulle--heros, .case .bulle--co { font-size: clamp(19px, 6vw, var(--taille-enfant)); }
+  .case .bulle::after { display: none; }
+  .jeu-titre h2 { font-size: 16pt; }
+  .page .option { grid-template-columns: 8mm minmax(0, 1fr) 8mm; gap: 2mm; padding-inline: 1.5mm; }
+  .opt-num, .option .case-a-cocher { width: 8mm; height: 8mm; font-size: 12pt; }
+  .opt-texte { font-size: 14pt; overflow-wrap: anywhere; }
+  .jeu-bas { display: flex; flex-direction: column; gap: 7mm; }
+  .page .jeu-bas .enigme { padding: 18mm 3mm 4mm; background: var(--cartouche-fond); border: .8mm solid; }
+  .badge-enigme { top: -5mm; left: 50%; transform: translateX(-50%); }
+  .enigme-consigne, .enigme-contenu { padding: 0; font-size: 11.5pt; overflow-wrap: anywhere; max-width: 100%; }
+  .reponse-enigme { gap: 1mm; }
+  .reponse-enigme span { width: min(8vw, 9mm); height: min(10vw, 11mm); }
+}
 
 /* Thème « aventure » : carte au trésor, boussole, piste en pointillés. Propriétaire : creative-director. Licence MIT.
    Thème par défaut quand l'univers du héros n'a pas de dossier. */
@@ -376,11 +399,15 @@ body {
 /* cartouche : étiquette de carton kraft légèrement penchée */
 .theme-aventure .cartouche { border-radius: 0 0 2.5mm 0; }
 .theme-aventure .cartouche--bas { border-radius: 2.5mm 0 0 0; }
-.theme-aventure .enigme { border: 0; background-color: transparent; padding: 12mm 12mm 9mm 18mm; }
+.theme-aventure .enigme {
+  border: 0;
+  background: linear-gradient(#FBEFC6, #FBEFC6) center / 82% 78% no-repeat,
+              var(--decor-enigme) center / 100% 100% no-repeat;
+}
 
 </style>
 </head>
-<body class="theme-aventure" style="--taille-enfant: 16.0pt; --taille-recit: 12.0pt; --cri-forme: polygon(50.0% 3.0%, 57.1% 9.6%, 67.1% 3.0%, 70.5% 14.5%, 80.2% 14.0%, 81.4% 23.6%, 93.3% 25.0%, 88.5% 36.0%, 96.3% 41.8%, 91.0% 50.0%, 99.2% 58.7%, 88.5% 64.0%, 90.7% 73.5%, 81.4% 76.4%, 82.1% 88.3%, 70.5% 85.5%, 66.1% 94.2%, 57.1% 90.4%, 50.0% 100.0%, 42.9% 90.4%, 33.9% 94.2%, 29.5% 85.5%, 17.9% 88.3%, 18.6% 76.4%, 9.3% 73.5%, 11.5% 64.0%, 0.8% 58.7%, 9.0% 50.0%, 3.7% 41.8%, 11.5% 36.0%, 6.7% 25.0%, 18.6% 23.6%, 19.8% 14.0%, 29.5% 14.5%, 32.9% 3.0%, 42.9% 9.6%)">
+<body class="theme-aventure" style="--taille-enfant: 16.0pt; --taille-recit: 12.0pt">
 
 <section class="page page-une">
   <div class="damier"></div>
@@ -404,9 +431,20 @@ body {
   </div>
   <p class="accroche"><span>Sous la serre de Mamie, quelqu’un siffle sa chanson…</span></p>
   <div class="grille grille--ouverture n3"><div class="case slot-a o-paysage" data-id="c1" data-format="16:9">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c1.webp" alt="Le grenier de Mamie Rose, sous un toit en pente avec une petite fenêtre ronde où coule la pluie. Des malles, des cartes roulées, un globe, une vieille lampe. Au centre, Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, grimpe sur une échelle en bois appuyée contre une haute étagère, un bras tendu vers une malle en cuir posée tout en haut, bouche ouverte, un pied en avant. En bas de l&#39;échelle, à droite, Malo, tout petit, cheveux roux en brosse, salopette verte, tient l&#39;échelle d&#39;une main et serre son doudou lapin bleu de l&#39;autre, l&#39;air inquiet.">  </div></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Il pleut depuis le matin chez Mamie Rose. Nina s’ennuie à mourir. Alors elle monte au grenier, là où Mamie range ses souvenirs de voyage. Pour Nina, un grenier, ce n’est pas un grenier. C’est une expédition.</p>    <div class="bulles"><div class="bulle bulle--cri bulle--heros cote-gauche q-bas-gauche"><span class="repere">★ Nina</span>  <span class="cri-bord"><span class="cri-fond"><span class="texte">Malo, tiens bien l’échelle, je vois une malle tout en haut !</span></span></span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div><div class="bulle bulle--parole bulle--co cote-droite q-bas-droite"><span class="repere">★ Malo</span>  <span class="texte">Tiens bien !</span><svg class="queue queue--bas-droite" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>    </div>  </div><span class="onomatopee ono-bas-droite">CRIIIC</span></div><div class="case slot-b o-paysage" data-id="c2" data-format="4:3">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c2.webp" alt="Gros plan sur une malle en cuir ouverte, posée sur le plancher du grenier. Dedans, au milieu de vieux foulards, un carnet épais à couverture de cuir vert, fermé par une ficelle, avec une rose dessinée sur la couverture. Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, penchée au-dessus de la malle, yeux écarquillés, tient le carnet à deux mains. Derrière son épaule, Malo, cheveux roux en brosse, salopette verte, doudou lapin bleu contre la joue, regarde aussi.">  </div></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">La malle s’ouvre dans un nuage de poussière. Sous les foulards, un carnet de cuir vert, avec une rose dessinée dessus. Nina le reconnaît tout de suite.</p>    <div class="bulles"><div class="bulle bulle--parole bulle--heros cote-gauche q-bas-gauche"><span class="repere">★ Nina</span>  <span class="texte">Le carnet secret de Mamie ! Celui qu’elle ne montre jamais à personne !</span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>    </div>  </div></div><div class="case slot-c o-paysage" data-id="c3" data-format="4:3">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c3.webp" alt="Dans le grenier, Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, assise en tailleur sur le plancher, le carnet de cuir vert ouvert sur les genoux, montre du doigt une grande feuille pliée que Malo vient d&#39;attraper au vol. Malo, cheveux roux en brosse, salopette verte, doudou lapin bleu coincé sous le bras, tient la feuille dépliée : une carte dessinée à la main, sans aucune écriture, qui montre une maison, un jardin, une serre en verre et une grosse croix rouge sur la serre.">  </div></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Une feuille glisse du carnet. Malo l’attrape au vol. C’est une carte, dessinée à la main. On y voit une maison, un jardin, une serre… et une grosse croix rouge.</p>    <div class="bulles"><div class="bulle bulle--parole bulle--co cote-gauche q-bas-gauche"><span class="repere">★ Malo</span>  <span class="texte">Une carte !</span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div><div class="bulle bulle--parole bulle--heros cote-droite q-bas-droite"><span class="repere">★ Nina</span>  <span class="texte">Une vraie carte au trésor ! Et regarde, Malo : c’est le jardin de Mamie !</span><svg class="queue queue--bas-droite" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>    </div>  </div><span class="onomatopee ono-bas-droite">FFFT</span></div>  </div>
+  <div class="case-cadre"><div class="case-image">    <img src="ill-c1.webp" alt="Le grenier de Mamie Rose, sous un toit en pente avec une petite fenêtre ronde où coule la pluie. Des malles, des cartes roulées, un globe, une vieille lampe. Au centre, Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, grimpe sur une échelle en bois appuyée contre une haute étagère, un bras tendu vers une malle en cuir posée tout en haut, bouche ouverte, un pied en avant. En bas de l&#39;échelle, à droite, Malo, tout petit, cheveux roux en brosse, salopette verte, tient l&#39;échelle d&#39;une main et serre son doudou lapin bleu de l&#39;autre, l&#39;air inquiet."><span class="onomatopee ono-bas-droite">CRIIIC</span>  </div></div>
+  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Il pleut depuis le matin chez Mamie Rose. Nina s’ennuie à mourir. Alors elle monte au grenier, là où Mamie range ses souvenirs de voyage. Pour Nina, un grenier, ce n’est pas un grenier. C’est une expédition.</p><div class="bulles"><div class="bulle bulle--cri bulle--heros cote-gauche avec-queue"><span class="repere">★ Nina</span>  <span class="texte">Malo, tiens bien l’échelle, je vois une malle tout en haut !</span>
+</div><div class="bulle bulle--parole bulle--co cote-droite avec-queue"><span class="repere">★ Malo</span>  <span class="texte">Tiens bien !</span>
+</div>    </div>  </div>
+</div><div class="case slot-b o-paysage" data-id="c2" data-format="4:3">
+  <div class="case-cadre"><div class="case-image">    <img src="ill-c2.webp" alt="Gros plan sur une malle en cuir ouverte, posée sur le plancher du grenier. Dedans, au milieu de vieux foulards, un carnet épais à couverture de cuir vert, fermé par une ficelle, avec une rose dessinée sur la couverture. Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, penchée au-dessus de la malle, yeux écarquillés, tient le carnet à deux mains. Derrière son épaule, Malo, cheveux roux en brosse, salopette verte, doudou lapin bleu contre la joue, regarde aussi.">  </div></div>
+  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">La malle s’ouvre dans un nuage de poussière. Sous les foulards, un carnet de cuir vert, avec une rose dessinée dessus. Nina le reconnaît tout de suite.</p><div class="bulles"><div class="bulle bulle--parole bulle--heros cote-gauche avec-queue"><span class="repere">★ Nina</span>  <span class="texte">Le carnet secret de Mamie ! Celui qu’elle ne montre jamais à personne !</span>
+</div>    </div>  </div>
+</div><div class="case slot-c o-paysage" data-id="c3" data-format="4:3">
+  <div class="case-cadre"><div class="case-image">    <img src="ill-c3.webp" alt="Dans le grenier, Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, assise en tailleur sur le plancher, le carnet de cuir vert ouvert sur les genoux, montre du doigt une grande feuille pliée que Malo vient d&#39;attraper au vol. Malo, cheveux roux en brosse, salopette verte, doudou lapin bleu coincé sous le bras, tient la feuille dépliée : une carte dessinée à la main, sans aucune écriture, qui montre une maison, un jardin, une serre en verre et une grosse croix rouge sur la serre."><span class="onomatopee ono-bas-droite">FFFT</span>  </div></div>
+  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Une feuille glisse du carnet. Malo l’attrape au vol. C’est une carte, dessinée à la main. On y voit une maison, un jardin, une serre… et une grosse croix rouge.</p><div class="bulles"><div class="bulle bulle--parole bulle--co cote-gauche avec-queue"><span class="repere">★ Malo</span>  <span class="texte">Une carte !</span>
+</div><div class="bulle bulle--parole bulle--heros cote-droite avec-queue"><span class="repere">★ Nina</span>  <span class="texte">Une vraie carte au trésor ! Et regarde, Malo : c’est le jardin de Mamie !</span>
+</div>    </div>  </div>
+</div>  </div>
   <div class="legende">
     <span class="leg-parent"><span class="mini-cartouche"></span>Le parent lit les cadres du récit.</span>
     <span class="leg-enfant">Toi, tu lis les bulles marquées <span class="repere repere--leg">★ Nina</span> <span class="repere repere--leg repere--co">★ Malo</span></span>
@@ -423,10 +461,28 @@ body {
   <span class="pastille-num">Lettre 1 / 12</span>
 </header>
   <div class="grille grille--4-cases n4"><div class="case slot-a o-paysage" data-id="c4" data-format="21:9">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c4.webp" alt="Le grenier. Dans l&#39;ouverture de l&#39;escalier, à gauche, apparaît Mamie Rose : grand-mère ronde, cheveux blancs en chignon avec une fleur rose, gilet rose, grandes lunettes rondes vertes, bâton de marche à la main, un sourcil levé et un petit sourire. À droite, Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, cache le carnet de cuir vert derrière son dos avec un sourire trop grand. À côté d&#39;elle, Malo, cheveux roux en brosse, salopette verte, cache la carte derrière son doudou lapin bleu.">  </div></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Toc, toc, toc. Le bâton de marche de Mamie Rose monte l’escalier. Vite, Nina cache le carnet dans son dos. Malo cache la carte derrière son lapin.</p>    <div class="bulles"><div class="bulle bulle--parole bulle--adulte cote-gauche q-bas-gauche">  <span class="texte">Tiens, tiens… Mes petits explorateurs ont trouvé quelque chose ?</span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div><div class="bulle bulle--parole bulle--heros cote-droite q-bas-droite"><span class="repere">★ Nina</span>  <span class="texte">Nous ? Rien du tout, Mamie ! On range le grenier, c’est tout !</span><svg class="queue queue--bas-droite" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div><div class="bulle bulle--parole bulle--co cote-gauche q-bas-gauche"><span class="repere">★ Malo</span>  <span class="texte">On range !</span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>    </div>  </div><span class="onomatopee ono-bas-droite">TOC TOC</span></div><div class="case slot-b o-carre" data-id="c5" data-format="1:1">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c5.webp" alt="Le grenier. Mamie Rose, grand-mère ronde, cheveux blancs en chignon avec une fleur rose, gilet rose, grandes lunettes rondes vertes, fait un clin d&#39;œil et pointe son bâton de marche vers la petite fenêtre ronde ; par la fenêtre, on voit sous la pluie une serre en verre au fond du jardin. Au premier plan, Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, de trois quarts, bouche bée, regarde la fenêtre.">  </div></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Mamie Rose ne gronde pas. Elle ne pose aucune question. Elle fait juste un clin d’œil, puis elle redescend en chantonnant une drôle de chanson, toujours la même.</p>    <div class="bulles"><div class="bulle bulle--parole bulle--adulte cote-gauche q-bas-gauche">  <span class="texte">Une exploratrice ne demande pas la route. Mais le grand cactus a très bonne mémoire…</span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div><div class="bulle bulle--parole bulle--heros cote-droite q-bas-droite"><span class="repere">★ Nina</span>  <span class="texte">Tu as entendu, Malo ? Le grand cactus ! Elle nous aide sans le dire !</span><svg class="queue queue--bas-droite" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>    </div>  </div></div><div class="case slot-c o-carre" data-id="c6" data-format="1:1">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c6.webp" alt="Le jardin de Mamie Rose sous la pluie, herbe mouillée, flaques. Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, court vers une serre en verre au fond du jardin, un bras levé vers l&#39;avant, brodequins rouges qui éclaboussent une flaque. Derrière elle, Malo, cheveux roux en brosse, salopette verte, court aussi en tenant son doudou lapin bleu au-dessus de sa tête comme un parapluie.">  </div></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Nina enfile ses brodequins rouges. Elle accroche sa loupe à son cou. Elle n’oublie pas son énorme sac à dos. Une exploratrice part toujours équipée, même pour traverser le jardin.</p>    <div class="bulles"><div class="bulle bulle--cri bulle--heros cote-gauche q-bas-gauche"><span class="repere">★ Nina</span>  <span class="cri-bord"><span class="cri-fond"><span class="texte">En avant pour la serre ! Expédition numéro un !</span></span></span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div><div class="bulle bulle--cri bulle--co cote-droite q-bas-droite"><span class="repere">★ Malo</span>  <span class="cri-bord"><span class="cri-fond"><span class="texte">Numéro un !</span></span></span><svg class="queue queue--bas-droite" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>    </div>  </div><span class="onomatopee ono-bas-droite ono-long">PLIC PLOC</span></div><div class="case slot-d o-paysage" data-id="c7" data-format="21:9">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c7.webp" alt="L&#39;intérieur de la serre de Mamie Rose : plantes vertes, fougères, pots de fleurs, gouttes de pluie sur les vitres. Au centre, un grand cactus dans un gros pot en terre. Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, à genoux devant le pot, regarde à travers sa loupe un petit caillou bleu brillant à moitié enfoncé dans la terre du pot. Derrière elle, Malo, cheveux roux en brosse, salopette verte, doudou lapin bleu dans les bras, se tient loin des piquants du cactus.">  </div></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Dans la serre, ça sent la terre mouillée. Sur la carte, la croix rouge tombe pile sur le pot du grand cactus. Et dans la terre du pot, quelque chose brille.</p>    <div class="bulles"><div class="bulle bulle--parole bulle--heros cote-gauche q-bas-gauche"><span class="repere">★ Nina</span>  <span class="texte">Un caillou bleu qui brille… Il manquait juste celui-là à ma collection !</span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div><div class="bulle bulle--parole bulle--co cote-droite q-bas-droite"><span class="repere">★ Malo</span>  <span class="texte">Ça pique ?</span><svg class="queue queue--bas-droite" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div><div class="bulle bulle--parole bulle--heros cote-gauche q-bas-gauche"><span class="repere">★ Nina</span>  <span class="texte">Non, Malo, les cailloux ne piquent pas. Les cactus, oui !</span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>    </div>  </div></div>  </div>
+  <div class="case-cadre"><div class="case-image">    <img src="ill-c4.webp" alt="Le grenier. Dans l&#39;ouverture de l&#39;escalier, à gauche, apparaît Mamie Rose : grand-mère ronde, cheveux blancs en chignon avec une fleur rose, gilet rose, grandes lunettes rondes vertes, bâton de marche à la main, un sourcil levé et un petit sourire. À droite, Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, cache le carnet de cuir vert derrière son dos avec un sourire trop grand. À côté d&#39;elle, Malo, cheveux roux en brosse, salopette verte, cache la carte derrière son doudou lapin bleu."><span class="onomatopee ono-bas-droite">TOC TOC</span>  </div></div>
+  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Toc, toc, toc. Le bâton de marche de Mamie Rose monte l’escalier. Vite, Nina cache le carnet dans son dos. Malo cache la carte derrière son lapin.</p><div class="bulles"><div class="bulle bulle--parole bulle--adulte cote-gauche avec-queue">  <span class="texte">Tiens, tiens… Mes petits explorateurs ont trouvé quelque chose ?</span>
+</div><div class="bulle bulle--parole bulle--heros cote-droite avec-queue"><span class="repere">★ Nina</span>  <span class="texte">Nous ? Rien du tout, Mamie ! On range le grenier, c’est tout !</span>
+</div><div class="bulle bulle--parole bulle--co cote-gauche avec-queue"><span class="repere">★ Malo</span>  <span class="texte">On range !</span>
+</div>    </div>  </div>
+</div><div class="case slot-b o-carre" data-id="c5" data-format="1:1">
+  <div class="case-cadre"><div class="case-image">    <img src="ill-c5.webp" alt="Le grenier. Mamie Rose, grand-mère ronde, cheveux blancs en chignon avec une fleur rose, gilet rose, grandes lunettes rondes vertes, fait un clin d&#39;œil et pointe son bâton de marche vers la petite fenêtre ronde ; par la fenêtre, on voit sous la pluie une serre en verre au fond du jardin. Au premier plan, Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, de trois quarts, bouche bée, regarde la fenêtre.">  </div></div>
+  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Mamie Rose ne gronde pas. Elle ne pose aucune question. Elle fait juste un clin d’œil, puis elle redescend en chantonnant une drôle de chanson, toujours la même.</p><div class="bulles"><div class="bulle bulle--parole bulle--adulte cote-gauche avec-queue">  <span class="texte">Une exploratrice ne demande pas la route. Mais le grand cactus a très bonne mémoire…</span>
+</div><div class="bulle bulle--parole bulle--heros cote-droite avec-queue"><span class="repere">★ Nina</span>  <span class="texte">Tu as entendu, Malo ? Le grand cactus ! Elle nous aide sans le dire !</span>
+</div>    </div>  </div>
+</div><div class="case slot-c o-carre" data-id="c6" data-format="1:1">
+  <div class="case-cadre"><div class="case-image">    <img src="ill-c6.webp" alt="Le jardin de Mamie Rose sous la pluie, herbe mouillée, flaques. Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, court vers une serre en verre au fond du jardin, un bras levé vers l&#39;avant, brodequins rouges qui éclaboussent une flaque. Derrière elle, Malo, cheveux roux en brosse, salopette verte, court aussi en tenant son doudou lapin bleu au-dessus de sa tête comme un parapluie."><span class="onomatopee ono-bas-droite ono-long">PLIC PLOC</span>  </div></div>
+  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Nina enfile ses brodequins rouges. Elle accroche sa loupe à son cou. Elle n’oublie pas son énorme sac à dos. Une exploratrice part toujours équipée, même pour traverser le jardin.</p><div class="bulles"><div class="bulle bulle--cri bulle--heros cote-gauche avec-queue"><span class="repere">★ Nina</span>  <span class="texte">En avant pour la serre ! Expédition numéro un !</span>
+</div><div class="bulle bulle--cri bulle--co cote-droite avec-queue"><span class="repere">★ Malo</span>  <span class="texte">Numéro un !</span>
+</div>    </div>  </div>
+</div><div class="case slot-d o-paysage" data-id="c7" data-format="21:9">
+  <div class="case-cadre"><div class="case-image">    <img src="ill-c7.webp" alt="L&#39;intérieur de la serre de Mamie Rose : plantes vertes, fougères, pots de fleurs, gouttes de pluie sur les vitres. Au centre, un grand cactus dans un gros pot en terre. Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, à genoux devant le pot, regarde à travers sa loupe un petit caillou bleu brillant à moitié enfoncé dans la terre du pot. Derrière elle, Malo, cheveux roux en brosse, salopette verte, doudou lapin bleu dans les bras, se tient loin des piquants du cactus.">  </div></div>
+  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Dans la serre, ça sent la terre mouillée. Sur la carte, la croix rouge tombe pile sur le pot du grand cactus. Et dans la terre du pot, quelque chose brille.</p><div class="bulles"><div class="bulle bulle--parole bulle--heros cote-gauche avec-queue"><span class="repere">★ Nina</span>  <span class="texte">Un caillou bleu qui brille… Il manquait juste celui-là à ma collection !</span>
+</div><div class="bulle bulle--parole bulle--co cote-droite avec-queue"><span class="repere">★ Malo</span>  <span class="texte">Ça pique ?</span>
+</div><div class="bulle bulle--parole bulle--heros cote-gauche avec-queue"><span class="repere">★ Nina</span>  <span class="texte">Non, Malo, les cailloux ne piquent pas. Les cactus, oui !</span>
+</div>    </div>  </div>
+</div>  </div>
   <footer class="pied"><span>Le carnet secret de Mamie Rose</span><span class="folio">2 / 4</span></footer>
 <div class="damier"></div>
 </section><section class="page page-planche">
@@ -437,11 +493,30 @@ body {
   <span class="pastille-num">Lettre 1 / 12</span>
 </header>
   <div class="grille grille--choc n5"><div class="case slot-a o-paysage" data-id="c8" data-format="4:3">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c8.webp" alt="Gros plan sur les mains de Nina au-dessus du pot du cactus : dans une main, le petit caillou bleu brillant ; dans la terre, à l&#39;endroit où était le caillou, une petite clé en cuivre. Au-dessus, le visage de Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, yeux grands ouverts, bouche ouverte de surprise.">  </div></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Nina soulève le caillou. Dessous, enfoncée dans la terre, il y a une petite clé en cuivre.</p>    <div class="bulles"><div class="bulle bulle--cri bulle--heros cote-gauche q-bas-gauche"><span class="repere">★ Nina</span>  <span class="cri-bord"><span class="cri-fond"><span class="texte">Une clé ! Malo, sous le caillou, il y avait une clé en cuivre !</span></span></span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div><div class="bulle bulle--cri bulle--co cote-droite q-bas-droite"><span class="repere">★ Malo</span>  <span class="cri-bord"><span class="cri-fond"><span class="texte">Une clé !</span></span></span><svg class="queue queue--bas-droite" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>    </div>  </div></div><div class="case slot-b o-paysage" data-id="c9" data-format="4:3">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c9.webp" alt="Dans la serre, vue à hauteur d&#39;enfant. Au premier plan, à gauche, Malo, cheveux roux en brosse, salopette verte, accroupi, montre du doigt le dessous d&#39;une table en bois couverte de pots ; il serre son doudou lapin bleu. Sous la table, à moitié cachée par des fougères, une trappe en bois carrée dans le sol, avec un petit trou de serrure. À droite, Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, la clé en cuivre à la main, se penche, émerveillée.">  </div></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Malo pose toujours des questions toutes bêtes. Et parfois, les questions toutes bêtes trouvent les portes cachées.</p>    <div class="bulles"><div class="bulle bulle--parole bulle--co cote-gauche q-bas-gauche"><span class="repere">★ Malo</span>  <span class="texte">Et ça, c’est quoi ?</span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div><div class="bulle bulle--parole bulle--heros cote-droite q-bas-droite"><span class="repere">★ Nina</span>  <span class="texte">Une trappe avec une serrure ! Malo, tu es un vrai génie !</span><svg class="queue queue--bas-droite" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>    </div>  </div></div><div class="case slot-c o-paysage" data-id="c10" data-format="4:3">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c10.webp" alt="Sous la table de la serre. Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, à genoux, a ouvert la trappe en bois : elle la tient levée d&#39;une main, la petite clé en cuivre encore dans la serrure. Dessous, un escalier de pierre descend dans le noir ; une rose est gravée sur la première marche. À côté, Malo, cheveux roux en brosse, salopette verte, serre très fort son doudou lapin bleu contre lui, les yeux ronds.">  </div></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Clic ! La clé tourne. Nina soulève la trappe. Un air froid lui caresse le visage. Un escalier de pierre plonge sous la serre. Sur la première marche, quelqu’un a gravé une rose.</p>    <div class="bulles"><div class="bulle bulle--parole bulle--heros cote-gauche q-bas-gauche"><span class="repere">★ Nina</span>  <span class="texte">Un escalier secret sous la serre ! Mamie ne nous l’a jamais dit !</span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div><div class="bulle bulle--chuchote bulle--co cote-droite q-bas-droite"><span class="repere">★ Malo</span>  <span class="texte">Lapin a peur.</span><svg class="queue queue--bas-droite" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div><div class="bulle bulle--parole bulle--heros cote-gauche q-bas-gauche"><span class="repere">★ Nina</span>  <span class="texte">Ne t’en fais pas, Lapin. Je passe devant, comme toujours.</span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>    </div>  </div><span class="onomatopee ono-bas-droite">CLIC</span></div><div class="case slot-d o-paysage" data-id="c11" data-format="4:3">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c11.webp" alt="Vue depuis le haut de l&#39;escalier secret. Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, penchée au bord de la trappe ouverte, allume une lampe frontale sur son bandana ; le faisceau descend les marches de pierre. Tout en bas, dans le noir, des dizaines de petits cailloux bleus brillent par terre comme un chemin qui s&#39;éloigne. Malo, cheveux roux en brosse, salopette verte, doudou lapin bleu, se cache derrière l&#39;énorme sac à dos de Nina, seul son visage dépasse.">  </div></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Nina allume sa lampe frontale. En bas des marches, des dizaines de cailloux bleus brillent dans le noir. Ils forment un chemin. Un chemin qui part très loin sous le jardin.</p>    <div class="bulles">    </div>  </div></div><div class="case slot-e o-paysage case--choc" data-id="c12" data-format="16:9">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c12.webp" alt="Contre-plongée depuis le fond de l&#39;escalier. En haut, dans le carré de lumière de la trappe ouverte, Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête et Malo sont figés, penchés au bord, yeux écarquillés, bouche ouverte ; Nina tient le caillou bleu, sa lampe frontale éclaire les marches. Malo, cheveux roux en brosse, salopette verte, serre son doudou lapin bleu. Du noir, au premier plan, montent de petites notes de musique dessinées comme des formes simples. Mystérieux, pas effrayant.">  </div></div><div class="eclats" aria-hidden="true"></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Soudain, tout en bas, quelqu’un se met à siffler. Une petite musique douce. Nina la connaît par cœur : c’est la drôle de chanson de Mamie Rose. Pourtant, Mamie est restée dans la maison…</p>    <div class="bulles"><div class="bulle bulle--chuchote bulle--heros cote-gauche q-bas-gauche"><span class="repere">★ Nina</span>  <span class="texte">Il y a quelqu’un en bas… et il connaît la chanson de Mamie !</span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div><div class="bulle bulle--chuchote bulle--co cote-droite q-bas-droite"><span class="repere">★ Malo</span>  <span class="texte">C’est Mamie ?</span><svg class="queue queue--bas-droite" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>    </div>  </div><span class="onomatopee ono-bas-droite ono-long">FIOU FIOUU</span></div>  </div>
+  <div class="case-cadre"><div class="case-image">    <img src="ill-c8.webp" alt="Gros plan sur les mains de Nina au-dessus du pot du cactus : dans une main, le petit caillou bleu brillant ; dans la terre, à l&#39;endroit où était le caillou, une petite clé en cuivre. Au-dessus, le visage de Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, yeux grands ouverts, bouche ouverte de surprise.">  </div></div>
+  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Nina soulève le caillou. Dessous, enfoncée dans la terre, il y a une petite clé en cuivre.</p><div class="bulles"><div class="bulle bulle--cri bulle--heros cote-gauche avec-queue"><span class="repere">★ Nina</span>  <span class="texte">Une clé ! Malo, sous le caillou, il y avait une clé en cuivre !</span>
+</div><div class="bulle bulle--cri bulle--co cote-droite avec-queue"><span class="repere">★ Malo</span>  <span class="texte">Une clé !</span>
+</div>    </div>  </div>
+</div><div class="case slot-b o-paysage" data-id="c9" data-format="4:3">
+  <div class="case-cadre"><div class="case-image">    <img src="ill-c9.webp" alt="Dans la serre, vue à hauteur d&#39;enfant. Au premier plan, à gauche, Malo, cheveux roux en brosse, salopette verte, accroupi, montre du doigt le dessous d&#39;une table en bois couverte de pots ; il serre son doudou lapin bleu. Sous la table, à moitié cachée par des fougères, une trappe en bois carrée dans le sol, avec un petit trou de serrure. À droite, Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, la clé en cuivre à la main, se penche, émerveillée.">  </div></div>
+  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Malo pose toujours des questions toutes bêtes. Et parfois, les questions toutes bêtes trouvent les portes cachées.</p><div class="bulles"><div class="bulle bulle--parole bulle--co cote-gauche avec-queue"><span class="repere">★ Malo</span>  <span class="texte">Et ça, c’est quoi ?</span>
+</div><div class="bulle bulle--parole bulle--heros cote-droite avec-queue"><span class="repere">★ Nina</span>  <span class="texte">Une trappe avec une serrure ! Malo, tu es un vrai génie !</span>
+</div>    </div>  </div>
+</div><div class="case slot-c o-paysage" data-id="c10" data-format="4:3">
+  <div class="case-cadre"><div class="case-image">    <img src="ill-c10.webp" alt="Sous la table de la serre. Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, à genoux, a ouvert la trappe en bois : elle la tient levée d&#39;une main, la petite clé en cuivre encore dans la serrure. Dessous, un escalier de pierre descend dans le noir ; une rose est gravée sur la première marche. À côté, Malo, cheveux roux en brosse, salopette verte, serre très fort son doudou lapin bleu contre lui, les yeux ronds."><span class="onomatopee ono-bas-droite">CLIC</span>  </div></div>
+  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Clic ! La clé tourne. Nina soulève la trappe. Un air froid lui caresse le visage. Un escalier de pierre plonge sous la serre. Sur la première marche, quelqu’un a gravé une rose.</p><div class="bulles"><div class="bulle bulle--parole bulle--heros cote-gauche avec-queue"><span class="repere">★ Nina</span>  <span class="texte">Un escalier secret sous la serre ! Mamie ne nous l’a jamais dit !</span>
+</div><div class="bulle bulle--chuchote bulle--co cote-droite avec-queue"><span class="repere">★ Malo</span>  <span class="texte">Lapin a peur.</span>
+</div><div class="bulle bulle--parole bulle--heros cote-gauche avec-queue"><span class="repere">★ Nina</span>  <span class="texte">Ne t’en fais pas, Lapin. Je passe devant, comme toujours.</span>
+</div>    </div>  </div>
+</div><div class="case slot-d o-paysage" data-id="c11" data-format="4:3">
+  <div class="case-cadre"><div class="case-image">    <img src="ill-c11.webp" alt="Vue depuis le haut de l&#39;escalier secret. Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête, penchée au bord de la trappe ouverte, allume une lampe frontale sur son bandana ; le faisceau descend les marches de pierre. Tout en bas, dans le noir, des dizaines de petits cailloux bleus brillent par terre comme un chemin qui s&#39;éloigne. Malo, cheveux roux en brosse, salopette verte, doudou lapin bleu, se cache derrière l&#39;énorme sac à dos de Nina, seul son visage dépasse.">  </div></div>
+  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Nina allume sa lampe frontale. En bas des marches, des dizaines de cailloux bleus brillent dans le noir. Ils forment un chemin. Un chemin qui part très loin sous le jardin.</p>  </div>
+</div><div class="case slot-e o-paysage case--choc" data-id="c12" data-format="16:9">
+  <div class="case-cadre"><div class="case-image">    <img src="ill-c12.webp" alt="Contre-plongée depuis le fond de l&#39;escalier. En haut, dans le carré de lumière de la trappe ouverte, Nina, de face, cheveux roux, bandana bleu à pois blancs sur le front, énorme sac à dos moutarde qui dépasse au-dessus de sa tête et Malo sont figés, penchés au bord, yeux écarquillés, bouche ouverte ; Nina tient le caillou bleu, sa lampe frontale éclaire les marches. Malo, cheveux roux en brosse, salopette verte, serre son doudou lapin bleu. Du noir, au premier plan, montent de petites notes de musique dessinées comme des formes simples. Mystérieux, pas effrayant."><span class="onomatopee ono-bas-droite ono-long">FIOU FIOUU</span>  </div></div>
+  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Soudain, tout en bas, quelqu’un se met à siffler. Une petite musique douce. Nina la connaît par cœur : c’est la drôle de chanson de Mamie Rose. Pourtant, Mamie est restée dans la maison…</p><div class="bulles"><div class="bulle bulle--chuchote bulle--heros cote-gauche avec-queue"><span class="repere">★ Nina</span>  <span class="texte">Il y a quelqu’un en bas… et il connaît la chanson de Mamie !</span>
+</div><div class="bulle bulle--chuchote bulle--co cote-droite avec-queue"><span class="repere">★ Malo</span>  <span class="texte">C’est Mamie ?</span>
+</div>    </div>  </div>
+</div>  </div>
   <footer class="pied"><span>Le carnet secret de Mamie Rose</span><span class="folio">3 / 4</span></footer>
 <div class="damier"></div>
 </section>
@@ -494,28 +569,5 @@ N=14  O=15  P=16  Q=17  R=18  S=19  T=20  U=21  V=22  W=23  X=24  Y=25  Z=26
   <footer class="pied"><span>Le carnet secret de Mamie Rose</span><span class="folio">4 / 4</span></footer>
 <div class="damier"></div>
 </section>
-<script>
-/* Ajustement des cases trop pleines (à l'écran comme à l'impression). La lettre reste lisible sans script. */
-(function () {
-  function deborde(c) {
-    var r = c.getBoundingClientRect();
-    return Array.prototype.some.call(c.querySelectorAll('.bulle, .cartouche'), function (e) {
-      var q = e.getBoundingClientRect();
-      return q.bottom > r.bottom + 1 || q.top < r.top - 1 || q.right > r.right + 1 || q.left < r.left - 1;
-    });
-  }
-  function ajuster() {
-    document.querySelectorAll('.case').forEach(function (c) {
-      for (var k = 0; k < 4 && deborde(c); k++) {
-        c.classList.add('serre');
-        c.style.setProperty('--reduc', (1 - 0.06 * (k + 1)).toFixed(2));
-      }
-      if (deborde(c)) c.setAttribute('data-deborde', 'oui');
-    });
-    document.documentElement.setAttribute('data-ajuste', 'oui');
-  }
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(ajuster);
-})();
-</script>
 </body>
 </html>

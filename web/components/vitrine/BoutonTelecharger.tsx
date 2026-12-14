@@ -8,7 +8,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 
-export const PDF_LEO = { href: "/lettres/leo-ch4/lettre-leo-ch4.pdf", nom: "Fabulettre-Leo-lettre-4.pdf", poids: "1,9 Mo" };
+export const PDF_LEO = { href: "/lettres/leo-ch4/lettre-leo-ch4.pdf", nom: "Fabulettre-Leo-lettre-4.pdf", poids: "2 Mo" };
 
 export function BoutonTelecharger({
   href = PDF_LEO.href,

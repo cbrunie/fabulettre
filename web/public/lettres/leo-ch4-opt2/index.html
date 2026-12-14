@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fabulettre · Léo · Le sourcil de la Reine</title>
 <style>
 /* Tokens Fabulettre — source : brand/DA.md (v1). Polices : Google Fonts, licence OFL. */
@@ -31,6 +32,7 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 body {
+  display: flow-root;
   /* --- variables de thème (valeurs par défaut = palette brand/DA.md) --- */
   --accent: var(--orange);          /* titres, ombres portées, numéros */
   --accent-2: var(--jaune);         /* accroche, pastilles, éclats */
@@ -50,7 +52,7 @@ body {
   --motif: none;                    /* url() : motif discret du bandeau de légende */
   /* --- géométrie commune --- */
   --marge: 9mm;
-  --gouttiere: 3.6mm;
+  --gouttiere: 2.8mm;
   --trait: 1.1mm;                   /* contour des cases */
   --taille-enfant: 20pt;            /* surchargées par le niveau dans le gabarit */
   --taille-recit: 13pt;
@@ -78,6 +80,9 @@ body {
   body { background: var(--blanc); }
   .page { margin: 0; box-shadow: none; break-after: page; }
   .page:last-child { break-after: auto; }
+  /* Éviter les milliers de points vectoriels de la trame à l'impression. */
+  .case .bulles { background: var(--blanc); }
+  .case .case-image { background: var(--cartouche-fond); }
 }
 
 .damier {
@@ -145,140 +150,120 @@ body {
 .legende > span { display: flex; align-items: center; gap: 2mm; background: var(--blanc); padding: 0 1mm; }
 .mini-cartouche { display: inline-block; width: 8mm; height: 4.5mm; background: var(--cartouche-fond); border: .5mm solid var(--encre); }
 
-/* ---------------- Grilles de cases (gabarits) ---------------- */
-.grille { display: grid; gap: var(--gouttiere); flex: 1 1 auto; min-height: 0; margin-top: 1.5mm; }
-.slot-a { grid-area: a; } .slot-b { grid-area: b; } .slot-c { grid-area: c; }
-.slot-d { grid-area: d; } .slot-e { grid-area: e; } .slot-f { grid-area: f; }
+/* Le récit et le dialogue occupent leurs propres cellules. Chaque rangée prend
+   au minimum la hauteur de son texte. L'image se cale dans l'espace disponible. */
+.grille {
+  flex: 1 1 0; min-height: 0; margin-top: 1.5mm;
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: var(--gouttiere);
+}
+.grille--strip-fin { flex: none; min-height: 60mm; grid-auto-rows: auto; }
+.case {
+  --image: 48%; --ratio: 1.7778;
+  display: grid; grid-template-columns: var(--image) minmax(0, 1fr);
+  border: var(--trait) solid var(--encre); background: var(--blanc); min-width: 0;
+}
+.case:nth-child(even) { grid-template-columns: minmax(0, 1fr) var(--image); }
+.case.o-carre { --image: 34%; --ratio: 1; }
+.case.o-portrait { --image: 34%; --ratio: .75; }
+.case[data-format="4:3"] { --ratio: 1.3333; }
+.case--choc { box-shadow: 1mm 1mm 0 var(--accent-2); }
+.grille--ouverture.n2 .case { --image: 66%; }
+.grille--ouverture.n2 .case:has(.bulle:nth-child(2)) { --image: 57%; }
+.grille--ouverture.n2 .case:has(.bulle:nth-child(3)) { --image: 51%; }
+.grille--ouverture.n3 .case:not(.slot-a) { --image: 41%; }
+.grille.n4:not(.grille--duo) .case.o-paysage { --image: 44%; }
+.grille.n4:not(.grille--duo) .case.o-paysage:has(.bulle:nth-child(2)) { --image: 37%; }
+.grille.n5 .case, .grille.n6 .case { --image: 30%; }
+.grille.n5 { gap: 2.4mm; }
+.grille.n5 .case--choc { --image: 35%; }
+.grille.n5 .case--choc:has(.bulle:nth-child(2)) { --image: 32%; }
+.grille.n5 .case:not(:has(.bulle)) { --image: 25%; min-height: 29mm; }
 
-.grille--ouverture.n1 { grid-template-areas: "a"; }
-.grille--ouverture.n2 { grid-template-areas: "a" "b"; grid-template-rows: 1.7fr 1fr; }
-.grille--ouverture.n3 { grid-template-areas: "a a" "b c"; grid-template-rows: 1.45fr 1fr; grid-template-columns: 1fr 1fr; }
-.grille--pleine-page { grid-template-areas: "a"; }
-.grille--2-cases { grid-template-areas: "a" "b"; grid-template-rows: 1fr 1fr; }
-.grille--3-cases { grid-template-areas: "a a" "b c"; grid-template-rows: 1fr 1.15fr; grid-template-columns: 1fr 1fr; }
-.grille--4-cases { grid-template-areas: "a a" "b c" "d d"; grid-template-rows: .85fr 1.2fr .85fr; grid-template-columns: 1fr 1fr; }
-.grille--5-cases-strip { grid-template-areas: "a b" "c c" "d e"; grid-template-rows: 1fr .85fr 1fr; grid-template-columns: 1fr 1fr; }
-.grille--6-cases { grid-template-areas: "a b" "c d" "e f"; grid-template-columns: 1fr 1fr; }
-.grille--choc.n2 { grid-template-areas: "a" "b"; grid-template-rows: .8fr 1.4fr; }
-.grille--choc.n3 { grid-template-areas: "a b" "c c"; grid-template-rows: 1fr 1.35fr; grid-template-columns: 1fr 1fr; }
-.grille--choc.n4 { grid-template-areas: "a b c" "d d d"; grid-template-rows: 1fr 1.5fr; grid-template-columns: 1fr 1fr 1fr; }
-.grille--choc.n5 { grid-template-areas: "a b" "c d" "e e"; grid-template-rows: .82fr .82fr 1.3fr; grid-template-columns: 1fr 1fr; }
-.grille--strip-fin { flex: 0 0 60mm; }
-.grille--strip-fin.n1 { grid-template-areas: "a"; }
-.grille--strip-fin.n2 { grid-template-areas: "a b"; grid-template-columns: 1fr 1fr; }
-.grille--strip-fin.n3 { grid-template-areas: "a b c"; grid-template-columns: 1fr 1fr 1fr; }
+/* Dans les grandes cases et les conversations à trois voix, le récit prend toute la largeur. */
+:is(.grille--ouverture.n2 .case, .case:has(.bulle:nth-child(3))) {
+  grid-template-rows: auto 1fr;
+}
+:is(.grille--ouverture.n2 .case, .case:has(.bulle:nth-child(3))) .case-texte { display: contents; }
+:is(.grille--ouverture.n2 .case, .case:has(.bulle:nth-child(3))) .cartouche { grid-area: 1 / 1 / 2 / -1; }
+.grille--ouverture.n2 .bulle { align-self: center; }
 
-/* ---------------- Case ---------------- */
-.case { position: relative; min-width: 0; min-height: 0; isolation: isolate; }
-.case-cadre { position: absolute; inset: 0; background: var(--encre); padding: var(--trait); }
-.case-image { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--fond-case-vide); }
-.case-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
-.case--vide .case-image {
-  background: radial-gradient(circle, rgba(4,7,10,.16) 24%, transparent 26%) 0 0 / 2.6mm 2.6mm, var(--fond-case-vide);
+/* Planches aux dialogues courts, avec deux cases côte à côte au centre. */
+.grille--duo { grid-template-columns: repeat(2, minmax(0,1fr)); grid-template-rows: 1fr 2fr 1fr; }
+.grille--duo .case.o-paysage { grid-column: span 2; --image: 54%; }
+.grille--duo .case.o-carre { grid-template-columns: 100%; grid-template-rows: auto 1fr auto; }
+.grille--duo .case.o-carre .case-texte { display: contents; }
+.grille--duo .case.o-carre .cartouche { grid-row: 1; }
+.grille--duo .case.o-carre .case-cadre { order: 0; border: 0; }
+.grille--duo .case.o-carre .bulles { border-top: .65mm solid; }
+
+/* Le cadre limite le recadrage des dessins quand une réplique occupe plusieurs lignes. */
+.case-cadre { position: relative; min-width: 0; border-right: .8mm solid var(--encre); }
+.case:nth-child(even) .case-cadre { order: 1; border-width: 0 0 0 .8mm; border-style: solid; }
+.case-image {
+  position: absolute; inset: 0; container-type: size;
+  background: radial-gradient(circle, #04070a30 18%, transparent 21%) 0 0 / 2mm 2mm, var(--cartouche-fond);
+}
+.case-image img {
+  position: absolute; inset: 0; margin: auto;
+  width: min(100%, calc(119cqh * var(--ratio))); height: min(100%, calc(119cqw / var(--ratio)));
+  object-fit: cover; object-position: 50% 42%;
 }
 .case-id { position: absolute; right: 2mm; bottom: 1.5mm; font-size: 7pt; color: rgba(4,7,10,.5); }
-
-/* Case du moment-choc : bords en diagonale, déborde de la grille, éclats derrière */
-.case--choc { margin: -1mm -5mm 0; }
-.case--choc .case-cadre,
-.case--choc .case-image { clip-path: polygon(0 8%, 100% 0, 100% 92%, 0 100%); }
-.case--choc .case-cadre { padding: calc(var(--trait) * 1.6); }
-.case--choc .case-texte { inset: 9% 4mm 9% 4mm; }
-.eclats {
-  position: absolute; inset: -9mm -2mm; z-index: -1;
-  background: repeating-conic-gradient(from 3deg at 50% 50%, var(--accent-2) 0 5deg, transparent 5deg 13deg);
-  -webkit-mask: radial-gradient(closest-side, transparent 55%, #000 56%, #000 92%, transparent 100%);
-          mask: radial-gradient(closest-side, transparent 55%, #000 56%, #000 92%, transparent 100%);
-}
-
-/* ---------------- Texte posé sur l'image ---------------- */
-.case-texte {
-  position: absolute; inset: var(--trait); display: flex; flex-direction: column; z-index: 2;
-}
+.case-texte { min-width: 0; display: flex; flex-direction: column; }
 .cartouche {
-  margin: 0; align-self: flex-start; max-width: 100%;
-  background: var(--cartouche-fond); color: var(--cartouche-encre);
-  background-size: cover; background-position: center;
-  font-family: var(--font-recit); font-size: calc(var(--taille-recit) * var(--reduc, 1)); line-height: 1.28;
-  padding: 1.5mm 3mm 1.7mm;
+  margin: 0; background: var(--cartouche-fond); color: var(--cartouche-encre);
+  font-family: var(--font-recit); font-size: var(--taille-recit); line-height: 1.18;
+  padding: 1.4mm 2.4mm; overflow-wrap: anywhere;
 }
-.cartouche--haut { border-right: .8mm solid var(--encre); border-bottom: .8mm solid var(--encre); }
-.cartouche--bas { margin-top: auto; align-self: flex-end; border-left: .8mm solid var(--encre); border-top: .8mm solid var(--encre); }
+.cartouche--haut { border-bottom: .65mm solid var(--encre); }
+.cartouche--bas { border-top: .65mm solid var(--encre); }
+.cartouche:only-child { flex: 1; display: grid; align-content: center; border: 0; }
 .bulles {
-  flex: 1 1 auto; display: flex; flex-direction: column; justify-content: flex-start;
-  gap: 5mm; padding: 5mm 3mm 8mm;
+  flex: 1; display: flex; flex-direction: column; justify-content: center;
+  background: radial-gradient(circle, #04070a23 19%, transparent 21%) 0 0 / 2mm 2mm, #fffefa;
+  gap: 2.9mm; padding: 3.2mm 3.5mm 1.6mm;
 }
-.zone-bas .bulles, .zone-bas-gauche .bulles, .zone-bas-droite .bulles { justify-content: flex-end; padding: 8mm 3mm 3mm; }
-.zone-gauche .bulles, .zone-droite .bulles { justify-content: center; }
-.zone-gauche .bulle, .zone-haut-gauche .bulle, .zone-bas-gauche .bulle { align-self: flex-start; max-width: 62%; }
-.zone-droite .bulle, .zone-haut-droite .bulle, .zone-bas-droite .bulle { align-self: flex-end; max-width: 62%; }
-
-/* ---------------- Bulles ---------------- */
 .bulle {
-  --bb: .75mm;
-  position: relative; max-width: 84%; width: fit-content;
-  background: var(--blanc); border: var(--bb) solid var(--encre); border-radius: 1.6em;
-  padding: 1.6mm 4.2mm 1.9mm; text-align: center;
-  font-family: var(--font-enfant); line-height: 1.12; color: var(--encre);
-  font-size: calc(max(calc(var(--taille-recit) + 2pt), calc(var(--taille-enfant) * .68)) * var(--reduc, 1));
+  --bb: .6mm; position: relative; max-width: 100%; width: fit-content;
+  background: var(--blanc); border: var(--bb) solid var(--encre); border-radius: 4.5mm;
+  padding: 1.1mm 2mm; text-align: center;
+  font-family: var(--font-enfant); line-height: 1.1; color: var(--encre);
+  font-size: calc(var(--taille-recit) + 2pt); text-wrap: balance; overflow-wrap: anywhere;
 }
-.bulle.cote-gauche { align-self: flex-start; margin-left: 2mm; }
-.bulle.cote-droite { align-self: flex-end; margin-right: 2mm; }
-.bulle--heros, .bulle--co { --bb: 1.4mm; font-size: var(--taille-enfant); font-weight: 700; }
+.bulle.cote-gauche { align-self: flex-start; }
+.bulle.cote-droite { align-self: flex-end; }
+.bulle--heros, .bulle--co { --bb: 1mm; font-size: var(--taille-enfant); font-weight: 700; }
 .repere {
-  position: absolute; top: 0; left: 4mm; transform: translateY(-62%);
+  position: absolute; top: 0; left: 3mm; transform: translateY(-70%);
   font-family: var(--font-titre); font-weight: 900; font-stretch: 112%; font-size: 7.5pt; line-height: 1;
   text-transform: uppercase; letter-spacing: .03em; white-space: nowrap;
   background: var(--encre); color: var(--blanc); border: .45mm solid var(--encre);
-  border-radius: 1.2mm; padding: .7mm 1.8mm .6mm;
+  border-radius: 1.2mm; padding: .5mm 1.6mm;
 }
-.cote-droite > .repere { left: auto; right: 4mm; }
-/* queue vers le haut : le repère passe du côté opposé à la queue pour rester lisible */
-.q-haut-gauche > .repere { left: auto; right: 4mm; }
-.q-haut-droite > .repere { right: auto; left: 4mm; }
+.cote-droite > .repere { left: auto; right: 3mm; }
 .bulle--co > .repere, .repere--co { background: var(--blanc); color: var(--encre); }
 .repere--leg { position: static; transform: none; font-size: 8pt; }
-
-.queue { position: absolute; width: 6.5mm; height: 7.5mm; overflow: visible; }
-.queue .plein, .queue .rond { fill: var(--blanc); }
-.queue .trait, .queue .rond { fill-opacity: 1; stroke: var(--encre); stroke-width: var(--bb); stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.queue .trait { fill: none; }
-.queue--bas-gauche  { top: calc(100% - .4mm); left: 24%; }
-.queue--bas-droite  { top: calc(100% - .4mm); right: 24%; transform: scaleX(-1); }
-.queue--haut-gauche { bottom: calc(100% - .4mm); left: 24%; transform: scaleY(-1); }
-.queue--haut-droite { bottom: calc(100% - .4mm); right: 24%; transform: scale(-1, -1); }
-
-.bulle--pensee { border-radius: 50%; padding: 3mm 6mm; }
-.bulle--pensee .queue { width: 6mm; height: 9mm; top: calc(100% + .6mm); }
-.bulle--pensee .queue .rond { stroke-width: .6mm; }
+.bulle--pensee { border-radius: 8mm; }
 .bulle--chuchote { border-style: dashed; font-style: italic; }
-.bulle--chuchote .queue .trait { stroke-dasharray: 3 2.5; }
-
-.bulle--cri { background: none; border: 0; padding: 0; border-radius: 0; width: max-content; max-width: 94%; }
-.cri-bord { display: block; background: var(--encre); clip-path: var(--cri-forme); padding: 1.3mm; }
-.bulle--heros .cri-bord, .bulle--co .cri-bord { padding: 1.8mm; }
-.cri-fond { display: block; background: var(--blanc); clip-path: var(--cri-forme); padding: 6.5mm 12mm; }
-.bulle--cri .texte { display: block; text-transform: uppercase; }
-.bulle--cri .queue { display: none; }
-.bulle--cri > .repere { top: 1.5mm; z-index: 1; }
-
-/* ---------------- Onomatopées ---------------- */
-.onomatopee {
-  position: absolute; z-index: 5; white-space: nowrap;
-  font-family: var(--font-onomatopee); font-size: 30pt; line-height: 1; letter-spacing: .02em;
-  color: var(--onomatopee); -webkit-text-stroke: 1.1mm var(--encre); paint-order: stroke fill;
-  text-shadow: 1.1mm 1.1mm 0 var(--onomatopee-ombre);
-  transform: rotate(-9deg);
+.bulle--cri { border-radius: 1.8mm; box-shadow: 1mm 1mm 0 var(--accent-2); font-weight: 700; }
+.bulle--parole.avec-queue::after, .bulle--chuchote.avec-queue::after {
+  content: ""; position: absolute; top: 50%; left: 0;
+  width: 3mm; height: 3mm; background: var(--blanc);
+  border-left: var(--bb) solid; border-bottom: var(--bb) solid;
+  transform: translate(-55%,-50%) rotate(35deg);
 }
-.ono-long { font-size: 22pt; }
-.ono-bas-droite  { right: 2mm; bottom: 3mm; }
-.ono-bas-gauche  { left: 2mm; bottom: 3mm; transform: rotate(8deg); }
-.ono-haut-droite { right: 2mm; top: 4mm; transform: rotate(8deg); }
-.ono-haut-gauche { left: 2mm; top: 4mm; }
-.ono-milieu-droite { right: 2mm; top: 42%; transform: rotate(8deg); }
-.ono-milieu-gauche { left: 2mm; top: 42%; }
-.case--choc .ono-bas-droite { right: 7mm; bottom: 8%; }
-.ono-centre      { left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-9deg); }
+.case:nth-child(even) .avec-queue::after { left: 100%; transform: translate(-45%,-50%) rotate(-145deg); }
+.grille--duo .case.o-carre .bulle::after { display: none; }
+
+.onomatopee {
+  position: absolute; right: 3%; bottom: 5%; max-width: 94%; transform: rotate(-5deg);
+  font-family: var(--font-onomatopee); font-size: 19pt; line-height: 1; letter-spacing: .02em;
+  color: var(--onomatopee); -webkit-text-stroke: .85mm var(--encre); paint-order: stroke fill;
+  text-shadow: .9mm .9mm 0 var(--onomatopee-ombre); overflow-wrap: anywhere; text-align: right;
+}
+.ono-long { font-size: 16pt; }
+.ono-haut-droite, .ono-haut-gauche { top: 5%; bottom: auto; }
+.ono-bas-gauche, .ono-haut-gauche { left: 3%; right: auto; }
 
 /* ---------------- Dernière page : choix, avis, énigme ---------------- */
 .jeu-titre { display: flex; align-items: center; gap: 3mm; margin: 3mm 0 0; }
@@ -306,8 +291,8 @@ body {
 .case-a-cocher.petite { width: 8mm; height: 8mm; border-width: .8mm; }
 
 .jeu-bas {
-  flex: 1 1 auto; min-height: 0; display: grid; gap: 6mm 6mm; margin: 6mm 0 0;
-  grid-template-columns: 62mm minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: stretch;
+  flex: 1 1 auto; min-height: 0; display: grid; gap: 5mm; margin: 6mm 0 0;
+  grid-template-columns: 57mm minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: stretch;
 }
 .avec-strip .jeu-bas { grid-template-rows: 1fr; }
 .case-dessin {
@@ -325,33 +310,71 @@ body {
 .avis-choix svg { width: 11mm; height: 11mm; }
 .avis-choix .label { font-family: var(--font-enfant); font-weight: 700; font-size: 13pt; }
 .enigme {
-  position: relative; border: var(--trait) solid var(--encre); padding: 9mm 7mm 5mm 16mm; min-height: 62mm; min-width: 0; overflow: hidden;
+  position: relative; border: var(--trait) solid var(--encre); padding: 19mm 13mm 14mm; min-height: 62mm; min-width: 0;
   background: var(--decor-enigme) center / 100% 100% no-repeat, var(--fond-enigme);
   display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 2mm;
 }
-.badge-enigme { position: absolute; top: -5mm; left: -5mm; width: 27mm; height: 27mm; z-index: 2; }
+.badge-enigme { position: absolute; top: -4mm; left: -2mm; width: 21mm; height: 21mm; z-index: 2; }
 .badge-enigme svg { width: 100%; height: 100%; overflow: visible; }
 .badge-enigme .ombre { fill: var(--encre); }
 .badge-enigme .fond { fill: var(--accent-3); stroke: var(--encre); stroke-width: 5; stroke-linejoin: round; }
 .badge-enigme span {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transform: rotate(-12deg);
-  font-family: var(--font-onomatopee); font-size: 10.5pt; color: var(--blanc); -webkit-text-stroke: .6mm var(--encre); paint-order: stroke fill;
+  font-family: var(--font-onomatopee); font-size: 9pt; color: var(--blanc); -webkit-text-stroke: .6mm var(--encre); paint-order: stroke fill;
 }
-.enigme-consigne { margin: 0; font-size: 12pt; line-height: 1.3; max-width: 110mm; }
-.enigme-contenu { margin: 1mm 0; font-family: var(--font-onomatopee); font-size: 18pt; letter-spacing: .15em; white-space: pre-line; line-height: 1.25; }
-.reponse-enigme { display: flex; flex-wrap: wrap; justify-content: center; gap: 3mm; }
-.reponse-enigme span { width: 11mm; height: 13mm; border: .8mm solid var(--encre); border-radius: 1.5mm; background: var(--blanc); }
+.enigme-consigne { margin: 0; font-size: 11pt; line-height: 1.24; max-width: 110mm; }
+.enigme-contenu { margin: 1mm 0; font-family: var(--font-onomatopee); font-size: 13pt; letter-spacing: .02em; white-space: pre-line; line-height: 1.21; text-wrap: balance; }
+.acrostiche { text-align: left; }
+.reponse-enigme { display: flex; flex-wrap: wrap; justify-content: center; gap: 2mm; }
+.reponse-enigme span { width: 9mm; height: 10mm; border: .8mm solid var(--encre); border-radius: 1.5mm; background: var(--blanc); }
 .retour { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 5mm; margin-top: 4mm; font-size: 10pt; }
 .code { flex: 0 0 auto; font-family: var(--font-titre); font-weight: 900; font-stretch: 125%; font-size: 12pt; border: .7mm solid var(--encre); border-radius: 99px; padding: 1mm 4mm; background: var(--blanc); box-shadow: 1mm 1mm 0 var(--accent-3); }
 .avec-strip .options { gap: 2.4mm; }
 .avec-strip .option { min-height: 16mm; padding: 1.5mm 3mm; }
 .avec-strip .jeu-titre { margin-top: 3.5mm; }
 
-/* Case trop pleine (ajustée par le petit script de la lettre) : on resserre les bulles et on réduit
-   un peu le cartouche et les bulles d'adulte. Les bulles de l'enfant gardent la taille du niveau. */
-.case.serre .bulles { gap: 3.2mm; padding: 3.5mm 1.5mm 5.5mm; }
-.case.serre .bulle { max-width: 96%; padding-left: 3mm; padding-right: 3mm; }
-.case.serre .cri-fond { padding: 5mm 9mm; }
+/* Sur petit écran, dérouler les cases à taille de lecture. L'impression reste en A4. */
+@media screen and (max-width: 793px) {
+  body { --marge: clamp(21px, 6.5vw, 26px); -webkit-text-size-adjust: 100%; }
+  .page { width: 100%; height: auto; margin: 0 auto 16px; }
+  .page:last-child { margin-bottom: 0; }
+  .entete { font-size: 10pt; }
+  .pastille-num { padding: .8mm 2mm; font-size: 8pt; }
+  .decor-entete { margin-inline: 2mm; }
+  .une { gap: 1mm; }
+  .surtitre { font-size: 11pt; }
+  .nom-heros { display: block; font-size: 23pt; margin: 1mm 0; }
+  .titre-chapitre { font-size: clamp(19px, 6vw, 35px); line-height: 1.08; text-shadow: 2px 2px 0 var(--accent-2); overflow-wrap: anywhere; }
+  .badge-num { flex-basis: 18vw; height: 18vw; max-width: 94px; max-height: 94px; }
+  .badge-txt { font-size: 17pt; }
+  .badge-txt small { font-size: 5pt; }
+  .accroche { margin: 4mm 0; max-width: 98%; }
+  .accroche span { font-size: 12pt; padding: 2mm 3mm; }
+  .legende, .legende > span, .retour { flex-wrap: wrap; gap: 2mm; }
+  .legende { font-size: 10pt; }
+  .page .grille { display: flex; flex-direction: column; flex: none; gap: 5mm; }
+  .page .grille .case { display: flex; flex-direction: column; }
+  .page .grille .case .case-texte { display: contents; }
+  .page .grille .case .case-cadre { order: 0; border: 0; }
+  .case-image { position: relative; container-type: normal; }
+  .case-image img { position: static; display: block; width: 100%; height: auto; }
+  .case--vide .case-image { min-height: 40mm; }
+  .case .cartouche--haut { order: -1; }
+  .case .bulles { border-top: .65mm solid; padding-block: 5mm 3mm; gap: 4mm; }
+  .case .bulle { font-size: 13pt; padding: 2.2mm 3mm; }
+  .case .bulle--heros, .case .bulle--co { font-size: clamp(19px, 6vw, var(--taille-enfant)); }
+  .case .bulle::after { display: none; }
+  .jeu-titre h2 { font-size: 16pt; }
+  .page .option { grid-template-columns: 8mm minmax(0, 1fr) 8mm; gap: 2mm; padding-inline: 1.5mm; }
+  .opt-num, .option .case-a-cocher { width: 8mm; height: 8mm; font-size: 12pt; }
+  .opt-texte { font-size: 14pt; overflow-wrap: anywhere; }
+  .jeu-bas { display: flex; flex-direction: column; gap: 7mm; }
+  .page .jeu-bas .enigme { padding: 18mm 3mm 4mm; background: var(--cartouche-fond); border: .8mm solid; }
+  .badge-enigme { top: -5mm; left: 50%; transform: translateX(-50%); }
+  .enigme-consigne, .enigme-contenu { padding: 0; font-size: 11.5pt; overflow-wrap: anywhere; max-width: 100%; }
+  .reponse-enigme { gap: 1mm; }
+  .reponse-enigme span { width: min(8vw, 9mm); height: min(10vw, 11mm); }
+}
 
 /* Thème « médiéval » : parchemin, blason, créneaux. Propriétaire : creative-director. Licence MIT.
    Palette Fabulettre (brand/DA.md) + un ocre de parchemin. */
@@ -380,11 +403,11 @@ body {
 .theme-medieval .cartouche { box-shadow: inset 0 0 0 .8mm #E8C96A; padding: 1.9mm 3.4mm 2mm; }
 .theme-medieval .cartouche--haut { border-bottom-right-radius: 4mm; }
 .theme-medieval .cartouche--bas { border-top-left-radius: 4mm; }
-.theme-medieval .enigme { border: 0; background-color: transparent; padding: 11mm 14mm 9mm 18mm; }
+.theme-medieval .enigme { border: 0; background-color: transparent; }
 
 </style>
 </head>
-<body class="theme-medieval" style="--taille-enfant: 24.0pt; --taille-recit: 13.0pt; --cri-forme: polygon(50.0% 3.0%, 57.1% 9.6%, 67.1% 3.0%, 70.5% 14.5%, 80.2% 14.0%, 81.4% 23.6%, 93.3% 25.0%, 88.5% 36.0%, 96.3% 41.8%, 91.0% 50.0%, 99.2% 58.7%, 88.5% 64.0%, 90.7% 73.5%, 81.4% 76.4%, 82.1% 88.3%, 70.5% 85.5%, 66.1% 94.2%, 57.1% 90.4%, 50.0% 100.0%, 42.9% 90.4%, 33.9% 94.2%, 29.5% 85.5%, 17.9% 88.3%, 18.6% 76.4%, 9.3% 73.5%, 11.5% 64.0%, 0.8% 58.7%, 9.0% 50.0%, 3.7% 41.8%, 11.5% 36.0%, 6.7% 25.0%, 18.6% 23.6%, 19.8% 14.0%, 29.5% 14.5%, 32.9% 3.0%, 42.9% 9.6%)">
+<body class="theme-medieval" style="--taille-enfant: 24.0pt; --taille-recit: 13.0pt">
 
 <section class="page page-une">
   <div class="damier"></div>
@@ -408,8 +431,15 @@ body {
   </div>
   <p class="accroche"><span>Un sourcil levé… et tout se tait.</span></p>
   <div class="grille grille--ouverture n2"><div class="case slot-a o-paysage" data-id="c1" data-format="16:9">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c1.webp" alt="Une salle de pierre claire sous la tour du château, éclairée par une torche au mur. Au centre, une trappe en bois fermée avec un anneau de fer. Moustache est couché en boule sur la trappe, yeux mi-clos, la queue qui bat. À gauche, Tom, à genoux, agrippe l&#39;anneau à deux mains, son bouclier rond en bois sur le dos, grand sourire impatient. À droite, Léo, de face, tend le bras paume ouverte vers Tom pour l&#39;arrêter, sourcils froncés derrière ses lunettes rondes rouges, boucles brunes en bataille.">  </div></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Tom a déjà les deux mains sur l’anneau. Mais Léo lève la main. Une trappe secrète sous le château ? Avant de descendre dans un trou noir, on prévient la Reine.</p>    <div class="bulles"><div class="bulle bulle--cri bulle--heros cote-gauche q-bas-gauche"><span class="repere">★ Léo</span>  <span class="cri-bord"><span class="cri-fond"><span class="texte">Pas si vite, Tom !</span></span></span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div><div class="bulle bulle--parole bulle--co cote-droite q-bas-droite"><span class="repere">★ Tom</span>  <span class="texte">Bon… On file !</span><svg class="queue queue--bas-droite" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>    </div>  </div></div><div class="case slot-b o-paysage" data-id="c2" data-format="21:9">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c2.webp" alt="Un couloir du château aux murs de pierre clairs, avec des bannières violettes. Tom court devant à toutes jambes, bouclier rond en bois dans le dos, un quignon de pain qui s&#39;échappe de sa poche. Léo court derrière lui, de face, une main qui retient ses lunettes rondes rouges, bouche ouverte qui montre sa dent en moins, cape jaune qui vole. Tout au fond du couloir, petit, Moustache est resté assis et les regarde partir d&#39;un air paresseux.">  </div></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Ils foncent vers la grande salle. Moustache, lui, reste assis sur la trappe. Courir ? Très peu pour lui.</p>    <div class="bulles"><div class="bulle bulle--cri bulle--co cote-gauche q-bas-gauche"><span class="repere">★ Tom</span>  <span class="cri-bord"><span class="cri-fond"><span class="texte">Vite, vite !</span></span></span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>    </div>  </div><span class="onomatopee ono-bas-droite ono-long">TAP TAP TAP</span></div>  </div>
+  <div class="case-cadre"><div class="case-image">    <img src="ill-c1.webp" alt="Une salle de pierre claire sous la tour du château, éclairée par une torche au mur. Au centre, une trappe en bois fermée avec un anneau de fer. Moustache est couché en boule sur la trappe, yeux mi-clos, la queue qui bat. À gauche, Tom, à genoux, agrippe l&#39;anneau à deux mains, son bouclier rond en bois sur le dos, grand sourire impatient. À droite, Léo, de face, tend le bras paume ouverte vers Tom pour l&#39;arrêter, sourcils froncés derrière ses lunettes rondes rouges, boucles brunes en bataille.">  </div></div>
+  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Tom a déjà les deux mains sur l’anneau. Mais Léo lève la main. Une trappe secrète sous le château ? Avant de descendre dans un trou noir, on prévient la Reine.</p><div class="bulles"><div class="bulle bulle--cri bulle--heros cote-gauche avec-queue"><span class="repere">★ Léo</span>  <span class="texte">Pas si vite, Tom !</span>
+</div><div class="bulle bulle--parole bulle--co cote-droite avec-queue"><span class="repere">★ Tom</span>  <span class="texte">Bon… On file !</span>
+</div>    </div>  </div>
+</div><div class="case slot-b o-paysage" data-id="c2" data-format="21:9">
+  <div class="case-cadre"><div class="case-image">    <img src="ill-c2.webp" alt="Un couloir du château aux murs de pierre clairs, avec des bannières violettes. Tom court devant à toutes jambes, bouclier rond en bois dans le dos, un quignon de pain qui s&#39;échappe de sa poche. Léo court derrière lui, de face, une main qui retient ses lunettes rondes rouges, bouche ouverte qui montre sa dent en moins, cape jaune qui vole. Tout au fond du couloir, petit, Moustache est resté assis et les regarde partir d&#39;un air paresseux."><span class="onomatopee ono-bas-droite ono-long">TAP TAP TAP</span>  </div></div>
+  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Ils foncent vers la grande salle. Moustache, lui, reste assis sur la trappe. Courir ? Très peu pour lui.</p><div class="bulles"><div class="bulle bulle--cri bulle--co cote-gauche avec-queue"><span class="repere">★ Tom</span>  <span class="texte">Vite, vite !</span>
+</div>    </div>  </div>
+</div>  </div>
   <div class="legende">
     <span class="leg-parent"><span class="mini-cartouche"></span>Le parent lit les cadres du récit.</span>
     <span class="leg-enfant">Toi, tu lis les bulles marquées <span class="repere repere--leg">★ Léo</span> <span class="repere repere--leg repere--co">★ Tom</span></span>
@@ -426,10 +456,22 @@ body {
   <span class="pastille-num">Lettre 4 / 12</span>
 </header>
   <div class="grille grille--choc n4"><div class="case slot-a o-carre" data-id="c3" data-format="1:1">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c3.webp" alt="La grande salle du château vue d&#39;en haut : un long sol de dalles cirées qui brillent. Tom glisse sur les fesses à toute vitesse vers le trône, bouclier en l&#39;air, bouche en O. Au fond, la Reine Dupuis est assise sur son trône, tête nue sans couronne, chignon gris, lunettes en demi-lune violettes, robe violette, une plume d&#39;écriture à la main. À l&#39;entrée de la salle, Léo, de face, les deux mains sur les joues, lunettes rondes rouges.">  </div></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Le sol de la grande salle est tout ciré. Tom glisse… glisse… et s’arrête pile aux pieds de la Reine.</p>    <div class="bulles"><div class="bulle bulle--cri bulle--heros cote-gauche q-bas-gauche"><span class="repere">★ Léo</span>  <span class="cri-bord"><span class="cri-fond"><span class="texte">Oh non, Tom !</span></span></span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>    </div>  </div><span class="onomatopee ono-bas-droite ono-long">ZIIIOUUU</span></div><div class="case slot-b o-carre" data-id="c4" data-format="1:1">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c4.webp" alt="Gros plan sur le visage de la Reine Dupuis : elle lève un seul sourcil très haut au-dessus de ses lunettes en demi-lune violettes, bouche pincée, chignon gris impeccable, tête nue sans couronne. Derrière elle, un peu flous, deux gardes figés comme des statues.">  </div></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">La Reine ne crie pas. La Reine ne crie jamais. Elle lève un sourcil. Et tout le château se tait. Même les mouches.</p>    <div class="bulles">    </div>  </div></div><div class="case slot-c o-carre" data-id="c5" data-format="1:1">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c5.webp" alt="Devant le trône, Tom, encore assis par terre, tend son quignon de pain à la Reine avec un grand sourire. La Reine Dupuis, sur son trône, rit à gorge déployée, tête en arrière, une main sur le ventre, ses lunettes en demi-lune violettes de travers ; sa plume d&#39;écriture s&#39;envole. À côté, Léo, de face, bras tendu vers la porte, joues rouges, sourcils levés derrière ses lunettes rondes rouges.">  </div></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Tom offre son pain à la Reine. Elle éclate d’un rire énorme ! Léo en profite et raconte tout : Moustache, la tour, la trappe.</p>    <div class="bulles"><div class="bulle bulle--parole bulle--co cote-gauche q-bas-gauche"><span class="repere">★ Tom</span>  <span class="texte">Un bout ? C’est bon !</span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div><div class="bulle bulle--parole bulle--heros cote-droite q-bas-droite"><span class="repere">★ Léo</span>  <span class="texte">Sous la tour, là !</span><svg class="queue queue--bas-droite" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>    </div>  </div></div><div class="case slot-d o-paysage case--choc" data-id="c6" data-format="16:9">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c6.webp" alt="Sous la tour, la trappe en bois est grande ouverte : un carré noir au milieu du sol, l&#39;escalier plonge dedans. Sur le bord, une petite touffe de poils roux, et plus de chat. Autour de la trappe, de face : Léo à gauche, bouche grande ouverte de stupeur qui montre sa dent en moins, lunettes rondes rouges de travers ; Tom au milieu, bouclier levé devant lui ; la Reine Dupuis à droite, robe violette relevée d&#39;une main, l&#39;autre main sur la bouche, tête nue sans couronne.">  </div></div><div class="eclats" aria-hidden="true"></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">« Une trappe que je ne connais pas ? Dans MON château ? » La Reine relève sa robe et court ! Mais sous la tour… la trappe est grande ouverte. Et Moustache a disparu.</p>    <div class="bulles"><div class="bulle bulle--cri bulle--heros cote-gauche q-bas-gauche"><span class="repere">★ Léo</span>  <span class="cri-bord"><span class="cri-fond"><span class="texte">Moustache ? Où es-tu ?</span></span></span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>    </div>  </div></div>  </div>
+  <div class="case-cadre"><div class="case-image">    <img src="ill-c3.webp" alt="La grande salle du château vue d&#39;en haut : un long sol de dalles cirées qui brillent. Tom glisse sur les fesses à toute vitesse vers le trône, bouclier en l&#39;air, bouche en O. Au fond, la Reine Dupuis est assise sur son trône, tête nue sans couronne, chignon gris, lunettes en demi-lune violettes, robe violette, une plume d&#39;écriture à la main. À l&#39;entrée de la salle, Léo, de face, les deux mains sur les joues, lunettes rondes rouges."><span class="onomatopee ono-bas-droite ono-long">ZIIIOUUU</span>  </div></div>
+  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Le sol de la grande salle est tout ciré. Tom glisse… glisse… et s’arrête pile aux pieds de la Reine.</p><div class="bulles"><div class="bulle bulle--cri bulle--heros cote-gauche avec-queue"><span class="repere">★ Léo</span>  <span class="texte">Oh non, Tom !</span>
+</div>    </div>  </div>
+</div><div class="case slot-b o-carre" data-id="c4" data-format="1:1">
+  <div class="case-cadre"><div class="case-image">    <img src="ill-c4.webp" alt="Gros plan sur le visage de la Reine Dupuis : elle lève un seul sourcil très haut au-dessus de ses lunettes en demi-lune violettes, bouche pincée, chignon gris impeccable, tête nue sans couronne. Derrière elle, un peu flous, deux gardes figés comme des statues.">  </div></div>
+  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">La Reine ne crie pas. La Reine ne crie jamais. Elle lève un sourcil. Et tout le château se tait. Même les mouches.</p>  </div>
+</div><div class="case slot-c o-carre" data-id="c5" data-format="1:1">
+  <div class="case-cadre"><div class="case-image">    <img src="ill-c5.webp" alt="Devant le trône, Tom, encore assis par terre, tend son quignon de pain à la Reine avec un grand sourire. La Reine Dupuis, sur son trône, rit à gorge déployée, tête en arrière, une main sur le ventre, ses lunettes en demi-lune violettes de travers ; sa plume d&#39;écriture s&#39;envole. À côté, Léo, de face, bras tendu vers la porte, joues rouges, sourcils levés derrière ses lunettes rondes rouges.">  </div></div>
+  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Tom offre son pain à la Reine. Elle éclate d’un rire énorme ! Léo en profite et raconte tout : Moustache, la tour, la trappe.</p><div class="bulles"><div class="bulle bulle--parole bulle--co cote-gauche avec-queue"><span class="repere">★ Tom</span>  <span class="texte">Un bout ? C’est bon !</span>
+</div><div class="bulle bulle--parole bulle--heros cote-droite avec-queue"><span class="repere">★ Léo</span>  <span class="texte">Sous la tour, là !</span>
+</div>    </div>  </div>
+</div><div class="case slot-d o-paysage case--choc" data-id="c6" data-format="16:9">
+  <div class="case-cadre"><div class="case-image">    <img src="ill-c6.webp" alt="Sous la tour, la trappe en bois est grande ouverte : un carré noir au milieu du sol, l&#39;escalier plonge dedans. Sur le bord, une petite touffe de poils roux, et plus de chat. Autour de la trappe, de face : Léo à gauche, bouche grande ouverte de stupeur qui montre sa dent en moins, lunettes rondes rouges de travers ; Tom au milieu, bouclier levé devant lui ; la Reine Dupuis à droite, robe violette relevée d&#39;une main, l&#39;autre main sur la bouche, tête nue sans couronne.">  </div></div>
+  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">« Une trappe que je ne connais pas ? Dans MON château ? » La Reine relève sa robe et court ! Mais sous la tour… la trappe est grande ouverte. Et Moustache a disparu.</p><div class="bulles"><div class="bulle bulle--cri bulle--heros cote-gauche avec-queue"><span class="repere">★ Léo</span>  <span class="texte">Moustache ? Où es-tu ?</span>
+</div>    </div>  </div>
+</div>  </div>
   <footer class="pied"><span>Le sourcil de la Reine</span><span class="folio">2 / 4</span></footer>
 <div class="damier"></div>
 </section><section class="page page-planche">
@@ -439,11 +481,23 @@ body {
   <span class="decor-entete" aria-hidden="true"></span>
   <span class="pastille-num">Lettre 4 / 12</span>
 </header>
-  <div class="grille grille--4-cases n4"><div class="case slot-a o-paysage" data-id="c7" data-format="21:9">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c7.webp" alt="Gros plan : la main de la Reine Dupuis tient une plume noire et blanche près de ses lunettes en demi-lune violettes ; elle l&#39;examine, un sourcil levé, un sourire en coin. Juste à côté, Léo, de trois-quarts, regarde la plume de très près, sourcils levés, lunettes rondes rouges.">  </div></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Sur la première marche, la Reine ramasse une plume noire et blanche. Elle sourit : « Une devinette ! J’adore les devinettes. »</p>    <div class="bulles"><div class="bulle bulle--parole bulle--heros cote-gauche q-bas-gauche"><span class="repere">★ Léo</span>  <span class="texte">C’est à qui ?</span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>    </div>  </div></div><div class="case slot-b o-carre" data-id="c8" data-format="1:1">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c8.webp" alt="Léo, à genoux au bord de la trappe ouverte, de face, tend une lanterne allumée au-dessus du trou, ses lunettes rondes rouges reflètent la flamme, sourcils levés, prudent. Derrière lui, Tom le tient fermement par la cape jaune. La Reine Dupuis, debout derrière eux, mains jointes, se penche pour voir.">  </div></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Léo se penche avec la lanterne. Prudent, il ne descend pas. Pas encore. Tom le tient par la cape, au cas où.</p>    <div class="bulles"><div class="bulle bulle--chuchote bulle--heros cote-gauche q-bas-gauche"><span class="repere">★ Léo</span>  <span class="texte">Moustache ? Tu es là ?</span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>    </div>  </div></div><div class="case slot-c o-carre" data-id="c9" data-format="1:1">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c9.webp" alt="Au bord de la trappe, Léo et Tom, joue contre joue, tendent l&#39;oreille vers le trou, yeux écarquillés ; Léo de face, lunettes rondes rouges, bouche entrouverte. La Reine Dupuis, debout derrière eux, a les deux sourcils levés.">  </div></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">D’en bas monte un petit miaou. Puis un deuxième. Deux miaous… Léo connaît le code de Moustache : deux fois, c’est NON. Non à quoi ?</p>    <div class="bulles"><div class="bulle bulle--parole bulle--co cote-gauche q-bas-gauche"><span class="repere">★ Tom</span>  <span class="texte">Non ? C’est non ?</span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>    </div>  </div><span class="onomatopee ono-bas-droite ono-long">MIAOU… MIAOU</span></div><div class="case slot-d o-paysage" data-id="c10" data-format="21:9">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c10.webp" alt="Vue depuis le bas de l&#39;escalier sombre, vers le carré lumineux de la trappe tout en haut : penchés au bord, les visages de Léo (de face, lunettes rondes rouges, bouche ouverte), de Tom et de la Reine Dupuis. Au premier plan, dans l&#39;ombre des marches, deux grands yeux ronds jaunes qui brillent, sans corps visible. Mystérieux, pas effrayant.">  </div></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Et là, tout en bas, deux yeux s’allument dans le noir. Deux grands yeux ronds… et jaunes. Or les yeux de Moustache sont verts.</p>    <div class="bulles"><div class="bulle bulle--chuchote bulle--heros cote-gauche q-bas-gauche"><span class="repere">★ Léo</span>  <span class="texte">Pas Moustache…</span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>    </div>  </div></div>  </div>
+  <div class="grille grille--4-cases n4 grille--duo"><div class="case slot-a o-paysage" data-id="c7" data-format="21:9">
+  <div class="case-cadre"><div class="case-image">    <img src="ill-c7.webp" alt="Gros plan : la main de la Reine Dupuis tient une plume noire et blanche près de ses lunettes en demi-lune violettes ; elle l&#39;examine, un sourcil levé, un sourire en coin. Juste à côté, Léo, de trois-quarts, regarde la plume de très près, sourcils levés, lunettes rondes rouges.">  </div></div>
+  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Sur la première marche, la Reine ramasse une plume noire et blanche. Elle sourit : « Une devinette ! J’adore les devinettes. »</p><div class="bulles"><div class="bulle bulle--parole bulle--heros cote-gauche avec-queue"><span class="repere">★ Léo</span>  <span class="texte">C’est à qui ?</span>
+</div>    </div>  </div>
+</div><div class="case slot-b o-carre" data-id="c8" data-format="1:1">
+  <div class="case-cadre"><div class="case-image">    <img src="ill-c8.webp" alt="Léo, à genoux au bord de la trappe ouverte, de face, tend une lanterne allumée au-dessus du trou, ses lunettes rondes rouges reflètent la flamme, sourcils levés, prudent. Derrière lui, Tom le tient fermement par la cape jaune. La Reine Dupuis, debout derrière eux, mains jointes, se penche pour voir.">  </div></div>
+  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Léo se penche avec la lanterne. Prudent, il ne descend pas. Pas encore. Tom le tient par la cape, au cas où.</p><div class="bulles"><div class="bulle bulle--chuchote bulle--heros cote-gauche avec-queue"><span class="repere">★ Léo</span>  <span class="texte">Moustache ? Tu es là ?</span>
+</div>    </div>  </div>
+</div><div class="case slot-c o-carre" data-id="c9" data-format="1:1">
+  <div class="case-cadre"><div class="case-image">    <img src="ill-c9.webp" alt="Au bord de la trappe, Léo et Tom, joue contre joue, tendent l&#39;oreille vers le trou, yeux écarquillés ; Léo de face, lunettes rondes rouges, bouche entrouverte. La Reine Dupuis, debout derrière eux, a les deux sourcils levés."><span class="onomatopee ono-bas-droite ono-long">MIAOU… MIAOU</span>  </div></div>
+  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">D’en bas monte un petit miaou. Puis un deuxième. Deux miaous… Léo connaît le code de Moustache : deux fois, c’est NON. Non à quoi ?</p><div class="bulles"><div class="bulle bulle--parole bulle--co cote-gauche avec-queue"><span class="repere">★ Tom</span>  <span class="texte">Non ? C’est non ?</span>
+</div>    </div>  </div>
+</div><div class="case slot-d o-paysage" data-id="c10" data-format="21:9">
+  <div class="case-cadre"><div class="case-image">    <img src="ill-c10.webp" alt="Vue depuis le bas de l&#39;escalier sombre, vers le carré lumineux de la trappe tout en haut : penchés au bord, les visages de Léo (de face, lunettes rondes rouges, bouche ouverte), de Tom et de la Reine Dupuis. Au premier plan, dans l&#39;ombre des marches, deux grands yeux ronds jaunes qui brillent, sans corps visible. Mystérieux, pas effrayant.">  </div></div>
+  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Et là, tout en bas, deux yeux s’allument dans le noir. Deux grands yeux ronds… et jaunes. Or les yeux de Moustache sont verts.</p><div class="bulles"><div class="bulle bulle--chuchote bulle--heros cote-gauche avec-queue"><span class="repere">★ Léo</span>  <span class="texte">Pas Moustache…</span>
+</div>    </div>  </div>
+</div>  </div>
   <footer class="pied"><span>Le sourcil de la Reine</span><span class="folio">3 / 4</span></footer>
 <div class="damier"></div>
 </section>
@@ -498,28 +552,5 @@ Qui suis-je ?   _ _ _ _ _</p>      <div class="reponse-enigme"><span></span><spa
   <footer class="pied"><span>Le sourcil de la Reine</span><span class="folio">4 / 4</span></footer>
 <div class="damier"></div>
 </section>
-<script>
-/* Ajustement des cases trop pleines (à l'écran comme à l'impression). La lettre reste lisible sans script. */
-(function () {
-  function deborde(c) {
-    var r = c.getBoundingClientRect();
-    return Array.prototype.some.call(c.querySelectorAll('.bulle, .cartouche'), function (e) {
-      var q = e.getBoundingClientRect();
-      return q.bottom > r.bottom + 1 || q.top < r.top - 1 || q.right > r.right + 1 || q.left < r.left - 1;
-    });
-  }
-  function ajuster() {
-    document.querySelectorAll('.case').forEach(function (c) {
-      for (var k = 0; k < 4 && deborde(c); k++) {
-        c.classList.add('serre');
-        c.style.setProperty('--reduc', (1 - 0.06 * (k + 1)).toFixed(2));
-      }
-      if (deborde(c)) c.setAttribute('data-deborde', 'oui');
-    });
-    document.documentElement.setAttribute('data-ajuste', 'oui');
-  }
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(ajuster);
-})();
-</script>
 </body>
 </html>

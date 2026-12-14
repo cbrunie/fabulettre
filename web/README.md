@@ -35,6 +35,20 @@ Ouvrez [la démo](http://127.0.0.1:3000/), puis copiez le **contenu** de `web/ou
 
 Le suivi de génération affiche l’état enregistré au moment de l’export. La commande habituelle `npm run build && npm start` conserve le suivi en direct du pipeline local via `/api/etat/`.
 
+## Vérifier la mise en page des lettres
+
+Sur petit écran, la lettre présente chaque dessin avec son récit et ses répliques à la suite. À l’impression, les six lettres de démonstration occupent chacune quatre pages A4. Les textes restent sélectionnables.
+
+Après une modification du gabarit dans `src/layout/`, exécutez ces commandes depuis la racine du dépôt, avec les dépendances Python et web installées et Google Chrome disponible.
+
+```bash
+python scripts/demo_import.py --lettres
+cd web
+npm run test:lettres -- --pdf
+```
+
+La première commande régénère les six pages HTML à partir des chapitres et des WebP publiés. La seconde contrôle le placement des bulles, des récits, des dessins et des énigmes, puis actualise les deux PDF de Léo. La CI lance `npm run test:lettres` sans réécrire les PDF. Pour vérifier visuellement les cas les plus chargés, ouvrez la page 3 de Nina et la page 2 de Sacha.
+
 ## Ajouter des illustrations
 
 Les originaux de `images/` et `images_v2/` sont suivis par Git LFS. Le site utilise directement les WebP de `web/public/` et se construit même si les originaux n’ont pas été téléchargés. Pour mettre à jour le lot v2, installez les [dépendances Python du projet](../README.md#lancer-en-local), puis lancez depuis la racine du dépôt les commandes suivantes.

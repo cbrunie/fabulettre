@@ -21,4 +21,8 @@
 /* cartouche : étiquette de carton kraft légèrement penchée */
 .theme-aventure .cartouche { border-radius: 0 0 2.5mm 0; }
 .theme-aventure .cartouche--bas { border-radius: 2.5mm 0 0 0; }
-.theme-aventure .enigme { border: 0; background-color: transparent; padding: 12mm 12mm 9mm 18mm; }
+.theme-aventure .enigme {
+  border: 0;
+  background: linear-gradient(#FBEFC6, #FBEFC6) center / 82% 78% no-repeat,
+              var(--decor-enigme) center / 100% 100% no-repeat;
+}

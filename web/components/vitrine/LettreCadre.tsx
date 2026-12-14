@@ -1,35 +1,38 @@
 "use client";
 /**
  * Affiche une lettre A4 (page HTML de /public/lettres) à la largeur de l'écran, avec un bouton pour l'imprimer.
- * La lettre garde sa mise en page A4 (794 px de large) ; on la met à l'échelle de son cadre.
+ * La lettre adapte ses cases à la largeur du cadre et retrouve son format A4 pour l'impression.
  * Licence MIT.
  */
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BoutonTelecharger } from "./BoutonTelecharger";
 
-const LARGEUR_A4 = 794; // 210 mm à 96 ppp
 const HAUTEUR_A4 = 1123;
 
 export function LettreCadre({ src, titre, pages = 4, pdf }: { src: string; titre: string; pages?: number; pdf?: { href: string; nom: string; poids: string } }) {
-  const boite = useRef<HTMLDivElement>(null);
   const cadre = useRef<HTMLIFrameElement>(null);
-  const [echelle, setEchelle] = useState(1);
   const [hauteur, setHauteur] = useState(HAUTEUR_A4 * pages);
 
   useEffect(() => {
-    const el = boite.current;
+    const el = cadre.current;
     if (!el) return;
-    const mesurer = () => setEchelle(Math.min(1, el.clientWidth / LARGEUR_A4));
-    mesurer();
-    const ro = new ResizeObserver(mesurer);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  const charge = useCallback(() => {
-    const doc = cadre.current?.contentDocument;
-    if (doc?.body) setHauteur(Math.max(doc.documentElement.scrollHeight, doc.body.scrollHeight));
-  }, []);
+    // Le corps change de hauteur au chargement des polices et à chaque changement de largeur.
+    // Mesurer le document entier empêcherait le cadre de rétrécir au retour sur grand écran.
+    const observer = new ResizeObserver(([entree]) => {
+      if (entree.contentRect.height) setHauteur(Math.ceil(entree.contentRect.height));
+    });
+    const suivreLettre = () => {
+      observer.disconnect();
+      const corps = el.contentDocument?.body;
+      if (corps) observer.observe(corps);
+    };
+    el.addEventListener("load", suivreLettre);
+    suivreLettre();
+    return () => {
+      observer.disconnect();
+      el.removeEventListener("load", suivreLettre);
+    };
+  }, [src]);
 
   const imprimer = () => {
     const w = cadre.current?.contentWindow;
@@ -55,13 +58,12 @@ export function LettreCadre({ src, titre, pages = 4, pdf }: { src: string; titre
         </button>
         <a className="btn btn--clair" href={src} target="_blank" rel="noopener">Ouvrir en grand</a>
       </div>
-      <div ref={boite} className="lc__boite" style={{ height: hauteur * echelle }}>
+      <div className="lc__boite">
         <iframe
           ref={cadre}
           src={src}
           title={titre}
-          onLoad={charge}
-          style={{ width: LARGEUR_A4, height: hauteur, transform: `scale(${echelle})` }}
+          height={hauteur}
         />
       </div>
     </div>
