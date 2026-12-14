@@ -4,6 +4,7 @@
         --chapitre opt1=data/demo/leo-ch4-opt1.chapter.json --chapitre opt2=data/demo/leo-ch4-opt2.chapter.json
     python scripts/demo_import.py --zip formulaire.zip          # images du formulaire seules
     python scripts/demo_import.py --site images_v2             # formulaire, vitrine et nouvelles lettres
+    python scripts/demo_import.py --lettres                   # mise en page seule, sans les PNG
 
 Noms attendus : ceux de scripts/demo_prompts.py (00_fiche_leo.png, opt1_ill-c1.png…) et de scripts/form_prompts.py
 (bolide-1.png, univers-medieval.png…, listés dans web/public/img/form/manifest.json), en PNG, JPG ou WEBP.
@@ -70,6 +71,24 @@ def ecrire_image_web(donnees: bytes, dest: Path, cote: int) -> None:
             im.save(dest, "PNG", optimize=True)
 
 
+def rendre_site(cible: Path, chapitre: dict) -> None:
+    """Même gabarit pour un nouvel import et les lettres déjà publiées, y compris les deux Léo."""
+    nom, numero = cible.name.split("-ch", 1)
+    heros = json.loads((ROOT / "data" / "heros" / f"{nom}.json").read_text("utf-8"))
+    # Les repères dépendent de la composition de chaque dessin. Ils restent hors du récit.
+    fichier = ROOT / "web" / "data" / "lettrage" / f"{cible.name}.json"
+    if fichier.exists():
+        reperes = json.loads(fichier.read_text("utf-8"))
+        chapitre = {**chapitre, "planches": [
+            {**p, "cases": [{**c, "lettrage": reperes[c["id"]]} for c in p["cases"]]}
+            for p in chapitre["planches"]
+        ]}
+    sortie = cible / "index.html"
+    html = rendu.rendre_lettre(chapitre, heros, sortie, int(numero.split("-")[0]), 12, base=cible, pages_max=4)
+    html = re.sub(r"@import url\('https://fonts\.googleapis\.com/[^']+'\);", "@import url('../../fonts/fonts.css');", html)
+    sortie.write_text(html, "utf-8")
+
+
 def importer_site(dossier: Path) -> None:
     """Import partiel autorisé. Seuls les noms connus du manifeste et des chapitres sont publiés."""
     sources = {p.stem: p for p in dossier.iterdir() if p.is_file() and p.suffix.lower() in EXT}
@@ -103,13 +122,9 @@ def importer_site(dossier: Path) -> None:
                 ecrire_image_web(source.read_bytes(), cible / f"{i}.webp", 1200)
         # Les prompts et les chemins de travail ne font pas partie de la lettre livrée.
         chapitre["illustrations"] = [{"id": i, "fichier": f"{i}.webp"} for i in cases]
-        heros = json.loads((ROOT / "data" / "heros" / f"{match[1]}.json").read_text("utf-8"))
-        sortie = cible / "index.html"
-        html = rendu.rendre_lettre(chapitre, heros, sortie, int(match[2]), 12, base=cible)
-        html = re.sub(r"@import url\('https://fonts\.googleapis\.com/[^']+'\);", "@import url('../../fonts/fonts.css');", html)
-        sortie.write_text(html, "utf-8")
+        rendre_site(cible, chapitre)
         (cible / "chapter.json").write_text(json.dumps(chapitre, ensure_ascii=False, indent=2) + "\n", "utf-8")
-        print(f"{identifiant} : {len(cases)} cases → {sortie}")
+        print(f"{identifiant} : {len(cases)} cases → {cible / 'index.html'}")
 
 
 def main() -> None:
@@ -117,6 +132,7 @@ def main() -> None:
     entree = ap.add_mutually_exclusive_group(required=True)
     entree.add_argument("--zip", type=Path)
     entree.add_argument("--site", type=Path, help="dossier d'illustrations à publier dans web/public")
+    entree.add_argument("--lettres", action="store_true", help="recomposer le HTML des lettres déjà publiées")
     ap.add_argument("--heros", help="obligatoire avec --chapitre")
     ap.add_argument("--chapitre", action="append", default=[], help="nom=chemin/chapter.json")
     ap.add_argument("--numero", type=int, default=4)
@@ -124,6 +140,10 @@ def main() -> None:
     ap.add_argument("--out", type=Path, default=ROOT / "out" / "demo")
     a = ap.parse_args()
 
+    if a.lettres:
+        for chemin in sorted(LETTRES.glob("*/chapter.json")):
+            rendre_site(chemin.parent, json.loads(chemin.read_text("utf-8")))
+        return
     if a.site:
         if not a.site.is_dir() or a.chapitre:
             ap.error("--site attend un dossier, sans --chapitre")

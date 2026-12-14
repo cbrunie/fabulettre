@@ -158,8 +158,8 @@ a.vt-carte { cursor: pointer; }
 /* ---------- Lettre (iframe A4) ---------- */
 .lc { display: grid; gap: var(--s-5); }
 .lc__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
-.lc__boite { position: relative; width: 100%; max-width: 794px; margin-inline: auto; overflow: hidden; border: var(--contour); border-radius: 18px; background: #e9e6dd; box-shadow: var(--ombre); }
-.lc__boite iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: var(--blanc); }
+.lc__boite { width: 100%; max-width: 804px; margin-inline: auto; overflow: hidden; border: var(--contour); border-radius: 18px; background: #e9e6dd; box-shadow: var(--ombre); }
+.lc__boite iframe { display: block; width: 100%; border: 0; background: var(--blanc); }
 
 /* ---------- Héros (exemples) ---------- */
 .vt-heros { display: grid; gap: var(--s-5); grid-template-columns: 1fr; list-style: none; padding: 0; margin: 0; }

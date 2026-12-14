@@ -35,6 +35,26 @@ Ouvrez [la démo](http://127.0.0.1:3000/), puis copiez le **contenu** de `web/ou
 
 Le suivi de génération affiche l’état enregistré au moment de l’export. La commande habituelle `npm run build && npm start` conserve le suivi en direct du pipeline local via `/api/etat/`.
 
+## Vérifier la mise en page des lettres
+
+Les bulles et les onomatopées sont placées dans les dessins. Sur téléphone, les cases se lisent de haut en bas et les panoramas gagnent en hauteur pour agrandir les répliques. À l’impression, chaque lettre de démonstration occupe quatre pages A4. Les textes restent sélectionnables.
+
+Les fichiers [data/lettrage](data/lettrage) décrivent les six lettres case par case. Quand un dessin change, ajustez ses repères dans le fichier de la lettre concernée.
+
+- Les entrées de `bulles` suivent l’ordre des répliques du chapitre. Les distances aux bords et la largeur maximale sont en pourcentage du cadre illustré. La taille est en pixels à la largeur de référence. La pointe part du côté indiqué par `queue`, avec un décalage facultatif en pourcentage de la bulle.
+- `focus` donne la position horizontale et verticale du dessin dans le cadre. Chaque entrée de `zones` protège un visage ou un indice. Son centre est exprimé en pourcentage de la largeur puis de la hauteur du dessin original, son rayon en pourcentage de la largeur.
+- `reference` et `format` correspondent à la largeur en pixels et au rapport largeur / hauteur du dessin cadré sur la planche A4. La première case peut aussi préciser les hauteurs relatives des `lignes` de la planche.
+
+Après une modification du gabarit dans `src/layout/`, exécutez ces commandes depuis la racine du dépôt, avec les dépendances Python et web installées et Google Chrome disponible.
+
+```bash
+python scripts/demo_import.py --lettres
+cd web
+npm run test:lettres -- --pdf
+```
+
+La première commande régénère les six lettres HTML à partir des chapitres, du lettrage et des WebP publiés. La seconde vérifie le placement des textes, les zones protégées, les énigmes et le nombre de pages à l’impression, puis actualise les deux PDF de Léo. La commande `npm run test:lettres` lance les mêmes contrôles sans réécrire les PDF. Pour vérifier visuellement les cas les plus chargés, ouvrez la page 3 de Nina et la page 2 de Sacha.
+
 ## Ajouter des illustrations
 
 Les originaux de `images/` et `images_v2/` sont suivis par Git LFS. Le site utilise directement les WebP de `web/public/` et se construit même si les originaux n’ont pas été téléchargés. Pour mettre à jour le lot v2, installez les [dépendances Python du projet](../README.md#lancer-en-local), puis lancez depuis la racine du dépôt les commandes suivantes.

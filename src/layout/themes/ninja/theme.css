@@ -22,5 +22,5 @@
 /* cartouche : bande de rouleau, liseré orange à gauche */
 .theme-ninja .cartouche { border-left: 2.2mm solid var(--orange); }
 .theme-ninja .cartouche--bas { border-left: 2.2mm solid var(--orange); }
-.theme-ninja .enigme { border: 0; background-color: transparent; padding: 12mm 14mm 10mm 20mm; }
+.theme-ninja .enigme { border: 0; background-color: transparent; padding-block: 17mm; }
 .theme-ninja .onomatopee { font-style: italic; }

@@ -4,11 +4,12 @@
 // Vérifie : nombre de pages A4 à l'impression, bulles/cartouches qui sortent de leur case, texte coupé.
 // Propriétaire : creative-director. Licence MIT. Playwright (Apache 2.0) doit être préinstallé.
 import path from 'node:path';
+import { existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
-// Playwright global (préinstallé) : NODE_PATH ou `npm root -g`
+// Playwright du site ou installation globale.
 const require = createRequire(import.meta.url);
-const racines = [...(process.env.NODE_PATH || '').split(path.delimiter).filter(Boolean)];
+const racines = [path.resolve('web'), ...(process.env.NODE_PATH || '').split(path.delimiter).filter(Boolean)];
 try { racines.push(execSync('npm root -g').toString().trim()); } catch {}
 const { chromium } = require(require.resolve('playwright', { paths: racines }));
 
@@ -17,11 +18,13 @@ if (!html || !png) { console.error('usage: capture.mjs <lettre.html> <apercu.png
 const pdf = opts.includes('--pdf') ? opts[opts.indexOf('--pdf') + 1] : null;
 const nb = opts.includes('--nb');
 const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
-const browser = await chromium.launch(proxy ? { proxy: { server: proxy } } : {});
+const browser = await chromium.launch({
+  channel: existsSync(chromium.executablePath()) ? undefined : 'chrome',
+  proxy: proxy ? { server: proxy } : undefined,
+});
 const page = await browser.newPage({ viewport: { width: 900, height: 1200 }, deviceScaleFactor: 1.6 });
 await page.goto('file://' + path.resolve(html), { waitUntil: 'networkidle' });
 await page.evaluate(() => document.fonts.ready);
-await page.waitForFunction(() => document.documentElement.dataset.ajuste === 'oui', null, { timeout: 5000 }).catch(() => {});
 if (nb) await page.addStyleTag({ content: 'html { filter: grayscale(1); }' });
 
 const rapport = await page.evaluate(() => {

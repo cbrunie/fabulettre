@@ -41,8 +41,7 @@ PAGES_MAX = 3
 
 # --- Gabarits de pages ----------------------------------------------------------
 # Pour chaque gabarit : format d'image de chaque case selon le nombre de cases (ordre de lecture).
-# Les grilles CSS correspondantes sont dans bd.css (.grille--<nom>.n<k>), réglées pour que la
-# case ait à peu près ce rapport largeur/hauteur à l'impression.
+# Le gabarit conserve les formats demandés au dessin, indépendamment de la longueur des répliques.
 GABARITS: dict[str, dict[int, list[str]]] = {
     "ouverture":     {1: ["4:3"], 2: ["16:9", "21:9"], 3: ["16:9", "4:3", "4:3"]},
     "pleine-page":   {1: ["3:4"]},
@@ -121,17 +120,6 @@ def points_etoile(n: int = 24, r_ext: float = 96, r_int: float = 84, c: float = 
         a = math.pi * k / n - math.pi / 2
         pts.append(f"{c + r * math.cos(a):.1f},{c + r * math.sin(a):.1f}")
     return " ".join(pts)
-
-
-def polygone_cri(n: int = 18) -> str:
-    """Contour d'éclat irrégulier pour les bulles de cri (clip-path CSS, en %)."""
-    pts = []
-    for k in range(2 * n):
-        ext = k % 2 == 0
-        r = (50 if ext else 41) - (3 if ext and k % 4 == 0 else 0)
-        a = math.pi * k / n - math.pi / 2
-        pts.append(f"{50 + r * math.cos(a):.1f}% {50 + r * math.sin(a):.1f}%")
-    return "polygon(" + ", ".join(pts) + ")"
 
 
 # --- Thèmes ---------------------------------------------------------------------
@@ -257,6 +245,14 @@ def _case(c: dict, k: int, heros: dict, illustrations: dict, sortie: Path, base:
     zone = _slug(c.get("zone_bulles") or c.get("zone_libre") or "haut")
     zone = zone if zone in ZONES else "haut"
     bulles = [x for x in (_bulle(b, heros, i, zone) for i, b in enumerate(c.get("bulles") or [])) if x]
+    lettrage = c.get("lettrage") or {}
+    if lettrage:
+        placements = lettrage.get("bulles", [])
+        if len(placements) != len(bulles):
+            raise ValueError(f"{cid} : {len(bulles)} bulles mais {len(placements)} positions")
+        for b, placement in zip(bulles, placements):
+            b["position"] = placement
+            b["queue"] = placement.get("queue", b["queue"])
     pos_cart = _slug(c.get("cartouche_position") or "haut")
     defaut_ono = "bas-droite"
     if bulles and zone.startswith("bas"):
@@ -267,7 +263,7 @@ def _case(c: dict, k: int, heros: dict, illustrations: dict, sortie: Path, base:
             "src": _resoudre_image(ill_id, illustrations, sortie, base),
             "cartouche": typo(c.get("cartouche")), "cartouche_position": pos_cart,
             "bulles": bulles, "zone": zone, "onomatopee": str(c.get("onomatopee") or "").strip(),
-            "onomatopee_position": pos_ono, "k": k}
+            "onomatopee_position": lettrage.get("bruit", pos_ono), "lettrage": lettrage, "k": k}
 
 
 def planches_depuis_blocs(chapter: dict) -> list[dict]:
@@ -301,7 +297,7 @@ def planches_depuis_blocs(chapter: dict) -> list[dict]:
     return planches
 
 
-def paginer(chapter: dict, heros: dict, sortie: Path, base: Path | None) -> dict:
+def paginer(chapter: dict, heros: dict, sortie: Path, base: Path | None, pages_max: int = PAGES_MAX) -> dict:
     """Couverture (gabarit « ouverture »), pages de planches, dernière page (avec strip final éventuel)."""
     brutes = chapter.get("planches") or planches_depuis_blocs(chapter)
     brutes = sorted((dict(p) for p in brutes if p.get("cases")), key=lambda p: p.get("page") or 0)
@@ -336,14 +332,14 @@ def paginer(chapter: dict, heros: dict, sortie: Path, base: Path | None) -> dict
         pages.append({"gabarit": p["gabarit"], "cases": cs})
     strip_fin = None
     if pages and (_slug(pages[-1]["gabarit"]) in ("strip-fin", "fin")
-                  or (len(pages) + 2 > PAGES_MAX and len(pages[-1]["cases"]) <= 3)):
+                  or (len(pages) + 2 > pages_max and len(pages[-1]["cases"]) <= 3)):
         strip_fin = pages.pop()
         strip_fin["gabarit"] = "strip-fin"
     for p in pages:
         p["gabarit"] = nom_gabarit(p["gabarit"], len(p["cases"]))
     total = 2 + len(pages)
-    if total > PAGES_MAX:
-        print(f"Attention : la lettre fait {total} pages A4 (cible : {PAGES_MAX} au plus).", file=sys.stderr)
+    if total > pages_max:
+        print(f"Attention : la lettre fait {total} pages A4 (cible : {pages_max} au plus).", file=sys.stderr)
     _formats(couverture, "ouverture")
     for p in pages:
         _formats(p["cases"], p["gabarit"])
@@ -372,7 +368,7 @@ def consignes_cases(chapter: dict, heros: dict | None = None) -> dict[str, dict]
 
 # --- Rendu ----------------------------------------------------------------------
 def rendre_lettre(chapter: dict, heros: dict, sortie: Path, chapitre_numero=None, chapitres_total=None,
-                  theme: str | None = None, base: Path | None = None) -> str:
+                  theme: str | None = None, base: Path | None = None, pages_max: int = PAGES_MAX) -> str:
     """Écrit la lettre HTML autonome. `base` : dossier du chapter.json (pour retrouver les images)."""
     sortie = Path(sortie).resolve()
     memoire = chapter.get("memoire") or {}
@@ -385,7 +381,7 @@ def rendre_lettre(chapter: dict, heros: dict, sortie: Path, chapitre_numero=None
     css = "\n".join([(RACINE / "brand" / "tokens.css").read_text(encoding="utf-8"),
                      (ICI / "bd.css").read_text(encoding="utf-8"), css_theme])
     numero = chapitre_numero or chapter.get("chapitre_numero") or 1
-    plan = paginer(chapter, heros, sortie, Path(base).resolve() if base else None)
+    plan = paginer(chapter, heros, sortie, Path(base).resolve() if base else None, pages_max)
     env = Environment(loader=FileSystemLoader(ICI), autoescape=select_autoescape(["j2", "html"]),
                       trim_blocks=True, lstrip_blocks=True)
     env.filters["typo"] = typo
@@ -393,7 +389,7 @@ def rendre_lettre(chapter: dict, heros: dict, sortie: Path, chapitre_numero=None
         chapter=chapter, heros=heros, plan=plan, textes=textes, theme=nom_theme or "aucun",
         chapitre_numero=numero, chapitres_total=chapitres_total or chapter.get("chapitres_total"),
         taille_enfant_pt=t_enfant, taille_recit_pt=t_recit, css=css,
-        etoile_points=points_etoile(), etoile_badge=points_etoile(16, 96, 74), cri_polygone=polygone_cri(),
+        etoile_points=points_etoile(), etoile_badge=points_etoile(16, 96, 74),
         code_lettre=f"{_slug(heros.get('id') or heros.get('prenom') or 'X').upper()}-{int(numero):02d}",
     )
     sortie.parent.mkdir(parents=True, exist_ok=True)

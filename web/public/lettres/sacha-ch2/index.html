@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fabulettre · Sacha · Le rouleau qui parle à la lune</title>
 <style>
 /* Tokens Fabulettre — source : brand/DA.md (v1). Polices : Google Fonts, licence OFL. */
@@ -31,6 +32,7 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 body {
+  display: flow-root;
   /* --- variables de thème (valeurs par défaut = palette brand/DA.md) --- */
   --accent: var(--orange);          /* titres, ombres portées, numéros */
   --accent-2: var(--jaune);         /* accroche, pastilles, éclats */
@@ -50,7 +52,7 @@ body {
   --motif: none;                    /* url() : motif discret du bandeau de légende */
   /* --- géométrie commune --- */
   --marge: 9mm;
-  --gouttiere: 3.6mm;
+  --gouttiere: 2.8mm;
   --trait: 1.1mm;                   /* contour des cases */
   --taille-enfant: 20pt;            /* surchargées par le niveau dans le gabarit */
   --taille-recit: 13pt;
@@ -151,134 +153,120 @@ body {
 .slot-d { grid-area: d; } .slot-e { grid-area: e; } .slot-f { grid-area: f; }
 
 .grille--ouverture.n1 { grid-template-areas: "a"; }
-.grille--ouverture.n2 { grid-template-areas: "a" "b"; grid-template-rows: 1.7fr 1fr; }
-.grille--ouverture.n3 { grid-template-areas: "a a" "b c"; grid-template-rows: 1.45fr 1fr; grid-template-columns: 1fr 1fr; }
+.grille--ouverture.n2 { grid-template-areas: "a" "b"; grid-template-rows: 1.5fr 1fr; }
+.grille--ouverture.n3 { grid-template-areas: "a a" "b c"; grid-template-rows: 1.16fr 1fr; grid-template-columns: 1fr 1fr; }
 .grille--pleine-page { grid-template-areas: "a"; }
 .grille--2-cases { grid-template-areas: "a" "b"; grid-template-rows: 1fr 1fr; }
 .grille--3-cases { grid-template-areas: "a a" "b c"; grid-template-rows: 1fr 1.15fr; grid-template-columns: 1fr 1fr; }
-.grille--4-cases { grid-template-areas: "a a" "b c" "d d"; grid-template-rows: .85fr 1.2fr .85fr; grid-template-columns: 1fr 1fr; }
+.grille--4-cases { grid-template-areas: "a a" "b c" "d d"; grid-template-rows: .93fr 1.18fr .93fr; grid-template-columns: 1fr 1fr; }
 .grille--5-cases-strip { grid-template-areas: "a b" "c c" "d e"; grid-template-rows: 1fr .85fr 1fr; grid-template-columns: 1fr 1fr; }
 .grille--6-cases { grid-template-areas: "a b" "c d" "e f"; grid-template-columns: 1fr 1fr; }
 .grille--choc.n2 { grid-template-areas: "a" "b"; grid-template-rows: .8fr 1.4fr; }
 .grille--choc.n3 { grid-template-areas: "a b" "c c"; grid-template-rows: 1fr 1.35fr; grid-template-columns: 1fr 1fr; }
 .grille--choc.n4 { grid-template-areas: "a b c" "d d d"; grid-template-rows: 1fr 1.5fr; grid-template-columns: 1fr 1fr 1fr; }
-.grille--choc.n5 { grid-template-areas: "a b" "c d" "e e"; grid-template-rows: .82fr .82fr 1.3fr; grid-template-columns: 1fr 1fr; }
+.grille--choc.n5 { grid-template-areas: "a b" "c d" "e e"; grid-template-rows: 1fr 1fr 1.2fr; grid-template-columns: 1fr 1fr; }
+/* Une réplique supplémentaire demande un peu plus de place dans la troisième case. */
+.grille--choc.n5:has(.slot-c .bulle:nth-child(3)) {
+  grid-template-areas: "a b b" "c c d" "e e e";
+  grid-template-columns: 1fr .16fr .84fr; grid-template-rows: .98fr 1.13fr 1fr;
+}
 .grille--strip-fin { flex: 0 0 60mm; }
 .grille--strip-fin.n1 { grid-template-areas: "a"; }
 .grille--strip-fin.n2 { grid-template-areas: "a b"; grid-template-columns: 1fr 1fr; }
 .grille--strip-fin.n3 { grid-template-areas: "a b c"; grid-template-columns: 1fr 1fr 1fr; }
 
-/* ---------------- Case ---------------- */
-.case { position: relative; min-width: 0; min-height: 0; isolation: isolate; }
-.case-cadre { position: absolute; inset: 0; background: var(--encre); padding: var(--trait); }
-.case-image { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--fond-case-vide); }
-.case-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
-.case--vide .case-image {
-  background: radial-gradient(circle, rgba(4,7,10,.16) 24%, transparent 26%) 0 0 / 2.6mm 2.6mm, var(--fond-case-vide);
-}
-.case-id { position: absolute; right: 2mm; bottom: 1.5mm; font-size: 7pt; color: rgba(4,7,10,.5); }
-
-/* Case du moment-choc : bords en diagonale, déborde de la grille, éclats derrière */
-.case--choc { margin: -1mm -5mm 0; }
-.case--choc .case-cadre,
-.case--choc .case-image { clip-path: polygon(0 8%, 100% 0, 100% 92%, 0 100%); }
-.case--choc .case-cadre { padding: calc(var(--trait) * 1.6); }
-.case--choc .case-texte { inset: 9% 4mm 9% 4mm; }
-.eclats {
-  position: absolute; inset: -9mm -2mm; z-index: -1;
-  background: repeating-conic-gradient(from 3deg at 50% 50%, var(--accent-2) 0 5deg, transparent 5deg 13deg);
-  -webkit-mask: radial-gradient(closest-side, transparent 55%, #000 56%, #000 92%, transparent 100%);
-          mask: radial-gradient(closest-side, transparent 55%, #000 56%, #000 92%, transparent 100%);
-}
-
-/* ---------------- Texte posé sur l'image ---------------- */
-.case-texte {
-  position: absolute; inset: var(--trait); display: flex; flex-direction: column; z-index: 2;
+/* Le cartouche s'accroche au bord de la case. Les coordonnées des bulles sont
+   relatives au dessin, sans dépendre de la hauteur du récit. */
+.case { --u: 1px; min-width: 0; min-height: 0; position: relative; isolation: isolate; }
+.case-cadre {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  border: var(--trait) solid var(--encre); background: var(--encre);
 }
 .cartouche {
-  margin: 0; align-self: flex-start; max-width: 100%;
-  background: var(--cartouche-fond); color: var(--cartouche-encre);
-  background-size: cover; background-position: center;
-  font-family: var(--font-recit); font-size: calc(var(--taille-recit) * var(--reduc, 1)); line-height: 1.28;
-  padding: 1.5mm 3mm 1.7mm;
+  margin: 0; background: var(--cartouche-fond); color: var(--cartouche-encre);
+  font-family: var(--font-recit); font-size: var(--taille-recit); line-height: 1.18;
+  padding: 1.2mm 2.5mm; border-bottom: .65mm solid var(--encre);
 }
-.cartouche--haut { border-right: .8mm solid var(--encre); border-bottom: .8mm solid var(--encre); }
-.cartouche--bas { margin-top: auto; align-self: flex-end; border-left: .8mm solid var(--encre); border-top: .8mm solid var(--encre); }
-.bulles {
-  flex: 1 1 auto; display: flex; flex-direction: column; justify-content: flex-start;
-  gap: 5mm; padding: 5mm 3mm 8mm;
-}
-.zone-bas .bulles, .zone-bas-gauche .bulles, .zone-bas-droite .bulles { justify-content: flex-end; padding: 8mm 3mm 3mm; }
-.zone-gauche .bulles, .zone-droite .bulles { justify-content: center; }
-.zone-gauche .bulle, .zone-haut-gauche .bulle, .zone-bas-gauche .bulle { align-self: flex-start; max-width: 62%; }
-.zone-droite .bulle, .zone-haut-droite .bulle, .zone-bas-droite .bulle { align-self: flex-end; max-width: 62%; }
+.cartouche--bas { order: 1; border-top: .65mm solid; border-bottom: 0; }
+.case-image { position: relative; flex: 1; min-height: 0; background: var(--fond-case-vide); container-type: inline-size; }
+.case-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 30%); }
+.case-id { position: absolute; right: 2mm; bottom: 1.5mm; font-size: 7pt; }
 
-/* ---------------- Bulles ---------------- */
+/* Les dernières cases se détachent de la grille sans rogner les bulles. */
+.case--choc { margin: 2.8mm -4mm; transform: rotate(-1.6deg); }
+.case--choc .case-cadre { border-width: 1.5mm; }
+.eclats {
+  position: absolute; inset: -5mm -3mm; z-index: -1;
+  background: repeating-conic-gradient(from 3deg at 50% 50%, var(--accent-2) 0 5deg, transparent 5deg 13deg);
+  mask: radial-gradient(closest-side, transparent 50%, #000 65%, #000 92%, transparent 100%);
+}
+.case-texte, .bulles { position: absolute; inset: 0; }
+.bulles { display: flex; flex-direction: column; padding: 4mm; gap: 5mm; }
+.zone-bas .bulles, .zone-bas-gauche .bulles, .zone-bas-droite .bulles { justify-content: flex-end; }
+.zone-gauche .bulles, .zone-droite .bulles { justify-content: center; }
+.cote-gauche { align-self: flex-start; }
+.cote-droite { align-self: flex-end; }
+.case--lettree .bulles { display: block; padding: 0; }
+.case--lettree .bulle { position: absolute; font-size: calc(var(--corps) * var(--u)); }
 .bulle {
-  --bb: .75mm;
-  position: relative; max-width: 84%; width: fit-content;
-  background: var(--blanc); border: var(--bb) solid var(--encre); border-radius: 1.6em;
-  padding: 1.6mm 4.2mm 1.9mm; text-align: center;
-  font-family: var(--font-enfant); line-height: 1.12; color: var(--encre);
-  font-size: calc(max(calc(var(--taille-recit) + 2pt), calc(var(--taille-enfant) * .68)) * var(--reduc, 1));
+  --bb: calc(2.4 * var(--u)); position: relative; width: fit-content; max-width: 91%;
+  color: var(--encre); background: var(--blanc); border: var(--bb) solid var(--encre);
+  border-radius: 1.35em; padding: .24em .55em .28em;
+  font: normal calc(var(--taille-recit) + 2pt)/1.08 var(--font-enfant);
+  text-align: center; text-wrap: balance;
 }
-.bulle.cote-gauche { align-self: flex-start; margin-left: 2mm; }
-.bulle.cote-droite { align-self: flex-end; margin-right: 2mm; }
-.bulle--heros, .bulle--co { --bb: 1.4mm; font-size: var(--taille-enfant); font-weight: 700; }
+.bulle--heros, .bulle--co { --bb: calc(3.6 * var(--u)); font-size: var(--taille-enfant); font-weight: 700; }
 .repere {
-  position: absolute; top: 0; left: 4mm; transform: translateY(-62%);
-  font-family: var(--font-titre); font-weight: 900; font-stretch: 112%; font-size: 7.5pt; line-height: 1;
+  position: absolute; top: 0; left: 1em; transform: translateY(-76%);
+  font-family: var(--font-titre); font-weight: 900; font-stretch: 112%; font-size: calc(10 * var(--u, 1px)); line-height: 1;
   text-transform: uppercase; letter-spacing: .03em; white-space: nowrap;
-  background: var(--encre); color: var(--blanc); border: .45mm solid var(--encre);
-  border-radius: 1.2mm; padding: .7mm 1.8mm .6mm;
+  background: var(--encre); color: var(--blanc); border: .16em solid var(--encre);
+  border-radius: .4em; padding: .16em .6em;
 }
-.cote-droite > .repere { left: auto; right: 4mm; }
-/* queue vers le haut : le repère passe du côté opposé à la queue pour rester lisible */
-.q-haut-gauche > .repere { left: auto; right: 4mm; }
-.q-haut-droite > .repere { right: auto; left: 4mm; }
+.cote-droite > .repere, .q-haut-gauche > .repere { left: auto; right: 1em; }
+.q-haut-droite > .repere { right: auto; left: 1em; }
 .bulle--co > .repere, .repere--co { background: var(--blanc); color: var(--encre); }
 .repere--leg { position: static; transform: none; font-size: 8pt; }
-
-.queue { position: absolute; width: 6.5mm; height: 7.5mm; overflow: visible; }
+.queue { position: absolute; width: calc(21 * var(--u)); height: calc(19 * var(--u)); overflow: visible; }
 .queue .plein, .queue .rond { fill: var(--blanc); }
-.queue .trait, .queue .rond { fill-opacity: 1; stroke: var(--encre); stroke-width: var(--bb); stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.queue .trait, .queue .rond { stroke: var(--encre); stroke-width: var(--bb); stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .queue .trait { fill: none; }
-.queue--bas-gauche  { top: calc(100% - .4mm); left: 24%; }
-.queue--bas-droite  { top: calc(100% - .4mm); right: 24%; transform: scaleX(-1); }
-.queue--haut-gauche { bottom: calc(100% - .4mm); left: 24%; transform: scaleY(-1); }
-.queue--haut-droite { bottom: calc(100% - .4mm); right: 24%; transform: scale(-1, -1); }
-
-.bulle--pensee { border-radius: 50%; padding: 3mm 6mm; }
-.bulle--pensee .queue { width: 6mm; height: 9mm; top: calc(100% + .6mm); }
-.bulle--pensee .queue .rond { stroke-width: .6mm; }
+.queue--bas-gauche  { top: calc(100% - var(--u)); left: var(--pointe, 22%); }
+.queue--bas-droite  { top: calc(100% - var(--u)); right: var(--pointe, 22%); transform: scaleX(-1); }
+.queue--haut-gauche { bottom: calc(100% - var(--u)); left: var(--pointe, 22%); transform: scaleY(-1); }
+.queue--haut-droite { bottom: calc(100% - var(--u)); right: var(--pointe, 22%); transform: scale(-1); }
+.bulle--pensee { border-radius: 50%; padding: .45em 1em; }
 .bulle--chuchote { border-style: dashed; font-style: italic; }
 .bulle--chuchote .queue .trait { stroke-dasharray: 3 2.5; }
 
-.bulle--cri { background: none; border: 0; padding: 0; border-radius: 0; width: max-content; max-width: 94%; }
-.cri-bord { display: block; background: var(--encre); clip-path: var(--cri-forme); padding: 1.3mm; }
-.bulle--heros .cri-bord, .bulle--co .cri-bord { padding: 1.8mm; }
-.cri-fond { display: block; background: var(--blanc); clip-path: var(--cri-forme); padding: 6.5mm 12mm; }
+/* Éclat de cri. Le cœur du polygone reste rectangulaire, même sur plusieurs lignes. */
+.bulle--cri {
+  --cri-forme: polygon(0 6%, 15% 11%, 13% 1%, 28% 7%, 37% 0, 47% 7%, 60% 0, 67% 9%, 88% 0, 85% 12%, 100% 7%,
+     95% 27%, 100% 40%, 95% 54%, 100% 70%, 94% 78%, 99% 95%, 85% 89%, 85% 99%, 72% 91%, 62% 100%,
+     53% 93%, 40% 100%, 34% 92%, 18% 100%, 19% 90%, 0 96%, 5% 77%, 0 65%, 5% 52%, 0 38%, 5% 26%);
+  background: transparent; padding: 0; border: 0; border-radius: 0; font-weight: 700;
+}
+.cri-bord, .cri-fond { display: block; clip-path: var(--cri-forme); }
+.cri-bord { background: var(--encre); padding: calc(4.5 * var(--u)); }
+.cri-fond { background: var(--blanc); padding: .6em .96em .67em; }
 .bulle--cri .texte { display: block; text-transform: uppercase; }
 .bulle--cri .queue { display: none; }
-.bulle--cri > .repere { top: 1.5mm; z-index: 1; }
+.bulle--cri > .repere { top: 2%; transform: translateY(-55%); z-index: 1; }
 
-/* ---------------- Onomatopées ---------------- */
 .onomatopee {
-  position: absolute; z-index: 5; white-space: nowrap;
-  font-family: var(--font-onomatopee); font-size: 30pt; line-height: 1; letter-spacing: .02em;
-  color: var(--onomatopee); -webkit-text-stroke: 1.1mm var(--encre); paint-order: stroke fill;
-  text-shadow: 1.1mm 1.1mm 0 var(--onomatopee-ombre);
-  transform: rotate(-9deg);
+  position: absolute; white-space: nowrap; transform: rotate(-7deg); font-family: var(--font-onomatopee);
+  font-size: min(8.4cqw, calc(36 * var(--u))); line-height: 1; letter-spacing: .02em;
+  color: var(--onomatopee); -webkit-text-stroke: .18em var(--encre); paint-order: stroke fill;
+  text-shadow: .1em .1em 0 var(--onomatopee-ombre);
 }
-.ono-long { font-size: 22pt; }
-.ono-bas-droite  { right: 2mm; bottom: 3mm; }
-.ono-bas-gauche  { left: 2mm; bottom: 3mm; transform: rotate(8deg); }
-.ono-haut-droite { right: 2mm; top: 4mm; transform: rotate(8deg); }
-.ono-haut-gauche { left: 2mm; top: 4mm; }
-.ono-milieu-droite { right: 2mm; top: 42%; transform: rotate(8deg); }
-.ono-milieu-gauche { left: 2mm; top: 42%; }
-.case--choc .ono-bas-droite { right: 7mm; bottom: 8%; }
-.ono-centre      { left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-9deg); }
+.ono-long { font-size: min(6.3cqw, calc(29 * var(--u))); }
+.ono-bas-droite { right: 3%; bottom: 5%; }
+.ono-bas-gauche { left: 3%; bottom: 7%; transform: rotate(6deg); }
+.ono-haut-droite { right: 3%; top: 6%; transform: rotate(6deg); }
+.ono-haut-gauche { left: 3%; top: 6%; }
+.ono-milieu-droite { right: 3%; top: 43%; }
+.ono-milieu-gauche { left: 3%; top: 43%; }
+.ono-centre { left: 50%; top: 47%; font-size: min(4.7cqw, calc(26 * var(--u))); transform: translate(-50%,-50%) rotate(-7deg); }
 
 /* ---------------- Dernière page : choix, avis, énigme ---------------- */
 .jeu-titre { display: flex; align-items: center; gap: 3mm; margin: 3mm 0 0; }
@@ -306,8 +294,8 @@ body {
 .case-a-cocher.petite { width: 8mm; height: 8mm; border-width: .8mm; }
 
 .jeu-bas {
-  flex: 1 1 auto; min-height: 0; display: grid; gap: 6mm 6mm; margin: 6mm 0 0;
-  grid-template-columns: 62mm minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: stretch;
+  flex: 1 1 auto; min-height: 0; display: grid; gap: 5mm; margin: 6mm 0 0;
+  grid-template-columns: 57mm minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: stretch;
 }
 .avec-strip .jeu-bas { grid-template-rows: 1fr; }
 .case-dessin {
@@ -325,33 +313,69 @@ body {
 .avis-choix svg { width: 11mm; height: 11mm; }
 .avis-choix .label { font-family: var(--font-enfant); font-weight: 700; font-size: 13pt; }
 .enigme {
-  position: relative; border: var(--trait) solid var(--encre); padding: 9mm 7mm 5mm 16mm; min-height: 62mm; min-width: 0; overflow: hidden;
+  position: relative; border: var(--trait) solid var(--encre); padding: 19mm 13mm 14mm; min-height: 62mm; min-width: 0;
   background: var(--decor-enigme) center / 100% 100% no-repeat, var(--fond-enigme);
   display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 2mm;
 }
-.badge-enigme { position: absolute; top: -5mm; left: -5mm; width: 27mm; height: 27mm; z-index: 2; }
+.badge-enigme { position: absolute; top: -4mm; left: -2mm; width: 21mm; height: 21mm; z-index: 2; }
 .badge-enigme svg { width: 100%; height: 100%; overflow: visible; }
 .badge-enigme .ombre { fill: var(--encre); }
 .badge-enigme .fond { fill: var(--accent-3); stroke: var(--encre); stroke-width: 5; stroke-linejoin: round; }
 .badge-enigme span {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transform: rotate(-12deg);
-  font-family: var(--font-onomatopee); font-size: 10.5pt; color: var(--blanc); -webkit-text-stroke: .6mm var(--encre); paint-order: stroke fill;
+  font-family: var(--font-onomatopee); font-size: 9pt; color: var(--blanc); -webkit-text-stroke: .6mm var(--encre); paint-order: stroke fill;
 }
-.enigme-consigne { margin: 0; font-size: 12pt; line-height: 1.3; max-width: 110mm; }
-.enigme-contenu { margin: 1mm 0; font-family: var(--font-onomatopee); font-size: 18pt; letter-spacing: .15em; white-space: pre-line; line-height: 1.25; }
-.reponse-enigme { display: flex; flex-wrap: wrap; justify-content: center; gap: 3mm; }
-.reponse-enigme span { width: 11mm; height: 13mm; border: .8mm solid var(--encre); border-radius: 1.5mm; background: var(--blanc); }
+.enigme-consigne { margin: 0; font-size: 11pt; line-height: 1.24; max-width: 110mm; }
+.enigme-contenu { margin: 1mm 0; font-family: var(--font-onomatopee); font-size: 13pt; letter-spacing: .02em; white-space: pre-line; line-height: 1.21; text-wrap: balance; }
+.acrostiche { text-align: left; }
+.reponse-enigme { display: flex; flex-wrap: wrap; justify-content: center; gap: 2mm; }
+.reponse-enigme span { width: 9mm; height: 10mm; border: .8mm solid var(--encre); border-radius: 1.5mm; background: var(--blanc); }
 .retour { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 5mm; margin-top: 4mm; font-size: 10pt; }
 .code { flex: 0 0 auto; font-family: var(--font-titre); font-weight: 900; font-stretch: 125%; font-size: 12pt; border: .7mm solid var(--encre); border-radius: 99px; padding: 1mm 4mm; background: var(--blanc); box-shadow: 1mm 1mm 0 var(--accent-3); }
 .avec-strip .options { gap: 2.4mm; }
 .avec-strip .option { min-height: 16mm; padding: 1.5mm 3mm; }
 .avec-strip .jeu-titre { margin-top: 3.5mm; }
 
-/* Case trop pleine (ajustée par le petit script de la lettre) : on resserre les bulles et on réduit
-   un peu le cartouche et les bulles d'adulte. Les bulles de l'enfant gardent la taille du niveau. */
-.case.serre .bulles { gap: 3.2mm; padding: 3.5mm 1.5mm 5.5mm; }
-.case.serre .bulle { max-width: 96%; padding-left: 3mm; padding-right: 3mm; }
-.case.serre .cri-fond { padding: 5mm 9mm; }
+/* Sur petit écran, dérouler les cases à taille de lecture. L'impression reste en A4. */
+@media screen and (max-width: 793px) {
+  body { --marge: clamp(21px, 6.5vw, 26px); -webkit-text-size-adjust: 100%; }
+  .page { width: 100%; height: auto; margin: 0 auto 16px; }
+  .page:last-child { margin-bottom: 0; }
+  .entete { font-size: 10pt; }
+  .pastille-num { padding: .8mm 2mm; font-size: 8pt; }
+  .decor-entete { margin-inline: 2mm; }
+  .une { gap: 1mm; }
+  .surtitre { font-size: 11pt; }
+  .nom-heros { display: block; font-size: 23pt; margin: 1mm 0; }
+  .titre-chapitre { font-size: clamp(19px, 6vw, 35px); line-height: 1.08; text-shadow: 2px 2px 0 var(--accent-2); overflow-wrap: anywhere; }
+  .badge-num { flex-basis: 18vw; height: 18vw; max-width: 94px; max-height: 94px; }
+  .badge-txt { font-size: 17pt; }
+  .badge-txt small { font-size: 5pt; }
+  .accroche { margin: 4mm 0; max-width: 98%; }
+  .accroche span { font-size: 12pt; padding: 2mm 3mm; }
+  .legende, .legende > span, .retour { flex-wrap: wrap; gap: 2mm; }
+  .legende { font-size: 10pt; }
+  .page .grille { display: flex; flex-direction: column; flex: none; gap: 5mm; }
+  .page .grille .case { grid-area: auto; margin: 0; }
+  .case--choc { transform: rotate(-1deg); }
+  .case .case-cadre { position: relative; }
+  .case .case-image { flex: none; aspect-ratio: var(--format, 1.35); }
+  .case .cartouche { font-size: 15px; padding: 6px 9px; }
+  .case--lettree .case-image { --u: calc(100cqw / var(--ref)); }
+  /* Donner plus de hauteur aux panoramas pour pouvoir grossir le lettrage. */
+  .case--large .case-image { --u: calc(100cqw / 500); aspect-ratio: min(var(--format), 1.57); }
+  .case--large .bulle { font-size: calc(clamp(19, var(--corps), 23) * var(--u)); }
+  .jeu-titre h2 { font-size: 16pt; }
+  .page .option { grid-template-columns: 8mm minmax(0, 1fr) 8mm; gap: 2mm; padding-inline: 1.5mm; }
+  .opt-num, .option .case-a-cocher { width: 8mm; height: 8mm; font-size: 12pt; }
+  .opt-texte { font-size: 14pt; overflow-wrap: anywhere; }
+  .jeu-bas { display: flex; flex-direction: column; gap: 7mm; }
+  .page .jeu-bas .enigme { padding: 18mm 3mm 4mm; background: var(--cartouche-fond); border: .8mm solid; }
+  .badge-enigme { top: -5mm; left: 50%; transform: translateX(-50%); }
+  .enigme-consigne, .enigme-contenu { padding: 0; font-size: 11.5pt; overflow-wrap: anywhere; max-width: 100%; }
+  .reponse-enigme { gap: 1mm; }
+  .reponse-enigme span { width: min(8vw, 9mm); height: min(10vw, 11mm); }
+}
 
 /* Thème « ninja » : rouleau makimono, vagues seigaiha, emblème rond. Propriétaire : creative-director. Licence MIT. */
 .theme-ninja {
@@ -377,12 +401,12 @@ body {
 /* cartouche : bande de rouleau, liseré orange à gauche */
 .theme-ninja .cartouche { border-left: 2.2mm solid var(--orange); }
 .theme-ninja .cartouche--bas { border-left: 2.2mm solid var(--orange); }
-.theme-ninja .enigme { border: 0; background-color: transparent; padding: 12mm 14mm 10mm 20mm; }
+.theme-ninja .enigme { border: 0; background-color: transparent; padding-block: 17mm; }
 .theme-ninja .onomatopee { font-style: italic; }
 
 </style>
 </head>
-<body class="theme-ninja" style="--taille-enfant: 18.0pt; --taille-recit: 12.0pt; --cri-forme: polygon(50.0% 3.0%, 57.1% 9.6%, 67.1% 3.0%, 70.5% 14.5%, 80.2% 14.0%, 81.4% 23.6%, 93.3% 25.0%, 88.5% 36.0%, 96.3% 41.8%, 91.0% 50.0%, 99.2% 58.7%, 88.5% 64.0%, 90.7% 73.5%, 81.4% 76.4%, 82.1% 88.3%, 70.5% 85.5%, 66.1% 94.2%, 57.1% 90.4%, 50.0% 100.0%, 42.9% 90.4%, 33.9% 94.2%, 29.5% 85.5%, 17.9% 88.3%, 18.6% 76.4%, 9.3% 73.5%, 11.5% 64.0%, 0.8% 58.7%, 9.0% 50.0%, 3.7% 41.8%, 11.5% 36.0%, 6.7% 25.0%, 18.6% 23.6%, 19.8% 14.0%, 29.5% 14.5%, 32.9% 3.0%, 42.9% 9.6%)">
+<body class="theme-ninja" style="--taille-enfant: 18.0pt; --taille-recit: 12.0pt">
 
 <section class="page page-une">
   <div class="damier"></div>
@@ -405,9 +429,15 @@ body {
     </div>
   </div>
   <p class="accroche"><span>Le rouleau est vide… sauf sous la lune.</span></p>
-  <div class="grille grille--ouverture n2"><div class="case slot-a o-paysage" data-id="c1" data-format="16:9">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c1.webp" alt="Le dojo de nuit : parquet clair, tatamis, une lanterne en papier posée au sol qui éclaire d&#39;une lumière chaude, une fenêtre en papier de riz à droite. Au centre, Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, à genoux sur le tatami, de face, tient sur ses genoux un rouleau de parchemin crème fermé par un ruban rouge, l&#39;air sérieux. En face de lui, à gauche, Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, à genoux, penchée en avant, tend les deux mains vers le rouleau, impatiente, son carnet de croquis posé à côté d&#39;elle. Au fond, près de la porte, Biscuit, petit chien beige aux oreilles tombantes marron, tache marron autour de l&#39;œil droit, foulard rouge, couché, le museau sur les pattes, monte la garde.">  </div></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Le voleur s’est enfui, mais personne ne dort au dojo. Sous la lanterne, Sacha pose le rouleau secret sur ses genoux. Biscuit surveille la porte. Zoé, elle, ne tient plus en place.</p>    <div class="bulles"><div class="bulle bulle--parole bulle--co cote-gauche q-bas-gauche"><span class="repere">★ Zoé</span>  <span class="texte">Allez, Sacha, ouvre-le ! Je veux savoir tout de suite !</span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div><div class="bulle bulle--parole bulle--heros cote-droite q-bas-droite"><span class="repere">★ Sacha</span>  <span class="texte">Maître Hiro a dit de l’ouvrir au bon moment.</span><svg class="queue queue--bas-droite" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div><div class="bulle bulle--parole bulle--co cote-gauche q-bas-gauche"><span class="repere">★ Zoé</span>  <span class="texte">Un voleur a essayé de le prendre. C’est le bon moment !</span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>    </div>  </div></div><div class="case slot-b o-paysage" data-id="c2" data-format="21:9">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c2.webp" alt="Gros plan sur les mains de Sacha qui tirent le ruban rouge du rouleau de parchemin crème. Au-dessus, le visage de Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, de trois quarts, concentré, la mèche blonde sur le front. À côté, le visage de Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, tout près, yeux grands ouverts, qui retient son souffle.">  </div></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Sacha réfléchit. Zoé a raison, pour une fois. Un, deux… trois ! Le ruban rouge glisse, et le parchemin se déroule tout seul sur le tatami.</p>    <div class="bulles"><div class="bulle bulle--parole bulle--heros cote-gauche q-bas-gauche"><span class="repere">★ Sacha</span>  <span class="texte">D’accord. À trois, on l’ouvre ensemble, toi et moi.</span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>    </div>  </div><span class="onomatopee ono-bas-droite">FRRRT</span></div>  </div>
+  <div class="grille grille--ouverture n2"><div class="case slot-a o-paysage case--lettree case--large" data-id="c1" data-format="16:9">  <div class="case-cadre"><p class="cartouche cartouche--haut">Le voleur s’est enfui, mais personne ne dort au dojo. Sous la lanterne, Sacha pose le rouleau secret sur ses genoux. Biscuit surveille la porte. Zoé, elle, ne tient plus en place.</p>    <div class="case-image" style="--format:1.7675;--ref:718;--focus:50% 35%">      <img src="ill-c1.webp" alt="Le dojo de nuit : parquet clair, tatamis, une lanterne en papier posée au sol qui éclaire d&#39;une lumière chaude, une fenêtre en papier de riz à droite. Au centre, Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, à genoux sur le tatami, de face, tient sur ses genoux un rouleau de parchemin crème fermé par un ruban rouge, l&#39;air sérieux. En face de lui, à gauche, Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, à genoux, penchée en avant, tend les deux mains vers le rouleau, impatiente, son carnet de croquis posé à côté d&#39;elle. Au fond, près de la porte, Biscuit, petit chien beige aux oreilles tombantes marron, tache marron autour de l&#39;œil droit, foulard rouge, couché, le museau sur les pattes, monte la garde.">      <div class="case-texte zone-haut">
+        <div class="bulles"><div class="bulle bulle--parole bulle--co cote-gauche q-bas-droite" style="left:2%;top:5%;max-width:47%;--corps:21;"><span class="repere">★ Zoé</span>  <span class="texte">Allez, Sacha, ouvre-le ! Je veux savoir tout de suite !</span><svg class="queue queue--bas-droite" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div><div class="bulle bulle--parole bulle--heros cote-droite q-bas-gauche" style="right:2%;top:7%;max-width:44%;--corps:22;"><span class="repere">★ Sacha</span>  <span class="texte">Maître Hiro a dit de l’ouvrir au bon moment.</span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div><div class="bulle bulle--parole bulle--co cote-gauche q-haut-gauche" style="left:25%;bottom:3%;max-width:70%;--corps:21;--pointe:17%;"><span class="repere">★ Zoé</span>  <span class="texte">Un voleur a essayé de le prendre. C’est le bon moment !</span><svg class="queue queue--haut-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>        </div>
+      </div>    </div>
+  </div>
+</div><div class="case slot-b o-paysage case--lettree case--large" data-id="c2" data-format="21:9">  <div class="case-cadre"><p class="cartouche cartouche--haut">Sacha réfléchit. Zoé a raison, pour une fois. Un, deux… trois ! Le ruban rouge glisse, et le parchemin se déroule tout seul sur le tatami.</p>    <div class="case-image" style="--format:2.8507;--ref:718;--focus:50% 92%">      <img src="ill-c2.webp" alt="Gros plan sur les mains de Sacha qui tirent le ruban rouge du rouleau de parchemin crème. Au-dessus, le visage de Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, de trois quarts, concentré, la mèche blonde sur le front. À côté, le visage de Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, tout près, yeux grands ouverts, qui retient son souffle.">      <div class="case-texte zone-haut">
+        <div class="bulles"><div class="bulle bulle--parole bulle--heros cote-gauche q-bas-gauche" style="right:2%;top:7%;max-width:33%;--corps:21;"><span class="repere">★ Sacha</span>  <span class="texte">D’accord. À trois, on l’ouvre ensemble, toi et moi.</span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>        </div>
+      </div><span class="onomatopee ono-bas-droite">FRRRT</span>    </div>
+  </div>
+</div>  </div>
   <div class="legende">
     <span class="leg-parent"><span class="mini-cartouche"></span>Le parent lit les cadres du récit.</span>
     <span class="leg-enfant">Toi, tu lis les bulles marquées <span class="repere repere--leg">★ Sacha</span> <span class="repere repere--leg repere--co">★ Zoé</span></span>
@@ -423,11 +453,23 @@ body {
   <span class="decor-entete" aria-hidden="true"></span>
   <span class="pastille-num">Lettre 2 / 12</span>
 </header>
-  <div class="grille grille--4-cases n4"><div class="case slot-a o-paysage" data-id="c3" data-format="21:9">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c3.webp" alt="Sur le tatami, sous la lanterne, le parchemin crème est déroulé : il est complètement blanc, sans aucun dessin. Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, à gauche, les bras levés au ciel, bouche grande ouverte, déçue. Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, à droite, de face, se gratte la tête, les yeux levés vers le plafond, en pleine réflexion.">  </div></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Rien. Pas un mot, pas un dessin. Le rouleau secret de Maître Hiro est aussi blanc qu’un bol de riz.</p>    <div class="bulles"><div class="bulle bulle--cri bulle--co cote-gauche q-bas-gauche"><span class="repere">★ Zoé</span>  <span class="cri-bord"><span class="cri-fond"><span class="texte">Il est vide ! Tout ça pour une feuille blanche ?</span></span></span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div><div class="bulle bulle--parole bulle--heros cote-droite q-bas-droite"><span class="repere">★ Sacha</span>  <span class="texte">Attends, Zoé. Maître Hiro ne fait jamais rien pour rien.</span><svg class="queue queue--bas-droite" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>    </div>  </div></div><div class="case slot-b o-carre" data-id="c4" data-format="1:1">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c4.webp" alt="Dans le dojo, sous la lanterne. Biscuit, petit chien beige aux oreilles tombantes marron, tache marron autour de l&#39;œil droit, foulard rouge, au centre, éternue très fort, les yeux fermés, les oreilles qui volent ; le parchemin crème s&#39;envole au-dessus de lui vers la fenêtre en papier de riz ouverte. Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, à gauche, rit aux éclats en se tenant le ventre. Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, à droite, de face, tend les bras vers le parchemin qui vole, bouche ouverte.">  </div></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Biscuit vient renifler le parchemin. Son nez frétille. Ça chatouille, ça chatouille… ATCHOUM ! Le parchemin s’envole et retombe près de la fenêtre, en plein dans un rayon de lune. Zoé rit très fort. Puis elle fait « chut » à tout le monde.</p>    <div class="bulles"><div class="bulle bulle--parole bulle--co cote-gauche q-bas-gauche"><span class="repere">★ Zoé</span>  <span class="texte">Biscuit, tu es le pire ninja du monde ! Chut, chut !</span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div><div class="bulle bulle--parole bulle--heros cote-droite q-bas-droite"><span class="repere">★ Sacha</span>  <span class="texte">Il n’a pas fait exprès ! Pas vrai, Biscuit ?</span><svg class="queue queue--bas-droite" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>    </div>  </div><span class="onomatopee ono-bas-droite">ATCHOUM</span></div><div class="case slot-c o-carre" data-id="c5" data-format="1:1">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c5.webp" alt="Gros plan sur le parchemin crème posé au sol dans un rayon de lune bleuté qui entre par la fenêtre. Sur le papier apparaissent des traits argentés : une colline, un petit toit pointu de temple en haut de la colline, un croissant de lune, et tout en bas une rangée de petits traits argentés flous, illisibles. Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, à genoux au bord du rayon de lune, de trois quarts, les yeux brillants d&#39;émerveillement, la bouche ouverte.">  </div></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Sacha retient son souffle. Sous la lune, des traits d’argent apparaissent un à un : une colline, un toit pointu tout en haut… et, en bas du rouleau, une ligne de lettres bizarres : U F N Q M F.</p>    <div class="bulles"><div class="bulle bulle--cri bulle--heros cote-gauche q-bas-gauche"><span class="repere">★ Sacha</span>  <span class="cri-bord"><span class="cri-fond"><span class="texte">Le rouleau ne parle qu’à la lumière de la lune !</span></span></span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>    </div>  </div></div><div class="case slot-d o-paysage" data-id="c6" data-format="21:9">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c6.webp" alt="Près de la fenêtre du dojo, dans la lumière bleue de la lune. Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, assise en tailleur, dessine à toute vitesse dans son carnet de croquis en regardant le parchemin. Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, accroupi à côté d&#39;elle, de face, montre Biscuit du doigt avec un grand sourire. Biscuit, petit chien beige aux oreilles tombantes marron, tache marron autour de l&#39;œil droit, foulard rouge, assis, le museau en l&#39;air, remue la queue, très fier.">  </div></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Zoé dessine plus vite que son ombre. Biscuit remue toute la queue : il a compris qu’il est le héros de la nuit. Sacha lui promet trois biscuits. Peut-être quatre.</p>    <div class="bulles"><div class="bulle bulle--parole bulle--co cote-gauche q-bas-gauche"><span class="repere">★ Zoé</span>  <span class="texte">Je recopie tout dans mon carnet, avant que ça s’efface !</span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div><div class="bulle bulle--parole bulle--heros cote-droite q-bas-droite"><span class="repere">★ Sacha</span>  <span class="texte">Tu vois ? C’est Biscuit qui a trouvé le secret !</span><svg class="queue queue--bas-droite" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>    </div>  </div></div>  </div>
+  <div class="grille grille--4-cases n4" style="grid-template-rows:0.92fr 1.25fr 0.87fr"><div class="case slot-a o-paysage case--lettree case--large" data-id="c3" data-format="21:9">  <div class="case-cadre"><p class="cartouche cartouche--haut">Rien. Pas un mot, pas un dessin. Le rouleau secret de Maître Hiro est aussi blanc qu’un bol de riz.</p>    <div class="case-image" style="--format:2.9356;--ref:718;--focus:50% 77%">      <img src="ill-c3.webp" alt="Sur le tatami, sous la lanterne, le parchemin crème est déroulé : il est complètement blanc, sans aucun dessin. Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, à gauche, les bras levés au ciel, bouche grande ouverte, déçue. Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, à droite, de face, se gratte la tête, les yeux levés vers le plafond, en pleine réflexion.">      <div class="case-texte zone-haut">
+        <div class="bulles"><div class="bulle bulle--cri bulle--co cote-gauche q-bas-gauche" style="left:33%;top:5%;max-width:36%;--corps:17;"><span class="repere">★ Zoé</span>  <span class="cri-bord"><span class="cri-fond"><span class="texte">Il est vide ! Tout ça pour une feuille blanche ?</span></span></span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div><div class="bulle bulle--parole bulle--heros cote-droite q-haut-droite" style="right:2%;bottom:4%;max-width:39%;--corps:19;"><span class="repere">★ Sacha</span>  <span class="texte">Attends, Zoé. Maître Hiro ne fait jamais rien pour rien.</span><svg class="queue queue--haut-droite" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>        </div>
+      </div>    </div>
+  </div>
+</div><div class="case slot-b o-carre case--lettree" data-id="c4" data-format="1:1">  <div class="case-cadre"><p class="cartouche cartouche--haut">Biscuit vient renifler le parchemin. Son nez frétille. Ça chatouille, ça chatouille… ATCHOUM ! Le parchemin s’envole et retombe près de la fenêtre, en plein dans un rayon de lune. Zoé rit très fort. Puis elle fait « chut » à tout le monde.</p>    <div class="case-image" style="--format:1.2616;--ref:350;--focus:50% 78%">      <img src="ill-c4.webp" alt="Dans le dojo, sous la lanterne. Biscuit, petit chien beige aux oreilles tombantes marron, tache marron autour de l&#39;œil droit, foulard rouge, au centre, éternue très fort, les yeux fermés, les oreilles qui volent ; le parchemin crème s&#39;envole au-dessus de lui vers la fenêtre en papier de riz ouverte. Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, à gauche, rit aux éclats en se tenant le ventre. Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, à droite, de face, tend les bras vers le parchemin qui vole, bouche ouverte.">      <div class="case-texte zone-haut">
+        <div class="bulles"><div class="bulle bulle--parole bulle--co cote-gauche q-bas-gauche" style="left:3%;top:4%;max-width:50%;--corps:16;--pointe:63%;"><span class="repere">★ Zoé</span>  <span class="texte">Biscuit, tu es le pire ninja du monde ! Chut, chut !</span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div><div class="bulle bulle--parole bulle--heros cote-droite q-haut-droite" style="right:3%;bottom:2%;max-width:94%;--corps:17;"><span class="repere">★ Sacha</span>  <span class="texte">Il n’a pas fait exprès ! Pas vrai, Biscuit ?</span><svg class="queue queue--haut-droite" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>        </div>
+      </div><span class="onomatopee ono-centre">ATCHOUM</span>    </div>
+  </div>
+</div><div class="case slot-c o-carre case--lettree" data-id="c5" data-format="1:1">  <div class="case-cadre"><p class="cartouche cartouche--haut">Sacha retient son souffle. Sous la lune, des traits d’argent apparaissent un à un : une colline, un toit pointu tout en haut… et, en bas du rouleau, une ligne de lettres bizarres : U F N Q M F.</p>    <div class="case-image" style="--format:1.1812;--ref:350;--focus:50% 59%">      <img src="ill-c5.webp" alt="Gros plan sur le parchemin crème posé au sol dans un rayon de lune bleuté qui entre par la fenêtre. Sur le papier apparaissent des traits argentés : une colline, un petit toit pointu de temple en haut de la colline, un croissant de lune, et tout en bas une rangée de petits traits argentés flous, illisibles. Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, à genoux au bord du rayon de lune, de trois quarts, les yeux brillants d&#39;émerveillement, la bouche ouverte.">      <div class="case-texte zone-haut">
+        <div class="bulles"><div class="bulle bulle--cri bulle--heros cote-gauche q-bas-droite" style="left:3%;top:6%;max-width:90%;--corps:18;"><span class="repere">★ Sacha</span>  <span class="cri-bord"><span class="cri-fond"><span class="texte">Le rouleau ne parle qu’à la lumière de la lune !</span></span></span><svg class="queue queue--bas-droite" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>        </div>
+      </div>    </div>
+  </div>
+</div><div class="case slot-d o-paysage case--lettree case--large" data-id="c6" data-format="21:9">  <div class="case-cadre"><p class="cartouche cartouche--haut">Zoé dessine plus vite que son ombre. Biscuit remue toute la queue : il a compris qu’il est le héros de la nuit. Sacha lui promet trois biscuits. Peut-être quatre.</p>    <div class="case-image" style="--format:3.1461;--ref:718;--focus:50% 41%">      <img src="ill-c6.webp" alt="Près de la fenêtre du dojo, dans la lumière bleue de la lune. Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, assise en tailleur, dessine à toute vitesse dans son carnet de croquis en regardant le parchemin. Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, accroupi à côté d&#39;elle, de face, montre Biscuit du doigt avec un grand sourire. Biscuit, petit chien beige aux oreilles tombantes marron, tache marron autour de l&#39;œil droit, foulard rouge, assis, le museau en l&#39;air, remue la queue, très fier.">      <div class="case-texte zone-haut">
+        <div class="bulles"><div class="bulle bulle--parole bulle--co cote-gauche q-bas-droite" style="left:2%;top:6%;max-width:45%;--corps:19;--pointe:33%;"><span class="repere">★ Zoé</span>  <span class="texte">Je recopie tout dans mon carnet, avant que ça s’efface !</span><svg class="queue queue--bas-droite" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div><div class="bulle bulle--parole bulle--heros cote-droite q-bas-gauche" style="right:2%;top:6%;max-width:37%;--corps:19;--pointe:13%;"><span class="repere">★ Sacha</span>  <span class="texte">Tu vois ? C’est Biscuit qui a trouvé le secret !</span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>        </div>
+      </div>    </div>
+  </div>
+</div>  </div>
   <footer class="pied"><span>Le rouleau qui parle à la lune</span><span class="folio">2 / 4</span></footer>
 <div class="damier"></div>
 </section><section class="page page-planche">
@@ -437,12 +479,27 @@ body {
   <span class="decor-entete" aria-hidden="true"></span>
   <span class="pastille-num">Lettre 2 / 12</span>
 </header>
-  <div class="grille grille--choc n5"><div class="case slot-a o-paysage" data-id="c7" data-format="4:3">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c7.webp" alt="Près de la fenêtre du dojo, lumière de lune. Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, de face, tient le parchemin crème à deux mains et plisse les yeux, le front plissé, une main grattant ses épis blonds. Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, à côté de lui, regarde par-dessus son épaule, son carnet de croquis serré contre elle, un doigt levé comme si elle avait une idée.">  </div></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">U, F, N, Q, M, F. Sacha relit dix fois. Puis il se souvient d’une phrase de Maître Hiro : « Chaque lettre en cache une autre, juste avant elle. »</p>    <div class="bulles"><div class="bulle bulle--parole bulle--heros cote-gauche q-bas-gauche"><span class="repere">★ Sacha</span>  <span class="texte">Ce n’est pas un mot, Zoé. C’est un code secret !</span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div><div class="bulle bulle--parole bulle--co cote-droite q-bas-droite"><span class="repere">★ Zoé</span>  <span class="texte">Un code de Maître Hiro… Il adore nous faire chercher !</span><svg class="queue queue--bas-droite" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>    </div>  </div></div><div class="case slot-b o-paysage" data-id="c8" data-format="4:3">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c8.webp" alt="Dans le dojo, la lumière de lune a baissé. Au premier plan, Biscuit, petit chien beige aux oreilles tombantes marron, tache marron autour de l&#39;œil droit, foulard rouge, le museau levé vers le plafond, le poil du dos hérissé, grogne tout bas. Derrière lui, Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, de face, serre le rouleau contre lui et lève les yeux vers le plafond, inquiet. Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, à côté, s&#39;est figée, une main sur la bouche.">  </div></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Un nuage passe devant la lune. Les traits d’argent s’effacent. Soudain, Biscuit se fige. Il lève le museau vers le plafond et grogne tout bas.</p>    <div class="bulles"><div class="bulle bulle--chuchote bulle--heros cote-gauche q-bas-gauche"><span class="repere">★ Sacha</span>  <span class="texte">Biscuit a senti quelque chose. Le voleur est revenu !</span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>    </div>  </div><span class="onomatopee ono-bas-droite">GRRR</span></div><div class="case slot-c o-paysage" data-id="c9" data-format="4:3">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c9.webp" alt="Vue de l&#39;intérieur du dojo, vers la grande fenêtre en papier de riz éclairée par la lune. Sur le papier se dessine l&#39;ombre d&#39;une silhouette accroupie sur le toit, en ombre chinoise. Au premier plan, en bas, Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, de trois quarts, la tête levée, les yeux écarquillés, serre le rouleau contre son sweat vert.">  </div></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Crac. Une tuile craque sur le toit. Sur le papier de la fenêtre, une ombre se dessine. Quelqu’un est accroupi là-haut, juste au-dessus d’eux.</p>    <div class="bulles">    </div>  </div><span class="onomatopee ono-bas-droite">CRAC</span></div><div class="case slot-d o-paysage" data-id="c10" data-format="4:3">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c10.webp" alt="Le jardin de pierres du dojo, de nuit, sous la lune : graviers ratissés, grosses pierres, une lanterne de pierre, le toit de tuiles du dojo au fond. Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, de face, sort en courant sans bruit, le rouleau serré sous le bras. Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet le suit sur la pointe des pieds, un doigt sur les lèvres. Biscuit, petit chien beige aux oreilles tombantes marron, tache marron autour de l&#39;œil droit, foulard rouge trotte devant eux, le museau pointé vers le toit.">  </div></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Sans un bruit, comme de vrais ninjas, ils se glissent dans le jardin de pierres. Biscuit montre le toit avec son museau.</p>    <div class="bulles"><div class="bulle bulle--chuchote bulle--co cote-gauche q-bas-gauche"><span class="repere">★ Zoé</span>  <span class="texte">Chut… Il est sur le toit. Il nous espionne depuis le début !</span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div><div class="bulle bulle--chuchote bulle--heros cote-droite q-bas-droite"><span class="repere">★ Sacha</span>  <span class="texte">Alors il a vu le rouleau briller, lui aussi…</span><svg class="queue queue--bas-droite" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>    </div>  </div></div><div class="case slot-e o-paysage case--choc" data-id="c11" data-format="16:9">
-  <div class="case-cadre"><div class="case-image">    <img src="ill-c11.webp" alt="Contre-plongée depuis le jardin de pierres. En haut, debout sur le bord du toit de tuiles du dojo, devant une grosse lune ronde, une silhouette mince en kimono sombre, la capuche rabattue qui laisse le visage dans l&#39;ombre, agite une feuille de papier d&#39;une main, d&#39;un air moqueur, prête à sauter sur le toit voisin. En bas, au premier plan, Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, de face, le rouleau serré contre lui, bouche ouverte, yeux écarquillés ; Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet à côté de lui, les poings serrés ; Biscuit, petit chien beige aux oreilles tombantes marron, tache marron autour de l&#39;œil droit, foulard rouge aboie vers le toit. Mystérieux, pas effrayant.">  </div></div><div class="eclats" aria-hidden="true"></div>  <div class="case-texte zone-haut"><p class="cartouche cartouche--haut">Sur le toit, l’ombre se redresse devant la lune. Elle agite une feuille de papier. Elle aussi a recopié les lettres d’argent ! « Merci, petits ninjas ! » lance une voix. Puis l’ombre saute sur le toit voisin.</p>    <div class="bulles"><div class="bulle bulle--cri bulle--adulte cote-gauche q-bas-gauche">  <span class="cri-bord"><span class="cri-fond"><span class="texte">Le premier arrivé en haut de la colline gagne !</span></span></span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div><div class="bulle bulle--cri bulle--heros cote-droite q-bas-droite"><span class="repere">★ Sacha</span>  <span class="cri-bord"><span class="cri-fond"><span class="texte">Elle a le code, Zoé ! Elle va arriver avant nous !</span></span></span><svg class="queue queue--bas-droite" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>    </div>  </div><span class="onomatopee ono-bas-droite ono-long">OUAF OUAF</span></div>  </div>
+  <div class="grille grille--choc n5" style="grid-template-rows:1fr 1fr 1.55fr"><div class="case slot-a o-paysage case--lettree" data-id="c7" data-format="4:3">  <div class="case-cadre"><p class="cartouche cartouche--haut">U, F, N, Q, M, F. Sacha relit dix fois. Puis il se souvient d’une phrase de Maître Hiro : « Chaque lettre en cache une autre, juste avant elle. »</p>    <div class="case-image" style="--format:1.8805;--ref:350;--focus:50% 44%">      <img src="ill-c7.webp" alt="Près de la fenêtre du dojo, lumière de lune. Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, de face, tient le parchemin crème à deux mains et plisse les yeux, le front plissé, une main grattant ses épis blonds. Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, à côté de lui, regarde par-dessus son épaule, son carnet de croquis serré contre elle, un doigt levé comme si elle avait une idée.">      <div class="case-texte zone-haut">
+        <div class="bulles"><div class="bulle bulle--parole bulle--heros cote-gauche q-bas-gauche" style="left:3%;top:6%;max-width:91%;--corps:17;--pointe:29%;"><span class="repere">★ Sacha</span>  <span class="texte">Ce n’est pas un mot, Zoé. C’est un code secret !</span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div><div class="bulle bulle--parole bulle--co cote-droite q-haut-droite" style="right:3%;bottom:4%;max-width:93%;--corps:17;--pointe:20%;"><span class="repere">★ Zoé</span>  <span class="texte">Un code de Maître Hiro… Il adore nous faire chercher !</span><svg class="queue queue--haut-droite" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>        </div>
+      </div>    </div>
+  </div>
+</div><div class="case slot-b o-paysage case--lettree" data-id="c8" data-format="4:3">  <div class="case-cadre"><p class="cartouche cartouche--haut">Un nuage passe devant la lune. Les traits d’argent s’effacent. Soudain, Biscuit se fige. Il lève le museau vers le plafond et grogne tout bas.</p>    <div class="case-image" style="--format:1.8805;--ref:350;--focus:50% 78%">      <img src="ill-c8.webp" alt="Dans le dojo, la lumière de lune a baissé. Au premier plan, Biscuit, petit chien beige aux oreilles tombantes marron, tache marron autour de l&#39;œil droit, foulard rouge, le museau levé vers le plafond, le poil du dos hérissé, grogne tout bas. Derrière lui, Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, de face, serre le rouleau contre lui et lève les yeux vers le plafond, inquiet. Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet, à côté, s&#39;est figée, une main sur la bouche.">      <div class="case-texte zone-haut">
+        <div class="bulles"><div class="bulle bulle--chuchote bulle--heros cote-gauche q-bas-droite" style="left:3%;top:6%;max-width:93%;--corps:20;"><span class="repere">★ Sacha</span>  <span class="texte">Biscuit a senti quelque chose. Le voleur est revenu !</span><svg class="queue queue--bas-droite" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>        </div>
+      </div><span class="onomatopee ono-milieu-gauche">GRRR</span>    </div>
+  </div>
+</div><div class="case slot-c o-paysage case--lettree" data-id="c9" data-format="4:3">  <div class="case-cadre"><p class="cartouche cartouche--haut">Crac. Une tuile craque sur le toit. Sur le papier de la fenêtre, une ombre se dessine. Quelqu’un est accroupi là-haut, juste au-dessus d’eux.</p>    <div class="case-image" style="--format:1.8805;--ref:350;--focus:50% 30%">      <img src="ill-c9.webp" alt="Vue de l&#39;intérieur du dojo, vers la grande fenêtre en papier de riz éclairée par la lune. Sur le papier se dessine l&#39;ombre d&#39;une silhouette accroupie sur le toit, en ombre chinoise. Au premier plan, en bas, Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, de trois quarts, la tête levée, les yeux écarquillés, serre le rouleau contre son sweat vert.">      <div class="case-texte zone-haut">
+        <div class="bulles">        </div>
+      </div><span class="onomatopee ono-bas-droite">CRAC</span>    </div>
+  </div>
+</div><div class="case slot-d o-paysage case--lettree" data-id="c10" data-format="4:3">  <div class="case-cadre"><p class="cartouche cartouche--haut">Sans un bruit, comme de vrais ninjas, ils se glissent dans le jardin de pierres. Biscuit montre le toit avec son museau.</p>    <div class="case-image" style="--format:1.7072;--ref:350;--focus:50% 62%">      <img src="ill-c10.webp" alt="Le jardin de pierres du dojo, de nuit, sous la lune : graviers ratissés, grosses pierres, une lanterne de pierre, le toit de tuiles du dojo au fond. Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, de face, sort en courant sans bruit, le rouleau serré sous le bras. Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet le suit sur la pointe des pieds, un doigt sur les lèvres. Biscuit, petit chien beige aux oreilles tombantes marron, tache marron autour de l&#39;œil droit, foulard rouge trotte devant eux, le museau pointé vers le toit.">      <div class="case-texte zone-haut">
+        <div class="bulles"><div class="bulle bulle--chuchote bulle--co cote-gauche q-bas-gauche" style="left:3%;top:6%;max-width:94%;--corps:17;"><span class="repere">★ Zoé</span>  <span class="texte">Chut… Il est sur le toit. Il nous espionne depuis le début !</span><svg class="queue queue--bas-gauche" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div><div class="bulle bulle--chuchote bulle--heros cote-droite q-haut-droite" style="left:3%;bottom:3%;max-width:58%;--corps:16;"><span class="repere">★ Sacha</span>  <span class="texte">Alors il a vu le rouleau briller, lui aussi…</span><svg class="queue queue--haut-droite" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>        </div>
+      </div>    </div>
+  </div>
+</div><div class="case slot-e o-paysage case--choc case--lettree case--large" data-id="c11" data-format="16:9"><div class="eclats" aria-hidden="true"></div>  <div class="case-cadre"><p class="cartouche cartouche--haut">Sur le toit, l’ombre se redresse devant la lune. Elle agite une feuille de papier. Elle aussi a recopié les lettres d’argent ! « Merci, petits ninjas ! » lance une voix. Puis l’ombre saute sur le toit voisin.</p>    <div class="case-image" style="--format:2.2209;--ref:746;--focus:50% 43%">      <img src="ill-c11.webp" alt="Contre-plongée depuis le jardin de pierres. En haut, debout sur le bord du toit de tuiles du dojo, devant une grosse lune ronde, une silhouette mince en kimono sombre, la capuche rabattue qui laisse le visage dans l&#39;ombre, agite une feuille de papier d&#39;une main, d&#39;un air moqueur, prête à sauter sur le toit voisin. En bas, au premier plan, Sacha, cheveux blonds courts en épis, sweat à capuche vert pomme serré par une ceinture noire, pantalon gris retroussé, pansement beige sur le genou gauche découvert, de face, le rouleau serré contre lui, bouche ouverte, yeux écarquillés ; Zoé, peau brun foncé, cheveux crépus en deux gros macarons, kimono violet à côté de lui, les poings serrés ; Biscuit, petit chien beige aux oreilles tombantes marron, tache marron autour de l&#39;œil droit, foulard rouge aboie vers le toit. Mystérieux, pas effrayant.">      <div class="case-texte zone-haut">
+        <div class="bulles"><div class="bulle bulle--cri bulle--adulte cote-gauche q-bas-droite" style="left:2%;top:8%;max-width:40%;--corps:16;">  <span class="cri-bord"><span class="cri-fond"><span class="texte">Le premier arrivé en haut de la colline gagne !</span></span></span><svg class="queue queue--bas-droite" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div><div class="bulle bulle--cri bulle--heros cote-droite q-bas-droite" style="right:2%;top:8%;max-width:40%;--corps:19;"><span class="repere">★ Sacha</span>  <span class="cri-bord"><span class="cri-fond"><span class="texte">Elle a le code, Zoé ! Elle va arriver avant nous !</span></span></span><svg class="queue queue--bas-droite" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">  <path class="plein" d="M2 0 L38 0 L9 40 Z"/><path class="trait" d="M2 0 L9 40 L38 0"/></svg></div>        </div>
+      </div><span class="onomatopee ono-bas-gauche ono-long">OUAF OUAF</span>    </div>
+  </div>
+</div>  </div>
   <footer class="pied"><span>Le rouleau qui parle à la lune</span><span class="folio">3 / 4</span></footer>
 <div class="damier"></div>
 </section>
@@ -494,28 +551,5 @@ U   F   N   Q   M   F</p>      <div class="reponse-enigme"><span></span><span></
   <footer class="pied"><span>Le rouleau qui parle à la lune</span><span class="folio">4 / 4</span></footer>
 <div class="damier"></div>
 </section>
-<script>
-/* Ajustement des cases trop pleines (à l'écran comme à l'impression). La lettre reste lisible sans script. */
-(function () {
-  function deborde(c) {
-    var r = c.getBoundingClientRect();
-    return Array.prototype.some.call(c.querySelectorAll('.bulle, .cartouche'), function (e) {
-      var q = e.getBoundingClientRect();
-      return q.bottom > r.bottom + 1 || q.top < r.top - 1 || q.right > r.right + 1 || q.left < r.left - 1;
-    });
-  }
-  function ajuster() {
-    document.querySelectorAll('.case').forEach(function (c) {
-      for (var k = 0; k < 4 && deborde(c); k++) {
-        c.classList.add('serre');
-        c.style.setProperty('--reduc', (1 - 0.06 * (k + 1)).toFixed(2));
-      }
-      if (deborde(c)) c.setAttribute('data-deborde', 'oui');
-    });
-    document.documentElement.setAttribute('data-ajuste', 'oui');
-  }
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(ajuster);
-})();
-</script>
 </body>
 </html>

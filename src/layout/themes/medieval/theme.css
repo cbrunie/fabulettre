@@ -25,4 +25,4 @@
 .theme-medieval .cartouche { box-shadow: inset 0 0 0 .8mm #E8C96A; padding: 1.9mm 3.4mm 2mm; }
 .theme-medieval .cartouche--haut { border-bottom-right-radius: 4mm; }
 .theme-medieval .cartouche--bas { border-top-left-radius: 4mm; }
-.theme-medieval .enigme { border: 0; background-color: transparent; padding: 11mm 14mm 9mm 18mm; }
+.theme-medieval .enigme { border: 0; background-color: transparent; }

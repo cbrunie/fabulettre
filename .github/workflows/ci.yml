@@ -23,6 +23,8 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - run: npm ci
       - run: npm test
+      - name: Vérifier les bulles et les pages A4 dans Chrome
+        run: npm run test:lettres
       - run: npm run build:static
       - uses: actions/upload-artifact@v4
         with:

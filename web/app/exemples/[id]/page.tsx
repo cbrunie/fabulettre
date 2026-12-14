@@ -19,7 +19,7 @@ const LETTRES: Record<string, { heros: string; titre: string; accroche: string; 
     contexte:
       "Léo, 6 ans, en CP. Chapitre 4 de sa saison médiévale. Il avait choisi de descendre par la trappe et trouvé la lettre précédente trop dure.",
     pages: 4,
-    pdf: { href: "/lettres/leo-ch4/lettre-leo-ch4.pdf", nom: "Fabulettre-Leo-lettre-4.pdf", poids: "1,9 Mo" },
+    pdf: { href: "/lettres/leo-ch4/lettre-leo-ch4.pdf", nom: "Fabulettre-Leo-lettre-4.pdf", poids: "2 Mo" },
     autre: { href: "/exemples/leo-ch4-opt2", libelle: "Et s'il avait choisi de prévenir la Reine ? Lire l'autre lettre" },
     cases: [
       { n: 1, alt: "Tom ouvre la trappe ; Léo regarde le trou noir d'un air méfiant" },
@@ -37,7 +37,7 @@ const LETTRES: Record<string, { heros: string; titre: string; accroche: string; 
     contexte:
       "Le même chapitre 4, si Léo avait choisi l'autre chemin : prévenir la Reine avant de descendre. Même héros, même semaine, une autre lettre.",
     pages: 4,
-    pdf: { href: "/lettres/leo-ch4-opt2/lettre-leo-ch4-option2.pdf", nom: "Fabulettre-Leo-lettre-4-reine.pdf", poids: "2 Mo" },
+    pdf: { href: "/lettres/leo-ch4-opt2/lettre-leo-ch4-option2.pdf", nom: "Fabulettre-Leo-lettre-4-reine.pdf", poids: "2,3 Mo" },
     autre: { href: "/exemples/leo-ch4", libelle: "Et s'il était descendu par la trappe ? Lire l'autre lettre" },
     cases: [
       { n: 1, alt: "Léo retient Tom, les mains déjà sur l'anneau de la trappe ; Moustache dort dessus" },
@@ -120,7 +120,7 @@ export default async function Lettre({ params }: { params: Promise<{ id: string 
       <section className="vt-section" aria-label="La lettre">
         <div className="vt-wrap">
           <LettreCadre src={`/lettres/${id}/index.html`} titre={`Lettre de ${l.heros} : ${l.titre}`} pages={l.pages} pdf={l.pdf} />
-          <p className="ex-lettre__note">La lettre telle qu&apos;elle s&apos;imprime : format A4, couleur, lisible en noir et blanc.</p>
+          <p className="ex-lettre__note">La lettre s’adapte à votre écran et s’imprime sur quatre pages A4, en couleur ou en noir et blanc.</p>
           {l.autre && (
             <p className="ex-lettre__note">
               <Link href={l.autre.href} className="vt-lien">{l.autre.libelle}</Link>

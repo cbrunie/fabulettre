@@ -1,5 +1,5 @@
 {#-
-  Lettre A4 Fabulettre en planches de BD (2 à 3 pages), rendue par src/layout/rendu.py.
+  Lettre A4 Fabulettre en planches de BD, rendue par src/layout/rendu.py.
   Propriétaire : creative-director.
 
   Variables :
@@ -12,10 +12,22 @@
     theme                : nom du dossier de thème (classe CSS theme-<nom> sur <body>)
     taille_enfant_pt, taille_recit_pt : tailles du niveau appliqué (data/niveaux.json)
     css                  : brand/tokens.css + bd.css + theme(s), inlinés (lettre autonome)
-    etoile_points, etoile_badge, cri_polygone : formes calculées en Python
+    etoile_points, etoile_badge : formes calculées en Python
     code_lettre          : identifiant imprimé pour le retour du choix (ex. LEO-04)
 -#}
 {%- set prenom = heros.prenom -%}
+
+{%- macro position(p) -%}
+  {%- for cle, prop in [('gauche','left'), ('droite','right'), ('haut','top'), ('bas','bottom'), ('largeur','max-width')] -%}
+    {%- if cle in p %}{{ prop }}:{{ p[cle] }}%;{% endif -%}
+  {%- endfor -%}
+  {%- if p.taille %}--corps:{{ p.taille }};{% endif -%}
+  {%- if p.pointe %}--pointe:{{ p.pointe }}%;{% endif -%}
+{%- endmacro -%}
+
+{%- macro lignes(cases) -%}
+  {%- if cases and cases[0].lettrage.lignes %} style="grid-template-rows:{{ cases[0].lettrage.lignes | join('fr ') }}fr"{% endif -%}
+{%- endmacro -%}
 
 {%- macro queue(b) -%}
 <svg class="queue queue--{{ b.queue }}" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">
@@ -28,7 +40,8 @@
 {%- endmacro -%}
 
 {%- macro bulle(b) -%}
-<div class="bulle bulle--{{ b.type }} bulle--{{ b.role }} cote-{{ b.cote }} q-{{ b.queue }}">
+<div class="bulle bulle--{{ b.type }} bulle--{{ b.role }} cote-{{ b.cote }} q-{{ b.queue }}"
+  {%- if b.position %} style="{{ position(b.position) }}"{% endif %}>
   {%- if b.role != "adulte" %}<span class="repere">★ {{ b.lecteur }}</span>{% endif %}
   {%- if b.type == "cri" %}
   <span class="cri-bord"><span class="cri-fond"><span class="texte">{{ b.texte }}</span></span></span>
@@ -40,23 +53,25 @@
 {%- endmacro -%}
 
 {%- macro case(c) -%}
-<div class="case slot-{{ c.slot }} o-{{ c.orientation }}{% if c.choc %} case--choc{% endif %}{% if not c.src %} case--vide{% endif %}" data-id="{{ c.id }}" data-format="{{ c.format }}">
-  <div class="case-cadre"><div class="case-image">
-    {%- if c.src %}
-    <img src="{{ c.src }}" alt="{{ c.scene }}">
-    {%- else %}
-    <span class="case-id" title="{{ c.scene }}">{{ c.id }}</span>
-    {%- endif %}
-  </div></div>
+{%- set l = c.lettrage -%}
+<div class="case slot-{{ c.slot }} o-{{ c.orientation }}{% if c.choc %} case--choc{% endif %}{% if not c.src %} case--vide{% endif %}{% if l %} case--lettree{% if l.reference > 500 %} case--large{% endif %}{% endif %}" data-id="{{ c.id }}" data-format="{{ c.format }}">
   {%- if c.choc %}<div class="eclats" aria-hidden="true"></div>{% endif %}
-  <div class="case-texte zone-{{ c.zone }}">
-    {%- if c.cartouche and c.cartouche_position != "bas" %}<p class="cartouche cartouche--haut">{{ c.cartouche }}</p>{% endif %}
-    <div class="bulles">
-      {%- for b in c.bulles %}{{ bulle(b) }}{% endfor %}
+  <div class="case-cadre">
+    {%- if c.cartouche %}<p class="cartouche cartouche--{{ c.cartouche_position }}">{{ c.cartouche }}</p>{% endif %}
+    <div class="case-image"{% if l %} style="--format:{{ l.format or 1.4 }};--ref:{{ l.reference or 348 }};--focus:{{ (l.focus or [50, 25]) | join('% ') }}%"{% endif %}>
+      {%- if c.src %}
+      <img src="{{ c.src }}" alt="{{ c.scene }}">
+      {%- else %}
+      <span class="case-id" title="{{ c.scene }}">{{ c.id }}</span>
+      {%- endif %}
+      <div class="case-texte zone-{{ c.zone }}">
+        <div class="bulles">
+          {%- for b in c.bulles %}{{ bulle(b) }}{% endfor %}
+        </div>
+      </div>
+      {%- if c.onomatopee %}<span class="onomatopee ono-{{ c.onomatopee_position }}{% if c.onomatopee | length > 7 %} ono-long{% endif %}">{{ c.onomatopee }}</span>{% endif %}
     </div>
-    {%- if c.cartouche and c.cartouche_position == "bas" %}<p class="cartouche cartouche--bas">{{ c.cartouche }}</p>{% endif %}
   </div>
-  {%- if c.onomatopee %}<span class="onomatopee ono-{{ c.onomatopee_position }}{% if c.onomatopee | length > 7 %} ono-long{% endif %}">{{ c.onomatopee }}</span>{% endif %}
 </div>
 {%- endmacro -%}
 
@@ -79,12 +94,13 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fabulettre · {{ prenom }} · {{ chapter.titre }}</title>
 <style>
 {{ css | safe }}
 </style>
 </head>
-<body class="theme-{{ theme }}" style="--taille-enfant: {{ taille_enfant_pt }}pt; --taille-recit: {{ taille_recit_pt }}pt; --cri-forme: {{ cri_polygone }}">
+<body class="theme-{{ theme }}" style="--taille-enfant: {{ taille_enfant_pt }}pt; --taille-recit: {{ taille_recit_pt }}pt">
 
 {# ================= PAGE 1 : la une de BD ================= #}
 <section class="page page-une">
@@ -103,7 +119,7 @@
     </div>
   </div>
   <p class="accroche"><span>{{ chapter.accroche | typo }}</span></p>
-  <div class="grille grille--ouverture n{{ plan.couverture | length }}">
+  <div class="grille grille--ouverture n{{ plan.couverture | length }}"{{ lignes(plan.couverture) }}>
     {%- for c in plan.couverture %}{{ case(c) }}{% endfor %}
   </div>
   <div class="legende">
@@ -117,7 +133,7 @@
 {%- for p in plan.pages %}
 <section class="page page-planche">
   {{ entete() }}
-  <div class="grille grille--{{ p.gabarit }} n{{ p.cases | length }}">
+  <div class="grille grille--{{ p.gabarit }} n{{ p.cases | length }}"{{ lignes(p.cases) }}>
     {%- for c in p.cases %}{{ case(c) }}{% endfor %}
   </div>
   {{ pied(loop.index + 1, total_pages) }}
@@ -168,7 +184,7 @@
         <span>{{ textes.titre_enigme }}</span>
       </div>
       <p class="enigme-consigne">{{ chapter.enigme.consigne | typo }}</p>
-      <p class="enigme-contenu">{{ chapter.enigme.contenu }}</p>
+      <p class="enigme-contenu{% if chapter.enigme.type == "message_cache" %} acrostiche{% endif %}">{{ chapter.enigme.contenu }}</p>
       {%- if chapter.enigme.solution %}
       <div class="reponse-enigme">{% for _ in (chapter.enigme.solution.split(":")[0]) | replace(" ", "") | trim %}<span></span>{% endfor %}</div>
       {%- endif %}
@@ -187,28 +203,5 @@
   </div>
   {{ pied(total_pages, total_pages) }}
 </section>
-<script>
-/* Ajustement des cases trop pleines (à l'écran comme à l'impression). La lettre reste lisible sans script. */
-(function () {
-  function deborde(c) {
-    var r = c.getBoundingClientRect();
-    return Array.prototype.some.call(c.querySelectorAll('.bulle, .cartouche'), function (e) {
-      var q = e.getBoundingClientRect();
-      return q.bottom > r.bottom + 1 || q.top < r.top - 1 || q.right > r.right + 1 || q.left < r.left - 1;
-    });
-  }
-  function ajuster() {
-    document.querySelectorAll('.case').forEach(function (c) {
-      for (var k = 0; k < 4 && deborde(c); k++) {
-        c.classList.add('serre');
-        c.style.setProperty('--reduc', (1 - 0.06 * (k + 1)).toFixed(2));
-      }
-      if (deborde(c)) c.setAttribute('data-deborde', 'oui');
-    });
-    document.documentElement.setAttribute('data-ajuste', 'oui');
-  }
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(ajuster);
-})();
-</script>
 </body>
 </html>

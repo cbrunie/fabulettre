@@ -11,7 +11,8 @@
     "build:static": "NEXT_PUBLIC_EXPORT_STATIQUE=1 npm run build",
     "start": "next start",
     "test": "node --test tests/*.test.ts",
-    "captures": "node scripts/captures.mjs"
+    "captures": "node scripts/captures.mjs",
+    "test:lettres": "node scripts/lettres.mjs"
   },
   "dependencies": {
     "motion": "^15.0.2",
@@ -23,6 +24,8 @@
     "@types/node": "22.20.8",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "playwright": "1.66.0",
+    "sharp": "0.35.6",
     "typescript": "5.9.3"
   }
 }
