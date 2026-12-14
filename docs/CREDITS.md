@@ -33,6 +33,9 @@
 | Pictos SVG du formulaire et du backoffice (vignettes de style, portrait du héros, drapeau, damier) | Images SVG / CSS | MIT (créées par l'équipe) | `web/components/Pictos.tsx` ; aucune photo |
 | Illustrations du formulaire, de la vitrine et des lettres de démo (`web/public/img/form/`, `web/public/lettres/`, `out/demo/`), générées à la main avec Gemini « Nano Banana » à partir des prompts de `scripts/tous_les_prompts.py` | Images PNG / WEBP générées par IA | Conditions de l'API Gemini (Google) ; prompts et personnages : MIT (créés par l'équipe) | Personnages inventés uniquement (héros de démo, enfant-modèle, bolide original sans marque), aucune photo, aucun texte dans l'image |
 | [Captures du README](captures/) | Captures PNG de Fabulettre avec Playwright et Chromium | Interface sous licence MIT, polices et illustrations selon les conditions indiquées dans ce tableau | Choix de Timéo sur mobile et suivi de la génération simulée de Léo |
+| [Logo de Fabulettre](readme/fabulettre.svg) et [carte du hackathon](readme/hypersphere.svg) | SVG originaux | MIT | En-tête du README inspiré de la disposition de [Fast Anything](https://github.com/EL4CTEO/fast-anything), avec l’enveloppe de [la vitrine](../web/components/vitrine/Logo.tsx) |
+| [Nina au grenier](readme/nina.webp) et [Inès dans le vaisseau](readme/ines.webp) | Illustrations des lettres de démonstration au format WebP | Mêmes conditions que les illustrations des lettres ci-dessus | Chapitre 1 de Nina, case 1 et chapitre 7 d’Inès, case 6 |
+| Avatars des contributeurs | Photos ou icônes de profil hébergées par GitHub | Droits des auteurs respectifs | Liens vers les profils des membres de l’équipe |
 | Skill taste-ui, adapté de taste-skill (Leonxlnx) | Guide de conception | MIT | Règles de mouvement, cartes, textes appliquées à `web/` |
 
 | Élément | Source | Licence |

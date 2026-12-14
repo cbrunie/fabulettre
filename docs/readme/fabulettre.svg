@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 578 76" width="578" height="76" role="img" aria-labelledby="titre">
+  <title id="titre">Fabulettre</title>
+  <style>
+    .encre { fill: #090c10 }
+    .orange { fill: #ff5f00 }
+    @media (prefers-color-scheme: dark) {
+      .encre { fill: #fff }
+      .orange { fill: #ff792b }
+    }
+  </style>
+
+  <!-- L’enveloppe de la vitrine -->
+  <g transform="rotate(-9 56 38)">
+    <path d="M7 23h21v6H7a3 3 0 0 1 0-6Zm6 22h15v6H13a3 3 0 0 1 0-6Z" class="orange"/>
+    <path d="M4 34h25v6H4a3 3 0 0 1 0-6Z" class="encre"/>
+    <g stroke="#090c10" stroke-width="5" stroke-linejoin="round">
+      <rect x="26" y="16" width="60" height="43" rx="7" fill="#fff" stroke="#fff" stroke-width="10"/>
+      <rect x="26" y="16" width="60" height="43" rx="7" fill="#fff"/>
+      <path d="m28 20 28 22 28-22a7 7 0 0 0-6-4H34a7 7 0 0 0-6 4Z" fill="#fcdb01"/>
+    </g>
+  </g>
+
+  <!-- Lettrage en capitales, indépendant des polices installées -->
+  <g transform="translate(109 14) skewX(-14)" fill-rule="evenodd">
+    <g class="encre">
+      <path d="M0 0h41v12H16v8h21v12H16v16H0Z"/>
+      <path d="M33 48 50 0h21l17 48H71l-2.5-8h-17L49 48Zm22-19h10l-5-17Z"/>
+      <path d="M90 0h28q16 0 16 12 0 8-8 11 10 2 10 11 0 14-17 14H90Zm15 11v8h9q5 0 5-4t-5-4Zm0 18v8h10q5 0 5-4t-5-4Z"/>
+      <path d="M140 0h16v28q0 8 8 8t8-8V0h16v29q0 20-24 20t-24-20Z"/>
+    </g>
+    <g class="orange">
+      <path d="M194 0h16v35h22v13h-38Z"/>
+      <path d="M236 0h40v12h-24v6h21v11h-21v7h24v12h-40Z"/>
+      <path d="M279 0h44v13h-14v35h-16V13h-14Z"/>
+      <path d="M326 0h44v13h-14v35h-16V13h-14Z"/>
+      <path d="M374 0h27q19 0 19 16 0 10-9 14l11 18h-18l-8-15h-6v15h-16Zm16 12v10h8q6 0 6-5t-6-5Z"/>
+      <path d="M425 0h40v12h-24v6h21v11h-21v7h24v12h-40Z"/>
+    </g>
+  </g>
+</svg>
