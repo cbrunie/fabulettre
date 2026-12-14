@@ -34,6 +34,23 @@ Fabulettre est un feuilleton en douze lettres pour donner le goût de la lecture
 
 Nous avons remporté le **hackathon Hypersphere « AI Agents for Good »** à Toulouse le 12 décembre 2026 avec notre réponse au [défi de G2M Solutions](docs/BRIEF.md).
 
+## L’application en images
+
+**Créer le héros.** Le parent précise le niveau de lecture et les sujets à éviter. Les réponses de l’enfant à des questions comme « Plutôt dragons ou fusées ? » guident le choix de l’univers et du style de dessin. Dans le [formulaire de démo](https://fabulettre.vercel.app/inscription?demo), sélectionnez **Voir la carte de Timéo** pour explorer ses réponses.
+
+<p align="center">
+  <img src="docs/captures/niveau-lecture.png" width="30%" alt="Le parent indique que Timéo, en CE2, lit des phrases courtes et se fatigue vite.">
+  <img src="docs/captures/choix-univers.png" width="30%" alt="Timéo choisit les dragons parmi les univers proposés sur mobile.">
+  <img src="docs/captures/carte-timeo.png" width="34%" alt="La carte de Timéo présente son portrait, son univers ninja, son style manga et son compagnon Pistache.">
+</p>
+
+**Suivre la création d’une lettre.** L’atelier montre les cases de la BD et les corrections en cours. Dans le [backoffice](https://fabulettre.vercel.app/backoffice/generation/leo-ch4), l’équipe suit le score et le coût de chaque version avant de relire le chapitre.
+
+<p align="center">
+  <img src="docs/captures/atelier-lettre.png" width="388" alt="L’atelier affiche six cases illustrées de Léo. Après le deuxième essai, il reste deux phrases à raccourcir.">
+  <img src="docs/captures/suivi-leo.png" width="404" alt="Le backoffice affiche les coûts simulés et les trois scores du chapitre de Léo, 66, 79 puis 88 sur 100.">
+</p>
+
 ## Quelle lettre Léo recevra-t-il ?
 
 Léo a 6 ans. Dans sa BD, il est chevalier et sa maîtresse est la reine Dupuis. La couronne a disparu ! À la fin du chapitre 3, son chat Moustache l’a guidé jusqu’à une trappe sous la tour du château. **Choisissez la suite pour lire le chapitre 4.**
@@ -43,21 +60,9 @@ Léo a 6 ans. Dans sa BD, il est chevalier et sa maîtresse est la reine Dupuis.
 
 Sur la dernière page, l’enfant résout une énigme, coche une des deux pistes ou invente la sienne. Il peut aussi indiquer si la lettre était trop facile ou trop difficile.
 
-## De la création du héros à la relecture
+## Comment les agents adaptent la lettre
 
-« Plutôt dragons ou fusées ? » Les réponses de l’enfant guident le choix de l’univers, du compagnon et du style de la BD. Le parent précise le niveau de lecture et les sujets à éviter. Dans le [formulaire de démo](https://fabulettre.vercel.app/inscription?demo), sélectionnez **Voir la carte de Timéo** pour explorer une fiche déjà remplie.
-
-Léo, lui, a coché « trop dur » sur sa dernière lettre. Dans le [suivi du chapitre 4](https://fabulettre.vercel.app/backoffice/generation/leo-ch4), le Relecteur repère « mystérieusement » dans une bulle destinée à un élève de CP et demande des répliques de deux à quatre mots. Au dernier passage, seul le texte change et les sept dessins sont réutilisés.
-
-<details>
-<summary>Voir les captures du formulaire et du suivi des agents</summary>
-
-<p align="center">
-  <a href="https://fabulettre.vercel.app/inscription?demo"><img src="docs/captures/choix-univers.png" width="25%" alt="Sur mobile, Timéo choisit les dragons plutôt que les fusées."></a>
-  <a href="https://fabulettre.vercel.app/backoffice/generation/leo-ch4"><img src="docs/captures/suivi-leo.png" width="71%" alt="Suivi du chapitre 4 de Léo dans le backoffice. Le score simulé passe de 66 à 79 puis à 88 sur 100."></a>
-</p>
-
-</details>
+Léo a coché « trop dur » sur sa dernière lettre. Dans le [suivi du chapitre 4](https://fabulettre.vercel.app/backoffice/generation/leo-ch4), le Relecteur repère « mystérieusement » dans une bulle destinée à un élève de CP et demande des répliques de deux à quatre mots. Au dernier passage, seul le texte change et les sept dessins sont réutilisés.
 
 Parmi les [agents](src/fabulettre/pipeline.py), le Gardien du héros vérifie que Léo reste reconnaissable d’une case à l’autre. L’Archiviste conserve les indices et les questions en suspens pour la semaine suivante. Si aucune version n’atteint le seuil de qualité après les corrections, l’équipe examine la meilleure proposition.
 
