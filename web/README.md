@@ -68,8 +68,6 @@ npm test
 
 L’import associe les noms de fichiers au [manifeste](public/img/form/manifest.json) et aux chapitres de `data/demo/` nommés `<héros>-ch<numéro>`. Il garde les décors déjà détourés et les deux lettres de Léo avec leurs PDF. Il accepte aussi un dossier contenant uniquement les images modifiées. Versionnez ensemble les PNG concernés et les fichiers produits sous `web/public/`. Les archives ZIP et `web/out/` restent hors du dépôt.
 
-La vignette « Son frère » reprend provisoirement le pictogramme du formulaire. L’import de `images_v2/proche-frere.png` remplacera le WebP au même emplacement.
-
 ## Brancher les sorties du pipeline
 Le backoffice lit des JSON statiques. Après une génération :
 ```bash
